@@ -98,6 +98,7 @@ contents are verbatim copies of the source files — never edited, reformatted, 
 | 2026-12-11 | dev preview environment | [specs/trackist/preview-environment.md](specs/trackist/preview-environment.md) | `~/workspace/trackist-themes-build/renoise-tracker/docs/preview-environment.md` |
 | 2026-12-11 | deployment budget — spec | [specs/deploy-budget/SPEC.md](specs/deploy-budget/SPEC.md) | `~/workspace/deploy-budget/SPEC.md` |
 | 2026-12-11 | deployment as ingest — ssr, ci, cd spec | [specs/deploy-budget/INGEST-SPEC.md](specs/deploy-budget/INGEST-SPEC.md) | `~/workspace/deploy-budget/INGEST-SPEC.md` |
+| 2026-12-11 | retention-pond delegates vs p2p colocation | [specs/retention-pond/delegate-vs-p2p-sketch.md](specs/retention-pond/delegate-vs-p2p-sketch.md) | `~/workspace/retention-pond-playlists/delegate-vs-p2p-sketch.md` |
 
 ## duplicate sources
 
