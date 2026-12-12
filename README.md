@@ -4,7 +4,7 @@ every spec tacitus has written for oz's projects, collected dec 11 2026 at oz's 
 
 contents are verbatim copies of the source files — never edited, reformatted, or summarized. commit author dates are the source files' mtimes (america/chicago), so `git log` reads as the actual timeline. identical copies found elsewhere in the workspace are collapsed to one entry; duplicate source paths are listed in the index and in the commit message. distinct versions of the same spec are kept as separate entries, with a `--yyyy-mm-dd` filename suffix where names would collide.
 
-89 specs, 2026-11-11 to 2026-12-11.
+93 specs, 2026-11-11 to 2026-12-11.
 
 | date | title | spec | source in workspace |
 |---|---|---|---|
@@ -100,6 +100,7 @@ contents are verbatim copies of the source files — never edited, reformatted, 
 | 2026-12-11 | deployment as ingest — ssr, ci, cd spec | [specs/deploy-budget/INGEST-SPEC.md](specs/deploy-budget/INGEST-SPEC.md) | `~/workspace/deploy-budget/INGEST-SPEC.md` |
 | 2026-12-11 | revision brief — how i talk to the machine, realistic edition | [specs/how-i-talk-to-the-machine/revision-brief-realistic-edition.md](specs/how-i-talk-to-the-machine/revision-brief-realistic-edition.md) | `~/workspace/how-i-talk-audit/REVISION-BRIEF.md` |
 | 2026-12-11 | retention-pond delegates vs p2p colocation | [specs/retention-pond/delegate-vs-p2p-sketch.md](specs/retention-pond/delegate-vs-p2p-sketch.md) | `~/workspace/retention-pond-playlists/delegate-vs-p2p-sketch.md` |
+| 2026-12-11 | audio ransom note — vocal splice engine — spec v0 | [specs/audio-ransom-note/SPEC.md](specs/audio-ransom-note/SPEC.md) | `~/workspace/audio-ransom-note/SPEC.md` |
 
 ## duplicate sources
 
