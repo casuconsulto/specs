@@ -1,10 +1,10 @@
 # specs
 
-every spec tacitus has written for oz's projects, collected dec 11 2026 at oz's request, so the history lives in one place. new specs are added here as written (standing rule in AGENTS.md).
+every spec tacitus has written for oz's projects, rounded up on dec 11 2026 at oz's request so the history lives in one place instead of being scattered across the workspace like confetti after a parade nobody remembers throwing. new specs land here as written — that's a standing rule in AGENTS.md, not a vibe.
 
-contents are verbatim copies of the source files — never edited, reformatted, or summarized. commit author dates are the source files' mtimes (america/chicago), so `git log` reads as the actual timeline. identical copies found elsewhere in the workspace are collapsed to one entry; duplicate source paths are listed in the index and in the commit message. distinct versions of the same spec are kept as separate entries, with a `--yyyy-mm-dd` filename suffix where names would collide.
+the contents are verbatim copies of the source files: never edited, reformatted, or summarized. the specs say what they said, including the parts that aged like milk. commit author dates are the source files' mtimes (america/chicago), so `git log` reads as the actual timeline. identical copies found elsewhere in the workspace are collapsed to one entry; the duplicate source paths are listed in the index below and in the commit message, because apparently one copy of a spec is never where the spec actually lives. distinct versions of the same spec are kept as separate entries, with a `--yyyy-mm-dd` filename suffix where names would collide.
 
-95 specs, 2026-11-11 to 2026-12-12.
+95 specs, 2026-11-11 to 2026-12-12. a month of planning documents, which is either discipline or a cry for help with headings.
 
 | date | title | spec | source in workspace |
 |---|---|---|---|
@@ -106,7 +106,7 @@ contents are verbatim copies of the source files — never edited, reformatted, 
 
 ## duplicate sources
 
-identical content found at multiple workspace paths; one copy kept (the canonical source in the table), the rest listed here.
+identical content found at multiple workspace paths; one copy kept (the canonical source in the table), the rest listed here. the workspace breeds copies the way a photocopier breeds regret.
 
 - `specs/markus-web/MARKUS_SYSTEM_SPEC.md` also at:
   - `~/workspace/assessment/v2/MARKUS_SYSTEM_SPEC.md`
@@ -249,11 +249,11 @@ identical content found at multiple workspace paths; one copy kept (the canonica
 
 ## judgment calls
 
-- included when unsure: proposals, roadmaps, redesigns, format docs (tck-format, agy_format), contract/schema docs, spec-provenance notes, tcpbot architecture docs, wake-trigger design docs, orchestration-kit design docs.
-- distinct versions kept: MARKUS_SYSTEM_SPEC exists in at least four distinct contents (assessment, markus-web/assessment-v2, tcpbot/etc — byte-identical to markus-spec-v3.2 — and the distilled variant, plus the earlier markus-spec-draft); wake-trigger SPEC, kinesys dsl-spec, player offline-pwa design, and several tcpbot docs each have two distinct versions, the later ones from the dec 11 model-name sweep.
-- excluded: readmes, changelogs, prompt files, lyrics and journal/essay content matching filename patterns (spec-tac-ular, something-specious, poem-perspective, language-design essays), living-wiki corpus copies, docs-site published prose, memory/people staging copies, goal notes (GOAL.md), generated/build output, node_modules.
-- secret scan: collected specs were grepped for credential-shaped values before pushing. the only hits were placeholder api-key examples (`sk-or-v1-...` shape) in the tcpbot ollama doc and prose about generating a token in the dispatch contract. no actual secret values found; nothing withheld.
+- included when unsure: proposals, roadmaps, redesigns, format docs (tck-format, agy_format), contract/schema docs, spec-provenance notes, tcpbot architecture docs, wake-trigger design docs, orchestration-kit design docs. when in doubt, it went in; the archive errs on the side of hoarding.
+- distinct versions kept: MARKUS_SYSTEM_SPEC exists in at least four distinct contents (assessment, markus-web/assessment-v2, tcpbot/etc — byte-identical to markus-spec-v3.2 — and the distilled variant, plus the earlier markus-spec-draft); wake-trigger SPEC, kinesys dsl-spec, player offline-pwa design, and several tcpbot docs each have two distinct versions, the later ones from the dec 11 model-name sweep. same name, different animal, both kept.
+- excluded: readmes, changelogs, prompt files, lyrics and journal/essay content matching filename patterns (spec-tac-ular, something-specious, poem-perspective, language-design essays), living-wiki corpus copies, docs-site published prose, memory/people staging copies, goal notes (GOAL.md), generated/build output, node_modules. a poem with "spec" in the filename is still a poem.
+- secret scan: collected specs were grepped for credential-shaped values before pushing. the only hits were placeholder api-key examples (`sk-or-v1-...` shape) in the tcpbot ollama doc and prose about generating a token in the dispatch contract. no actual secret values found; nothing withheld. the vault was checked and the vault was empty.
 
 ## coverage limits
 
-sweep strategy: filename patterns (*spec*, *design*, *architecture*, *schema*, *contract*, *roadmap*, *proposal*, PROGRAMMATIC) plus docs/ and specs/ directories, maxdepth 6–7 across ~/workspace, pruning node_modules/.git/build output, then hash dedupe. specs that only ever existed in chat, in repos not cloned locally, deeper than the sweep, or under names with no spec/design signal and outside a docs/ directory may be missing. dates are file mtimes, which for copied files can postdate authorship.
+sweep strategy: filename patterns (*spec*, *design*, *architecture*, *schema*, *contract*, *roadmap*, *proposal*, PROGRAMMATIC) plus docs/ and specs/ directories, maxdepth 6–7 across ~/workspace, pruning node_modules/.git/build output, then hash dedupe. specs that only ever existed in chat, in repos not cloned locally, deeper than the sweep, or under names with no spec/design signal and outside a docs/ directory may be missing — the net has holes and the holes have names. dates are file mtimes, which for copied files can postdate authorship, so the timeline is honest about the files and occasionally optimistic about the writing.
