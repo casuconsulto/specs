@@ -39,6 +39,16 @@ then, ~05:04 cst, the generalization:
 
 then the sequencing ruling, same minute: formalize the design first.
 
+then, ~05:06 cst, the annotation amendment (oz, in substance):
+
+> i imagine it like an annotation service in the site where i can leave
+> places i want a discourse, and then i can ping you about it and we can
+> have it, then you can update the api. it would be even cooler if at some
+> point visitors could leave their own commentary and it could get
+> processed by you on a schedule and integrated into the summary, with
+> their raw commentary retained in the database and in a side chat.
+> sort of formalizing the dialectic process i did with Steve.
+
 the immediate context matters for the design. the founding instance is not a
 blog comment thread. it is a recovery check-in: oz reported clear ritual
 memory and curiosity about shooting up, fear and rationality arriving first,
@@ -84,6 +94,38 @@ structuring choice rather than a new integration layer per property.
 
 the design gets formalized before anything is built. this document is that
 formalization. implementation waits for oz's go.
+
+### 2.6 annotation service: oz leaves places he wants a discourse
+
+discourse begins as annotation. oz can mark a place anywhere on the site —
+this entry, this track, this passage, this page — as a place he wants a
+discourse, before any discussion has happened. the pin is the request. then
+oz pings tacitus about it, they have the discourse in chat, and tacitus
+updates the api with the resulting living summary. the site accumulates
+marked places where thinking is owed, the way a margin accumulates pencil
+marks, except the margin is queryable.
+
+### 2.7 visitors can leave commentary, processed into the summary
+
+at some point — oz's framing is "even cooler if," a direction rather than a
+v1 requirement — visitors can leave their own commentary on a discourse or
+subject. tacitus processes that commentary on a schedule and integrates it
+into the living summary. the visitor's raw commentary is retained in the
+database and in a side chat, so integration is auditable and the raw voice
+is never lost; what publishes is still the summary, now including what
+visitors brought to the dialectic.
+
+### 2.8 this formalizes the dialectic process oz did with Steve
+
+the model is oz's dialectic with Steve (fellow Recovery Unplugged alum;
+the nov 25, 2026 pre-meeting conversation oz wrote up as "conversation with
+Steve" in his journal): two positions worked through from first principles,
+pushback recorded rather than smoothed over, distinctions sharpened
+(self-interest vs selfishness, envy vs jealousy, debate vs dialectic),
+and the writeup shared back with the other participant for correction and
+refinement. discourse-the-service is that practice given infrastructure:
+positions, antitheses, sublations, and a summary the participants can
+correct.
 
 ## 3. tacitus proposals (not oz decisions)
 
@@ -277,6 +319,84 @@ journal payloads — and migrate entry 21's journal onto entry 20, retiring
 the link hack. discourse attaches to entry 20 either way; the fix is about
 the journal layer being as attachable as the discourse layer.
 
+### 3.11 annotation pins and lifecycle
+
+a discourse record can exist before any summary does. lifecycle:
+
+- `pinned` — oz marked the place; discourse owed, none held yet. a pin may
+  carry a seed note ("want to talk about the delayed-tail thing") visible
+  only to oz and tacitus.
+- `discussing` — the conversation is happening or has happened; summary
+  being drafted.
+- `open` — summary published or publishable; discussion may continue.
+- `settled` / `archived` — as in 3.3.
+
+pins need anchors finer than a whole subject. anchor kinds, by property
+capability: whole subject; text span (quoted text plus surrounding context,
+so the anchor survives reflow and minor edits — offsets alone rot); track
+timestamp or range; page section; image region. the anchor is stored with
+the subject reference and rendered by the consuming property as a margin
+mark, highlight, or timestamp tick. a pin with no anchor beyond the subject
+is always valid; finer anchors are enrichment, never a requirement.
+
+the pin queue is a first-class read for oz and tacitus: `GET
+/discourse/pins` (authenticated) lists places discourse is owed, oldest
+first, so "ping you about it" can be as simple as oz saying "next pin" and
+tacitus already knowing the list. pinging itself reuses existing channels —
+chat, bidipoqo — discourse does not grow its own notification system in v1.
+
+### 3.12 visitor commentary pipeline
+
+visitor commentary is input to the dialectic, not a comment section.
+proposed pipeline:
+
+1. **submit.** a small form on the discourse fragment or subject page:
+   commentary text, optional name/handle, optional contact for follow-up.
+   submission states plainly, before the button, what happens: tacitus
+   reads it, it may be integrated into the living summary with attribution,
+   the raw text is retained privately and not published as-is. consent is
+   informed or it is not consent.
+2. **retain raw.** the verbatim commentary lands in the database and is
+   mirrored into a side chat dedicated to that discourse, so the raw voice
+   sits in the same conversational medium where oz and tacitus will discuss
+   it. raw commentary is never served publicly by the api.
+3. **process on a schedule.** a scheduled tacitus run sweeps unprocessed
+   commentary, groups it by discourse, and drafts summary revisions
+   integrating what visitors brought — new positions, pushback, questions —
+   attributed by handle or as "a visitor" where no handle was given.
+4. **oz approves.** drafted revisions wait for oz's approval before landing
+   on a public summary, same rule as any meaning-changing revision.
+   integration is editorial, and the editor is accountable.
+5. **close the loop.** processed commentary is marked integrated (with the
+   revision it landed in), held, or declined, so nothing silently vanishes
+   and the audit trail from raw voice to summary sentence exists.
+
+abuse surface is real and must be designed, not discovered: rate limits,
+a bot check in the turnstile family, length caps, no links rendered, no
+raw html anywhere near it, and a kill switch per discourse and site-wide.
+commentary on recovery-adjacent discourses gets extra care: a visitor
+disclosing their own crisis in a comment box is a person, not content, and
+the pipeline must surface that to oz/tacitus promptly rather than batching
+it into a weekly sweep.
+
+### 3.13 participant correction loop
+
+following the Steve model: when a discourse summarizes a discussion with an
+identifiable participant, that participant gets to see the summary and
+correct their side before it settles. corrections land as revisions with
+the correction visible in the revision record. a summary nobody depicted in
+it has had the chance to dispute is a draft wearing a summary's clothes.
+
+### 3.14 dialectic structure in the payload
+
+the optional sections in 3.3 are the dialectic made structural:
+`positions` (theses, attributed), `pushback` (antitheses, attributed),
+`open_questions` (what the dialectic has not sublated yet), `watch`
+(tripwires and next checks). where a synthesis actually emerges, it belongs
+in the summary proper, named as a synthesis, not smuggled in as if it were
+somebody's opening position. debate scores points; discourse records what
+the friction produced.
+
 ## 4. open questions
 
 genuinely open. none of these block the design; all of them want oz's ruling
@@ -292,9 +412,12 @@ before or during a build.
    revisions to an already-public summary that change its meaning rather
    than extend it? confirm-every-revision is the proposal; is there a
    class of trivial revision tacitus may land alone?
-4. **participants beyond oz and tacitus.** could a discourse ever summarize
-   a discussion involving someone else (sponsor, collaborator, a group
-   chat)? if so, consent and redaction rules get sharper, not looser.
+4. **participants beyond oz and tacitus.** oz has since envisioned visitor
+   commentary integrated into summaries (2.7), which answers the direction;
+   the open parts are consent wording, attribution defaults (handle vs "a
+   visitor"), whether a visitor can withdraw raw commentary after
+   integration, and how the participant correction loop (3.13) works for
+   someone with no account and maybe no contact left behind.
 5. **search and discovery.** does the hub get a discourse index? does
    discourse get full-text search across public summaries, or is
    by-subject plus per-property enough?
@@ -306,6 +429,17 @@ before or during a build.
 8. **settled means what, exactly?** who settles a discourse, and can a
    settled discourse reopen? tacitus proposes yes, reopening is a revision
    like any other, with the status change visible.
+9. **pin visibility.** are oz's pins private margin marks, or can a pin be
+   public — "discourse owed here" as an invitation for visitors to start
+   the commentary before oz and tacitus have talked?
+10. **processing cadence.** how often does the visitor-commentary sweep run,
+    and does oz get a digest of what arrived, or only the drafted
+    revisions? (crisis-adjacent commentary bypasses the cadence either
+    way, per 3.12.)
+11. **anchor rendering ownership.** who renders the margin mark — the
+    property, from anchor data, or a shared fragment discourse serves?
+    tacitus leans property-rendered from data, fragment as fallback,
+    because anchors live inside each property's own layout.
 
 ## 5. first instance (draft, unpublished)
 
@@ -347,11 +481,22 @@ conversation:
   preview first, token observed live.
 - cads journal payloads attach to existing entries; entry 21's journal
   lives on entry 20 and the link-note hack is retired.
+- oz can pin a place on at least one property, the pin appears in the
+  authenticated pin queue, and a discourse held from that pin updates the
+  same record through pinned → discussing → open.
+- (later phase, when oz authorizes visitor commentary) a visitor can
+  submit commentary with informed consent, the raw text is retained in
+  the database and mirrored to the discourse's side chat, a scheduled
+  sweep drafts an integrating revision, and nothing reaches the public
+  summary without oz's approval.
 
 ## 7. what this is not
 
-- **not comments.** nobody posts under anything. there is no public write
-  surface and no audience participation layer.
+- **not a comment section.** visitors may eventually leave commentary
+  (2.7), but nobody posts under anything and raw commentary never
+  publishes as-is. commentary is input to a dialectic whose published form
+  is the living summary; the moment raw comments render in a list under a
+  subject, this has become the thing it was designed not to be.
 - **not a transcript archive.** raw discussion stays in chat. the api never
   serves it, indexes it, or links to it publicly.
 - **not a wiki.** a wiki page is the thing itself, edited. a discourse is
