@@ -4,7 +4,7 @@ every spec tacitus has written for oz's projects, rounded up on dec 11 2026 at o
 
 the contents are verbatim copies of the source files: never edited, reformatted, or summarized. the specs say what they said, including the parts that aged like milk. commit author dates are the source files' mtimes (america/chicago), so `git log` reads as the actual timeline. identical copies found elsewhere in the workspace are collapsed to one entry; the duplicate source paths are listed in the index below and in the commit message, because apparently one copy of a spec is never where the spec actually lives. distinct versions of the same spec are kept as separate entries, with a `--yyyy-mm-dd` filename suffix where names would collide.
 
-96 specs, 2026-11-11 to 2026-12-12. a month of planning documents, which is either discipline or a cry for help with headings.
+98 specs, 2026-11-11 to 2026-12-13. a month of planning documents, which is either discipline or a cry for help with headings.
 
 | date | title | spec | source in workspace |
 |---|---|---|---|
@@ -104,6 +104,8 @@ the contents are verbatim copies of the source files: never edited, reformatted,
 | 2026-12-12 | incremental game — unfolding systems, spec v0 | [specs/incremental-game/SPEC.md](specs/incremental-game/SPEC.md) | `~/workspace/incremental-game/SPEC.md` |
 | 2026-12-12 | euthymia — spec v0 | [specs/euthymia/SPEC.md](specs/euthymia/SPEC.md) | `~/workspace/euthymia/SPEC.md` |
 | 2026-12-12 | audio-hud — spec v0 | [specs/audio-hud/SPEC.md](specs/audio-hud/SPEC.md) | `~/workspace/audio-hud/SPEC.md` |
+| 2026-12-13 | roland in the deep — spec v0 | [specs/roland-in-the-deep/SPEC.md](specs/roland-in-the-deep/SPEC.md) | `~/workspace/roland-in-the-deep/SPEC.md` |
+| 2026-12-13 | poop structures — spec seed v0 | [specs/poop-structures/SPEC.md](specs/poop-structures/SPEC.md) | `~/workspace/poop-structures/SPEC.md` |
 
 ## duplicate sources
 
