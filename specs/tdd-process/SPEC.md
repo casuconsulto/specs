@@ -10,7 +10,9 @@ status: formalized dec 13, 2026, on oz's "formalize the TDD process now"
 plus, mid-write, "also i want to formalize a notion of a test
 pseudolanguage for devising specifications in", and amended minutes
 later on his pipeline ruling: translate the pseudolang to actual test
-specifications, then work against those (section 7.1). this supersedes the
+specifications, then work against those (section 7.1); and on his
+feature-set intake ruling: capture the actual features and build
+test coverage for them before development (section 3.1). this supersedes the
 nov 15, 2026 harness/queue design (its enforcement machinery was
 markus-era: a Drive wrapper, ozmos-complex registration, a queue-close
 rule — none of which exist in the current repo/driver world) and
@@ -75,12 +77,58 @@ reality instead of pretending otherwise.
 7. the pseudolanguage gets translated to actual test specifications,
    and the implementation work happens against those translated
    tests — not against the pseudolanguage directly. (dec 13, ~05:39)
-8. surrounding rules this process plugs into, not re-decided here:
+8. when oz proposes a new feature set, the first move is capturing
+   the actual features, then building test coverage for them,
+   before development starts. (dec 13, ~05:41; protocol in 3.1)
+9. surrounding rules this process plugs into, not re-decided here:
    granular git commits, documentation first-class, preview-first
    with batched prod, deployments through the driver with the token
    observed live, spec means build, repos public and code-first.
 
 ## 3. the loop (tacitus proposal, process v1)
+
+### 3.1 feature-set intake — capture, cover, then develop (oz, dec 13)
+
+when oz proposes a new feature set, development is not the first
+move. the sequence is:
+
+1. **capture the actual features.** enumerate them as a feature list
+   — each feature one line, in oz's terms, separated from the riff
+   around them. the list goes in the prose spec (or starts it) and
+   is restated back to oz when there's any doubt about what made
+   the list; discussion-first still governs the riff stage, and
+   this protocol starts when a feature set is actually proposed,
+   not every time an idea floats by. features oz mentions in
+   passing but doesn't propose go on the list marked as such, not
+   silently promoted, not silently dropped.
+2. **build test coverage for the feature set.** every captured
+   feature gets pseudolanguage cases (section 7) — happy path,
+   boundary, error/absence where the feature has one — translated
+   to actual tests, shown back where oz-authored or oz-proposed,
+   and run red. coverage here means feature coverage: a map from
+   each feature to its cases, with no feature caseless. features
+   scheduled for later slices get `pending:` cases, so the whole
+   set's coverage exists and reports from day one, and a slice is
+   "next" precisely when its pending cases get un-pended.
+3. **then develop**, slice by slice, against the translated tests
+   (section 7.1 pipeline). a feature is done when its cases are
+   green and cited; the feature set is done when the map has no
+   red and no pending left unaccounted for.
+
+why capture-and-cover first: a feature set that exists only as chat
+momentum loses features silently and gains them invisibly, and
+coverage built after development tests what was built instead of
+what was proposed. the feature list plus its case map is the
+contract the development is measured against — and when oz amends
+the set mid-build, the amendment lands on the list and the map
+first, so the delta is visible instead of absorbed.
+
+proportionality (section 6.5 applies): a one-line tweak is not a
+feature set; it enters the loop at 3.2 directly. the intake
+protocol is for sets — multiple features, a new surface, a new
+project's worth of behavior.
+
+### 3.2 per-behavior loop
 
 for each unit of behavior — a feature, a fix, a contract change:
 
