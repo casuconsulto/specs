@@ -31,17 +31,24 @@ a failing oz test is the spec, never quietly weaken); dec 13, 2026
 ~05:37 cst (formalize now, plus the pseudolanguage).
 
 ground truth at writing: 17 of 50 git repos in the workspace have a
-`tests/` directory (some of the other 33 are scratch or content, not
-code — classifying them is owed work, section 10). the suites that
-exist run on the runtime's own runner: `python3 -m unittest discover
--s tests` for python (discourse-api 15/15, deploy-budget 102/102 at
-last count), `node --test` for js (themes). pytest — the nov 15 pick —
-is not installed on the vm, and at least one suite imports it
-(casu-mcp), which means that suite cannot run here today. reality
-diverged from the nov 15 decision for a good reason: the services are
-stdlib-only on purpose, and a test runner that needs a dependency tree
-and a prayer contradicts the thing it guards. section 5 codifies
-reality instead of pretending otherwise.
+root `tests/` directory — a metric that undercounts (vercel-apps is
+a monorepo with tests in 21 of 28 subprojects; email-signup keeps
+root-level test files). audit done dec 13, 2026:
+`AUDIT-2026-12-13.md` beside this spec; of the 33 without root
+`tests/`, 10 are real code projects with no suite, the rest are
+spec-only, scratch clones, or covered in nonstandard shape. the
+suites that exist mostly run on the runtime's own runner:
+`python3 -m unittest discover -s tests` for python (discourse-api
+15/15, deploy-budget 102/102 at last count), `node --test` for js
+(themes). pytest — the nov 15 pick — survives in casu-mcp's venv
+(34/34); an earlier draft of this paragraph claimed that suite
+couldn't run here, which was wrong: it ran fine, it just wasn't
+reproducible from a clean checkout because pytest was declared
+nowhere. fixed dec 13 (requirements-dev.txt, casu-mcp @ 4e1ac2e).
+reality diverged from the nov 15 decision for a good reason: the
+services are stdlib-only on purpose, and a test runner that needs a
+dependency tree and a prayer contradicts the thing it guards.
+section 5 codifies reality instead of pretending otherwise.
 
 ---
 
@@ -210,7 +217,9 @@ special cases of the loop:
 - pytest is allowed where a project already carries it as a real
   dependency — but the suite must still run with the one documented
   command in the environment that deploys it. a suite that cannot
-  run where the code runs is decoration (casu-mcp today).
+  run where the code runs is decoration (casu-mcp's undeclared
+  pytest, until dec 13, is the cautionary shape: green in the venv
+  that happened to exist, unreproducible from a clean checkout).
 - **coverage is code-path coverage, not percentage theater.** the
   bar: every branch that represents a decision someone could get
   wrong has a case; error paths and boundaries count double; glue
@@ -487,12 +496,15 @@ remains open, undesigned.
 
 ## 10. owed build/adoption work (spec means build)
 
-1. audit the 33 workspace repos without `tests/`: classify code vs
-   scratch/content; code projects get bootstrap-gate treatment in
-   priority order (services other things depend on first).
-2. casu-mcp's pytest suite: make it runnable where it deploys
-   (convert to unittest or carry pytest properly) — a suite that
-   can't run is the first fix, it's this spec's own example.
+1. ~~audit the 33 workspace repos without `tests/`~~ done dec 13,
+   2026 (`AUDIT-2026-12-13.md`): 10 real code projects with no
+   suite, priority queue tasks-api → gigglebitch-core/api →
+   kinesys-service → dash-refresh → etymology-explorer → ipa-repo →
+   343-engine → markus-web/gigglebitch-vscode, plus three
+   vercel-apps gaps (gigglebitch frontend, queue-viewer,
+   renoise-tracker). bootstrap-gate treatment one repo per slice.
+2. ~~casu-mcp's pytest suite reproducibility~~ done dec 13, 2026:
+   requirements-dev.txt + readme setup, @ 4e1ac2e pushed, 34/34.
 3. driver `test_command` manifest field + ledger recording, shadow
    mode (section 6.3). deploy-budget change, with its own cases
    first, obviously.
