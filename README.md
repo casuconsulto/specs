@@ -109,6 +109,7 @@ the contents are verbatim copies of the source files: never edited, reformatted,
 | 2026-12-13 | player caps data layer — spec v0 | [specs/player-caps-data-layer/SPEC.md](specs/player-caps-data-layer/SPEC.md) | `~/workspace/vercel-apps/player/docs/caps-data-layer-spec.md` |
 | 2026-12-13 | aohell — spec v0 | [specs/aohell/SPEC.md](specs/aohell/SPEC.md) | `~/workspace/aohell/SPEC.md` |
 | 2026-12-13 | discourse api — design formalization v0 | [specs/discourse-api/SPEC.md](specs/discourse-api/SPEC.md) | `~/workspace/discourse-api/SPEC.md` |
+| 2026-12-13 | tdd process + test pseudolanguage — formalization v1 | [specs/tdd-process/SPEC.md](specs/tdd-process/SPEC.md) | `~/workspace/tdd-process/SPEC.md` |
 
 ## duplicate sources
 
