@@ -26,7 +26,7 @@ three pieces, one ini, no installs at all:
 ## api semantics mapped
 
 - auth: POST /api/player/auth {passcode} -> token, saved ini.
-  passcode never saved; env-only handoff ahk -> driver.
+  passcode never saved; prompt in ui, token to ini.
 - receive: GET /api/player/command?oztoken&sid&class&label --
   registers the device session, takes desktop-targeted +
   broadcast + unresolved-desktop commands, 60s staleness server
