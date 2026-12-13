@@ -3,7 +3,7 @@
 a live-coding music dsl where notes and audio are both first-class citizens, written to be used every day.
 
 status: spec seed only. no implementation authorized yet.
-provenance: main chat, dec 13 2026, ~02:56–03:03 cst. oz riffing after his phone died on the bus trying to send this idea; tacitus framing in reply. oz's decisions and tacitus's proposals are labeled as such throughout — the mirror test applies: claims, evidence, and verdicts in separate columns, or in this case, decisions and proposals in separate sections so nobody later mistakes a tacitus suggestion for an oz ruling.
+provenance: main chat, dec 13 2026, ~02:56–03:03 cst. oz riffing after his phone died on the bus trying to send this idea; tacitus framing in reply. amended dec 13 2026 ~05:23 cst from the "poop structures — music dsl" side chat: ergonomics/syntax ruling (2.12), tacitus proposals in reply (3.9), open question 1 narrowed accordingly. oz's decisions and tacitus's proposals are labeled as such throughout — the mirror test applies: claims, evidence, and verdicts in separate columns, or in this case, decisions and proposals in separate sections so nobody later mistakes a tacitus suggestion for an oz ruling.
 name: "poop structures" is oz's typo for "loop structures," made in the founding message, immediately recognized as funnier, and kept. canon. working title until oz says otherwise, which he may never, because it rules.
 
 ---
@@ -37,6 +37,10 @@ then, ~03:02 cst, the metadata amendment:
 then, ~03:03 cst, implementation home and the stakes:
 
 > i want it to be primarily implemented in client side javascript so it can run basically anywhere. this dsl is going to be one that lives or dies by its ide i feel. and also by how expressive it is.
+
+then, dec 13 ~05:23 cst, the ergonomics/syntax ruling, after tacitus laid out embedded javascript vs own grammar vs hybrid:
+
+> it's own grammar. i think supporting embedded javascript would be cool but i want it to be its own thing and i want it to be a translation of how i think so i can write it naturally. but i also want it to be designed in such a way as we could design a specialized input layer that would allow for rapid entry of it without needing a keyboard as touch keyboards suck. it can be usable as a fallback but it shouldn't be viewed as primary. like when my phone overheats and drops taps so i make a million typos, that is annoying enough in conversation where context can provide error recovery. in coding it can be disastrous.
 
 everything in section 2 is oz's. everything in section 3 is tacitus proposing, not oz deciding. section 4 is what's genuinely open.
 
@@ -91,6 +95,14 @@ oz's own stakes, stated plainly: the ide is not packaging, it is half the produc
 
 - **not euthymia.** euthymia is a touch-first daw, a place you wander, peculiar gadgets, story and open-world experimentation. poop structures is a language you write. they may share dna and even components someday; they are different instruments.
 - **not alda.** alda is notation-first: scores, parts, octaves, programmatic features bolted onto a score model. poop structures inverts it: a programming language first, where notes and audio are values and music is the result.
+
+### 2.12 its own grammar, entered through a specialized input layer
+
+decided dec 13 2026 ~05:23 cst. the language has its own grammar; it is its own thing, not javascript with music helpers. embedded javascript support would be cool, but secondary — an escape hatch, not the core and not what the language is.
+
+the grammar's design target is oz's own cognition: a translation of how oz thinks, so he can write it naturally. a grammar that is ergonomic in general but misses how oz thinks fails this section even if it is pleasant for everyone else.
+
+entry is designed around a specialized input layer for rapid entry without a keyboard. the touch keyboard is usable as a fallback and is never viewed as primary. the reason is hardware, stated plainly: oz's phone overheats and drops taps, producing constant typos. in conversation, context provides error recovery; in coding, a silently believed typo can be disastrous. the grammar must therefore be shaped so a non-keyboard input layer can enter it rapidly — that constraint binds the syntax design itself, not just the ide chrome around it.
 
 ## 3. tacitus proposals (not oz decisions)
 
@@ -157,11 +169,21 @@ given 2.9 and 2.10, tacitus's sketch of what the ide owes the language:
 - **shareable urls**: a song as a link; source in the url or behind a short id, opens in the ide, plays. the daily song is postable the day it's written.
 - **mobile interface early**, per standing rule: phone layout and touch targets from the start, verified at phone width, not retrofitted.
 
+### 3.9 what 2.12 implies for grammar and input layer (tacitus, dec 13 ~05:23 cst)
+
+proposals offered in reply to oz's ruling; oz has not ruled on these:
+
+- **the grammar is made of chunks, not characters.** every common unit — note, rest, voice, loop, transform, conditional — should be one big tap or gesture inserting a whole token. syntax needing precise punctuation on the common path fights the input layer forever.
+- **a dropped tap fails locally and loudly.** the worst case is not a parse error; it is a silently valid program playing a different song. second worst is one typo killing the whole file. proposal: the last good version keeps playing, the broken edit is quarantined to its line/chunk, and the ide shows exactly which chunk is incomplete.
+- **the input layer writes text; it does not replace text.** taps produce visible tokens in the source, undo works chunk by chunk, and the file still reads as the song. that is the line between this and euthymia: the input layer is a compiler for fingers, not a second representation.
+- **context-sensitive next moves.** because the grammar knows what is valid next, the input layer can offer only valid continuations as large targets — error prevention, which beats error recovery when the hardware drops taps.
+- **the open core of 2.12:** "a translation of how i think" is currently undefined. pending oz's answer to: when a song starts in your head, what is the first thing actually there — beat pattern, bassline movement, chord wash, vocal phrase, texture, arc of sections — in the order it arrives? grammar design waits on that answer more than on any notation choice.
+
 ## 4. open questions
 
 genuinely undecided; oz's calls, in roughly the order they'll bite:
 
-1. **syntax shape.** what does the language look like on the page? how much javascript shows through (embedded dsl in js, js-flavored syntax, or its own grammar compiled to js)? how are notes written — pitch names, midi numbers, scale degrees? how are rhythms written? the shallow end (3.4) lives or dies here.
+1. **syntax detail, inside the decided shape.** shape is settled (2.12: own grammar, embedded javascript secondary, specialized input layer primary entry, touch keyboard fallback). what remains: how are notes written — pitch names, midi numbers, scale degrees? how are rhythms written? how does the embedded-javascript escape hatch surface without becoming the core? and underneath all of it, what does "a translation of how i think" concretely mean (3.9)? the shallow end (3.4) lives or dies here.
 2. **the default voice.** what does a bare note sound like before any instrument is chosen? one synth or a small named set? whose aesthetic — and can a song override it in one line?
 3. **sample library: referencing vs embedding.** when a song uses samples, does the source reference a library (and which library, hosted where) or embed audio? embedding makes source files stop being journal entries and become binary blobs with delusions; referencing makes finished renders depend on the library still existing. bake cache (3.6) interacts with this directly.
 4. **timing semantics in detail.** cycle length, tempo representation and changes mid-piece, swing/groove as values, polymeter, how conditional branching on cycle count and audio content actually reads in code.
@@ -172,7 +194,7 @@ genuinely undecided; oz's calls, in roughly the order they'll bite:
 ## 5. non-goals (for now)
 
 - no implementation yet. this is a spec seed, captured the night of the riff so it doesn't evaporate. building starts when oz says so.
-- not a daw. no timeline-and-clips editing surface; the text is the interface, the ide serves the text.
+- not a daw. no timeline-and-clips editing surface; the source text is the canonical representation and the ide serves it — with entry primarily through the specialized input layer (2.12), not the touch keyboard.
 - not a notation/engraving system. scores are metadata (2.8), not sheet music.
 - no users but oz, initially. song-a-day for one person; other people are a later question, if ever.
 
