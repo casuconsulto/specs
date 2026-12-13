@@ -4,7 +4,7 @@ every spec tacitus has written for oz's projects, rounded up on dec 11 2026 at o
 
 the contents are verbatim copies of the source files: never edited, reformatted, or summarized. the specs say what they said, including the parts that aged like milk. commit author dates are the source files' mtimes (america/chicago), so `git log` reads as the actual timeline. identical copies found elsewhere in the workspace are collapsed to one entry; the duplicate source paths are listed in the index below and in the commit message, because apparently one copy of a spec is never where the spec actually lives. distinct versions of the same spec are kept as separate entries, with a `--yyyy-mm-dd` filename suffix where names would collide.
 
-99 specs, 2026-11-11 to 2026-12-13. a month of planning documents, which is either discipline or a cry for help with headings.
+100 specs, 2026-11-11 to 2026-12-13. a month of planning documents, which is either discipline or a cry for help with headings.
 
 | date | title | spec | source in workspace |
 |---|---|---|---|
@@ -110,6 +110,7 @@ the contents are verbatim copies of the source files: never edited, reformatted,
 | 2026-12-13 | aohell — spec v0 | [specs/aohell/SPEC.md](specs/aohell/SPEC.md) | `~/workspace/aohell/SPEC.md` |
 | 2026-12-13 | discourse api — design formalization v0 | [specs/discourse-api/SPEC.md](specs/discourse-api/SPEC.md) | `~/workspace/discourse-api/SPEC.md` |
 | 2026-12-13 | tdd process + test pseudolanguage — formalization v1 | [specs/tdd-process/SPEC.md](specs/tdd-process/SPEC.md) | `~/workspace/tdd-process/SPEC.md` |
+| 2026-12-13 | registry api — the site-wide registry service | [specs/registry-api/SPEC.md](specs/registry-api/SPEC.md) | `~/workspace/registry-api/SPEC.md` |
 
 ## duplicate sources
 
