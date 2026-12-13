@@ -49,6 +49,10 @@ then, ~05:06 cst, the annotation amendment (oz, in substance):
 > their raw commentary retained in the database and in a side chat.
 > sort of formalizing the dialectic process i did with Steve.
 
+then, ~05:09 cst, the turn-history amendment (oz, in substance): mimic the
+shape of the Steve dialectic, and provide turn-by-turn history too. with
+that, oz judged, the shape is mostly there.
+
 the immediate context matters for the design. the founding instance is not a
 blog comment thread. it is a recovery check-in: oz reported clear ritual
 memory and curiosity about shooting up, fear and rationality arriving first,
@@ -126,6 +130,19 @@ and the writeup shared back with the other participant for correction and
 refinement. discourse-the-service is that practice given infrastructure:
 positions, antitheses, sublations, and a summary the participants can
 correct.
+
+### 2.9 turn-by-turn history, in the Steve shape
+
+a discourse provides its turn-by-turn history, not only its current summary.
+the shape mimics oz's nov 25 writeup of the Steve conversation: numbered
+beats in the order the thinking moved, each beat carrying the participants'
+angles attributed by name ("Steve's angle", "my angle"), distinctions
+sharpened inside the beat, synthesis where one emerged, and an explicit
+invitation to the other participant to correct or refine their side. the
+summary says where the dialectic currently stands; the turn history shows
+how it got there, including the positions that lost, bent, or were refined
+along the way. a synthesis with no visible path is just an assertion with
+good posture.
 
 ## 3. tacitus proposals (not oz decisions)
 
@@ -397,6 +414,53 @@ in the summary proper, named as a synthesis, not smuggled in as if it were
 somebody's opening position. debate scores points; discourse records what
 the friction produced.
 
+### 3.15 turn model: curated turns, append-only
+
+turn-by-turn history is curated dialectic turns, not the raw transcript.
+the raw discussion still stays in chat (2.3); each turn is the considered
+form of one move in the dialectic, written the way oz wrote the Steve
+beats — attributed, in order, with the angle preserved.
+
+```json
+{
+  "seq": 3,
+  "at": "2026-12-13T05:00:00-06:00",
+  "speaker": "tacitus",
+  "kind": "pushback",
+  "beat": "psychonaut first, addict second",
+  "text_md": "the framing may be true and still be the lens that could later rationalize an exception as exploration.",
+  "responds_to": 2
+}
+```
+
+- `kind` is a small vocabulary: `seed` (the pin or opening question),
+  `position`, `pushback`, `question`, `evidence`, `distinction`,
+  `refinement`, `concession`, `synthesis`, `correction`, `watch`, and
+  `visitor` for integrated visitor commentary. kinds describe the move,
+  not the winner; there is no winner field, because debate scores points
+  and dialectic refines ideas.
+- `beat` groups turns into the numbered topics of the Steve shape. beats
+  emerge as the discussion moves; a new beat is a turn-level event, not a
+  restructuring of history.
+- turns are append-only. a participant correcting their side adds a
+  `correction` turn; the original turn stands, because the path is the
+  record. the only exceptions are privacy redactions, which are marked as
+  redactions rather than silent edits.
+- turn history and summary revisions are different axes and must not be
+  conflated: turns append as the dialectic moves; the summary revises to
+  reflect where the dialectic currently stands. every summary revision
+  can name the turn sequence it incorporates, so a reader can see exactly
+  which moves the current synthesis accounts for.
+- visitor commentary, when integrated, becomes `visitor` turns attributed
+  by handle or as "a visitor"; the raw submission remains private in the
+  database and side chat (3.12). integration into turn history is subject
+  to the same oz approval as integration into the summary.
+- api: `GET /discourse/<id>/turns.json` / `.txt` serves the turn history
+  for a public discourse; the fragment renders summary first with turn
+  history expandable beneath it, no javascript required (a details element
+  or a linked turns page both satisfy this). private discourses serve
+  turns to authenticated reads only, existence included.
+
 ## 4. open questions
 
 genuinely open. none of these block the design; all of them want oz's ruling
@@ -462,6 +526,27 @@ conversation:
 > kind: rehearsal or planning, secrecy, bargaining, romanticizing only the
 > sensation, seeking proximity, or skip rising.
 
+draft turn history v1 for the same instance, in the Steve shape:
+
+1. **ritual memory without craving** — oz's angle: clear, well-formed
+   thoughts about shooting up and almost feeling registering, curiosity
+   present, fear and rationality first, no want to use; anxiety 2.
+   tacitus's angle: ritual memory plus curiosity is a different state from
+   craving or intent, and the fear is accurate information, not just a
+   gate. watch for a change in kind, not just intensity.
+2. **the delayed tail** — oz's angle: saying hi at his old provider's door
+   on dec 9, boundary held, seems to have set off the cascade days later,
+   surfacing hungry and restless in bed. tacitus's angle: both things are
+   true — the boundary worked as intended, and brief successful contact
+   can still echo. that is data, not failure.
+3. **missing alteration** — oz's angle: boredom persists despite staying
+   busy; he misses altered states, psychedelics and cannabis more than
+   stimulants, because he enjoys the mental space, not to rectify himself;
+   psychonaut first, addict second. tacitus's pushback: the framing may
+   explain why quitting got easier and still be the lens that could later
+   rationalize an exception as exploration. enjoyment was part of the
+   mechanism. unresolved, by design, for now.
+
 ## 6. acceptance sketch (for whenever the build is authorized)
 
 - a discourse can be created private, revised, published, unpublished, and
@@ -484,6 +569,9 @@ conversation:
 - oz can pin a place on at least one property, the pin appears in the
   authenticated pin queue, and a discourse held from that pin updates the
   same record through pinned → discussing → open.
+- turn-by-turn history renders in beats with attributed angles, turns are
+  append-only with corrections as new turns, and the current summary names
+  the turn sequence it incorporates.
 - (later phase, when oz authorizes visitor commentary) a visitor can
   submit commentary with informed consent, the raw text is retained in
   the database and mirrored to the discourse's side chat, a scheduled
@@ -498,7 +586,9 @@ conversation:
   is the living summary; the moment raw comments render in a list under a
   subject, this has become the thing it was designed not to be.
 - **not a transcript archive.** raw discussion stays in chat. the api never
-  serves it, indexes it, or links to it publicly.
+  serves it, indexes it, or links to it publicly. turn-by-turn history
+  (2.9, 3.15) is curated dialectic turns in the Steve shape — attributed
+  angles and beats — not a transcript with the typos left in.
 - **not a wiki.** a wiki page is the thing itself, edited. a discourse is
   about a thing that lives elsewhere, and the subject remains primary.
 - **not per-property.** any design where each property grows its own
