@@ -103,7 +103,7 @@ the contents are verbatim copies of the source files: never edited, reformatted,
 | 2026-12-11 | audio ransom note — vocal splice engine — spec v0 | [specs/audio-ransom-note/SPEC.md](specs/audio-ransom-note/SPEC.md) | `~/workspace/audio-ransom-note/SPEC.md` |
 | 2026-12-12 | incremental game — unfolding systems, spec v0 | [specs/incremental-game/SPEC.md](specs/incremental-game/SPEC.md) | `~/workspace/incremental-game/SPEC.md` |
 | 2026-12-12 | euthymia — spec v0 | [specs/euthymia/SPEC.md](specs/euthymia/SPEC.md) | `~/workspace/euthymia/SPEC.md` |
-| 2026-12-12 | audio-hud — spec v0 | [specs/audio-hud/SPEC.md](specs/audio-hud/SPEC.md) | `~/workspace/audio-hud/SPEC.md` |
+| 2026-12-12 | metapoiesis — spec v0 (formerly audio-hud slug; names locked 2026-12-13) | [specs/metapoiesis/SPEC.md](specs/metapoiesis/SPEC.md) | `~/workspace/metapoiesis/SPEC.md` |
 | 2026-12-13 | roland in the deep — spec v0 | [specs/roland-in-the-deep/SPEC.md](specs/roland-in-the-deep/SPEC.md) | `~/workspace/roland-in-the-deep/SPEC.md` |
 | 2026-12-13 | poop structures — spec seed v0 | [specs/poop-structures/SPEC.md](specs/poop-structures/SPEC.md) | `~/workspace/poop-structures/SPEC.md` |
 | 2026-12-13 | player caps data layer — spec v0 | [specs/player-caps-data-layer/SPEC.md](specs/player-caps-data-layer/SPEC.md) | `~/workspace/vercel-apps/player/docs/caps-data-layer-spec.md` |
