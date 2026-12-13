@@ -105,6 +105,7 @@ the contents are verbatim copies of the source files: never edited, reformatted,
 | 2026-12-12 | euthymia — spec v0 | [specs/euthymia/SPEC.md](specs/euthymia/SPEC.md) | `~/workspace/euthymia/SPEC.md` |
 | 2026-12-12 | metapoiesis — spec v0 (formerly audio-hud slug; names locked 2026-12-13) | [specs/metapoiesis/SPEC.md](specs/metapoiesis/SPEC.md) | `~/workspace/metapoiesis/SPEC.md` |
 | 2026-12-13 | roland in the deep — spec v0 | [specs/roland-in-the-deep/SPEC.md](specs/roland-in-the-deep/SPEC.md) | `~/workspace/roland-in-the-deep/SPEC.md` |
+| 2026-12-13 | the expanded rebirth rack — spec v0 | [specs/roland-in-the-deep/RACK-SPEC.md](specs/roland-in-the-deep/RACK-SPEC.md) | `~/workspace/roland-in-the-deep/RACK-SPEC.md` |
 | 2026-12-13 | poop structures — spec seed v0 | [specs/poop-structures/SPEC.md](specs/poop-structures/SPEC.md) | `~/workspace/poop-structures/SPEC.md` |
 | 2026-12-13 | player caps data layer — spec v0 | [specs/player-caps-data-layer/SPEC.md](specs/player-caps-data-layer/SPEC.md) | `~/workspace/vercel-apps/player/docs/caps-data-layer-spec.md` |
 | 2026-12-13 | aohell — spec v0 | [specs/aohell/SPEC.md](specs/aohell/SPEC.md) | `~/workspace/aohell/SPEC.md` |
