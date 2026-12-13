@@ -8,7 +8,9 @@ tests prove it, the suite remembers it after everyone forgets.
 
 status: formalized dec 13, 2026, on oz's "formalize the TDD process now"
 plus, mid-write, "also i want to formalize a notion of a test
-pseudolanguage for devising specifications in". this supersedes the
+pseudolanguage for devising specifications in", and amended minutes
+later on his pipeline ruling: translate the pseudolang to actual test
+specifications, then work against those (section 7.1). this supersedes the
 nov 15, 2026 harness/queue design (its enforcement machinery was
 markus-era: a Drive wrapper, ozmos-complex registration, a queue-close
 rule — none of which exist in the current repo/driver world) and
@@ -70,7 +72,10 @@ reality instead of pretending otherwise.
    in-repos rule)
 6. formalize the process, and formalize a test pseudolanguage for
    devising specifications in. (dec 13)
-7. surrounding rules this process plugs into, not re-decided here:
+7. the pseudolanguage gets translated to actual test specifications,
+   and the implementation work happens against those translated
+   tests — not against the pseudolanguage directly. (dec 13, ~05:39)
+8. surrounding rules this process plugs into, not re-decided here:
    granular git commits, documentation first-class, preview-first
    with batched prod, deployments through the driver with the token
    observed live, spec means build, repos public and code-first.
@@ -244,6 +249,40 @@ three layers, each doing one job:
 - generated tests (`tests/test_*_from_spec.py` etc.): the executable
   proof, regenerated from the cases, never hand-edited.
 
+the pipeline, and which layer the work happens against (oz, dec 13,
+~05:39 cst: "ideally you would take the pseudolang and translate it
+to actual test specifications then work against those"):
+
+1. oz (or tacitus, labeled) devises cases in the pseudolanguage.
+   this is the specification act — the cheapest precise form.
+2. tacitus **translates** the cases into actual test specifications:
+   real tests in the repo's runner, one per case, docstrings quoting
+   the case, header carrying source path + hash (section 7.3).
+   translation is a distinct, inspectable step, not a mental note:
+   for oz-authored cases the translation is shown back (the cases,
+   what each became, any `open:` it exposed) before implementation
+   starts, because a mistranslation is a spec change wearing a
+   compiler's clothes.
+3. the translated tests run **red** (section 3, step 2). red is the
+   proof the translation actually specifies something the code
+   doesn't do yet.
+4. **implementation works against the translated tests, not against
+   the pseudolanguage directly.** the pseudolanguage is the source
+   of truth for intent; the translated tests are the working
+   surface — the thing run every few minutes, the thing whose
+   failure messages drive the loop, the thing cited at done.
+   implementing "to the prose" while the tests say something
+   slightly different is how drift starts.
+5. if implementation reveals a case is wrong or underspecified, the
+   amendment goes **back through the pseudolanguage first** — amend
+   the case (oz disposes, per decision 4), retranslate, rerun red,
+   then fix code. never patch the generated test to match the code,
+   and never patch the code to match a case nobody amended.
+6. green suite + cited count closes the loop (section 3, step 5);
+   the `.ptest` source, generated tests, and implementation land in
+   the same commit series, so the repo always contains all three
+   layers in agreement, hash-checked.
+
 ### 7.2 shape of a case
 
 lowercase, declarative, one behavior per case, domain vocabulary —
@@ -364,6 +403,16 @@ least some cases in the notation himself; if writing them feels like
 filling a form, the notation is wrong and gets revised before any
 tooling. success criterion: oz writes a case in chat, unprompted,
 because it's the fastest way to say what he means.
+
+translation pilot, done dec 13, 2026 with this formalization:
+`examples/discourse-subject-resolution.ptest` (3 cases from the
+section 7.2 example, made concrete) translated to
+`examples/test_discourse_subject_resolution_from_spec.py` and run
+against the already-built discourse api — 3/3 green, which proves
+translation fidelity, not red-first discipline; the implementation
+predated the cases. the first real use runs the pipeline in order:
+cases, translation shown back, red, implementation against the
+translated tests.
 
 ## 8. anti-patterns (named, so they can be called)
 
