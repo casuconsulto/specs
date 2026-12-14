@@ -1,4 +1,4 @@
-# cads expansion — positive inverse dimensions
+# the battery — cads expansion, positive inverse dimensions
 
 spec v0, dec 14 2026. design capture from oz, main chat ~16:25–16:36
 cst, while oz was on the bus to Tracy/IOP. spec only; implementation
@@ -124,6 +124,31 @@ four, labeled by emoji, recorded as a partial entry (or merged
 into the noon entry, build detail). declining stage two leaves a
 complete, normal noon check-in; the positives remain anytime-
 capture as well. this closes the noon-prompt open question.
+
+### 2.7 the instrument is called the battery (oz, dec 14 ~16:42–16:43 cst)
+
+oz named it: **the battery** — in the sense of a battery of
+questions, and also checking how charged he is for each. the name
+closes the naming question (section 7). it also walks away from
+the acronym constraint that shaped the old instrument: "skip"
+existed because of an s; battery constrains nothing and describes
+the whole thing — eight gauges, asked together, reading charge.
+(tacitus gloss, accepted in context: a battery has two terminals,
+positive and negative, which is literally the two-graph structure;
+the pairs are circuits.)
+
+lineage, written in with oz's approval: a counselor oz had in
+residential talked about his emotional battery — an empathy/heart
+battery (how capable of emotions you are), a mind battery (how
+capable of thinking, focusing, or being present for a thing), and
+a body battery (how awake you are). the name is not just a pun;
+it carries that frame forward into the instrument. (tacitus
+observation, not an oz claim: the counselor's three map onto
+PEMS's physical/emotional/mental; spiritual is absent from his
+set, or folded into heart. read that way, PEMS is which battery
+is being read and the eight dimensions are how charge shows up.)
+internal spec text only; no public-facing use, and no counselor
+name was given.
 
 ## 3. existing system (verified dec 14 2026)
 
@@ -411,16 +436,15 @@ build, updated or explicitly left on the legacy emit shape
 
 ## 7. naming
 
-open. "cads" was cravings/anxiety/depression/skip; skip is
-discontent now, so even the negative set spells cadd, and the
-positive set (satisfaction/comfort/inspiration/contentment) spells
-nothing. options: cads stays as the family name (the api, the
-chat, the habit all say cads; names outlive their acronyms), or
-the whole instrument gets a new name that fits eight paired
-dimensions. oz's call, not blocking implementation — code names
+closed dec 14 ~16:42–16:43 cst (oz): the instrument is **the
+battery** (2.7). "cads" was cravings/anxiety/depression/skip;
+skip is discontent now, so even the negative set spells cadd, and
+the positive set spells nothing — the acronym no longer describes
+the instrument and no longer constrains it. code names
 (`cads-api`, `/cads`, cad-pems) stay regardless unless oz says
 otherwise; renaming routes/repos is churn with breakage risk and
-no measurement benefit.
+no measurement benefit. user-facing surfaces say the battery;
+plumbing keeps its old names.
 
 ## 8. open questions
 
@@ -446,7 +470,10 @@ no measurement benefit.
   satisfaction − craving over time, the numbness detector)? not
   in this spec; the two-graph split is the v1 pattern surface.
   named so it's a deliberate later, not an accretion.
-- naming (section 7).
+- ~~naming~~ closed dec 14 ~16:42–16:43 cst (oz): the instrument
+  is the battery — battery of questions, checking how charged he
+  is for each; lineage from a residential counselor's emotional/
+  heart, mind, and body batteries (2.7, 7).
 
 ## 9. provenance
 
@@ -463,7 +490,15 @@ parse-only); graph points can be the emoji rather than a dot.
 dec 14 ~16:41 cst: noon prompt remains the default four, then
 prompts for the positive four afterwards if he feels like
 providing them — two-stage, second stage optional/skippable,
-partial positives as subsets.
+partial positives as subsets. dec 14 ~16:42–16:43 cst: the
+instrument is named the battery (battery of questions; checking
+how charged he is for each), closing the naming question; the
+residential counselor's emotional/heart, mind, and body battery
+lineage written in with oz's approval ("sure"). tacitus additions
+accepted in context: positive/negative terminals as the two-graph
+structure, pairs as circuits, acronym constraint walked away
+from; the PEMS mapping of the counselor's three is a tacitus
+observation, not an oz claim.
 
 tacitus proposals (unratified unless oz says otherwise): dimension
 registry consolidation, emit-shape
