@@ -113,6 +113,15 @@ decided:
 - oz, 13:06: survival mode is named "cosmonaut."
 - oz, 13:06: build order is free mode first. the survival and resource
   management aspects come after the free exploration core exists.
+- oz, 13:21, on free pilots in the shared universe: they have no need
+  for resources and are mostly architects, scholars, and similar roles.
+  they forewent the life of survival. conceptually their ships hold
+  unlimited reserves, but the system can only sustain the free pilot
+  themself, so they cannot share resources with other people.
+- free pilots can give other people rides, help other people through
+  interaction, and build memorial structures or other passive
+  structures. they cannot really do active interaction — in context,
+  they do not directly intervene in the survival/resource layer.
 
 ### 2.5 communication: the sub-etha graph
 
@@ -496,9 +505,25 @@ tacitus's glosses on oz's 13:06 answers, not ratified:
   scout, ferry food, build repeaters and shrines, and map danger for a
   cosmonaut, potentially turning cosmonaut risk into an escort problem.
   the same asymmetry is also the story engine — rescue, patronage,
-  dependence, debt. what needs deciding is which interactions cross
-  modes (feeding, carrying, building, guide access, death and bodies)
-  and which do not.
+  dependence, debt. oz answered the resource half at 13:21: free pilots
+  cannot share resources at all (section 2.4). what remains is the exact
+  boundary of permitted help.
+- tacitus's proposed boundary principle, not ratified: a free pilot can
+  change where a cosmonaut is (rides), what they know (scholarship,
+  guide, taxonomy, communication), and what remains after them
+  (memorials, shrines, passive structures) — but not what they have or
+  their metabolic state. test cases that stress the principle: a ride
+  to a food-rich planet still leaves harvesting and processing to the
+  cosmonaut, but bypasses travel risk; a passive structure that gives
+  shelter or storage is a resource transfer by construction; a repeater
+  or shrine dismantled for parts turns the architect into a resource
+  printer; shared knowledge of what is edible may be worth more than
+  shared food.
+- free-pilot building material: unlimited self-sustaining reserves do
+  not explain where memorial/passive structures come from, or what
+  limits building them. candidates, all unratified: local material,
+  time and attention as the cost, structures as encodings rather than
+  matter, decay and maintenance as the limit.
 - identifier leakage: if the game's codename/identifier for a pilot is
   visible and stable, it becomes a registry by another name — continuity
   across death leaks, impostors become impossible, and tracking becomes
@@ -542,9 +567,12 @@ tacitus's glosses on oz's 13:06 answers, not ratified:
 
 - final name. "noctis remix" is a working title only.
 - traditional/free mode's name, now that survival mode is "cosmonaut."
-- shared-universe interaction rules: which actions cross modes —
-  feeding or supplying a cosmonaut, carrying them, building for them,
-  guide access, death and bodies in free mode — and which do not.
+- shared-universe interaction rules: free pilots cannot share resources
+  (oz, 13:21), but can give rides, help through interaction, and build
+  memorial/passive structures. exact boundary still open: ride limits,
+  what a passive structure may do for a cosmonaut, whether structures
+  can be dismantled or looted for material, guide access across modes,
+  death and bodies in free mode, and whether a pilot can change mode.
 - identifier visibility: what, if anything, a pilot sees of the game's
   codename/identifier for another pilot or entity, and whether it is
   stable, encounter-scoped, or pairwise.
