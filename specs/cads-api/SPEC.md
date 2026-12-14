@@ -512,3 +512,41 @@ free-form check-ins as partial entries with journal payload,
 rolling oldest-left graph, redaction boundary, preview-first
 deploys, static fallback variant, granular commits pushed
 frequently, spec copy in specs-history same turn.
+
+
+## 10. build notes (dec 14, 2026, oz GO ~16:44 cst)
+
+built same day. decisions made at build, within spec leans:
+
+- emit shape: `scores` (all eight, canonical) alongside legacy
+  `CADS` {Cravings, Anxiety, Depression, Skip, Discontent} — Skip
+  kept because dashboard ingest keys on it (consumer inventory:
+  dash-refresh/dashboard_sync.py reads CADS.Skip; hub + daily
+  renderers read CADS; snapshot.py reads public shape). csv emits
+  both `skip` and `discontent` headers plus the four positives.
+  measures.json gains a `battery` registry list + legend; legacy
+  `CADS` definitions group kept. manifest version 2.0.0, dimensions
+  as objects with polarity/pair/emoji.
+- registry consolidation landed in capture.py `REGISTRY`; app.py
+  derives schema columns, latest, manifest, measures from it.
+  renderer keeps its own copy (colors are renderer business) but
+  accepts scores/CADS/Skip/Discontent shapes.
+- positive colors pair-matched lighter/desaturated (spec lean):
+  satisfaction #a4e8b0, comfort #ffd08a, inspiration #ffa4c8,
+  contentment #93e2f0. oz eyeball pending.
+- emoji points default, dots/emoji toggle, glyph shrinks with
+  panel density. oz eyeball pending (phone especially).
+- noon prompt cron (cad-pems-daily-prompt) updated to two-stage.
+- deploy: cads + cads-preview registered in deploy-budget registry
+  (service manifests modeled on tasks); preview instance deployed
+  via driver to ec2 :8026, verified on-box (manifest/txt/csv/
+  latest + record.py POST smoke, smoke entry wiped). public
+  preview host blocked on porkbun A record cads.preview -> ec2
+  (*.preview wildcard points at cloudzy, so acme fails) — browser
+  task owed. canonical api NOT redeployed and hub NOT deployed:
+  preview-first, prod batch is oz's call after eyeball. hub tree
+  also carries unrelated dirty work, so a hub deploy would ship
+  more than the battery.
+- tests: api 19 unittests (parser positives/legacy, round-trip,
+  historical null positives, legend), hub chart 48 checks, daily
+  renderer 13 tests.
