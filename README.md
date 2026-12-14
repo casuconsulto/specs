@@ -4,7 +4,7 @@ every spec tacitus has written for oz's projects, rounded up on dec 11 2026 at o
 
 the contents are verbatim copies of the source files: never edited, reformatted, or summarized. the specs say what they said, including the parts that aged like milk. commit author dates are the source files' mtimes (america/chicago), so `git log` reads as the actual timeline. identical copies found elsewhere in the workspace are collapsed to one entry; the duplicate source paths are listed in the index below and in the commit message, because apparently one copy of a spec is never where the spec actually lives. distinct versions of the same spec are kept as separate entries, with a `--yyyy-mm-dd` filename suffix where names would collide.
 
-102 specs, 2026-11-11 to 2026-12-14. a month of planning documents, which is either discipline or a cry for help with headings.
+103 specs, 2026-11-11 to 2026-12-14. a month of planning documents, which is either discipline or a cry for help with headings.
 
 | date | title | spec | source in workspace |
 |---|---|---|---|
@@ -114,6 +114,7 @@ the contents are verbatim copies of the source files: never edited, reformatted,
 | 2026-12-13 | registry api — the site-wide registry service | [specs/registry-api/SPEC.md](specs/registry-api/SPEC.md) | `~/workspace/registry-api/SPEC.md` |
 | 2026-12-14 | agent onboarding + portable knowledge store | [specs/agent-onboarding/SPEC.md](specs/agent-onboarding/SPEC.md) | `~/workspace/agent-onboarding/SPEC.md` |
 | 2026-12-14 | noctis remix (working title) — spec v0 | [specs/noctis-remix/SPEC.md](specs/noctis-remix/SPEC.md) | `~/workspace/noctis-remix/SPEC.md` |
+| 2026-12-14 | cads expansion — positive inverse dimensions | [specs/cads-api/SPEC.md](specs/cads-api/SPEC.md) | `~/workspace/cads-api/SPEC.md` |
 
 ## duplicate sources
 
