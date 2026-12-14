@@ -86,6 +86,18 @@ this builds on prior oz rulings, which this spec does not reopen:
    api shape. no new exotic dependencies for the continuity layer.
 9. **the drill is the test.** onboarding is proven by a cold foreign
    agent doing real work, repeatedly, not by documentation existing.
+10. **static first, instructions over proxying** (oz, 2026-12-14).
+    the front door, map, state snapshot, and packs are generated
+    static files on vercel. dynamic data is not re-exposed through
+    new serverless functions by default: the manifest gives the agent
+    exact fetch recipes (endpoint, auth shape, example, expected
+    response, 401 fallback) for the apis that already exist, and the
+    agent fetches for itself. a serverless function is justified only
+    where the agent cannot do it itself: tier-gated private export,
+    redaction/classification, proposal-inbox writes, token issuance,
+    or aggregating sources no foreign agent can reach. every proxy
+    we build is a surface that can go stale, leak, or break; an
+    instruction cannot.
 
 ## 3. the front door (bootstrap)
 
@@ -263,8 +275,11 @@ history: the old entry stays, marked superseded, pointing forward.
 
 ### 5.3 query + context packs
 
-api over the files (cads/tasks-shaped service on api.casuconsulto.click,
-proposed namespace `/onboard/`):
+static files first (principle 10): WELCOME.md, manifest, state, packs,
+and a search index json are generated and served statically; an agent
+with fetch capability searches the index itself. the endpoints below
+are the dynamic remainder, added only where static + fetch recipes
+cannot do the job, and deferred until drill evidence demands them:
 
 - `GET /onboard/WELCOME.md` — front door.
 - `GET /onboard/manifest.json` / `.txt`
@@ -409,8 +424,10 @@ tacitus-only items with what would unblock each. deliverable:
 architecture handoff, folded in.
 
 **phase 1 — front door + map (v0, read-only).** repo + manifest +
-generated `WELCOME.md` + state snapshot generator + static serving
-(middleware pattern, preview default, switch flip is oz's). public tier
+generated `WELCOME.md` + state snapshot generator + static serving on
+vercel (middleware pattern, preview default, switch flip is oz's).
+no new api service in phase 1: dynamic data via manifest fetch
+recipes against existing apis. public tier
 only, plus operator token for state/decisions. success = oz can paste
 one url into a foreign ai and it can answer "what is this system, what
 is oz working on, what is blocked, where does X live" correctly with
