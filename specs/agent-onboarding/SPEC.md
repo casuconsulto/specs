@@ -385,6 +385,21 @@ a chat transcript does not count as a handoff.
   expiry, logged. never bundled into operator packs.
 - **secret-pointer**: existence + location + grantor only.
 
+token minting, built dec 14 2026 (oz): `tools/token.py` local driver
+(mint/list/check/revoke/sync, interactive or flags) over
+`tools/token_lib.py`, plus a passcode-gated web minter in casu-mcp
+(`https://mcp.casuconsulto.click/token-minter`, dashboard passcode
+hash reused, no second passcode). token = `casu_tok_*` plaintext
+shown exactly once, sha256 hash + metadata only at rest, appended to
+the operator grants log as `token_minted` events alongside ordinary
+grant events per capability scope, so check()/enforce() work
+unchanged. scopes: `context:public|operator|oz-private` (oz-private
+oz-issued only, <=24h, per incident) or capability ids (`propose`,
+`preview-deploy:<slug>`, ...). consumers verify via
+`token_lib.verify_token` (hash lookup, revoked/expiry/scope,
+constant-time). web-minter events live in the ec2 casu-mcp state
+store until `token.py sync` merges them into the operator log.
+
 every grant and every oz-private read is logged (who, when, what tier,
 what endpoint). the log is operator-visible. a substitute agent must
 be able to tell oz exactly what it accessed.
@@ -489,8 +504,9 @@ v0 is done when all hold, verified, proof level labeled:
    embeddings only if drill scores show retrieval is the bottleneck.
 4. memory export classification: default rule-based + tacitus review
    queue; ambiguous defaults private.
-5. token issuance: default oz-issued manually in v0/1; self-serve
-   request flow (agent asks, oz approves) in phase 3+.
+5. token issuance: oz-issued manually (built dec 14 2026:
+   tools/token.py + passcode-gated web minter, section 9);
+   self-serve request flow (agent asks, oz approves) still phase 3+.
 6. relationship to rebuild/portable-installation project: default
    sibling, shared manifest; rebuild = how the machine is reborn,
    this = how an operator onboards to the living machine.
