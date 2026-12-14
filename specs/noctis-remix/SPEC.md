@@ -313,6 +313,19 @@ than it was asked: there is no registry entry to reclaim. continuity
 after death remains social and knowledge-based (section 2.6), and what
 another pilot calls you is theirs to assign.
 
+oz, 13:22: "the names don't resolve automatically, ever. you have to
+identify a wild critter by the taxonomy given in the guide, and assign
+the name to it if you agree with it or whatever."
+
+- a name in a guide entry is a claim, not a pointer. the game never
+  automatically attaches another author's name to an entity you
+  encounter.
+- identification is the player's act: compare the wild critter against
+  the taxonomy given in the guide, decide whether it matches, and
+  assign the name yourself if you agree.
+- disagreement is a legitimate outcome. a player may decline the name,
+  assign a different one, or fork the taxonomy.
+
 ## 3. tacitus's proposals and glosses (not oz-ratified)
 
 everything in this section was proposed by tacitus during the riff. oz
@@ -530,12 +543,15 @@ tacitus's glosses on oz's 13:06 answers, not ratified:
   trivial. the identifier may need to be internal only, encounter-scoped,
   pairwise, or otherwise not a player-facing global handle. what a pilot
   sees when meeting someone is still open.
-- naming resolution: a name assigned in your notebook is unambiguous
-  for you and ambiguous for everyone else. a published guide entry that
-  names an entity needs some way for a reader to resolve the referent —
-  coordinates, an image, a trait description, a citation to the author's
-  taxonomy — or names stay local and guide entries carry their own
-  identifying context.
+- naming resolution: oz answered at 13:22 — names never resolve
+  automatically. a guide taxonomy is an identification key the reader
+  applies by hand; assigning the name is the reader's assertion of
+  agreement. tacitus's gloss: this makes guide quality a matter of
+  diagnostic description, not just evocative naming, and makes
+  synonymy, homonymy, and regional naming dialects natural outcomes.
+  the friction risk is homework: identification support should present
+  evidence side by side (the critter, the taxonomy, your own recorded
+  observations) without ever rendering the verdict.
 - taxonomy epistemology: identification mechanics can become a scanning
   grind or a pokedex checklist if they are too clean, and pure guessing
   if they are too opaque. the interesting middle is observation with
@@ -579,8 +595,10 @@ tacitus's glosses on oz's 13:06 answers, not ratified:
 - identity and handshake mechanics in detail: what a handshake is made
   of (phrase, shared memory, named planet), and what the game itself
   verifies versus what players judge socially.
-- naming resolution: how a reader of a published guide entry resolves
-  which entity the author's assigned name refers to.
+- naming persistence: names never resolve automatically (oz, 13:22),
+  but once you assign a name to an individual, does your own label show
+  on re-encounter? does assigning a class/taxonomy label future
+  specimens, or is each specimen a fresh act of identification?
 - taxonomy mechanics: how identification works, how uncertain it is,
   whether the game ever confirms a classification, and how taxonomies
   are shared, cited, merged, or disputed.
