@@ -90,6 +90,27 @@ and inspired at once (he was, on the bus); separate graphs preserve
 that. the pairing is read vertically, across the split, at the same
 x position.
 
+### 2.4 emoji primary, with a legend (oz, dec 14 ~16:38 cst)
+
+emoji are the primary indicators everywhere — capture, graph,
+readout, entry log, confirmation echo. every surface that shows
+emoji carries a legend mapping emoji to dimension name, so the
+glyphs never have to be memorized to be read. ascii indicators, if
+kept at all, are secondary and legacy parse-only (section 4.2):
+accepted on input where they already exist, never the display
+form, and no new ascii codes are invented for the positive set.
+this closes the positive-ascii-indicators open question.
+
+### 2.5 emoji as the graph points (oz idea, dec 14 ~16:38 cst)
+
+oz: "you could also theoretically have each point just be the
+emoji rather than a dot." design direction, implementation detail
+decided at build (considerations in section 5): the plotted point
+for a reading is its dimension's emoji glyph instead of a dot
+marker, so the graph reads as a field of 💉😬😔⏭️ / 😌🫠✨▶️ at
+their values. the legend (2.4) is what makes this legible rather
+than decorative.
+
 ## 3. existing system (verified dec 14 2026)
 
 ground truth from the repos, not memory:
@@ -167,13 +188,15 @@ one canonical table in code (today it's `DIM_NAMES` in `app.py` +
 `DIMENSIONS` in `capture.py` + `DIMENSIONS` in the renderer — three
 copies of the truth, which is how they drift). the spec'd shape: a
 single dimension definition per dimension carrying name, emoji,
-ascii indicator, pair partner, polarity (negative/positive), and
+legacy ascii indicator (parse-only, may be null — 2.4), pair
+partner, polarity (negative/positive), and
 column name; api, capture, measures, and renderer all derive from
 it (renderer gets it via the manifest/measures endpoint rather than
 a fourth hardcoded copy — see 4.4).
 
-proposed ascii indicators (tacitus proposal, oz to ratify — emoji
-is primary, letters are the typing fallback):
+ascii indicators (resolved by oz, dec 14 ~16:38 cst, section 2.4:
+emoji primary with a legend everywhere; ascii is secondary,
+legacy parse-only — no new codes for the positive set):
 
 | dimension | emoji | ascii | pair |
 |---|---|---|---|
@@ -181,19 +204,17 @@ is primary, letters are the typing fallback):
 | Anxiety | 😬 | A | Comfort |
 | Depression | 😔 | D | Inspiration |
 | Discontent | ⏭️ | S (legacy) | Contentment |
-| Satisfaction | 😌 | ? | Cravings |
-| Comfort | 🫠 | ? | Anxiety |
-| Inspiration | ✨ | ? | Depression |
-| Contentment | ▶️ | ? | Discontent |
+| Satisfaction | 😌 | — (emoji only) | Cravings |
+| Comfort | 🫠 | — (emoji only) | Anxiety |
+| Inspiration | ✨ | — (emoji only) | Depression |
+| Contentment | ▶️ | — (emoji only) | Discontent |
 
-the positive letters are genuinely awkward: satisfaction/contentment
-both want s/c, comfort wants c, inspiration wants i. options:
-(a) emoji-only for positives, letters stay a negative-set legacy;
-(b) two-letter codes; (c) single letters assigned arbitrarily
-(e.g. satisfaction=🅂... no). tacitus lean: (a) — oz logs by emoji
-naturally, the letters were a typing convenience for a set that now
-has better glyphs, and inventing a letter cipher nobody remembers
-is how scores get misfiled. but `S` must keep parsing forever:
+the positive letters would be genuinely awkward anyway
+(satisfaction/contentment both want s/c, comfort wants c), and oz's
+ruling settles it: positives are emoji-only, letters stay a
+negative-set legacy parse path. inventing a letter cipher nobody
+remembers is how scores get misfiled. but `S` must keep parsing
+forever:
 historical habit, and `S5` in chat means discontent 5, full stop.
 likewise the word `skip` keeps parsing as discontent, and `Skip`
 as a json key keeps being accepted on write (below). back-compat
@@ -299,10 +320,30 @@ math, same data source:
   them across the split without a legend lookup. oz eyeballs it;
   his visual call is the verdict.
 - **labels**: legend and toggles per panel, emoji + name
-  (💉 craving, 😌 satisfaction, …). series toggles keep working,
-  scoped per panel. readout cells grow to eight, grouped by pair
-  or by polarity — build-time call, pair grouping preferred.
-  window stats per dimension, all eight.
+  (💉 craving, 😌 satisfaction, …). the legend is a requirement,
+  not decoration (oz, 2.4): emoji primary everywhere, legend maps
+  glyph to dimension name on every surface that shows glyphs.
+  series toggles keep working, scoped per panel. readout cells
+  grow to eight, grouped by pair or by polarity — build-time
+  call, pair grouping preferred. window stats per dimension,
+  all eight.
+- **points as emoji** (oz idea, 2.5; implementation detail at
+  build): each plotted point can be the dimension's emoji glyph
+  rather than a dot. practical considerations to settle at build:
+  glyph size vs dot (emoji need ~12–16px to read, dots read at
+  3–4px, so emoji points are visually heavier and may swamp the
+  line); overlap at dense timestamps (anytime capture can cluster
+  readings minutes apart — glyphs collide where dots merely
+  touch; options: shrink on density, offset, or fall back to
+  dots past a density threshold); a dots/emoji toggle so oz can
+  flip between precise and expressive views, default decided by
+  eyeball; ssr renderer performance (text nodes per point vs
+  circles — trivial at current entry counts, but measure, and
+  the static fallback carries the same markup); mobile legibility
+  (glyphs at phone width, color-emoji rendering differences
+  across platforms, ⏭️/▶️ presentation forms). line continuity
+  and gap rules unchanged either way; the glyph is the marker,
+  not a replacement for the series.
 - **gaps**: null = gap, >36h scored gap breaks the segment —
   unchanged, applied per dimension. positives will be mostly gap
   at first; the bottom panel starts sparse and fills in. that is
@@ -363,8 +404,13 @@ no measurement benefit.
 
 ## 8. open questions
 
-- positive ascii indicators: emoji-only, or letters oz will
-  actually remember? (tacitus lean: emoji-only, 4.2.)
+- ~~positive ascii indicators~~ closed dec 14 ~16:38 cst (oz):
+  emoji primary with a legend everywhere; ascii secondary,
+  legacy parse-only, no new codes (2.4, 4.2). legend placement/
+  form per surface is a build detail; its presence is not.
+- emoji graph points (2.5, 5): glyph size, density fallback,
+  dots/emoji toggle and its default, mobile rendering — decided
+  at build with oz eyeballing it.
 - emit shape transition: `CADS` object vs `scores`, `Skip` key
   alongside `Discontent` for how long, csv header flip timing —
   decided with the consumer inventory in hand.
@@ -388,10 +434,12 @@ final pairs and glyphs; 🫠 comfort and its meaning; skip →
 discontent and the dangerous-trio reasoning; contentment over
 acceptance (states, not practices); ▶️ play over ⏸️ pause;
 satisfaction over satiety; inspiration as noun; euthymia considered
-and not chosen; spec it while he's in Tracy/IOP.
+and not chosen; spec it while he's in Tracy/IOP. follow-up rulings
+dec 14 ~16:38 cst: emoji primary but with a legend (ascii legacy
+parse-only); graph points can be the emoji rather than a dot.
 
-tacitus proposals (unratified unless oz says otherwise): ascii
-indicator handling, dimension registry consolidation, emit-shape
+tacitus proposals (unratified unless oz says otherwise): dimension
+registry consolidation, emit-shape
 transition, noon prompt shape, pair-matched colors, readout
 grouping, derived pair-gap view as a named later, rollout order.
 
