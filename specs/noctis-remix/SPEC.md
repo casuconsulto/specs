@@ -2,6 +2,10 @@
 
 spec v0, captured 2026-12-14 ~12:50 cst from the design riff in main
 chat, 12:36–12:50 cst, on oz's word: "capture it as a spec."
+amended 2026-12-14 ~13:06 cst with oz's answers in the noctis remix
+side chat: shared universe, cosmonaut mode, no name registry, naming
+and taxonomy as player-built layers, structure decay, social looting,
+and free mode built first.
 
 status: design capture only. no implementation was authorized or started.
 oz wants to build this someday; today the design gets written down before
@@ -102,8 +106,13 @@ decided:
 - hunger and the food loop are gated behind a survival mode.
 - a traditional noctis mode exists alongside it: explore the universe
   freely, no metabolism.
-- the mode's name is not settled ("hardcore" and "survival" both appear
-  in oz's messages; see open questions).
+- oz, 13:06: "shared sounds fun." the modes share one universe.
+  whether every part of the guide and social layer is shared in exactly
+  the same way remains design detail, but there are not separate
+  universes per mode.
+- oz, 13:06: survival mode is named "cosmonaut."
+- oz, 13:06: build order is free mode first. the survival and resource
+  management aspects come after the free exploration core exists.
 
 ### 2.5 communication: the sub-etha graph
 
@@ -243,6 +252,58 @@ duty of remembering someone's existence."
   moral duty of remembering someone's existence. remembrance first,
   infrastructure second.
 
+oz, 13:06, on shrine/repeater maintenance: they decay, "but decay at
+the rate that human structures tend to decay. they need maintenance,
+but so much less maintenance than, say, an organic body."
+
+oz, 13:06, on body decay: the rate is not settled and needs extra
+thought. the main thing lost through decay is guide information.
+
+oz, 13:06, on looting: purely social. the game does not settle looting
+ethics through a punishment rule.
+
+### 2.9 no name registry; naming and taxonomy are player-built layers
+
+oz, 13:06: "there is no name registry per se. a pilot can name
+themselves anything, but the game tracks them by codenames or
+identifiers. you have to choose to assign names to other plays [players]
+when you meet them. that's a layer you put on top of it; the game should
+support assigning a name to literally any entity in the game, be it a
+player, a mob, a piece of fauna, etc. also a tagging system should be
+supported so you an [can] associate names with classes and taxonomies of
+entities. but first you have to be able to define the taxonomy. so things
+need traits, and that is beneficial for the procedural/generative thing;
+flora/fauna etc can be generated from a soup of tons of different traits
+that drive visual representation. but the game won't expose any of the
+traits; it exposes a mechanism to identify them and label them to build
+taxonomies etc."
+
+decided shape:
+
+- there is no authoritative name registry. a pilot may call themself
+  anything; the game internally tracks pilots by codenames or
+  identifiers.
+- another player's name, for you, is a layer you assign when you meet
+  them. the name you use for someone is your act of naming, not a global
+  fact handed down by a registry.
+- naming is universal: the game should support assigning a name to
+  literally any entity — player, mob, fauna, and by extension the other
+  kinds of things the universe contains.
+- a tagging system associates names with classes and taxonomies of
+  entities. players define the taxonomy; the game does not impose the
+  classification scheme.
+- entities have traits. flora, fauna, and similar generated things can
+  be generated from a large soup of traits, and those traits drive
+  visual representation.
+- the game does not expose the traits directly. it exposes a mechanism
+  to identify and label them, so taxonomy-building is an activity of
+  observation and inference rather than reading a stat sheet.
+
+this answers the earlier name-reclaim question in a different shape
+than it was asked: there is no registry entry to reclaim. continuity
+after death remains social and knowledge-based (section 2.6), and what
+another pilot calls you is theirs to assign.
+
 ## 3. tacitus's proposals and glosses (not oz-ratified)
 
 everything in this section was proposed by tacitus during the riff. oz
@@ -305,8 +366,8 @@ mode remains a risk to manage.
 tacitus also glossed the mode split poetically — survival and traditional
 pilots as different relationships to mortality, a starving hardcore
 drifter being fed by a free explorer as a story generator — and proposed
-both modes share one universe and one guide. oz did not answer that.
-it is an open question (section 4), not a decision.
+both modes share one universe and one guide. oz answered the universe
+half at 13:06 — shared (section 2.4); guide-sharing detail remains open.
 
 ### 3.5 relay buoys and building the network
 
@@ -364,8 +425,8 @@ tacitus's elaboration of oz's notebook decision (section 2.7):
 
 tacitus asked whether the new pilot can claim the old name — publish
 under it again on proving the handshake — or whether a name is retired
-when its pilot dies. oz moved to the dead-pilots design; unanswered.
-open question, section 4.
+when its pilot dies. oz answered at 13:06 in a different shape: there
+is no name registry to reclaim from (section 2.9).
 
 ### 3.8 bodies as geography
 
@@ -416,7 +477,8 @@ tacitus asked whether built infrastructure lasts forever or needs
 tending: a repeater nobody maintains, a shrine on a planet nobody visits
 for a year — does it keep relaying, or does a route go dark when its
 keeper dies? tending as another ritual, and a dark route as a story.
-oz did not answer. open question, section 4.
+oz answered at 13:06: decay at human-structure rates, maintenance
+needed but far less than a body (section 2.8). detail remains open.
 
 ### 3.11 tech shape (proposal only)
 
@@ -426,23 +488,82 @@ casuconsulto.click that can simply be linked to people. none of this was
 discussed, let alone decided. it is recorded only so the suggestion is
 not lost. platform, engine, and server shape are open questions.
 
+### 3.12 shared modes, identifiers, taxonomy, and decay (tacitus pushback)
+
+tacitus's glosses on oz's 13:06 answers, not ratified:
+
+- shared universe asymmetry: a free-mode pilot who cannot starve can
+  scout, ferry food, build repeaters and shrines, and map danger for a
+  cosmonaut, potentially turning cosmonaut risk into an escort problem.
+  the same asymmetry is also the story engine — rescue, patronage,
+  dependence, debt. what needs deciding is which interactions cross
+  modes (feeding, carrying, building, guide access, death and bodies)
+  and which do not.
+- identifier leakage: if the game's codename/identifier for a pilot is
+  visible and stable, it becomes a registry by another name — continuity
+  across death leaks, impostors become impossible, and tracking becomes
+  trivial. the identifier may need to be internal only, encounter-scoped,
+  pairwise, or otherwise not a player-facing global handle. what a pilot
+  sees when meeting someone is still open.
+- naming resolution: a name assigned in your notebook is unambiguous
+  for you and ambiguous for everyone else. a published guide entry that
+  names an entity needs some way for a reader to resolve the referent —
+  coordinates, an image, a trait description, a citation to the author's
+  taxonomy — or names stay local and guide entries carry their own
+  identifying context.
+- taxonomy epistemology: identification mechanics can become a scanning
+  grind or a pokedex checklist if they are too clean, and pure guessing
+  if they are too opaque. the interesting middle is observation with
+  uncertainty: tests that cost time or proximity, traits inferred rather
+  than revealed, taxonomies that can be wrong, convergent species that
+  break a tidy tree. whether the game ever confirms a classification is
+  open.
+- naming scope: "literally any entity" includes individuals, species,
+  places, structures, flares, bodies, and shrines. persistence and
+  identity for procedural entities (this animal versus its kind, this
+  rock versus the hillside) is an architecture question the free-mode
+  build will hit early.
+- decay separation: a shrine's stone, a repeater's electronics, and a
+  guide encoding may not decay at the same rate. "human structures"
+  decay over decades to centuries, which at real time is effectively
+  permanent; the meaningful variable is the game's time scale and what
+  maintenance actually consists of, and who may perform it.
+- body decay and authored loss: guide entries are player writing.
+  decay that deletes text outright may feel like the server destroying
+  someone's work; decay that makes access harder, fragmentary, or
+  uncertain preserves the loss inside the fiction. oz has flagged this
+  as needing extra thought; no shape is decided.
+- build order risk: free mode first is the right core, but identity,
+  persistence, the communication graph, and entity naming are load-
+  bearing for cosmonaut mode too. building free mode as if survival
+  will never exist would make cosmonaut a retrofit instead of a layer.
+
 ## 4. open questions
 
 - final name. "noctis remix" is a working title only.
-- do survival mode and traditional mode share one universe and one
-  guide, or are they separate? tacitus proposed shared; oz did not
-  answer.
-- survival mode's name: "hardcore," "survival," or something else.
-- after death, can the new pilot claim the old name by proving the
-  handshake, or is a name retired when its pilot dies?
+- traditional/free mode's name, now that survival mode is "cosmonaut."
+- shared-universe interaction rules: which actions cross modes —
+  feeding or supplying a cosmonaut, carrying them, building for them,
+  guide access, death and bodies in free mode — and which do not.
+- identifier visibility: what, if anything, a pilot sees of the game's
+  codename/identifier for another pilot or entity, and whether it is
+  stable, encounter-scoped, or pairwise.
 - identity and handshake mechanics in detail: what a handshake is made
   of (phrase, shared memory, named planet), and what the game itself
   verifies versus what players judge socially.
-- shrine repeater maintenance: do repeaters and other built nodes decay
-  or need tending, or relay forever once built?
+- naming resolution: how a reader of a published guide entry resolves
+  which entity the author's assigned name refers to.
+- taxonomy mechanics: how identification works, how uncertain it is,
+  whether the game ever confirms a classification, and how taxonomies
+  are shared, cited, merged, or disputed.
+- entity identity and persistence: what counts as the same entity for
+  naming purposes across time, distance, and procedural regeneration.
+- shrine/repeater decay in detail: game time scale, separate rates for
+  structure, repeater, and guide encoding, what maintenance consists
+  of, and who may perform it. how this squares with a shrine
+  "permanently" encoding a guide.
 - body decay rate, and what exactly is lost at each stage of decay.
-- looting rules: supplies, routing tables, guide contents. permitted,
-  punished, or purely social?
+  oz: the main loss is guide information; needs extra thought.
 - anti-griefing: planet naming, spawn camping, guide vandalism, shrine
   desecration. what the game prevents versus what it leaves to players.
 - player count and scale target: a handful of friends, a public server,
