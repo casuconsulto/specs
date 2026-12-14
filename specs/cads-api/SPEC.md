@@ -111,6 +111,20 @@ marker, so the graph reads as a field of 💉😬😔⏭️ / 😌🫠✨▶️ 
 their values. the legend (2.4) is what makes this legible rather
 than decorative.
 
+### 2.6 noon prompt: default four, then optional positives (oz, dec 14 ~16:41 cst)
+
+the noon prompt stays the default four (the negatives, + PEMS as
+today), and then prompts for the positive four afterwards, if oz
+feels like providing them. two-stage: stage one is exactly today's
+prompt, unchanged; stage two is an optional follow-up for the
+positives that oz can skip or decline without penalty — no
+re-asking, no guilt, no incomplete-check-in framing. partial
+positives are accepted as subsets, same as everywhere: any of the
+four, labeled by emoji, recorded as a partial entry (or merged
+into the noon entry, build detail). declining stage two leaves a
+complete, normal noon check-in; the positives remain anytime-
+capture as well. this closes the noon-prompt open question.
+
 ## 3. existing system (verified dec 14 2026)
 
 ground truth from the repos, not memory:
@@ -290,12 +304,18 @@ confirmation echo every time. the echo grows the new glyphs:
 in pair order, then positives in pair order, so the receipt reads
 like the graph.
 
-noon prompt: asks all eight + PEMS, or keeps asking four + PEMS
-with positives anytime-only? open question (section 8) — eight
-numbers plus pems every noon is friction, and friction kills
-logging. tacitus lean: noon asks the eight as two lines of four
-(negatives, then inverses), pems as today; if oz starts skipping
-the second line, that's data and we revisit.
+noon prompt (oz ruling, dec 14 ~16:41 cst, 2.6): two-stage.
+stage one is today's prompt unchanged — the default four
+negatives + PEMS. stage two then prompts for the positive four,
+optional: oz can skip/decline without penalty, no re-asking, and
+partial positives are accepted as subsets (emoji-labeled, partial
+entry or merged into the noon entry, build detail). declining
+stage two is a complete noon check-in, not an incomplete one.
+positives also remain anytime-capture. the earlier tacitus lean
+(eight numbers as two lines of four in one prompt) is superseded:
+eight-plus-pems in a single ask is friction, and friction kills
+logging; the optional second stage keeps the invitation without
+the obligation.
 
 ## 5. two-graph view (cad-pems page)
 
@@ -414,8 +434,11 @@ no measurement benefit.
 - emit shape transition: `CADS` object vs `scores`, `Skip` key
   alongside `Discontent` for how long, csv header flip timing —
   decided with the consumer inventory in hand.
-- noon prompt: eight dimensions or four + anytime positives?
-  (tacitus lean: eight, two lines of four, 4.5.)
+- ~~noon prompt: eight dimensions or four + anytime positives?~~
+  closed dec 14 ~16:41 cst (oz): two-stage — default four
+  negatives + PEMS as today, then an optional prompt for the
+  positive four, skippable without penalty, partial subsets
+  accepted (2.6, 4.5).
 - positive series colors: pair-matched families vs distinct hues.
   (tacitus lean: pair-matched, 5.)
 - readout/stats grouping: by pair or by polarity.
@@ -437,10 +460,14 @@ satisfaction over satiety; inspiration as noun; euthymia considered
 and not chosen; spec it while he's in Tracy/IOP. follow-up rulings
 dec 14 ~16:38 cst: emoji primary but with a legend (ascii legacy
 parse-only); graph points can be the emoji rather than a dot.
+dec 14 ~16:41 cst: noon prompt remains the default four, then
+prompts for the positive four afterwards if he feels like
+providing them — two-stage, second stage optional/skippable,
+partial positives as subsets.
 
 tacitus proposals (unratified unless oz says otherwise): dimension
 registry consolidation, emit-shape
-transition, noon prompt shape, pair-matched colors, readout
+transition, pair-matched colors, readout
 grouping, derived pair-gap view as a named later, rollout order.
 
 standing rules inherited, not re-decided here: anytime capture
