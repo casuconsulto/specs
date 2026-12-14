@@ -97,7 +97,7 @@ before they reach a url path.
 
 ## permissions: scoped integer, not Administrator
 
-invite integer: **1495118507191**. bits, each earning its place:
+invite integer: **1497266253047**. bits, each earning its place:
 
 | bit | permission | why |
 |---|---|---|
@@ -121,6 +121,13 @@ invite integer: **1495118507191**. bits, each earning its place:
 | 36 | create_private_threads | thread_create (private) |
 | 38 | send_messages_in_threads | message_send in threads |
 | 40 | moderate_members | member_timeout |
+| 6 | add_reactions | granted to community roles by apply_structure |
+| 18 | use_external_emojis | granted to community roles by apply_structure |
+| 31 | use_application_commands | granted to community roles (members need it for `/glitch`) |
+
+the last three are in the bot's own set because discord forbids granting
+a permission the granter doesn't hold — without them, `apply_structure`
+creating the gigglebitch roles would 403.
 
 not granted: administrator (8) above all, plus mention_everyone,
 manage_webhooks, manage_expressions, voice permissions, priority speaker,
