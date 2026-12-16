@@ -55,6 +55,66 @@ commissioned the phone approval transport spec (section 4, "phone
 approval") ahead of phase 2 grants, so the grant build does not
 bake in a local-only issuance assumption.
 
+amended Dec 16, 2026 (later): phase 2b.2 signed self-update, oz
+approved same day. the agent may replace its own binary, but only
+with a release oz approved by passkey signature over the exact
+version, url, and both sha256 hashes (zip and exe), under hard caps
+the signature cannot override (section 4, "signed self-update").
+`update_propose` joins the always-exposed tools (R is now 12);
+`grant_status` reports both kinds by request id. one pending
+request across grant and update, shared denial cooldown ladder and
+rate limits, 5-minute expiry. apply is download-verify-stage-swap
+with a detached helper supervising the restart and rolling back to
+the previous binary if the new one does not prove health inside
+the window. agent release v0.3.3-phase2b2. bootstrap: oz installs
+this version once, elevated, by hand (installer sets the acls the
+swap needs); every update after that can be phone-approved. drill
+design: same-version reinstall first (propose v0.3.3-phase2b2
+again with `rollback: true`, which the caps allow for equal/older
+and the page labels as rollback/reinstall) — identical binary, full
+pipeline proof, nothing to lose if it rolls back; the first real
+version bump rides the proven path. proof level at spec time:
+agent-core gate tests on the vm (caps, kind confusion both ways,
+replay, hash mismatch no-swap, zip-slip, linux swap+restart+
+rollback harness with a fake release server); the windows
+rename-running-exe + service-restart mechanics are compile-checked
+only until the Lenovo drill. relay push for update proposals and
+the approval page update card are sibling slices.
+
+amended Dec 16, 2026: phase 2b.1 (agent slice; relay/page slices are
+separate work in casu-mcp and the approve repo). v0.3.1-phase2b was
+live-proven first (iphone passkey enrolled with local fingerprint
+confirmation, narrow D grant approved from the phone, delete to trash
+inside scope, outside-scope refusal), and the drill produced this fix
+list. agent changes, all in section 4: (1) the flat 15-minute denial
+cooldown is now a ladder — first signed denial 60s, repeated signed
+denials inside a rolling hour escalate 5m then 15m cap, silence/expiry
+and garbage/forged denials are free, a successful approval resets the
+ladder; (2) the agent re-posts the pending proposal and any open
+enrollment to the relay on every poll cycle (idempotent,
+answer-preserving relay-side), so a relay restart that drops its
+in-memory mailbox heals within one cycle instead of stranding the
+request until expiry; (3) the enrollment fingerprint confirmation
+re-prompts on non-yes input instead of cancelling the ceremony —
+explicit no/cancel/quit cancels, 5 bounded attempts; (4) terminal qr
+codes in the cli, stdlib-only go encoder (byte mode, ECC M, versions
+1-10, half-block rendering): `approve enroll` prints a qr of the
+enrollment url; (5) push notification subscribe codes:
+`approve notify-code` (admin channel, like enroll) mints a one-time
+code, posts only its hash + 10-minute expiry to the relay
+(`POST /local-agent/relay/v1/push/code`), prints the code plus a qr of
+`https://approve.casuconsulto.click/?notify=1` for the page to prompt
+with; `approve notify-revoke` calls
+`DELETE /local-agent/relay/v1/push/subscriptions`. relay unreachable =
+fail closed, no code shown, error says the code is not valid; both
+audited. agent release v0.3.2-phase2b1. proof level: gate tests on
+the vm (ladder escalation/cap/window/reset, fake-relay state-drop
+healing for proposal + enrollment, confirm prompt loop, qr decode
+round-trip + segno matrix cross-check at build time, notify
+hash-only/fail-closed) — the relay push routes and page subscribe
+flow are the sibling slices, and nothing here was installed on the
+Lenovo from the vm.
+
 amended Dec 15, 2026 (later night): phase 2b slice 3 (integration
 proof) is done. `integration/phase2b-proof.mjs` drives the real
 linux binary end to end — enrollment ceremony through the real cli
@@ -523,8 +583,9 @@ built shape (slice 1), the parts the design left open:
   `{"action":"deny","denial_text":...,"node_id":...,"request_id":...}`
   (sorted keys, text trimmed, max 512) — a denial is therefore as
   unforgeable as an approval, carries oz's optional text inside the
-  signed bytes, and starts the 15-minute cooldown; a forged or
-  wrong-key denial is garbage: it burns the nonce and starts nothing.
+  signed bytes, and starts the denial cooldown ladder (below); a
+  forged or wrong-key denial is garbage: it burns the nonce and
+  starts nothing.
   revoke-all canonical bytes are
   `{"action":"revoke_all","issued_at":...,"node_id":...}` signed over
   a page-generated 128-bit nonce, accepted only inside a 5-minute
@@ -543,6 +604,17 @@ built shape (slice 1), the parts the design left open:
   extends it); hard_delete cannot turn on; backups cannot turn off.
   the validated grant is what issues; the audit records both the
   signed canonical hash and the issued canonical hash.
+- denial cooldown ladder (phase 2b.1, replacing the flat 15 minutes
+  the live drill found too blunt — one accidental no locked tacitus
+  out for a quarter hour): the first signed denial in a rolling hour
+  cools proposals down for 60 seconds; repeated signed denials inside
+  the window escalate to 5 minutes, then 15 minutes, and cap there.
+  silence (proposal expiry) is free and never advances the ladder —
+  oz not being there is not oz saying no. garbage and forged denials
+  are free. a successful approval resets the ladder, and denials
+  older than the window fall off, so a fresh no an hour later starts
+  at 60s again. the denial result and audit carry the rung
+  (cooldown_seconds, denials_in_window).
 - proposal rate limit: at most 5 stored proposals per hour and at
   least 20 seconds between proposals, on top of one-pending and the
   denial cooldown. a message addressed to the pending request burns
@@ -571,7 +643,13 @@ built shape (slice 1), the parts the design left open:
   plus one caller-driven cycle on grant_propose/grant_status — which
   is how a signed revoke-all lands when nothing is pending; between
   those moments a revoke waits at the relay and grants expire on
-  their own clocks. no ambient polling. relay unreachable or
+  their own clocks. no ambient polling. the agent re-posts the
+  pending proposal and any open enrollment on every poll cycle
+  (phase 2b.1): relay storage is in-memory on purpose (restart drops
+  the mailbox = fail closed), and re-posting is what makes that
+  survivable mid-proposal — the relay side must treat the re-post as
+  idempotent and answer-preserving (storing the same request_id again
+  never drops a signed response already collected for it). relay unreachable or
   unconfigured: proposals still work locally, status stays pending
   until expiry, failure audited once per error state, never fail-open.
   a paste fallback exists locally (`approve submit --file`, admin
@@ -589,12 +667,19 @@ the bytes, approvals fail closed and loudly, never approximately.
 
 - enrollment is a local ceremony, never remote: `local-agent
   approve enroll` in an elevated local window shows a one-time
-  enrollment code / qr; oz opens the approval origin on the
-  phone, enters it, registers the passkey; the agent pins the
-  credential id and public key in config and proves the loop with
-  a test signature over a harmless fixed challenge before the key
-  can approve anything. enrollment, like token generation, is a
-  trust-root act that happens at the machine.
+  enrollment code and a terminal qr of the enrollment url (phase
+  2b.1: stdlib-only go qr encoder, byte mode, ECC M, versions 1-10,
+  half-block rendering with a 4-module quiet zone; polarity assumes
+  a dark terminal background, the url is always printed in text
+  beside it); oz opens the approval origin on the phone, enters it,
+  registers the passkey; the agent pins the credential id and public
+  key in config and proves the loop with a test signature over a
+  harmless fixed challenge before the key can approve anything.
+  the fingerprint confirmation re-prompts on non-yes input instead
+  of cancelling the ceremony (phase 2b.1): only an explicit yes
+  activates, explicit no/cancel/quit cancels, 5 bounded attempts,
+  eof cancels. enrollment, like token generation, is a trust-root
+  act that happens at the machine.
 - more than one key may be enrolled (phone plus a backup), each
   named, each independently revocable. the audit names which key
   approved.
@@ -608,6 +693,214 @@ the bytes, approvals fail closed and loudly, never approximately.
   issued still expire on their own clocks, nothing about the
   loss widens access. passkey sync across oz's own devices is
   his platform choice; the agent only ever sees public keys.
+
+#### push notification subscribe codes (phase 2b.1)
+
+a proposal only helps if oz notices it. the approval page subscribes
+to web push and the relay sends the push when a proposal lands —
+doorbell only: scope summary, expiry, approve link; the passkey
+ceremony is unchanged and the push carries no authority. the design
+question is how the page proves it may subscribe for this node.
+
+choice: a one-time code minted in the local elevated cli
+(`local-agent approve notify-code`, admin channel like enroll). the
+agent generates the code (same alphabet and normalized-hash shape as
+the enrollment code), posts only `{code_hash, expires_at}` (10
+minutes) to the relay with the relay key, and prints the code plus a
+qr of `https://approve.casuconsulto.click/?notify=1`; the page
+prompts for the code and subscribes directly with the relay.
+`local-agent approve notify-revoke` asks the relay to delete every
+subscription (`DELETE .../push/subscriptions`). both are audited;
+relay unreachable or unconfigured fails closed — no code is shown and
+the error says the code is not valid, because an unregistered code oz
+types into the page would fail there instead, confusingly.
+
+why not a passkey-signed subscribe: the relay cannot verify passkeys
+— it holds no approver keys, deliberately. the agent pins the keys;
+handing the pinned-key store to the untrusted mailbox would make the
+relay a verifier and widen what a relay compromise can do. routing
+the signed subscribe through the agent instead would deliver the
+push subscription (endpoint + keys: a standing capability to buzz
+oz's phone) to the agent and tacitus's side of the wire. the code
+pattern reuses enrollment's proven shape — hash at the relay, code
+only in the elevated window and oz's hands, short expiry, single
+purpose: the code can subscribe a phone to buzzes for 10 minutes and
+nothing else. it cannot approve, deny, enroll, or read proposals.
+the subscription itself never reaches the agent.
+
+#### signed self-update (phase 2b.2, oz approved Dec 16, 2026)
+
+the problem: every agent upgrade so far is oz at the laptop running
+the installer elevated. that is the right bootstrap and the wrong
+steady state — it makes tacitus's fixes wait on oz's physical
+presence, and it trains exactly the "run this paste" habit the gate
+exists to avoid. self-update is also the most dangerous capability
+in this spec: a signed update is remote code execution by design.
+the design therefore reuses the phone-approval machinery whole —
+same pending slot, same nonce burn, same challenge formula, same
+denial/cooldown/rate limits — and adds caps that bound what even a
+valid signature can install: one github release asset of this repo,
+hashes oz saw on the page, newer than running unless explicitly a
+rollback.
+
+flow: tacitus asks oz in chat first (version, changelog, why), then
+`update_propose` (always exposed, exposes/issues nothing, like
+`grant_propose`) with version, url, zip_sha256, exe_sha256,
+changelog, optional rollback flag. the agent validates caps,
+canonicalizes, stores as the single pending request (a grant
+proposal and an update proposal can never be pending at once),
+audits, posts to the relay like a grant proposal (kind `update`,
+canonical bytes/hash, nonce, challenge, approval url, and the
+summary fields version/url/hashes/changelog/current_version/
+rollback for the page card; re-post healing covers it; web push is
+the relay slice's). oz approves or denies on the phone. denial is
+the existing signed denial referencing the request id — same
+canonical bytes, same cooldown ladder. approval is a signed
+message of kind `update` carrying the exact update object; there
+is no narrowing for updates (a different version or hash is a
+different proposal, not an edit), so every signed field must equal
+the pending proposal exactly, caps re-validate agent-side, and only
+then does apply start. `grant_status` is the unified status tool
+for both kinds (name kept; status carries `kind`).
+
+canonical update bytes (contract with the relay/page slices, do
+not deviate): compact json, keys sorted, no html escaping, every
+field explicit — `action` ("update"), `changelog` (string, at most
+500 chars), `current_version` (the running version the proposal
+was made against), `exe_sha256` and `zip_sha256` (lowercase hex),
+`expires_at` and `issued_at` (utc rfc3339; expiry is the 5-minute
+proposal expiry), `id` (the request id), `issued_by`
+("oz-phone-passkey"), `node_id`, `rollback` (bool), `url`,
+`version`. challenge is the grant construction unchanged:
+`sha256(canonical_bytes || nonce || node_id)`. a fixture vector
+pins the bytes in testdata/canonical-fixtures.json, generated
+independently of the go encoder; the page mirrors it.
+
+hard caps, enforced at propose time and again on the signed object
+(a valid signature over an out-of-policy update still refuses):
+
+- url is exactly
+  `https://github.com/ozmos343/local-agent/releases/download/<tag>/local-agent-windows-amd64.zip`
+  with `<tag>` equal to `v<version>` or `<version>` — the url oz
+  reads names the version oz reads, and no other host, repo, asset
+  name, query, or fragment is proposable at all.
+- version parses semver-ish (`x.y.z` with optional `-prerelease`)
+  and is newer than the running version, unless `rollback: true`,
+  in which case it must be equal or older (equal is the reinstall
+  drill; the page warns loudly on any rollback-flagged proposal).
+  a downgrade without the flag, or an upgrade with it, refuses.
+- both hashes are exactly 64 lowercase hex chars. changelog is
+  non-empty, at most 500 chars, no U+2028/U+2029 (canonical
+  encoding parity, same as grant reasons).
+- one pending request across kinds, 5-minute expiry, 128-bit
+  single-use nonce burned on any answer addressed to the request,
+  shared proposal rate limits (5/hour, 20s gap) and the shared
+  denial cooldown ladder. an update denial cools down grant
+  proposals too, and vice versa: oz's no is oz's no.
+- kind confusion is impossible by construction and tested both
+  ways: a signed update answering a grant proposal refuses and
+  issues no grant; a signed grant approval answering an update
+  proposal refuses and downloads nothing; denial is the only kind
+  that answers either (it only ever narrows); signed
+  revoke-all/enroll/widen/extend never update anything. replay
+  refuses: the nonce is gone after the first answer.
+
+apply, on a verified signed update (async; the proposal is burned
+either way, any failure is audited and no swap happens):
+
+1. download https only, redirects only within github release hosts
+   (`github.com`, `objects.githubusercontent.com`,
+   `release-assets.githubusercontent.com`), at most 5 hops, zip at
+   most 64MiB streamed to `updates/` under the config dir while
+   hashing; zip sha256 must match the signed hash.
+2. safe extract: at most 8 entries, names only from the expected
+   set (`local-agent/local-agent.exe`, `local-agent/install.ps1`,
+   `local-agent/README.md`, plus bare `install.ps1`/`README.md`
+   and the `local-agent/` directory entry), exactly one exe entry,
+   no absolute/`..`/backslash/symlink entries (zip-slip refuses the
+   whole zip), only the exe is extracted, at most 64MiB, and its
+   sha256 must match the signed exe hash. the release zip is
+   therefore slim by contract: exe + installer + readme, nothing
+   else rides along.
+3. stage the verified exe in `updates/`, copy the running exe to
+   `updates/previous-<version>.exe` (one rollback generation kept),
+   write the pending-update marker (request id, from/to versions,
+   hashes, paths, health window), audit `update_applying`, spawn
+   the detached helper (a copy of the current exe in `updates/`,
+   `update-helper` command), then swap and restart.
+4. windows swap mechanics: a running exe cannot be overwritten or
+   deleted, but it can be renamed. the agent renames its own exe
+   to `local-agent.exe.old-<version>`, renames the staged exe into
+   place, audits `update_swapped`, and exits nonzero; the service
+   failure actions the installer already sets
+   (`restart/5000/restart/15000/restart/60000`) start the new
+   binary. the helper deliberately does not call the service
+   control manager — the virtual service account has no scm rights
+   and granting them would widen the account for one restart; the
+   failure-action restart is the trigger, and the helper is the
+   supervisor. if the agent dies mid-swap, the helper completes or
+   undoes the rename pair once the old pid is gone.
+5. health proof: the new binary, on serve, writes a boot-attempt
+   marker (pid, version) and, once admin + mcp listeners are up, a
+   boot-ok marker naming the request id, plus an
+   `update_boot_ok` audit entry. the helper polls for boot-ok
+   matching the request (required when from == to, the reinstall
+   drill, where version alone proves nothing) or `healthz`
+   reporting the new version, inside a 90-second window. success:
+   helper records `last-update.json` as applied, clears the
+   pending marker and staged files, keeps the previous copy.
+   timeout or wrong version: helper renames the new exe aside to
+   `updates/failed-<version>.exe`, renames the old exe back, kills
+   the boot-attempt pid if one is running (the failure-action
+   restart then brings the old binary up; a crash-looping new
+   binary is swapped out from under the loop the same way),
+   records rolled_back, and health-checks the old version's
+   `healthz` — which works even when the rollback target predates
+   this phase and writes no markers. `grant_status` after the
+   restart answers applied/rolled_back from these marker files,
+   since in-memory outcome does not survive the swap it describes.
+6. linux/dev restart mode: the helper waits for the old pid to
+   exit, swaps, execs the new binary with the recorded serve
+   args, and rolls back the same way. this is the harness mode the
+   vm tests prove end to end; windows is the production target and
+   its rename+scm path is proven by the Lenovo drill, not claimed
+   from linux.
+
+service account permissions: the installer already grants
+`NT SERVICE\local-agent` modify on the install dir (config, audit,
+trash live there), which covers creating `updates/`, staging, and
+renaming the exe — with one gap: the exe file's own acl. the
+installer now also grants the service modify on `local-agent.exe`
+explicitly and creates `updates/` with the same acl, so the swap
+never depends on inheritance propagation to a file copied before
+the dir acl was set. config.json stays read-only for the service;
+update never touches config (and adds no config fields, so a
+rollback target still parses the config — unknown fields refuse).
+bootstrap is oz's one-time elevated install of v0.3.3-phase2b2;
+until that lands, the running binary has no update tool and
+nothing here is live.
+
+break-glass, in order: the signed message can travel by hand —
+`approve submit --file` (admin channel, identical verification)
+accepts kind `update`, so a dead relay does not strand an approved
+update oz carries himself. if a swap ever bricks the service, the
+previous binary is at `updates/previous-<version>.exe` and
+`local-agent.exe.old-<version>` beside the exe; elevated copy back
+plus `Start-Service` restores it, and re-running `install.ps1`
+from a release zip remains the always-available manual upgrade.
+none of these paths need tacitus, the relay, or the phone.
+
+what this does not solve: github is now in the trust path for
+availability and for the bytes — but not for authority: a
+compromised repo or release can only offer bytes whose hashes
+still have to match what oz signed, and tacitus proposing hashes
+of a malicious release still needs oz to approve version +
+changelog + hashes he can cross-check against the release page.
+the residual risk is oz approving without reading, same as grants,
+mitigated the same way: chat ask first, loud page card, audit.
+code signing of the exe itself remains unsigned (no cert); the
+hash pin is the integrity check, and it is stronger than a
+signature oz never verifies.
 
 #### hard caps the signature cannot override
 
@@ -658,7 +951,16 @@ bounds the blast radius of a coerced or fat-fingered approval to
 - `grant_propose` / `grant_status` — phase 2b phone approval: propose
   an exact grant scope for oz to approve, narrow, or deny by passkey
   signature; poll its status. always exposed, not write tools, expose
-  and issue nothing by themselves (section 4).
+  and issue nothing by themselves (section 4). `grant_status` is the
+  unified status tool: it reports grant and update proposals alike
+  by request id (the result carries `kind`). R is 12 tools from
+  phase 2b.2.
+- `update_propose` — phase 2b.2 signed self-update: propose an exact
+  release (version, github release url, zip + exe sha256, changelog,
+  optional rollback flag) for oz to approve or deny by passkey
+  signature. always exposed, exposes and issues nothing; one pending
+  request across grant and update, shared cooldown/rate limits,
+  5-minute expiry. ask oz in chat first (section 4).
 - `diagnose` — fixed-argv read-only diagnostics by name from a
   built-in catalog (e.g. `disk_suspects`: the known cache/model/temp
   locations and their sizes; `recent_large_files`; `listening_ports`).
@@ -940,9 +1242,16 @@ be written, mutations refuse (principle 6).
   prints the `tailscale serve` command and the vault registration
   details for oz. idempotent; re-running upgrades in place and
   preserves config/audit.
-- updates: signed release from the github repo with checksum
-  verification in the installer; the agent never self-updates
-  silently. version is reported by `health` so tacitus can see drift.
+- updates: phase 2b.2 signed self-update (section 4): tacitus
+  proposes a github release, oz approves version + url + both
+  hashes by passkey, the agent downloads/verifies/swaps under the
+  helper's supervision and rolls back on failed health. never
+  silent, never unapproved, never from anywhere but this repo's
+  releases. the manual path (release zip + elevated `install.ps1`,
+  checksum-verified by hand) remains bootstrap and break-glass;
+  oz's one-time elevated install of v0.3.3-phase2b2 sets the acls
+  the swap needs. version is reported by `health` so tacitus can
+  see drift.
 - uninstall removes the service and serve config; audit log and trash
   are kept unless oz says purge.
 - arch/linux node later: same binary, systemd unit, same policy
@@ -998,6 +1307,25 @@ be written, mutations refuse (principle 6).
   and 5-minute timeout both leave R untouched; someone at the
   laptop with no phone key cannot approve; audit shows proposal,
   signature hash, key name, and outcome for every attempt.
+- **phase 2b.1 — live-drill fixes.** agent slice built Dec 16, 2026
+  (v0.3.2-phase2b1): denial cooldown ladder, relay re-post healing,
+  enroll confirm re-prompt, terminal qr codes, push subscribe codes
+  (section 4). relay push routes + page subscribe/pwa are sibling
+  slices in casu-mcp and the approve repo; integration + Lenovo
+  upgrade install follow.
+- **phase 2b.2 — signed self-update.** oz approved Dec 16, 2026.
+  agent slice: `update_propose` (R 11 -> 12), unified
+  `grant_status`, kind `update` signed messages, hard caps (pinned
+  github release url, version monotonicity with explicit rollback
+  flag, hash pins), download/verify/safe-extract, rename swap +
+  detached helper + health-window rollback, boot-ok audit marker,
+  canonical fixture vector, installer acl for the exe + `updates/`.
+  relay push + approval page update card are sibling slices;
+  release zip + github release + Lenovo drill follow. prove:
+  same-version rollback-flagged reinstall drill on the Lenovo
+  (identical binary, full pipeline), then the first real bump;
+  hash-mismatch and denial leave the running binary untouched;
+  audit shows proposal, signature, swap, boot-ok.
 - **phase 2.5 — gated screenshot.** depends on phase 2's grant state
   and dynamic tools/list being proven by the live drill; explicitly
   not phase 1 (it is not an R tool and phase 1 compiles in no write
@@ -1062,6 +1390,20 @@ the gate is the product; tests target it first.
 - signed revoke-all from the phone kills live grants and the
   pending request; signed anything-else from the phone (enroll,
   widen, extend) refuses.
+- signed self-update (phase 2b.2): off-pattern url (other host,
+  repo, asset, query, tag not matching version), downgrade without
+  rollback flag, upgrade with it, malformed hashes, over-long
+  changelog all refuse at propose time and again when validly
+  signed; kind confusion both ways (signed update answering a
+  grant proposal issues no grant, signed grant approval answering
+  an update proposal downloads nothing); replayed update approval
+  refuses; denial of an update starts the shared cooldown.
+- update apply: zip or exe hash mismatch, oversize zip/exe,
+  off-allowlist redirect, unexpected zip entries, and zip-slip
+  names all refuse with no swap and the proposal burned; linux
+  harness swaps a test binary, restarts it, sees boot-ok; a new
+  binary that never proves health is rolled back to the previous
+  one and the old version answers healthz.
 - screenshot (phase 2.5): absent from tools/list in R, under a C
   grant that does not name it, and under a named grant with no
   `urls`; present only when verb, tool, paths, and urls all line up.
@@ -1126,13 +1468,14 @@ the gate is the product; tests target it first.
   `https://approve.casuconsulto.click`, rpId
   `approve.casuconsulto.click` (narrowest binding, section 4). chosen
   once and kept; renaming later means re-enrolling every key.
-- phone approval notification transport: chat message, push, or
-  both. transport is untrusted either way; this is purely which
-  buzz oz actually notices. (tacitus leans chat first — the ask
-  already happens there — push only if chat proves easy to miss.)
-- proposal expiry and denial cooldown: resolved in slice 1 at
-  5 minutes / 15 minutes as proposed, plus proposal rate limits
-  (5/hour, 20s minimum gap).
+- phone approval notification transport: resolved Dec 16, 2026 —
+  web push from the approval page (installable pwa, relay-sent on
+  proposal, doorbell only), subscribe authorized by the local cli
+  code (section 4, phase 2b.1). chat ask still happens first.
+- proposal expiry and denial cooldown: expiry resolved in slice 1
+  at 5 minutes; the flat 15-minute denial cooldown was replaced in
+  phase 2b.1 by the 60s/5m/15m-cap ladder (section 4), plus proposal
+  rate limits (5/hour, 20s minimum gap).
 - backup key: enroll a second key at the ceremony (another
   device, a hardware key) or accept local-only recovery if the
   phone is lost?
@@ -1175,6 +1518,16 @@ calls; none remain open:
   tacitus cannot issue grants, mutations need oz-issued scope plus
   confirm/reason, and the audit log makes misuse visible after the
   fact. it does not make tacitus immune to being talked into asking.
+- **signed self-update is remote code execution by design.** the
+  bounds are the caps: one pinned github release asset, hashes oz
+  signed, monotonic version unless he explicitly approves a
+  rollback, one pending request, cooldown after a no, helper
+  rollback on failed health, full audit. a compromised github
+  account still cannot install anything without oz's passkey over
+  the exact hashes; tacitus cannot install anything at all without
+  oz. what remains is oz approving a version whose changelog he
+  did not read — social, mitigated by chat-ask-first and the loud
+  page card, not eliminated.
 - **the agent is a new privileged service on the daily machine.**
   stdlib-only, loopback bind, serve-only ingress, least-privilege
   account, and signed updates are the mitigations; the residual risk
