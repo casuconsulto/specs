@@ -609,6 +609,136 @@ docs cover both and fixtures pin both.
   declarations (they are data; migrating data is the easy kind). host
   code hooks (§4.6) version with the language, not the schema.
 
+### 4.10 editor surface (additive, generator 0.2.0)
+
+the vscode rows of §5 need more than vocabulary: repository capture
+patterns (definition/reference scopes), operators, sigils, removed
+words, and tabstop snippets. §14.3 recorded the choice — generator
+repository/capture support plus declaration-carried snippet bodies —
+and this is that field. a declaration may carry an `editor` section:
+
+- identity: `scopeName`, `grammarName`, `scopeSuffix` (appended to
+  every rule scope), `fileTypes`, `uuid`, `caseInsensitive` default.
+- `rules[]`: ordered repository rules. each rule is exactly one form:
+  - `builtin`: `comment` (from `language.comment`), `string-double`,
+    `string-single`, `regex`, `color` (hex), `number` (pattern derived
+    from slot units + percent acceptance, shaped by `number` options:
+    sign, leadingDot, fraction, range, guard, extraUnits for clause
+    units no slot declares).
+  - `vocabulary`: an alternation derived from the declaration —
+    `prims` (+aliases), `keywords` (word keywords only; sigils are
+    literal rules), `slots`, `slotValues` (inline enum values),
+    `booleans`, `enums`, `enums:<kind>`, `catalog:<name>`, `+`-joined
+    for unions, with `extra`/`exclude` adjustments, `form: hyphen`
+    (catalog names spelled with hyphens) or `underscore-variants`
+    (hyphenated names also match their underscore spelling), and
+    `lineStart` for `^(\s*)(vocab)\b` capture rules. this is the
+    anti-lag mechanism: a new keyword/prim/easing highlights the day
+    it is declared, with no grammar edit.
+  - literal `match` / `begin`+`end` with `captures` (group → scope):
+    definition/reference shapes and other surface facts vocabulary
+    cannot express.
+  - a group of nested `patterns`, or an `include` of another rule
+    (nested only; `repositoryOnly` rules exist for includes).
+- `snippets[]`: declaration-carried tabstop bodies (`name`, `prefix`,
+  `body[]`, `description` — all required, prefixes unique). choice
+  lists expand from the vocabulary: `{{prims}}`, `{{enums:<kind>}}`,
+  `{{catalog:<name>[:hyphen]}}`, declaration order; an unknown
+  expansion fails generation loudly (§5 derivation is total or loud).
+
+without an `editor` section the generator falls back to the flat
+vocabulary grammar and one snippet per statement-shape example.
+snippets json carries no in-file stamp (a stamp key would parse as a
+snippet); the grammar carries `generatedBy`, and the drift check
+covers both files byte for byte.
+
+### 4.11 prompt surface (additive, generator 0.3.0)
+
+the llm prompt row of §5 needs more than vocabulary either: the
+hand-built builder prompts carried an intro, worked file-shape
+examples, a rules block, full prim/slot/blend/keyword descriptions,
+and per-prim examples — the first generated prompt carried syntax
+prose plus first sentences and was thinner (§14.3). descriptions
+already live in the declaration (prim, slot, enum entry, keyword);
+what was missing is the prompt-only prose and the rendering choices.
+a declaration may carry a `prompt` section:
+
+- `intro`: opening line(s). default: `you write <name> dsl
+  (version <version>).`
+- `guide`: language-facing prose/examples rendered after
+  `docs.syntax` and before the vocabulary (file shapes, addressing,
+  clause rules — the condensed grammar a model writes from).
+- `rules`: language-facing rules rendered after the vocabulary.
+  product policy is NOT language: reply shape, layer budgets,
+  apply-mode decisions stay in the host builder, appended after the
+  generated prompt. the boundary is the same one §5 draws for
+  semantics hooks — if it would be wrong in copilot instructions,
+  it is not in the declaration.
+- `primStyle`: `slots` (default; prims render full description plus
+  every slot with default/range/values/% and its description — for
+  languages whose slots are surface syntax) or `prose` (full
+  description only — for clause-list languages whose slots are
+  internal model fields a model must never be taught to write).
+- `keywords` / `enums`: `full` (every entry with description and
+  usage) or `names` (default; one name-list line per kind). a
+  12-keyword language teaches them; a 70-keyword language names
+  them and lets the help tool carry the detail.
+- `primExamples` / `primDefaults`: per-prim example line and
+  default phrasing, keyed by prim name (unknown keys are a
+  declaration error). rendered in both styles and in help topics.
+- expansions in `intro`/`guide`/`rules`: `{{version}}`,
+  `{{prims}}`, `{{keywords}}`, `{{enums:<kind>}}`,
+  `{{catalog:<name>}}`, comma-joined in declaration order, with an
+  optional `:pipe` suffix for ` | `-joining. an unknown expansion
+  fails generation loudly. this is the anti-lag mechanism for
+  prose: an easings list inside a rules block cannot drift from
+  the declared easings.
+
+the help tool data (§5) is generated beside the prompt as
+`llm-help.json`: topic → text for every prim (same rendering as
+the prompt entry), enum entry, keyword, statement shape, and
+catalog, hash-stamped. builders load the generated prompt and help
+data; live data the declaration cannot know (custom palettes,
+system strategies with their moves) is appended by the host at
+call time, never spliced into the generated text.
+
+### 4.12 registry projection (additive, generator 0.3.0)
+
+the registry endpoint payload (§5) is consumed in the shape the
+clients already speak — gigglebitch's is `effects`/`params`/
+`blends`/`detectors`/`palettes`/`dsl_syntax`, not the declaration's
+`prims`/`slots`. that shape is a projection, and the projection is
+declared, not hardcoded per language in the generator. a
+declaration may carry a `registry` section:
+
+- `primsKey`, `slotsKey`: payload keys for prims and their slots
+  (defaults `prims`/`slots`). a prim projects to
+  `{name, description, <slotsKey>: [...]}`; a slot projects to
+  `{name, type, description, default, range, values, percent}`
+  with `range` the derived display string (§5), `values` resolved
+  through `valuesRef`, and absent facts absent (no `percent: false`,
+  no empty `values`).
+- `enums`: map of enum kind → `{key, form}` where form is
+  `entries` (`{name, description}` list) or `names` (bare names).
+- `catalogs`: map of catalog name → `{key}`; the payload value is
+  the declared entry names (live entries are spliced by the host
+  per caller, §5).
+- `keywordsKey`, `syntaxKey`: payload keys for the keyword list
+  (`{name, description, usage}`) and `docs.syntax`.
+- `versionKey` + `versionForm`: `int` parses `language.version`
+  as an integer (generation fails loudly if it cannot), `string`
+  carries it verbatim.
+
+the payload always carries the stamp fields (`generated_from`,
+`declaration_hash`, `language`, `hash`, `primCount`, `hookCount`)
+beside the projected keys, so a consumer-shaped file is still
+hash-pinned. without a `registry` section the payload is the
+declaration-shaped projection slice 1 shipped. with one, the
+generated `registry.json` IS the consumer file — gigglebitch lands
+it as `primitives.json` in the engine package, and the hand copy
+and its cross-check tests are deleted because there is no second
+copy left to police.
+
 ## 5. derivation: one declaration, every artifact
 
 each row: what is derived, its format, and where it lands in the two
@@ -620,9 +750,9 @@ and flagged by hash mismatch, never merged.
 |---|---|---|---|
 | python driver | generated `.py` tables (slot specs, structured ranges, units, percent flags, enum sets, context legality) + small hand-written runtime (§6.7) | replaces `PARAM_RANGES`/`_PERCENT_ACCEPTING` in `dsl.py`; registry union-via-`inspect` becomes a build check | replaces parser module constants + service `PRIMS` table |
 | javascript/typescript driver | generated `.ts`/`.js` tables, same content typed, + small hand-written runtime (§6.7) | replaces hand lists in the ide page parser | replaces `PRIM_NAMES`/`EASING_NAMES`/… in `dsl.ts`, `PRIMS` in `prims.ts` |
-| registry endpoint payload | json, declaration projected for clients (custom catalog entries spliced per caller) | `GET /builder/primitives` | `GET /prims`, `GET /strategies` metadata |
+| registry endpoint payload | json, declaration projected for clients in the shape they consume (§4.12; custom catalog entries spliced per caller) | `primitives.json` in the engine package, served by `GET /builder/primitives` | `GET /prims`, `GET /strategies` metadata |
 | cheat sheet | markdown, generated | `DSL-CHEAT-SHEET.md` — actually generated this time; the docstring becomes true | new; replaces hand grammar summaries |
-| llm prompt + help tool data | text blocks + lookup tables | `registry_prompt_text`, `tool_dsl_help` in `builder.py` | builder prompt grammar section in `pipeline/builder.py` |
+| llm prompt + help tool data | generated text (`llm-prompt.txt`, §4.11) + topic lookup (`llm-help.json`) | `builder.py` loads both; host appends custom palettes + reply policy | `pipeline/builder.py` loads both; host appends live strategies + apply mode |
 | vscode grammar | tmLanguage json | `gigglebitch-vscode` grammar | kinesys `.vsix` grammar (currently behind: no background/voices/output patterns) |
 | vscode snippets | snippets json | extension snippets | extension snippets (8, hand-maintained today) |
 | copilot instructions | markdown | `.github/copilot-instructions.md` where present | 67-line hand summary, generated instead |
@@ -1521,8 +1651,8 @@ oz commissioned "do the consolidation fixes then build slice one"
 - easings truth established from the renderer: **5** (kinetic.py
   implements five; render hard-errors otherwise). python lists already
   equaled the five and are now test-pinned; ts completion/parser shrunk
-  10→5 during slice 1. internal playground easings easeIn/snap have no
-  dsl spelling — serializer decision open (§14.4).
+  10→5 during slice 1. internal playground easings easeIn/snap had no
+  dsl spelling then; declared end to end 2026-12-15 (§14.3, gap 5).
 - vendored-copy enforcement landed: `scripts/sync-dsl.mjs` + sha256
   manifest + in-suite test (kinesys-service `2fc2cde`). canonical
   kinesys dsl remains unversioned on disk (`suno/lyric-video/dsl/`);
@@ -1558,7 +1688,7 @@ oz commissioned "do the consolidation fixes then build slice one"
   reference + python driver + js driver**. namespace bug class pinned
   (`@oz/the slam` → valid + deferred-namespace warning;
   `@system/nope` → error). bare-clause `snap` undiagnosed by reference
-  diagnostics is pinned as-is, not papered over.
+  diagnostics was pinned as-is then; snap is declared now (§14.3).
 - migration proof, gigglebitch: `PARAM_RANGES`/`_PERCENT_ACCEPTING`/
   `PX_PARAMS` hand tables deleted from `dsl.py`, generated tables
   imported; cheat sheet actually generated and guard-green; validate
@@ -1588,39 +1718,304 @@ oz commissioned "do the consolidation fixes then build slice one"
 
 ### 14.3 honest gaps against §10
 
-- **vscode grammars generated but not wired, both languages**: the
-  generated grammar (8 flat patterns) is poorer than the existing
-  hand/generator-derived grammars (repository captures, definition/
-  reference scopes, tabstop snippets). landing poorer would regress;
-  generated artifacts sit alongside for drift comparison. generator
-  needs repository/capture patterns + snippet tabstops, or
-  declaration-carried snippet bodies.
-- **llm prompt generated but not wired, both languages**: generated
-  prompt is thinner than the hand-built registry prompts (per-param
-  descriptions, rules blocks). artifacts landed + hash-pinned; wiring
-  waits on prompt-richness derivation.
-- **gigglebitch `primitives.json` still hand-maintained**: generated
-  registry payload is declaration-shaped, not consumer-shaped, so the
-  old cross-check tests were retargeted (guard primitives.json against
-  generated tables) rather than deleted. delete when primitives.json
-  itself becomes a generated artifact in consumer shape.
-- **ide editor-services swap partial**: gigglebitch ide data source
-  swapped, analysis still ide machinery; kinesys ts tables derived,
-  analysis still dsl.ts. driver parity is fixture-proven; the swap is
-  ui-integration work needing browser verification.
-- **kinesys python serializer gap**: declared deviation per §11.2 lean
-  (oz's call, tacitus recommendation encoded): ts serializer +
-  written-form stand, python gap visible, closed with values layer.
+- **vscode grammars: gap closed 2026-12-15** (oz held prod deploy
+  until the kit "supports all the things properly"; no prod deploys
+  in this work). generator 0.2.0 learned repository/capture rules +
+  tabstop snippets via the declaration `editor` section (§4.10):
+  vocabulary alternations derive from the declaration, capture/
+  operator/sigil rules and snippet bodies are declaration-carried,
+  snippet choice lists expand from the vocabulary. parity proven by
+  pattern/scope inventory diff against the hand grammars:
+  gigglebitch identical scope set and identical word lists per rule
+  (12 repository rules; 29 effects, 20 blends, 51 parameters, 47 enum
+  values; number fraction folded into the main pattern, 19→18 leaf
+  patterns, same tokens); kinesys identical scope set, same 22
+  includes/23 rules, gen-only coverage persist/x/y keywords and
+  underscore easing spellings. snippets: gigglebitch 5/5 identical;
+  kinesys 12/15 identical, 3 choice lists reordered to declaration
+  order, +3 new (background/voices/output). wired into both
+  extensions with regenerate-and-diff drift checks
+  (`scripts/generate.mjs --check`, in gigglebitch `npm test`;
+  standalone checkouts skip loudly, same contract as the language
+  repos); local `generate-grammar.py` retired. vsix repackaged:
+  gigglebitch 0.1.2 (disk was 0.1.0 vs package.json 0.1.1), kinesys
+  0.2.1. declaration hashes gigglebitch `47a55e4d27104a09`, kinesys
+  `826c49eb57ff7950`; consumer artifacts restamped (stamp/hash only
+  outside vscode). remaining deviation: snippets json carries no
+  in-file stamp (a stamp key would parse as a snippet) — drift
+  check covers it byte for byte; kinesys extension remains
+  unversioned in the canonical dsl tree (vscode/ excluded from
+  vendoring), so its wiring has no commit, only the declaration +
+  tables commits in kinesys-service.
+- **llm prompts: gap closed 2026-12-15** (same hold, no prod
+  deploys). generator 0.3.0 renders the full prompt from the
+  declaration `prompt` section (§4.11): intro/guide/rules prose is
+  declaration-carried with vocabulary expansions, prim/slot/blend/
+  keyword descriptions render in full (no first-sentence truncation),
+  and `llm-help.json` carries the dsl_help topic lookup. both
+  builders serve the generated prompt + help topics; product policy
+  stayed host-side (gigglebitch layer budget/reply shape, kinesys
+  apply mode), live data is appended (custom palettes, system
+  strategies). content parity: gigglebitch hand prompt ~32.2k chars
+  → generated 32,054 (+ host policy); kinesys hand guide+prims
+  ~9.5k → generated 15,611 (syntax prose and guide both carried,
+  full prim descriptions/examples/defaults, enum/keyword name
+  lists) + live strategies + apply mode. deliberate drops:
+  none of substance — range strings normalize to the derived form
+  (`0 and up`, not `0.0 and up (no cap)`; degrees live in the slot
+  description), bool defaults spell `true`/`false`, section order
+  is enums → prims → keywords → rules. declaration hashes
+  gigglebitch `fcf7d562c3c6a128`, kinesys `1e8bc87ade2d652b`;
+  consumer artifacts restamped everywhere (tables, cheat sheets,
+  copilot, vscode grammars, ide tables).
+- **gigglebitch `primitives.json`: gap closed 2026-12-15.** the
+  registry payload is consumer-shaped via the declared projection
+  (§4.12) and lands as `primitives.json` in the engine package —
+  byte-identical payload to the hand file except range-string
+  normalization, `0.0`→`0` default spelling, and the stamp fields.
+  drift check covers it byte for byte (gigglebitch-core
+  `test_bacchus_drift.py`); the %/range cross-check tests in core
+  and api were deleted as tautologies (both sides generated from
+  one declaration), engine-signature checks kept. the untracked
+  repo-root copy in gigglebitch-api is deleted and both legacy
+  fallbacks dropped; the frontend test reads a checked-in generated
+  copy beside it via relative paths, hash-pinned to the ide tables
+  (clean-checkout run: 647 passed). bot vendored copy refreshed;
+  its cheat sheet stays hand (bot-specific sections the generated
+  sheet does not carry). remaining deviation: kinesys `GET /prims`
+  overlay (unit/range/default/duration phrasing) is still
+  hand presentation data in kinesys-service `server.py` — the
+  prompt examples/defaults moved to the declaration, the endpoint
+  overlay did not; a kinesys `registry` projection is the fix when
+  that endpoint is next touched.
+- **ide editor-services swap: gap closed 2026-12-15** (same hold;
+  preview/dev deploys only, no prod, no canonical flips). the
+  generic driver was extended first, identically in go reference,
+  js, and python, with no declaration change (hashes unchanged):
+  composite continuations (prim/slot inserts with example value
+  selected, keyword reopen flags, defined names by kind, blend →
+  opacity offer, `<keyword>_mode` suffix-slot resolution,
+  `matchText` prefix matching), structured docs-at-caret
+  (label/list/listKind, prim arg lists, blend enum lists, slot
+  docs, value-token → slot resolution, paren/`$` keyword mapping),
+  `numberSpanAt` (exact rational, percent points, fraction step
+  unit, string/comment/regex/hex exclusion, range-token both-ends),
+  `stepNumberText` with host policy options (fixed vs written
+  decimal precision, percent points, remembered fraction unit,
+  reduce/integer fractions, range clamp), name-position graph
+  (`nameUses`, rename restricted to name positions, name-first
+  definitions), and did-you-mean `correction` (damerau–levenshtein,
+  unique best). fixtures stayed 62 × 3 green (gigglebitch 28,
+  kinesys 34); go tests pass; new ops parity-probed identical
+  across the three implementations.
+  gigglebitch ide swapped: slot continuations, docs-at-caret
+  content, number stepping/spans, rename/find-uses/go-to-definition
+  run the driver against the generated tables; old analysis
+  machinery deleted (`isNameUse`, stepping arithmetic, number
+  scan, offer generation, param/args/blend formatting). frontend
+  tests 647 → 654 with driver call-counter pinning. line-start
+  completion now also offers prims (bare effect lines are valid).
+  kinesys ide swapped: correction, number span, and stepping
+  arithmetic run the driver; ts `editDistance`/`spanFromParts`/
+  `decimalText` deleted; span parity probed 431/431 carets against
+  the old lexer span before the swap; typecheck green, probe tests
+  17. preview deploys (deployment protection on, authed curl):
+  gigglebitch `gigglebitch-fm8pkqj4o-ozmos.vercel.app` — generated
+  tables serve with hash stamp `fcf7d562c3c6a128`, served driver
+  byte-identical to the repo driver, node smoke of
+  continuations/docs/nudge/rename against the served files;
+  kinesys `kinesys-1aymb5t0t-ozmos.vercel.app` — playground bundle
+  byte-identical to the local build, declaration hash
+  `9edc2e1ab34105e4` in bundle. vercel rewrites do not shadow
+  filesystem assets (proven on preview). both previews carry a
+  hostname-gated `preview — under development` pill, bottom-right,
+  absent on canonical domains. real-browser smoke is still owed
+  (parent agent / oz device); proof level is authed curl + node.
+  remaining declared deviations, missing capability named:
+  gigglebitch — `classifyLine` role classification and slot
+  context dispatch stay ide machinery (driver lacks paren-form,
+  sub/alias argument, placeholder, `$args`, preset-name, and
+  trailing-clause-after-`)` contexts); slider/text mirror is ide
+  ui; validation authority is api + full local parser/mirror
+  (driver diagnostics are vocabulary-level only); blend semantics
+  sentence is ide prose, not declaration-carried; custom palettes
+  splice from the live registry (host data); sub-argument rename
+  stays ide machinery (driver lacks the signature/body/use-site
+  sub-argument model). kinesys — completion state machines stay
+  ts machinery (driver lacks statement-shape clause grammar,
+  target grammar, link/create/use machines, block context,
+  placeholder glue, workspace env names); diagnostics stay the
+  full workspace parser; serializer and highlighting stay ts; the
+  ide has no docs-at-caret strip or rename/find-uses surface for
+  the driver services to swap into.
+- **EASING_OUT easings: gap closed 2026-12-15** (same hold, no prod
+  deploys; tacitus's interpretation of oz's directive, additive and
+  reversible — the five existing spellings are untouched and existing
+  examples parse identically, suites below). ease-in-cubic (p^3, the
+  playground easeIn) and snap (1-(1-p)^6, the playground snap) are
+  declared in the easings enum (descriptions carry the formulas),
+  appended after the five so existing order is preserved. every
+  surface derives or was extended: python parser (tables), ts parser
+  `EASING_IN` (ease_in_cubic→easeIn, snap→snap), kinetic.py renderer
+  functions in both copies (kinesys-service pipeline + canonical
+  suno/lyric-video, numeric parity with prims.ts `ease()` pinned as
+  literal sample values in test_easings.py and the ts probe),
+  serializer `EASING_OUT` spellings now valid (DECISION NEEDED
+  removed; the remaining lossy direction is inbound ease-out-quad →
+  easeOut → ease-out-cubic), playground picker unchanged (already
+  listed both), vscode grammar regenerated (easing alternation
+  derives, --check green), cheat sheet/prompt/copilot/help/registry
+  regenerated ({{enums:easings}} expansion and the declaration syntax
+  prose both list seven), dsl-spec prose list updated and test-pinned,
+  server/render_plan/builder derive as before, system strategies
+  unchanged. fixtures: the snap/ease-in rejection pins flipped to
+  valid, bare-snap and docs-snap pins added, caret completions offer
+  both (kinesys corpus 32→34, all green go+python+js; serialize
+  round-trip is pinned in the language suites, since the fixture
+  corpus has no serialize op). declaration hash
+  `9edc2e1ab34105e4`, copies byte-identical, consumers restamped.
+  one pre-existing divergence surfaced, not changed: reference
+  validate (go+drivers) rejects underscore spellings
+  (`ease ease_in_cubic`) with a hyphen suggestion while both language
+  parsers accept them — true for ease_out_back before this change;
+  underscore-variants is grammar-only (§4.10).
+- **kinesys python serializer: gap closed 2026-12-15** (was a
+  declared deviation per §11.2 lean). re-examination: the thing to
+  serialize is the AST, not the staging plan — plan JSON has
+  defaults filled and layout/palette materialized, so plan→text
+  would invent source. the AST carries everything the compiler
+  emits, so `dsl/serializer.py` (canonical tree, vendored resync,
+  28 files) implements `serialize_ast`/`serialize_source` + a
+  `python -m dsl serialize` cli, additive only (compiler output
+  shape untouched). contract, test-pinned in
+  `dsl/tests/test_serializer.py` (11 tests): parse → serialize →
+  reparse is the same AST modulo line numbers, compiles to identical
+  JSON, and canonical text is a fixed point — over every example and
+  system strategy plus kitchen-sink strategy/playbook sources
+  covering palette/layout params/voices/output/all four background
+  kinds/phrase-per-line/arc build/create forms/condition links/
+  namespaces/content forms/all target kinds/stretch-fraction and
+  the `0.35s stretch` corner. precise losses, all from what the AST
+  does not carry (documented in the module, not silent): comments;
+  statement order across categories (Body stores moves/directives/
+  links/uses/groups/sections separately; canonical order meta →
+  groups → uses → moves → directives → links → sections, within-
+  category order preserved); clause order; written forms the parser
+  normalizes (fractions except the exact stretch Fraction,
+  stagger/dim %, ms, named colors, sugar, target-first, on-blocks,
+  rotate alias, wordy clauses, bare-vs-quoted names);
+  explicit-vs-default (create duration/lifetime, output fps,
+  strategy version emitted explicitly; linear/zero-hold omitted).
+  hand-built ASTs that cannot be written back (valueless prim,
+  create offset without anchor, arc clauses off-arc, named link
+  action) raise DSLError instead of dropping fields. remaining
+  deviation, unchanged: ts serializer is playground-model→text, not
+  AST→text, so the two serializers canonicalize differently (ts
+  bakes links into starts); written-form preservation (§7.3) still
+  needs the values layer in both.
 
 ### 14.4 open, needing oz
 
 - prod deploys: kinesys-service `./deploy.sh` (namespace fix + slice-1
   tables), gigglebitch api deploy (engine reinstall + restart), ide
-  deploys + browser check that generated assets serve (vercel rewrites
-  unproven from here). all canonical flips are oz's.
-- EASING_OUT: internal easeIn/snap serialization — serializer warnings
-  + nearest-valid map, drop from playground picker, or extend
-  dsl/renderer easings. currently emits spellings both parsers reject,
-  marked DECISION NEEDED in code.
+  prod deploys. generated assets serving under vercel rewrites is
+  proven on preview (§14.3, gap 4); real-browser smoke of both ide
+  previews is owed before/with the flip. all canonical flips are
+  oz's.
 - package distribution (§11.2) still open: sibling-checkout binary +
   checked-in artifacts carried slice 1; third consumer forces it.
+
+## 15. gap-closure record + deploy readiness (2026-12-15)
+
+oz held the prod deploy 2026-12-15 ~17:10 cst: "before we deploy
+it we should make sure it supports all the things properly." no
+prod deploys or canonical flips happened in this work. every §14.3
+gap was closed wired-and-proven (§14.3 records each with evidence):
+vscode grammars/snippets at hand parity, llm prompts wired at
+content parity, gigglebitch `primitives.json` generated
+consumer-shaped with clean-checkout frontend proof (647), ide
+editor-services swapped where the driver covers (preview-deployed,
+asset-serving under rewrites proven, browser smoke owed),
+ease-in-cubic + snap supported end to end (additive, tacitus's
+interpretation), kinesys python serializer built with round-trip
+contract. housekeeping: tracked `__pycache__` untracked +
+gitignored. package distribution remains open and genuinely
+unforced: two consumers, sibling-checkout generator + checked-in
+artifacts + drift tests carry it; a third consumer or an external
+user forces packaging, neither exists yet.
+
+### 15.1 derivation-table audit (§5, row by row, both languages)
+
+- python driver: wired both (gigglebitch parser tables, kinesys
+  parser constants/contexts/server tables). proven suites + drift.
+- javascript/typescript driver: wired both ides (tables + editor
+  services per §14.3 gap 4 inventory; declared deviations named
+  there: gigglebitch context dispatch/sub-arg rename/diagnostics
+  authority, kinesys completion machines/diagnostics).
+- registry endpoint payload: gigglebitch wired
+  (`GET /builder/primitives` serves generated consumer-shaped
+  payload + custom-palette splice). kinesys `GET /prims` easings
+  derive; prim overlay phrasing is still hand presentation data —
+  declared deviation, fix is a kinesys `registry` projection.
+- cheat sheet: generated + wired both (gigglebitch api; kinesys
+  generated artifact; bot cheat sheet stays hand, bot-specific
+  sections — declared).
+- llm prompt + help: generated + wired both builders, content
+  parity reported §14.3, drift-covered.
+- vscode grammar + snippets: generated + wired both, hand parity
+  proven, vsix repackaged (gigglebitch 0.1.2, kinesys 0.2.1;
+  packaged vsix grammar stamp may lag declaration hash by one
+  restamp, vocabulary identical — repackage on release).
+- copilot instructions: generated both.
+- docs-at-caret data: gigglebitch ide swapped to driver;
+  kinesys ide has no docs strip surface (absence, not deviation).
+- conformance fixtures: 62 cases (gigglebitch 28, kinesys 34)
+  green on go reference + python driver + js driver.
+
+local service proof (2026-12-15, uvicorn local, curl): gigglebitch
+`POST /dsl/validate` valid + invalid (stable code `unknown-prim`,
+did-you-mean) + `GET /builder/primitives` serve; kinesys
+`POST /dsl/validate` `@oz/the slam` → valid + deferred-namespace
+warning (namespace fix proven at http layer), `@system/` unknown
+→ error listing library, snap easing validates, `GET /prims`
+easings list seven. proof level: local http, not prod.
+
+### 15.2 deploy checklist for oz (exact steps, in order)
+
+preconditions: real-browser smoke of both ide previews (§14.3
+gap 4 script; deployment protection on, sign into vercel first),
+or accept node+curl proof level explicitly.
+
+1. kinesys-service: `./deploy.sh` from `~/workspace/kinesys-service`
+   (branch background-layer-0.9.8). changes live: namespace fix,
+   generated tables, easings seven + renderer, serializer,
+   generated prompt/help. verify: `GET /prims` easings = seven;
+   validate `@oz/the slam` warns deferred; smoke render one job.
+   rollback: redeploy previous commit (rsync + restart, no schema
+   migration; staging-plan format unchanged, easings additive).
+2. gigglebitch api: engine reinstall from gigglebitch-core main +
+   api restart (existing deploy path). changes live: generated
+   primitives/prompt/help/cheat sheet, stable diagnostic codes
+   (additive), bot `/dsl` sheet from generated artifact (shorter).
+   verify: `POST /dsl/validate` valid/invalid shapes unchanged +
+   diagnostics codes; `GET /builder/primitives` hash fields
+   present; builder session smoke. rollback: reinstall previous
+   engine commit + restart; validate shape is backward compatible.
+3. gigglebitch ide prod deploy (vercel-apps gigglebitch, prod
+   target): driver editor services + generated tables live.
+   verify on canonical domain: completion/docs/nudge/rename smoke,
+   preview pill absent. rollback: vercel promote previous
+   deployment.
+4. kinesys ide prod deploy (vercel-apps kinesys, prod target):
+   driver correction/span/stepping + seven easings live. verify
+   playground smoke incl. snap/ease-in-cubic round-trip; pill
+   absent. rollback: vercel promote previous deployment.
+5. vscode extensions: publish/tag gigglebitch-vscode 0.1.2 +
+   kinesys-dsl 0.2.1 when ready (release workflow packages on
+   tag); not blocking service/ide flips.
+
+known accepted deviations at flip time: §14.3 declared list
+(driver capability gaps named per ide, kinesys /prims overlay,
+bot cheat sheet hand sections, serializer written-form losses,
+underscore-spelling reference-validate divergence, snippets
+no in-file stamp, kinesys extension unversioned tree).
