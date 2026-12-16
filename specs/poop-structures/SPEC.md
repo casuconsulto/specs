@@ -122,6 +122,8 @@ answered dec 15 2026 ~21:00 cst: after the drum skeleton, oz reaches for whateve
 
 so the second primitive is not harmony or melody in the abstract. it is a designed sound, most often the bass, and designing it is part of writing the song — a preset name alone does not capture the act. the sampled 808 is the exception that proves the lane is the same either way: built or sampled, it is the bass lane.
 
+the controls oz reaches for first when building a bass (dec 15 2026 ~21:02 cst), in his order: distortion, waveform, and adsr — plus fm/pwm/whatever options. that list is the seed of the voice grammar's vocabulary.
+
 ## 3. tacitus proposals (not oz decisions)
 
 everything below is framing tacitus offered in the founding conversation. oz has not ruled on any of it. it is recorded because it was part of the riff and may be useful, labeled so it is never mistaken for a decision.
@@ -248,13 +250,13 @@ proposals offered in reply to oz's answer; oz has not ruled on these:
   ```
 
   or, the exception in the same shape: `bass sample 808, notes ...`.
-- **open, oz's call:** when building a bass, which controls does he actually reach for first — oscillator/waveform, filter, distortion, envelope/decay, glide, layering a sub under something? that list is the voice grammar's vocabulary, and it should come from his hands, not from a synth manual.
+- **the vocabulary, from oz's hands (2.15):** distortion first, then waveform, then adsr, with fm/pwm-style modulation options. proposals: distortion and waveform as discrete named chunks with a scrubbable amount; adsr as named envelope shapes (pluck, stab, swell) with scrubbed stages underneath, because four raw numbers are keyboard-hostile; fm/pwm as modifier chunks on the voice. filter and glide were not named — they are not banned, but they do not get top billing over what oz actually reaches for.
 
 ## 4. open questions
 
 genuinely undecided; oz's calls, in roughly the order they'll bite:
 
-1. **syntax detail, inside the decided shape.** shape is settled (2.12: own grammar, embedded javascript secondary, specialized input layer primary entry, touch keyboard fallback). what remains: how are notes written — pitch names, midi numbers, scale degrees? how are rhythms written beyond the drum-slot grammar oz described (2.13, proposals 3.10)? what exactly do rush/stutter mean in the hat lane, and which controls does oz reach for first when building a bass (2.15/3.12)? what are the modes beyond slot-stated and programmatic (2.14; granularity settled: per lane)? how does the embedded-javascript escape hatch surface without becoming the core? the shallow end (3.4) lives or dies here.
+1. **syntax detail, inside the decided shape.** shape is settled (2.12: own grammar, embedded javascript secondary, specialized input layer primary entry, touch keyboard fallback). what remains: how are notes written — pitch names, midi numbers, scale degrees? how are rhythms written beyond the drum-slot grammar oz described (2.13, proposals 3.10)? what exactly do rush/stutter mean in the hat lane? what are the modes beyond slot-stated and programmatic (2.14; granularity settled: per lane)? how does the embedded-javascript escape hatch surface without becoming the core? the shallow end (3.4) lives or dies here.
 2. **the default voice.** what does a bare note sound like before any instrument is chosen? one synth or a small named set? whose aesthetic — and can a song override it in one line?
 3. **sample library: referencing vs embedding.** when a song uses samples, does the source reference a library (and which library, hosted where) or embed audio? embedding makes source files stop being journal entries and become binary blobs with delusions; referencing makes finished renders depend on the library still existing. bake cache (3.6) interacts with this directly.
 4. **timing semantics in detail.** cycle length, tempo representation and changes mid-piece, swing/groove as values, polymeter, how conditional branching on cycle count and audio content actually reads in code.
