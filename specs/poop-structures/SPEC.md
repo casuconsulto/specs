@@ -3,7 +3,7 @@
 a live-coding music dsl where notes and audio are both first-class citizens, written to be used every day.
 
 status: spec seed only. no implementation authorized yet.
-provenance: main chat, dec 13 2026, ~02:56–03:03 cst. oz riffing after his phone died on the bus trying to send this idea; tacitus framing in reply. amended dec 13 2026 ~05:23 cst from the "poop structures — music dsl" side chat: ergonomics/syntax ruling (2.12), tacitus proposals in reply (3.9), open question 1 narrowed accordingly. amended dec 15 2026 ~19:32 cst, same side chat: oz's answer to what arrives first (2.13), tacitus proposals in reply (3.10). amended dec 15 2026 ~20:53 cst, same side chat: multiple modes, one of them programmatic (2.14), tacitus proposals in reply (3.11). oz's decisions and tacitus's proposals are labeled as such throughout — the mirror test applies: claims, evidence, and verdicts in separate columns, or in this case, decisions and proposals in separate sections so nobody later mistakes a tacitus suggestion for an oz ruling.
+provenance: main chat, dec 13 2026, ~02:56–03:03 cst. oz riffing after his phone died on the bus trying to send this idea; tacitus framing in reply. amended dec 13 2026 ~05:23 cst from the "poop structures — music dsl" side chat: ergonomics/syntax ruling (2.12), tacitus proposals in reply (3.9), open question 1 narrowed accordingly. amended dec 15 2026 ~19:32 cst, same side chat: oz's answer to what arrives first (2.13), tacitus proposals in reply (3.10). amended dec 15 2026 ~20:53 cst, same side chat: multiple modes, one of them programmatic (2.14), tacitus proposals in reply (3.11). amended dec 15 2026 ~21:00 cst, same side chat: what arrives after the drums (2.15), tacitus proposals in reply (3.12). oz's decisions and tacitus's proposals are labeled as such throughout — the mirror test applies: claims, evidence, and verdicts in separate columns, or in this case, decisions and proposals in separate sections so nobody later mistakes a tacitus suggestion for an oz ruling.
 name: "poop structures" is oz's typo for "loop structures," made in the founding message, immediately recognized as funnier, and kept. canon. working title until oz says otherwise, which he may never, because it rules.
 
 ---
@@ -116,6 +116,12 @@ ruled dec 15 2026 ~20:53 cst, reacting to the slot-grammar sketch in 3.10: when 
 
 granularity decided dec 15 2026 ~20:58 cst: mode is chosen per lane, not as a whole-song stance — stated kick/snare and a generated hat lane coexist in the same bar. what the other modes are beyond slot-stated and programmatic is not yet decided.
 
+### 2.15 what arrives after the drums: the core sound, usually a built bass
+
+answered dec 15 2026 ~21:00 cst: after the drum skeleton, oz reaches for whatever the core sound of the thing will be — usually building the bass. he likes to make his own bass rather than sample them; occasionally he samples an 808 or something.
+
+so the second primitive is not harmony or melody in the abstract. it is a designed sound, most often the bass, and designing it is part of writing the song — a preset name alone does not capture the act. the sampled 808 is the exception that proves the lane is the same either way: built or sampled, it is the bass lane.
+
 ## 3. tacitus proposals (not oz decisions)
 
 everything below is framing tacitus offered in the founding conversation. oz has not ruled on any of it. it is recorded because it was part of the riff and may be useful, labeled so it is never mistaken for a decision.
@@ -227,11 +233,28 @@ proposals offered in reply to oz's ruling; oz has not ruled on these:
 - **rapid iteration is an ide property as much as a grammar one:** parameter scrubbing with bar-quantized adoption (3.3), instant a/b against the previous parameter value, and the generated slots visible as they change — so the mathematical mode never becomes blind algebra.
 - **open, oz's call:** what the modes are beyond slot-stated and programmatic (melodic? audio/sample-first? performance?). granularity is settled: per lane (2.14, oz confirming tacitus's lean dec 15 ~20:58 cst).
 
+### 3.12 what 2.15 implies: voice design is part of the grammar (tacitus, dec 15 ~21:00 cst)
+
+proposals offered in reply to oz's answer; oz has not ruled on these:
+
+- **a lane is pattern + voice, designed together.** if the bass is built per song, sound design cannot be plumbing done before the real writing starts. voice parameters belong in the grammar as chunks the input layer can scrub, with the same rapid-iteration treatment as programmatic patterns (3.11) — change it, hear it next bar, a/b it.
+- **built and sampled are the same lane.** synth bass and sampled 808 occupy one lane type; swapping source does not rewrite the pattern. the 808 is also the natural bridge case for notes/audio duality (3.2): a sample played as pitched notes.
+- **the default-voice question (open question 2) narrows.** the shallow end still needs a bare note to sound like something with zero design work, but the center of gravity is a *designable* voice with good defaults, not a fixed house synth. defaults are the starting point of the design act, not a substitute for it.
+- **sketch, for reaction only:**
+
+  ```
+  bass built sub+growl, glide slow
+  bass notes 1:c2 3:eb2 3a:g2
+  ```
+
+  or, the exception in the same shape: `bass sample 808, notes ...`.
+- **open, oz's call:** when building a bass, which controls does he actually reach for first — oscillator/waveform, filter, distortion, envelope/decay, glide, layering a sub under something? that list is the voice grammar's vocabulary, and it should come from his hands, not from a synth manual.
+
 ## 4. open questions
 
 genuinely undecided; oz's calls, in roughly the order they'll bite:
 
-1. **syntax detail, inside the decided shape.** shape is settled (2.12: own grammar, embedded javascript secondary, specialized input layer primary entry, touch keyboard fallback). what remains: how are notes written — pitch names, midi numbers, scale degrees? how are rhythms written beyond the drum-slot grammar oz described (2.13, proposals 3.10)? what arrives after the drums, and what exactly do rush/stutter mean in the hat lane? what are the modes beyond slot-stated and programmatic (2.14; granularity settled: per lane)? how does the embedded-javascript escape hatch surface without becoming the core? the shallow end (3.4) lives or dies here.
+1. **syntax detail, inside the decided shape.** shape is settled (2.12: own grammar, embedded javascript secondary, specialized input layer primary entry, touch keyboard fallback). what remains: how are notes written — pitch names, midi numbers, scale degrees? how are rhythms written beyond the drum-slot grammar oz described (2.13, proposals 3.10)? what exactly do rush/stutter mean in the hat lane, and which controls does oz reach for first when building a bass (2.15/3.12)? what are the modes beyond slot-stated and programmatic (2.14; granularity settled: per lane)? how does the embedded-javascript escape hatch surface without becoming the core? the shallow end (3.4) lives or dies here.
 2. **the default voice.** what does a bare note sound like before any instrument is chosen? one synth or a small named set? whose aesthetic — and can a song override it in one line?
 3. **sample library: referencing vs embedding.** when a song uses samples, does the source reference a library (and which library, hosted where) or embed audio? embedding makes source files stop being journal entries and become binary blobs with delusions; referencing makes finished renders depend on the library still existing. bake cache (3.6) interacts with this directly.
 4. **timing semantics in detail.** cycle length, tempo representation and changes mid-piece, swing/groove as values, polymeter, how conditional branching on cycle count and audio content actually reads in code.
