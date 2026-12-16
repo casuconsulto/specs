@@ -217,6 +217,30 @@ answered dec 15 2026 ~22:17 cst: state it. drawing curves is cool and performing
 
 answered dec 15 2026 ~22:19 cst: a day's song is done when the file is rendered and uploaded — SoundCloud, YouTube, Bandcamp, wherever; rendered and syndicated to all outlets. sharing is probably a step in it too (~22:19 cst): all three forms would be cool — one link that does all three, default is the song link, plus a /remix url that shares the session for remixing; all uploads should probably carry a link to that, and if the service supports it, the text source that generates the song.
 
+### 2.34 syntax direction: lane-lines in plain words, as compositional syntax
+
+answered dec 15 2026 ~22:33 cst: the lane-line plain-words sketch (kick 1 3 / snare 2 4 / hat 8ths, rush into 4 / bass built saw, distortion heavy, adsr pluck / bass notes 1:1 3:b2 3a:5) is okay *as a compositional syntax*. the qualifier matters: composition is one surface; programmatic mode (2.14) and performance entry may read differently. programmatic syntax (~22:35 cst): oz imagines it more inspired by programming syntax. and a beat-construction syntax could literally be a spatial grid in text form — his sketch: a `#div=1/16` declaration, then per-lane rows like `kick:oxxxxxxxxxoxxxxx`, `snr:` — but in a more sensible manner. so the mode set (2.14) grows a third named surface: compositional (plain words), programmatic (programming-inspired), grid (spatial text).
+
+### 2.35 grid cell alphabet: velocity digits, repeat letters
+
+answered dec 15 2026 ~22:38 cst: in grid mode, 0-9 are velocity landmarks, 9 = 127/max and the others scaled accordingly. repeats get their own notation: o for a single hit, a for two hits in that subdivision, b for three, and so on up to whatever is a sensible amount. specialized types like rushes and shuffles may get their own notation too. scope (~22:40 cst): grid is for defining single parts for one-shot samples quickly, to iterate on them; more control means switching to another mode — e.g. just the kick pattern in its own grid line, then back into a different mode. subdivision detection from dot-count was considered and rejected by oz as too complicated / layout gets wonky; keep the 4-cell grouping structure.
+
+### 2.36 ide surface: lane grid + source; audition slides in
+
+answered dec 15 2026 ~22:42 cst: the phone surface is lane grid and source together; the audition browser slides in over it rather than dominating. cell editing (~22:43 cst): tap always places — a mode/brush decides what tap places, no tap-cycling through states. deletion is the eraser brush as a mode; otherwise single-note deletion is hard, by design. programmatic mode must be accessible by phone (~22:44 cst) — not keyboard territory with phone value-tweaking. expression depth on phone: as deep as the operator is willing to go. naming (~22:45 cst): chunk-picked names by default, with freedom to change at will — naming never forces the touch keyboard.
+
+### 2.37 conditionals and loops: basic, and load-bearing for variation
+
+answered dec 15 2026 ~22:47 cst: the conditions (every-n-bars, bar/section conditions, conditions on other lanes) plus basic conditionals generally — with variables and other typical programmatic things, plain conditionals too. conditionals and loops are pretty important for making variation. probability per hit is cool but in practice oz never uses it in environments that have it; maybe he will here if he uses it enough. (his question whether every-n-subdivision is just euclidean sequencing: related, not identical — every-n is fixed stride, euclid distributes k hits as evenly as possible over n steps; they coincide only when the stride divides the cycle evenly.) loop forms (~22:49 cst): repeat-with-mutation sounds cool; while conditionals; for/for-each. and an object interface exposed for manipulating things at a deeper level than the base syntax allows — embedded javascript probably (~22:50 cst), though oz would like to develop their own notion for it, in the direction of smalltalk (the language objective-c's messaging was based on). what oz likes (~22:51 cst): the message syntax where you don't worry about typing, you worry about what the thing can do; live objects everything is cool; and it should be conducive to a repl-type environment. repl vs source (~22:52 cst): the repl is scratch, like lisp — you can start from a preexisting thing you're developing, but oz imagines it starting blank and promoting things directly into the workspace from the repl, sorta like dyalog's apl workspace. reconciliation with Little Chimpus (tacitus proposal, accepted by oz ~22:53 cst): workspace is the song — starts from Little Chimpus by default, blank only if explicitly started blank, or an existing song under development; repl is scratch starting empty each session, can see/send messages to workspace objects, promotion writes a definition into workspace source, unpromoted repl state evaporates.
+
+### 2.38 degree notation: both registers, accidentals as arithmetic
+
+answered dec 15 2026 ~22:55 cst: both register forms — counting degrees (8 = next root up, numbers keep counting) and octave marks (1'). accidentals as sketched (b2/#4) look fine. or 2-/2+ form, so a variable amount can be added to a note degree rather than just simple accidentals; a simple accidental can just be an unornamented plus or minus. units (~22:56 cst): semitones there, c suffix for cents; or b and # if you want.
+
+### 2.39 composition mode rhythm: note values, validated against time signature
+
+answered dec 15 2026 ~23:03 cst, correcting tacitus's slot-address sketch: grid mode is for beat sequencing; composition mode should be based on note-division notations and note values, with the option of validating within the piece's time signature — e.g. a pattern with only 3 quarter notes in 4/4 registers as an invalid pattern unless it carries a time-signature shift. what falls out: the actual notes can be separate from this notation. alda is a possible inspiration here. streams (~23:07 cst): both combined and separate, but separate streams are the primitive, and rhythm is the validator. more notes than the rhythm suggests: map what's provided into it as best as possible, discard what remains — or carry it into the next one if possible (oz's open question). specific notation needed for chords and dyads, and octave number; note names with octave attached permissible despite degrees/intervals being preferred. octave motion preferred as a glyph saying the lane is moving up/down an octave going forward, so focus stays on degree and interval identities. chord forms: stacking degrees with colons (1:3:5), intervals (1min3p5), names (1maj). overflow (tacitus proposal, accepted by oz ~23:08 cst): carry by default — pitch stream is a stream, unconsumed notes are next; discard only on explicit reset/restart. glyph reuse across modes is fine because grid and composition are different modalities. underflow (~23:11 cst): cycle the pitch stream, never hold/stretch the last note — duration is determined by the rhythm/timing, not by how many notes are in the phrase; fits the polymetric behavior above. rhythm notation register (~23:11 cst): both alda-ish compact and plain words. validation strictness (~23:12 cst): plays with a visible warning, not hard-invalid.
+
 ## 3. tacitus proposals (not oz decisions)
 
 everything below is framing tacitus offered in the founding conversation. oz has not ruled on any of it. it is recorded because it was part of the riff and may be useful, labeled so it is never mistaken for a decision.
@@ -499,6 +523,35 @@ proposals offered in reply to oz's answer; oz has not ruled on these:
 - **finishing is a pipeline, not a chore list**: finished preamble (2.x) renders deterministically, bundles samples (2.17), and syndicates — audio outlets take the file, video outlets take file + generated visual, metadata (title/tags/description) authored once in the source and adapted per outlet.
 - **syndication status is visible state**: which outlets landed, which failed, retry without re-rendering; the day's song isn't done until the board is green or oz waives an outlet.
 - **one canonical link, three depths** (oz, 2.33): the song link is the default face; /remix opens the session (source + bundled samples, 2.17) forkable in the ide; live join hangs off the same link. every syndicated upload carries the canonical link, and the generating text source itself where the service allows it — the song advertises its own recipe.
+
+### 3.26 what 2.34 implies: three surfaces, one pattern value; grid made sensible (tacitus, dec 15 ~22:35 cst)
+
+proposals offered in reply to oz's answer; oz has not ruled on these:
+
+- **surfaces keep their registers**: compositional plain words, programmatic programming-inspired expressions, grid spatial text — all authoring the same pattern value (3.11), convertible, per-lane choice (2.14).
+- **grid sensible-ification**: rows grouped by beat (spaces every 4 cells at 1/16) so position reads at a glance; a small cell alphabet — hit, empty, accent, ghost, tie/continue — with velocity steps as distinct glyphs if wanted; row length validated against div × bars, wrong length fails locally and loudly (3.9) instead of shifting hits; the input layer renders the grid as tappable cells and writes the text row, so grid mode is the most touch-native surface of the three.
+- sketch only:
+  ```text
+  #div=1/16
+  kick: o... .... ..o. ....
+  snr:  .... o... .... o...
+  hat:  o.o. o.o. o.o. o.oO
+  ```
+
+### 3.27 grid mode proposals: scoped, one-shot, escape hatches (tacitus, dec 15 ~22:40 cst, at oz's request; accepted by oz ~22:41 cst, "yeah")
+
+- **grid is a scoped block, not a file mode**: a `#div` header opens grid for the lanes under it; compositional/programmatic lines resume after. one lane can be grid while the rest of the song is words — mode granularity per lane (2.14) made literal.
+- **repeat velocity**: repeat letters take the lane's default velocity with an optional ramp modifier on the row (`ramp up` / `ramp down` after the row), matching rush practice (2.18) without a combined glyph. uppercase repeat letter = accent velocity.
+- **specialized glyphs, small set**: `>` rush cell (subdivision accelerates across the cell), `~` shuffle cell (hits displaced by swing), `-` tie/continue for pitched one-shots. anything more complex exits grid mode — that boundary is the feature.
+- **convert, don't trap**: any grid row can freeze into compositional slots or seed a programmatic generator (3.11); grid is the rapid-iteration surface, not a commitment.
+- sketch only:
+  ```text
+  #div=1/16
+  kick: 9... .... ..7. ....
+  hat:  o.o. o.o. o.oa o.o>   ramp up
+  snare 2 4
+  bass notes 1:1 3:b2 3a:5
+  ```
 
 ## 4. open questions
 
