@@ -108,13 +108,13 @@ entry is designed around a specialized input layer for rapid entry without a key
 
 answered dec 15 2026 ~19:32 cst, in substance: oz has no tidy theory of it, but in practice he generally starts working with drums. first the kick and snare pattern, then the hi-hats — and the hats are where a lot of the thinking happens first, because that is where intricate patterns get laid out, with rushes and stutters. he tends to think in a grammar of traditional percussive patterns: kick at 1 and 3, snare at 2 and 4, then subtle variations, dropping the kicks in different slots as he goes along.
 
-this is the first concrete content of "a translation of how i think" (2.12): the entry point is a percussive skeleton in named beat slots, ornamented most densely in the hat lane, and developed by small variations on a canonical pattern rather than by writing each bar from nothing.
+this is the first concrete content of "a translation of how i think" (2.12): the entry point is a percussive skeleton in named beat slots, ornamented most densely in the hat lane, and developed by small variations on a canonical pattern rather than by writing each bar from nothing. corrected dec 15 ~21:11 cst: before the drums, oz auditions and searches for the right drum sounds — auditioning (2.16) precedes the skeleton, it does not only follow the core sound.
 
 ### 2.14 multiple modes, one of them programmatic
 
 ruled dec 15 2026 ~20:53 cst, reacting to the slot-grammar sketch in 3.10: when this goes real it has multiple modes, not just that one. one mode is programmatic, meant for rapid iteration on patterns — mathematical patterns and the like. the slot sketch interested oz; it is not the whole language.
 
-granularity decided dec 15 2026 ~20:58 cst: mode is chosen per lane, not as a whole-song stance — stated kick/snare and a generated hat lane coexist in the same bar. what the other modes are beyond slot-stated and programmatic is not yet decided.
+granularity decided dec 15 2026 ~20:58 cst: mode is chosen per lane, not as a whole-song stance — stated kick/snare and a generated hat lane coexist in the same bar. clarified dec 15 ~21:21 cst: oz does not have other mode ideas; the point of the ruling is making sure a programmatic mode exists. the mode set is slot-stated + programmatic, open to extension, not an enumerated list waiting to be filled.
 
 ### 2.15 what arrives after the drums: the core sound, usually a built bass
 
@@ -123,6 +123,99 @@ answered dec 15 2026 ~21:00 cst: after the drum skeleton, oz reaches for whateve
 so the second primitive is not harmony or melody in the abstract. it is a designed sound, most often the bass, and designing it is part of writing the song — a preset name alone does not capture the act. the sampled 808 is the exception that proves the lane is the same either way: built or sampled, it is the bass lane.
 
 the controls oz reaches for first when building a bass (dec 15 2026 ~21:02 cst), in his order: distortion, waveform, and adsr — plus fm/pwm/whatever options. that list is the seed of the voice grammar's vocabulary. filter is of little concern, sometimes tweaked (~21:04 cst). glide went unnamed because it is assumed: all bass to oz is portamento mono usually — it can be polyphonic, but mono porta is his default. the envelope does not retrigger on a glide, usually. portamento time is set per song, and oz wants an apparatus to easily automate it — extend or shrink it — measured in discrete note lengths rather than strict time values (dec 15 2026 ~21:06 cst). glide is constant-time: a bigger leap travels faster and arrives in the same fraction of the note, not constant-rate (~21:07 cst).
+
+### 2.16 auditioning brackets the construction
+
+answered dec 15 2026 ~21:09 cst: oz does not really have a specific process he follows after drums and the core sound. usually he is auditioning samples, or experimenting with synthesizers and presets, to get an idea of a sound he might want to use. and ~21:11 cst, the correction that reorders everything: before the drums, he has to audition and search for the right drum sounds too.
+
+so the real sequence is audition drum sounds → kick/snare skeleton → hats → core sound (usually built bass) → exploratory auditioning with no fixed layer order. auditioning is not a phase after construction; it brackets it. the language and ide must support auditioning as a first-class act from the first minute, not treat it as something that happens outside the tool before the real writing resumes.
+
+audition context shifts with the track's maturity (~21:12 cst): drum sounds are usually found solo, same with synth sounds; as the track gets more developed, oz might audition things alongside the playing track. solo search early, in-context audition later — both are real, neither replaces the other.
+
+### 2.17 where sounds come from: an amassed library, built-ins only
+
+answered dec 15 2026 ~21:13 cst: whatever oz has available — usually a sample library he works on amassing over time. in FL Studio he typically only lets himself use built-in vsts, so projects stay portable and potential collaboration is easier.
+
+two facts for the design: the sample library is personal and accumulated, a growing asset the language auditions from; and portability is a self-imposed discipline oz already practices — no third-party dependencies that would stop a project opening on someone else's machine.
+
+referencing vs embedding ruled dec 15 2026 ~21:14 cst: reference the library while writing, bundle the used samples when finished/shared.
+
+### 2.18 rush vocabulary
+
+defined dec 15 2026 ~21:18 cst: a rush is typically subdivision of notes speeding up. oz's concrete moves:
+
+- split, say, 4 quarter notes into 1/64th notes, remove every 4th one, and ramp velocity (and often pitch) up across the result.
+- or set a velocity first, then slice, then remove every 4th — giving 3 repeated notes of one velocity, then 3 more of a different velocity, and so on. order of operations is audible: ramp-after-slice is smooth, set-then-slice is stepped in groups.
+- fills, especially snare fills, where the note subdivision steadily ramps up over time.
+- triplet divisions used inside a non-triplet song.
+
+so rush is not one ornament; it is a family built from subdivision, thinning (remove every nth), and parameter ramps, applied in an order oz chooses deliberately.
+
+### 2.19 stutter vocabulary
+
+answered dec 15 2026 ~21:19 cst: stutter is usually one of these things — large groups of very finely subdivided notes, velocity ramps, etc. it lives in the same operation family as rush (2.18). working definition adopted ~21:21 cst (tacitus's phrasing, oz accepted it as working, unsure a real difference exists): a rush is directional, speeding up toward somewhere; a stutter is a dense group that sits and repeats as texture.
+
+### 2.20 default voice: a default template with startup sounds
+
+answered dec 15 2026 ~21:22 cst: there should be a default template, with default startup sounds, that can be replaced easily. oz always used to have one. the default template's name is **Little Chimpus** — provenance: dictation garbled "templates" into "little chimp," oz repeated it back as Little Chimpus, then confirmed ~22:00 cst that was the garble and he loves it. typos become infrastructure, again. contents of oz's old template: not remembered (~22:00 cst) — design from the mapped process instead of reconstructing it. tacitus proposal accepted by oz (~22:01 cst, "sure"): Little Chimpus opens with the skeleton already playing — eight bars, kick/snare/hat/bass lanes, placeholder startup sounds, default key/tempo — something to react against rather than silence.
+
+so a new song does not start silent or with plumbing: it starts from a template whose sounds are present and playable immediately, and replacing them — by auditioning (2.16) or designing (2.15) — is the normal first move, not a setup chore.
+
+### 2.21 pitch is scale degrees
+
+answered dec 15 2026 ~21:24 cst: generally scale degrees, because in the piano roll oz usually has it laid out with the scale degrees highlighted for whatever scale he is using. pitch thinking is relative to a chosen scale, not absolute note names. (consistent with his scale-mode work elsewhere: trackist degree rows, euthymia scale keyboard.) and ~21:24 cst: oz also likes the idea of intervals — being able to do composition based off intervals too. degrees are how he thinks now; interval-based composition is an addition he wants, not a replacement. interval unit ruled ~21:26 cst: both — scale-step moves (still intervals, the ones that occur within a scale) and actual intervals (real semitone size, can leave the scale), with preference for scale steps. key/scale timing (~21:27 cst): whenever — more often than not picked up front, but it is a vibe, not a step in a procedure.
+
+### 2.22 tempo is found by feel
+
+answered dec 15 2026 ~21:27 cst: tempo is found by feel — usually picked up front, often modified after. like key/scale (2.21), it is a starting guess the song then argues with, not a fixed declaration.
+
+### 2.23 constrained scales
+
+ruled dec 15 2026 ~21:28 cst: for scales, poop structures must support constrained scales like what is in trackist and planned for euthymia. in those designs a scale is a constraint — the set of tones available, shown graphically as which of the 12 tones are present, with custom scales built by toggling degrees, root transposable, and playing surfaces that only offer scale tones (trackist degree rows/pads; euthymia all-white morphing keyboard, root indicated). the scale is not a label on the song; it bounds what notes can be entered. representation ruled ~21:29 cst, diverging from trackist's deferral: cents-native from the start, so microtonal scales are first-class citizens.
+
+### 2.24 groove: manual jitter, quantization, some swing
+
+answered dec 15 2026 ~21:29 cst: oz generally adds a bunch of manual jitter to his drum patterns so they are not perfectly on beat. quantization happens a lot. swing less so, but it is there.
+
+so the grid is a reference, not a cage: hits sit near slots with deliberate offsets, quantization is a tool applied often (not a default state), and swing is an occasional seasoning rather than the groove's main mechanism. mechanism detail (~21:31 cst): in FL Studio oz alt-drags individual notes slightly off beat; here, a dial to adjust jitter would be cool. and layering is part of the groove: he will layer like six snares, each hitting at a different moment, never all at the exact same moment. groove is per-lane (~21:32 cst): hats generally stay quantized — very rarely heavily jittered, a little sometimes — because oz wants them to be the consistent rhythm of the track. the hats anchor; kick/snare smear around them. the layered snares are generally different snares, auditioned for how well they work together — sometimes deliberately weird ones that do not work together, sometimes pitched down.
+
+### 2.25 the sample stack: one trigger, a family
+
+proposed by oz dec 15 2026 ~21:33 cst: each layered sample is its own element, but it would be neat to have a notion of a stack of samples that can be triggered by controlling just one sample — with parameters jittered across all of them, not just timing offsets, certain parameters modulated across the family.
+
+so the stack is a first-class voice: one pattern triggers it, members remain individual elements, and family-level parameters spread/jitter across members. spread parameters (~21:34 cst): pitch, pan, filter, and level most likely. distortion definitely not — oz rarely distorts drums, and when he does it is all the same amount for a consistent sound across them, though spreading it would be worth experimenting with in the future. envelope spread is unexplored: samples already have their own natural envelopes.
+
+### 2.26 loop length: multiples of eight
+
+answered dec 15 2026 ~21:33 cst: oz almost always works in multiples of eight — eight or sixteen bars, typically eight in normal time and sixteen in half time. smaller loops sometimes for a little looping idea; rarely four.
+
+### 2.27 arrangement: the loop mostly stays the song; variations are the struggle
+
+answered dec 15 2026 ~21:35 cst: the loop mostly stays the song; oz makes a couple of loops. in FL Studio he likes making the entire section in one big loop, then splitting the pattern apart into sub-patterns so each instrument has its own pattern, which he can swap around, move, drop and add easily. variations are something he has always struggled with, and making sections past a simple theme; if this system could make variations easy — programmatic generation as the way to make variations easy — that would be awesome. variation kinds (~21:58 cst): fills, mutations, dropping and adding — all of them. and the principle, oz's words: randomness isn't a quality of the tactic, it's a quality of the constituent decisions made within the tactic.
+
+### 2.28 harmony: stacked degrees, played in; named chords for theory
+
+answered dec 15 2026 ~22:03 cst: oz tends to play notes with the typing keyboard in FL Studio and record within a scale, so entry is constrained. stacked degrees is the closest description of his harmony thinking, spatially in terms of scale degrees. working with named chords would make it easier to do music theory and implement cadences.
+
+### 2.29 recording and quantization: human timing kept, quantize as texture tool
+
+answered dec 15 2026 ~22:08 cst: oz tends to keep human timing when recording played notes, and often re-records if timing is too far off; sometimes quantizes, snap-to-grid more than partial. he also likes quantization in weird ways to generate interesting textures — taking an extraordinarily chaotic, complex thing and quantizing it to 8th notes to see what harmonies it makes; 8th-note swing on a not-super-stable 16th-note-dominant pattern. beyond 32nd notes quantization loses its value for him, except quantizing on note entry to enter a rush — but rushes are usually built top-down, not bottom-up.
+
+### 2.30 own audio: occasional, mood-dependent
+
+answered dec 15 2026 ~22:10 cst: recording his own guitar/voice into a song happens occasionally, more rarely, depending on mood. samples and synths are the center; own-audio capture is a supported lane type, not the main road.
+
+### 2.31 mixing and effects: shared spatial buses, sculpted in place, sidechain beyond ducking
+
+answered dec 15 2026 ~22:14 cst: mixing/effects toward the end, sometimes as he goes. usually a delay bus and a reverb bus so all instruments share the same spatial lane — consistent reverb and delay across tracks. in FL Studio he often used Gross Beat on samples or eventually on the master bus, then recorded over the timeline doing automation on that master Gross Beat. eq gets added along the way; sounds sculpted in place. compressors heavily used. chorus/flanger not so much. distortion yes. experimental and weird effects liked; bit crush and waveshaping especially loved. sidechaining liked, and he has always wanted to explore sidechaining as an automation lane for more than just ducking volume — no particular targets in mind (~22:15 cst): just the signal from one channel controlling a parameter of another, in general. (rhymes with his dec 1 daw-as-api position: everything is signals with roles, control signals are still signals.) his imagination immediately goes to sidechain feedback (~22:15 cst): one channel drives another, and that channel sidechains back into the first.
+
+### 2.32 automation: stated, mathematically defined; signal routing same system
+
+answered dec 15 2026 ~22:17 cst: state it. drawing curves is cool and performing it is fine, but those tend to be messy, and oz keeps wanting them perfect, so he redraws/re-records over and over, each time often losing something from the last time and gaining something too. mathematically defined automation would be really useful. signal-based routing and automation as well (the sidechain thing, 2.31).
+
+### 2.33 done = rendered and syndicated everywhere
+
+answered dec 15 2026 ~22:19 cst: a day's song is done when the file is rendered and uploaded — SoundCloud, YouTube, Bandcamp, wherever; rendered and syndicated to all outlets. sharing is probably a step in it too (~22:19 cst): all three forms would be cool — one link that does all three, default is the song link, plus a /remix url that shares the session for remixing; all uploads should probably carry a link to that, and if the service supports it, the text source that generates the song.
 
 ## 3. tacitus proposals (not oz decisions)
 
@@ -252,14 +345,169 @@ proposals offered in reply to oz's answer; oz has not ruled on these:
   or, the exception in the same shape: `bass sample 808, notes ...`.
 - **the vocabulary, from oz's hands (2.15):** distortion first, then waveform, then adsr, with fm/pwm-style modulation options. proposals: distortion and waveform as discrete named chunks with a scrubbable amount; adsr as named envelope shapes (pluck, stab, swell) with scrubbed stages underneath, because four raw numbers are keyboard-hostile; fm/pwm as modifier chunks on the voice. filter is a secondary tweak, present but not top billing. mono portamento is the bass lane's default behavior, not an option to enable: polyphony is the explicit override. proposal: overlapping notes glide with the envelope riding through (no retrigger), separated notes retrigger, so note duration in the pattern is what writes the glide — no separate glide notation on the common path. porta time is a per-song lane parameter expressed in musical units — fractions of a note, slots, beats — never milliseconds on the common path, and it is automatable like any pattern value: extend/shrink per note, bar, or section (`porta half`, `bar 4: porta double`, sketch only). musical units make the glide tempo-invariant in feel: the same fraction of the note at any bpm.
 
+### 3.13 what 2.16 implies: auditioning inside the loop (tacitus, dec 15 ~21:09 cst)
+
+proposals offered in reply to oz's answer; oz has not ruled on these:
+
+- **two audition contexts, by track maturity (2.16).** solo search is the early default: flip through drum sounds and synth sounds on their own, fast, no pattern required. in-context audition is the later mode: a candidate is tried *in a lane, over the track already playing*, adopted at a bar boundary (3.3), kept or rejected without stopping. the ide owes both surfaces and an easy flip between them; forcing in-context audition early would slow the search, and solo-only audition late answers the wrong question.
+- **candidates are cheap and reversible.** flipping through samples/presets is browsing, not editing: nothing is written into the source until oz keeps one, and keeping one writes the chunk (sample reference or voice design) into the lane. rejected candidates leave no trace in the file.
+- **presets are starting points for experiment, not destinations** — consistent with building his own bass (2.15): a preset that gets kept becomes voice parameters he can then distort, reshape, and automate, not a black box name. same for samples: kept, then chop/bake/manipulate (2.7–2.8).
+- **this makes the sample/preset library a load-bearing ide surface** (3.8's sample browser, promoted): fast flipping with big targets for the input layer, favorites/history, and the referencing-vs-embedding question (open question 3) gets sharper, because auditioning implies a library exists to audition from.
+
+### 3.14 what 2.17 implies: portability as a language property (tacitus, dec 15 ~21:13 cst)
+
+proposals offered in reply to oz's answer; oz has not ruled on these:
+
+- **built-ins only, by construction.** the language's instruments and effects are part of the language, versioned with it, so a song file never depends on a third-party plugin existing on the other machine. oz's FL Studio discipline becomes a guarantee instead of a habit he has to enforce on himself.
+- **the library is referenced while writing, bundled when finished.** day to day, source references samples in oz's amassed library by name/id — the file stays a readable journal entry. a finished file (2.6) or a shared song bundles the samples it actually uses, so it opens anywhere. that is the referencing-vs-embedding answer this points to: reference in live mode, embed at the finished/share boundary, never embed everything always.
+- **the library itself is an asset with provenance.** amassed over time means it has history: where a sample came from, when it entered, what songs used it. auditioning (3.13) gets better with that metadata — favorites, recent, used-in — and bake metadata (2.8) is the same idea at the sample level.
+- **collaboration is a design case, not an afterthought:** another person opens the song, hears the same thing, can edit lanes in their modes. that constrains sample identity (stable ids, content hashes) so a collaborator's library and oz's library can disagree about paths without breaking the song.
+
+### 3.15 what 2.18 implies: pattern operations, not ornaments (tacitus, dec 15 ~21:18 cst)
+
+proposals offered in reply to oz's answer; oz has not ruled on these:
+
+- **the hat lane's vocabulary is operations over spans**: `slice` a span into a subdivision, `thin` it (remove every nth), `ramp` a parameter (velocity, pitch) across it. rush is a composition of these, and composition order is part of the meaning — set-then-slice (stepped groups of 3) and slice-then-ramp (smooth) must both be sayable and visibly different in the source.
+- **grouping survives thinning.** removing every 4th 64th leaves groups of 3; the group is a real unit (it carries the stepped velocity). operations should know about groups, not just individual hits.
+- **subdivision itself can ramp**: a fill whose subdivision steadily increases is `slice` with a time-varying density, not a list of ever-shorter notes. density as a curve over a span.
+- **tuplets are local**: triplet division inside a non-triplet song means subdivision basis is a per-span choice, not a song-level grid. the slot grammar (3.10) has to let a span re-grid itself without disturbing the lanes around it.
+- sketch only:
+  ```text
+  hat bar 4: slice 64ths, thin every 4, ramp velocity up, ramp pitch up slight
+  hat bar 4: velocity steps, slice 64ths, thin every 4
+  snare fill bar 8: subdivision ramp 8ths -> 64ths
+  hat beat 3: triplets
+  ```
+
+### 3.16 what 2.21 implies: key/scale as song state (tacitus, dec 15 ~21:24 cst)
+
+proposals offered in reply to oz's answer; oz has not ruled on these:
+
+- **the song declares root + scale; notes are degrees** (with register/octave), so transposing is changing the root and mode-shifting is changing the scale — the written pattern does not change. a bassline written as degrees is portable across keys by construction, same portability instinct as 2.17.
+- **out-of-scale notes are explicit chromatic alterations** of a degree (flat/sharp), visibly marked, never silent absolute notes sneaking in.
+- **the ide highlights the scale** the way his piano roll does: degree lanes lit, root marked, chromatic rows present but dimmed.
+- **input layer loves degrees**: a degree is a small integer chunk — large tap targets, no note-name spelling, no enharmonic traps. this is the non-keyboard grammar (2.12) and the pitch system agreeing with each other.
+- **intervals as a second pitch view** (oz wants interval-based composition, 2.21): a melodic pattern can be written as moves from the previous note, making contour the authored thing and absolute position derived. degree view and interval view are two readings of the same pattern value (like modes, 3.11) — write in one, inspect in the other, convert losslessly. interval patterns are transposition-invariant by construction and compose well with the programmatic mode (mathematical patterns over interval sequences). both interval units exist (2.21): scale-step moves stay in key, actual intervals are semitone-exact — the two must be visibly distinct in the source, since `+2` meaning different things in different lanes is exactly the kind of silent ambiguity the grammar exists to kill.
+- sketch only:
+  ```text
+  key f# phrygian
+  bass notes 1:1 3:b2 3a:5   (slot:degree)
+  bass moves +0 +2 -1 +4      (intervals from previous)
+  ```
+
+### 3.17 what 2.23 implies: one scale representation across projects (tacitus, dec 15 ~21:28 cst)
+
+proposals offered in reply to oz's ruling; oz has not ruled on these:
+
+- **scale as data, shared shape**: root + set of available tones (degree toggles), custom scales first-class and named, graphical selector showing which tones are present — the same representation trackist uses and euthymia plans, so a scale defined in one tool means the same thing in the others.
+- **constraint applies at entry**: the input layer only offers scale tones by default; leaving the scale is the explicit chromatic alteration (3.16), not an accident. actual intervals (2.21) are the deliberate escape hatch.
+- **changing the constraint reinterprets degrees** (2.21): swap scale mid-song and degree lanes follow, which makes scale itself an automatable/variable song parameter, not just setup.
+- **cents-native** (ruled 2.23): a scale is a list of cents offsets from the root; 12-tone scales are the special case where offsets are multiples of 100. degree = index into that list. actual intervals can be stated in cents or semitones. just intonation, maqam, edo, gamelan are data, not features.
+
+### 3.18 what 2.24 implies: offsets are data (tacitus, dec 15 ~21:29 cst)
+
+proposals offered in reply to oz's answer; oz has not ruled on these:
+
+- **a hit is slot + offset**: timing offset is a first-class, visible, editable value per hit (in musical units — fraction of a beat — like porta in 2.15), not hidden humanization. manual jitter means oz places the offset; the source shows it.
+- **jitter as an operation too**: `jitter amount` over a lane/span for the bunch-at-once move, seeded (3.5) so finished renders are deterministic, with per-hit offsets remaining editable after. manual and generated jitter compose; neither erases the other silently.
+- **quantize as an operation with strength**: pull hits toward the grid by a fraction, applied when oz asks, never a silent cleanup pass. partial quantize preserves the feel he placed.
+- **swing as a lane/song parameter**, present but not top-billed, matching its place in his practice.
+- **layers are a lane concept**: one pattern, several voices stacked, each layer with its own microtiming offset (and presumably level/pan/pitch) — six snares never landing together is one lane with six layers, not six lanes kept in sync by hand. the jitter dial oz wants could drive layer spread as well as per-hit offsets.
+
+### 3.19 what 2.25 implies: family modulation (tacitus, dec 15 ~21:33 cst)
+
+proposals offered in reply to oz's proposal; oz has not ruled on these:
+
+- **stack = voice**: a lane's voice can be a stack; the pattern triggers the stack once, members sound with their own offsets/parameters. members are added/removed/auditioned individually (2.16 per-layer audition), the stack is controlled as one.
+- **spread parameters**: for a chosen parameter, the stack holds a center value plus a spread; members take values distributed across the spread (seeded, 3.5). one dial moves the family, another widens/narrows it. timing offset is just the first spread parameter, not the only one.
+- **stacks bake** (2.8): a stack frozen to one sample with timing metadata keeps the family manipulable after baking.
+- sketch only:
+  ```text
+  snare stack [snare_a, snare_b pitch down, weird_one, ...]
+  snare spread timing slight, pitch slight
+  snare slots 2 4
+  ```
+
+### 3.20 what 2.27 implies: split, recombine, generate variations (tacitus, dec 15 ~21:35 cst)
+
+proposals offered in reply to oz's answer; oz has not ruled on these:
+
+- **split is native**: a section authored as one loop splits into per-lane patterns without ceremony — in lane terms (3.10) it already is that; a section is a combination of lane patterns, and arrangement is recombining combinations (swap/drop/add lanes per section).
+- **variation generators**: programmatic mode (2.14) aimed at the theme: generate candidate variations of a lane/section (mutate slots, thin/densify, rotate, re-voice, transpose degrees, jitter dial moves), auditioned in context (2.16) against the playing loop, kept ones become named patterns. the struggle oz named is generating options, not judging them — so the system generates, oz judges.
+- **theme stays canonical**: variations are diffs/derivations of the theme pattern (3.10 variation-as-operation), so a section past the theme is still visibly *of* the theme in the source.
+- **tactics are structured, randomness is scoped** (oz's principle, 2.27): a variation tactic — fill, mutation, drop/add — is a deterministic shape with named decision points; randomness lives inside those decisions (which slots mutate, how far, which lane drops), each with its own range/seed, never as a global randomize button. that is what makes generated variations musical instead of random: the tactic carries the musicality, the dice only pick among its options.
+- sketch only:
+  ```text
+  section a: kick snare hat bass
+  section b: kick snare hat bass, hat vary denser, bass vary degrees +2
+  vary hat: candidates 8, audition
+  ```
+
+### 3.21 what 2.28 implies: chord as stacked degrees with a name view (tacitus, dec 15 ~22:03 cst)
+
+proposals offered in reply to oz's answer; oz has not ruled on these:
+
+- **chord = set of degrees** (spatial stack), entered by playing (typing-keyboard degree rows like trackist, or the touch input layer) and recorded into the lane as degree chunks — performance in, text out.
+- **named-chord view is derived and enterable**: the stack shows its name/function (ii, V7, borrowed iv) when it has one; typing/tapping a name produces the stack. theory becomes a lens over the spatial thing oz already does, not a replacement grammar.
+- **cadences as operations**: named degree-movement tactics (2.27's tactic shape) that transform one stack into the next; randomness, if any, in constituent voicing decisions.
+- sketch only:
+  ```text
+  pad stack 1 3 5 -> stack 6 1 3 (vi)
+  pad cadence ii V i
+  ```
+
+### 3.22 what 2.29 implies: quantize is an operation, not cleanup (tacitus, dec 15 ~22:08 cst)
+
+proposals offered in reply to oz's answer; oz has not ruled on these:
+
+- **recorded lanes keep offsets** (3.18 slot+offset): human timing is data in the source, re-record is the fix for a bad take, not silent correction.
+- **quantize(grid, swing, strength) as a named operation** over a lane/span, auditionable before keeping (2.16 in-context audition): snap is the common case, partial available, and the weird cases — chaotic material crushed to 8ths, swung 8ths over unstable 16ths — are the same operation with different parameters, which is exactly why it belongs in the language instead of a menu.
+- **grid vocabulary stops where oz's value stops**: 8ths/16ths/32nds first-class; finer grids exist for rush entry but rushes are authored top-down as span operations (3.15), not quantized into existence bottom-up.
+
+### 3.23 what 2.31 implies: buses are lanes, sidechain is a control signal (tacitus, dec 15 ~22:14 cst)
+
+proposals offered in reply to oz's answer; oz has not ruled on these:
+
+- **buses as lanes**: delay/reverb are shared spatial lanes; each instrument lane has send amounts into them, so consistency across tracks is structural, and the bus itself is patternable/automatable like any lane.
+- **master performance automation**: a gross-beat-style time/volume shaper on the master (or a sample lane) whose automation is *recorded by performing over the timeline*, landing in the source as an automation lane — performance in, text out, same as played notes (3.21).
+- **effect vocabulary by oz's actual reach**: eq and compression as sculpting defaults, distortion/bit-crush/waveshaping as first-class character effects, chorus/flanger available but not top-billed.
+- **sidechain generalized**: any lane's envelope/level is a control signal routable to any parameter — filter, distortion amount, bit depth, porta time, jitter amount — with ducking volume as just the default routing. this is the exploration oz named, made ordinary.
+- sketch only:
+  ```text
+  send snare -> verb slight, hat -> delay dotted
+  master shape: perform automation
+  sidechain kick -> bass filter, amount deep
+  ```
+- **feedback routing is legal** (oz's image, 2.31): mutual sidechains form a control loop; semantics need a defined delay (one audio block minimum, musical units — a beat, a bar — as the expressive choice) plus damping/amount per leg, so the loop can settle into self-regulating pumping, oscillate, or run away on purpose with a limiter as the floor. cycles in control routing are a feature to bound, not an error to reject.
+
+### 3.24 what 2.32 implies: automation as stated functions, takes kept (tacitus, dec 15 ~22:17 cst)
+
+proposals offered in reply to oz's answer; oz has not ruled on these:
+
+- **automation stated as functions of musical time**: ramps, curves, lfo shapes, stepped patterns, and signal routings (2.31) are one system — a parameter's value over time is an expression, editable as chunks, scrubbable, exact. perfection is available without redrawing because the statement *is* the curve.
+- **performed/drawn automation keeps takes**: when oz does perform or draw, each pass is a kept candidate (audition/a-b, 3.11), so the lose-something/gain-something cycle stops being destructive — comping automation takes like audio takes.
+- sketch only:
+  ```text
+  bass filter: ramp 200 -> 1200 over 4 bars, ease in
+  hat level: lfo triangle, period 2 bars, depth slight
+  ```
+
+### 3.25 what 2.33 implies: one render, many outlets (tacitus, dec 15 ~22:19 cst)
+
+proposals offered in reply to oz's answer; oz has not ruled on these:
+
+- **finishing is a pipeline, not a chore list**: finished preamble (2.x) renders deterministically, bundles samples (2.17), and syndicates — audio outlets take the file, video outlets take file + generated visual, metadata (title/tags/description) authored once in the source and adapted per outlet.
+- **syndication status is visible state**: which outlets landed, which failed, retry without re-rendering; the day's song isn't done until the board is green or oz waives an outlet.
+- **one canonical link, three depths** (oz, 2.33): the song link is the default face; /remix opens the session (source + bundled samples, 2.17) forkable in the ide; live join hangs off the same link. every syndicated upload carries the canonical link, and the generating text source itself where the service allows it — the song advertises its own recipe.
+
 ## 4. open questions
 
 genuinely undecided; oz's calls, in roughly the order they'll bite:
 
-1. **syntax detail, inside the decided shape.** shape is settled (2.12: own grammar, embedded javascript secondary, specialized input layer primary entry, touch keyboard fallback). what remains: how are notes written — pitch names, midi numbers, scale degrees? how are rhythms written beyond the drum-slot grammar oz described (2.13, proposals 3.10)? what exactly do rush/stutter mean in the hat lane? what are the modes beyond slot-stated and programmatic (2.14; granularity settled: per lane)? how does the embedded-javascript escape hatch surface without becoming the core? the shallow end (3.4) lives or dies here.
-2. **the default voice.** what does a bare note sound like before any instrument is chosen? one synth or a small named set? whose aesthetic — and can a song override it in one line?
-3. **sample library: referencing vs embedding.** when a song uses samples, does the source reference a library (and which library, hosted where) or embed audio? embedding makes source files stop being journal entries and become binary blobs with delusions; referencing makes finished renders depend on the library still existing. bake cache (3.6) interacts with this directly.
-4. **timing semantics in detail.** cycle length, tempo representation and changes mid-piece, swing/groove as values, polymeter, how conditional branching on cycle count and audio content actually reads in code.
+1. **syntax detail, inside the decided shape.** shape is settled (2.12: own grammar, embedded javascript secondary, specialized input layer primary entry, touch keyboard fallback). settled dec 15 evening: pitch is scale degrees, with interval composition in both scale steps (preferred) and actual semitones (2.21); rush/stutter have working definitions (2.18/2.19); the mode set is slot-stated + programmatic, per lane, extensible, no third mode owed (2.14). what remains: how are rhythms written beyond the drum-slot grammar oz described (2.13, proposals 3.10)? how does the embedded-javascript escape hatch surface without becoming the core? the shallow end (3.4) lives or dies here.
+2. **the default template's contents.** default voice is answered in shape (2.20: template with startup sounds, easily replaced). remaining: which lanes/sounds the template ships with, whose aesthetic, and whether oz can save his own template as the default.
+3. **sample library: where it lives, sample identity.** referencing vs embedding is ruled (2.17: reference while writing, bundle when finished). remaining: where the library lives, and how sample identity survives collaboration (stable ids, content hashes — 3.14). bake cache (3.6) interacts with this directly.
+4. **timing semantics in detail.** settled dec 15 evening: loop length is multiples of eight bars, eight home base (2.26); tempo found by feel, usually up front, often modified (2.22); groove is manual jitter plus quantization, swing present but lesser, hats the quantized anchor (2.24). what remains: tempo changes mid-piece as representation, polymeter, how conditional branching on cycle count and audio content actually reads in code.
 5. **the name.** "poop structures" is the working title and canon as a joke; whether it is the real name, a codename, or the name of the loop construct inside a differently-named language is oz's call. tacitus's vote is recorded above and is not neutral.
 6. **finished-file preamble format.** what exactly the preamble declares (seed, length, tempo, title, date?) and what validation it triggers (3.5).
 7. **relationship to euthymia and the 343 engine.** shared components, shared sample/metadata formats, or fully separate? not urgent; noted so it is a decision rather than an accident.
