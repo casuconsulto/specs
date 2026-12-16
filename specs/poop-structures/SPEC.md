@@ -3,7 +3,7 @@
 a live-coding music dsl where notes and audio are both first-class citizens, written to be used every day.
 
 status: spec seed only. no implementation authorized yet.
-provenance: main chat, dec 13 2026, ~02:56–03:03 cst. oz riffing after his phone died on the bus trying to send this idea; tacitus framing in reply. amended dec 13 2026 ~05:23 cst from the "poop structures — music dsl" side chat: ergonomics/syntax ruling (2.12), tacitus proposals in reply (3.9), open question 1 narrowed accordingly. oz's decisions and tacitus's proposals are labeled as such throughout — the mirror test applies: claims, evidence, and verdicts in separate columns, or in this case, decisions and proposals in separate sections so nobody later mistakes a tacitus suggestion for an oz ruling.
+provenance: main chat, dec 13 2026, ~02:56–03:03 cst. oz riffing after his phone died on the bus trying to send this idea; tacitus framing in reply. amended dec 13 2026 ~05:23 cst from the "poop structures — music dsl" side chat: ergonomics/syntax ruling (2.12), tacitus proposals in reply (3.9), open question 1 narrowed accordingly. amended dec 15 2026 ~19:32 cst, same side chat: oz's answer to what arrives first (2.13), tacitus proposals in reply (3.10). oz's decisions and tacitus's proposals are labeled as such throughout — the mirror test applies: claims, evidence, and verdicts in separate columns, or in this case, decisions and proposals in separate sections so nobody later mistakes a tacitus suggestion for an oz ruling.
 name: "poop structures" is oz's typo for "loop structures," made in the founding message, immediately recognized as funnier, and kept. canon. working title until oz says otherwise, which he may never, because it rules.
 
 ---
@@ -104,6 +104,12 @@ the grammar's design target is oz's own cognition: a translation of how oz think
 
 entry is designed around a specialized input layer for rapid entry without a keyboard. the touch keyboard is usable as a fallback and is never viewed as primary. the reason is hardware, stated plainly: oz's phone overheats and drops taps, producing constant typos. in conversation, context provides error recovery; in coding, a silently believed typo can be disastrous. the grammar must therefore be shaped so a non-keyboard input layer can enter it rapidly — that constraint binds the syntax design itself, not just the ide chrome around it.
 
+### 2.13 what arrives first: drums, in a traditional percussive grammar
+
+answered dec 15 2026 ~19:32 cst, in substance: oz has no tidy theory of it, but in practice he generally starts working with drums. first the kick and snare pattern, then the hi-hats — and the hats are where a lot of the thinking happens first, because that is where intricate patterns get laid out, with rushes and stutters. he tends to think in a grammar of traditional percussive patterns: kick at 1 and 3, snare at 2 and 4, then subtle variations, dropping the kicks in different slots as he goes along.
+
+this is the first concrete content of "a translation of how i think" (2.12): the entry point is a percussive skeleton in named beat slots, ornamented most densely in the hat lane, and developed by small variations on a canonical pattern rather than by writing each bar from nothing.
+
 ## 3. tacitus proposals (not oz decisions)
 
 everything below is framing tacitus offered in the founding conversation. oz has not ruled on any of it. it is recorded because it was part of the riff and may be useful, labeled so it is never mistaken for a decision.
@@ -177,13 +183,32 @@ proposals offered in reply to oz's ruling; oz has not ruled on these:
 - **a dropped tap fails locally and loudly.** the worst case is not a parse error; it is a silently valid program playing a different song. second worst is one typo killing the whole file. proposal: the last good version keeps playing, the broken edit is quarantined to its line/chunk, and the ide shows exactly which chunk is incomplete.
 - **the input layer writes text; it does not replace text.** taps produce visible tokens in the source, undo works chunk by chunk, and the file still reads as the song. that is the line between this and euthymia: the input layer is a compiler for fingers, not a second representation.
 - **context-sensitive next moves.** because the grammar knows what is valid next, the input layer can offer only valid continuations as large targets — error prevention, which beats error recovery when the hardware drops taps.
-- **the open core of 2.12:** "a translation of how i think" is currently undefined. pending oz's answer to: when a song starts in your head, what is the first thing actually there — beat pattern, bassline movement, chord wash, vocal phrase, texture, arc of sections — in the order it arrives? grammar design waits on that answer more than on any notation choice.
+- **the open core of 2.12:** "a translation of how i think" was undefined when this was written; oz answered dec 15 2026 (2.13): drums first, kick/snare skeleton in traditional slots, hats as the intricate lane, variation by dropping hits in different slots. tacitus's reading of that answer is 3.10.
+
+### 3.10 what 2.13 implies for the grammar (tacitus, dec 15 ~19:32 cst)
+
+proposals offered in reply to oz's answer; oz has not ruled on these:
+
+- **the first primitive is a lane in beat slots, not a note sequence.** kick/snare/hat lanes addressed by traditional position (1, 2, 3, 4 and their subdivisions — the "1 e and a" counting grammar) is the native coordinate system. melody-first notation would be a translation *away* from how oz thinks.
+- **canonical patterns are starting points, variation is an operation.** kick 1+3 / snare 2+4 is a named skeleton you begin from, and "same, but drop the kick in this slot in bar 4" is a first-class edit — diff-based composition over cycles — rather than copying a whole pattern and changing one hit.
+- **slot lists beat step strings, because of dropped taps.** `kick 1 3` loses one hit if a token drops; `x.......x.......` shifts every later hit if a character drops. positional lists fail locally (3.9), step strings fail globally. the input layer taps lane + slot and inserts one token; order of tokens does not matter, duplicates merge.
+- **the hat lane needs the richest local vocabulary.** rushes and stutters are where oz's thinking concentrates, so subdivision, retrigger, and anticipation ornaments belong in the grammar as named chunks, not as arithmetic the author recomputes per bar. what exactly "rush" and "stutter" mean in oz's patterns is still his to define.
+- **sketch, for reaction only, not a ruling:**
+
+  ```
+  kick 1 3
+  snare 2 4
+  hat 8ths, rush into 4, stutter the last
+  bar 4: drop kick 3, add kick 3a
+  ```
+
+- **still open after 2.13:** once the drum skeleton feels right, what does oz reach for next — bass locked to the kick, chords/melody, a sample chop, texture? that order decides the second primitive. and the precise ornament vocabulary of the hat lane.
 
 ## 4. open questions
 
 genuinely undecided; oz's calls, in roughly the order they'll bite:
 
-1. **syntax detail, inside the decided shape.** shape is settled (2.12: own grammar, embedded javascript secondary, specialized input layer primary entry, touch keyboard fallback). what remains: how are notes written — pitch names, midi numbers, scale degrees? how are rhythms written? how does the embedded-javascript escape hatch surface without becoming the core? and underneath all of it, what does "a translation of how i think" concretely mean (3.9)? the shallow end (3.4) lives or dies here.
+1. **syntax detail, inside the decided shape.** shape is settled (2.12: own grammar, embedded javascript secondary, specialized input layer primary entry, touch keyboard fallback). what remains: how are notes written — pitch names, midi numbers, scale degrees? how are rhythms written beyond the drum-slot grammar oz described (2.13, proposals 3.10)? what arrives after the drums, and what exactly do rush/stutter mean in the hat lane? how does the embedded-javascript escape hatch surface without becoming the core? the shallow end (3.4) lives or dies here.
 2. **the default voice.** what does a bare note sound like before any instrument is chosen? one synth or a small named set? whose aesthetic — and can a song override it in one line?
 3. **sample library: referencing vs embedding.** when a song uses samples, does the source reference a library (and which library, hosted where) or embed audio? embedding makes source files stop being journal entries and become binary blobs with delusions; referencing makes finished renders depend on the library still existing. bake cache (3.6) interacts with this directly.
 4. **timing semantics in detail.** cycle length, tempo representation and changes mid-piece, swing/groove as values, polymeter, how conditional branching on cycle count and audio content actually reads in code.
