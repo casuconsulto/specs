@@ -238,7 +238,30 @@ first consumer is lora training on the Lenovo (65-119min cpu), so
 exec is a job model, not a synchronous call. this supersedes the
 earlier section 5 exec sketch (C+U+D plus shell form): exec is its
 own proposal kind with program+argv allowlist entries, no shell
-form at all in v1.
+form at all in v1. slices 1-3 done Dec 16, 2026: agent core
+(v0.4.0-phase3-exec), relay exec mailbox + push doorbell in
+casu-mcp, approve-page exec card, and slice 3 integration proof +
+release: `integration/phase3-exec-proof.mjs` 72/72 (real linux
+binary + ES256 software authenticator + fake relay + real page
+logic headless: caps, propose exposes nothing, exact card render,
+approve exact scope, allowed job runs + output, disallowed
+entry/slot/confirm/argv refusals, kind confusion both ways,
+replay refused, signed revoke-all kills the running job, tools
+vanish; labels in-file — not a phone ceremony, not prod relay/
+page, not windows job-object kill), phase2b proof 50/50 and
+phase2b2 proof 56/56 still green (tool counts updated to R=13;
+2b2's newer-version fixture is now derived, not hardcoded).
+one real bug found by the proof and fixed before release:
+`/bin/sh` resolving to dash slipped the shell basename list —
+posix shells (dash/ash/zsh/fish/ksh/mksh/csh/tcsh) now refuse,
+and both the proposed name and the resolved target are checked
+(section 5). release v0.4.0-phase3-exec published (slim zip, same
+shape as 2b.2). still owed: oz's one elevated install (this
+version carries the 2b.2 self-update bootstrap acls and exec
+together — one paste, not two), then the same-version
+rollback-flagged reinstall drill, then a first exec drill
+(narrow program entry approved from the phone, job run/output/
+kill) proving windows job-object tree kill on the Lenovo.
 
 ## 1. purpose
 
@@ -978,9 +1001,9 @@ bounds the blast radius of a coerced or fat-fingered approval to
   an exact grant scope for oz to approve, narrow, or deny by passkey
   signature; poll its status. always exposed, not write tools, expose
   and issue nothing by themselves (section 4). `grant_status` is the
-  unified status tool: it reports grant and update proposals alike
-  by request id (the result carries `kind`). R is 12 tools from
-  phase 2b.2.
+  unified status tool: it reports grant, update, and exec proposals
+  alike by request id (the result carries `kind`). R was 12 tools
+  from phase 2b.2, 13 from phase 3 (`exec_propose`).
 - `update_propose` — phase 2b.2 signed self-update: propose an exact
   release (version, github release url, zip + exe sha256, changelog,
   optional rollback flag) for oz to approve or deny by passkey
@@ -1084,7 +1107,11 @@ hash, cwd, entry), exit (code, duration), kill, timeout, refusals
 hard caps the signature cannot override: program exists and is
 absolute; shell interpreters refused outright in v1 (cmd,
 powershell, pwsh, bash, sh, wsl, cscript, wscript, mshta,
-rundll32, regsvr32 by basename); cwd as above; entries/slots/env
+rundll32, regsvr32, and the posix shells dash/ash/zsh/fish/ksh/
+mksh/csh/tcsh by basename — both the proposed name and the
+resolved symlink/junction target are checked; /bin/sh resolving
+to dash slipped the original list in the slice 3 proof and is
+the reason dash is named); cwd as above; entries/slots/env
 bounded; max_job_seconds <= 4h; concurrency <= 2. interpreters
 that are legitimate programs (python, node, ruby, perl, php,
 java) are allowed only as named entries with constrained args,
@@ -1442,11 +1469,12 @@ be written, mutations refuse (principle 6).
 
 the gate is the product; tests target it first.
 
-- tools/list in R contains zero C/U/D/exec tools.
+- tools/list in R contains zero C/U/D tools and zero exec job tools
+  (`exec_propose` is always exposed, 13 in R from phase 3).
 - calling an unexposed tool in R refuses and audits.
-- grant with only U exposes U tools, not C or D; exec requires C+U+D
-  and the named tool (exec itself is a later cut; in 2a a grant
-  naming exec refuses as an unknown tool).
+- grant with only U exposes U tools, not C or D; a file grant naming
+  exec tools refuses as unknown, and an exec grant exposes no file
+  tools (phase 3 exec is its own kind, superseding the C+U+D sketch).
 - expired grant: tools disappear, in-flight scope refuses.
 - write outside granted paths refuses; junction escape refuses;
   `..` escape refuses; case-variant path is still caught.
@@ -1494,6 +1522,18 @@ the gate is the product; tests target it first.
   harness swaps a test binary, restarts it, sees boot-ok; a new
   binary that never proves health is rolled back to the previous
   one and the old version answers healthz.
+- exec (phase 3): allowed entry runs (linux); disallowed program
+  (shell basename, symlink to shell, script extension, relative,
+  missing), disallowed slot values (enum outside values, int out of
+  range, path escaping `under`), cwd outside allow roots, entries/
+  concurrency/duration over caps all refuse; timeout kills the tree;
+  log cap truncates with marker and discard count; output tail +
+  offset paging capped 64kb; concurrency cap refuses; job survives
+  grant expiry with status/output/kill exposed and start vanished;
+  local revoke, local revoke-all, and signed revoke-all kill running
+  jobs; kind confusion grant/update/exec refuses both ways; replayed
+  exec approval refuses; edited signed scope refuses; canonical exec
+  fixtures pin the bytes (independent python cross-check).
 - screenshot (phase 2.5): absent from tools/list in R, under a C
   grant that does not name it, and under a named grant with no
   `urls`; present only when verb, tool, paths, and urls all line up.
