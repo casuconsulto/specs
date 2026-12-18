@@ -1909,7 +1909,12 @@ casts the selection). del / "remove from queue" removes
 selected tracks from the queue (`queue-remove-tracks`,
 current playing occurrence protected) -- library tracks
 themselves are never deleted from the library view.
-button/menu labels count the selection.
+button/menu labels count the selection. library filter
+matches soundcloud slugs beside display names, fold-matched
+(spaces/punct/symbols/diacritics ignored), so typing
+`an-kal-x-bad` or `ankal` finds "A N . K A L × B A D"
+(oz dec 18 14:58 cst); same fold in find/queue/playlist
+filters and daemon search.
 
 ## library recheck (oz dec 18 2026)
 
