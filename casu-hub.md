@@ -1843,3 +1843,11 @@ to ini `[keybinds]` (default-equal clears the override)
 and rebind live; global hotkeys suspend while capturing.
 options keeps only a pointer button, the double-tap
 window, and reset-all — the full row list is gone.
+
+## transport layout (oz dec 18 2026 13:29 cst)
+
+prev/play/next one line with play smaller than prev/next;
+shuffle/repeat sit underneath the transport controls as
+bare icons — no chip/circle chrome, minimal padding.
+state is never color alone (content carries the check /
+repeat-one glyph, tooltips carry the words).
