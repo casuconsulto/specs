@@ -83,3 +83,23 @@ audit history predates it and merges in.
 - no signing material in ledger or cache.
 - pending-card delivery unchanged (queue/toast/phone
   fan-out already live); history is lookback only.
+
+## approve explorer (dec 18 2026)
+
+oz dec 18 2026 15:13 cst: the approve interface explores
+past + pending approvals too. shipped same day in approve
+(`assets/history.js`): bare-page expandable section behind
+the existing approve session — the ledger already accepts
+the deck_cards session as the phone surface principal, so
+no new route or credential was needed. newest-first
+browse, kind filter server-side, resolution + text search
+client-side over the merged latest-event-per-id view
+(pending = latest event still pending, never the proposed
+event alone), load-older via `before`. pending entries
+render open and deep-link to their answering surface
+(`/?request=<id>` passkey signing for local-agent
+proposals, `/?deck=<id>` for deck/bus cards); past entries
+collapse to a heading row, click expands audit detail.
+read-only: no answer/edit/delete controls in history.
+loads lazily on first expand. interface pattern record:
+`interface-patterns.md`.
