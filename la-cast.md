@@ -4,7 +4,10 @@ status: spec, 2026-12-18. oz asked whether casu-deck could cast
 to his tv, clarified the center of it — direct mode, send a url
 for one of the songs — then added: la.cast should also be able
 to control YouTube etc if possible. this file is the contract.
-no implementation until oz says go; slices and acceptance below.
+slice 1 built 2026-12-18 on oz's go (ecp client + discovery +
+remote + YouTube launch + palette/window/bar chip; agent lane
+carded by default, oz palette direct; fake-roku tests, device
+proof owed on oz's onn tv). slices 2-4 remain spec.
 
 ## provenance
 
@@ -339,6 +342,26 @@ log test counts, per house rule.
 - every failure above produces its named error, verified by
   causing at least: tv off, network access limited, Media
   Assistant missing (or simulated), bad url.
+
+## association + layout (oz dec 18 13:27 cst)
+
+- device proof failed as shipped: ssdp got zero answers on
+  oz's lan (chrome casting worked; chrome cast is not ssdp),
+  buttons silently did nothing visible. association is now
+  a ladder: per-interface ssdp m-search (multicast +
+  broadcast), then unicast subnet scan for ecp :8060 across
+  local private /24s, then manual ip (tv settings > network
+  > about). found tv persists to [cast] ip/device.
+- cast popout header always shows association state + find
+  tv + manual ip + cast current song. [cast] layout is an
+  opt-in ordered element list (pair,library,youtube,search,
+  channel,remote,volume,inputs,text); empty = all, pair
+  always first.
+- library song finder in the popout + cast current song:
+  direct-url tracks launch Media Assistant (slice 2 send);
+  local-file tracks fail by name until the local-file
+  server slice. youtube browse = search + preset queries,
+  thumbnails/titles, click casts.
 
 ## open questions for oz
 
