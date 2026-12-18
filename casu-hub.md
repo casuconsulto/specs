@@ -1822,3 +1822,19 @@ deck asserts only. local-agent proposals already sign
 with passkey (approve rp); casu-mcp phone/dashboard,
 oauth consent, token-minter, bownser/hardchats, and
 player api/web carry the same contract server-side.
+
+## keybinds in the palette (oz dec 18 2026 13:06 cst)
+
+keybind settings consolidate into the command palette:
+every registered command is exposed there and bindable.
+expand a command (keybind toggle or right-arrow) to see
+one row per bind slug (aliases included, unbound-by-default
+commands get a slug row), click a spec to capture actual
+keys (chord / modifier-only / double-tap, esc cancels,
+backspace clears), clear removes the override. exact
+duplicates and ctrl+win+enter block with a named error,
+chord/double-tap overlap warns. saves persist immediately
+to ini `[keybinds]` (default-equal clears the override)
+and rebind live; global hotkeys suspend while capturing.
+options keeps only a pointer button, the double-tap
+window, and reset-all — the full row list is gone.
