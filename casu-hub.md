@@ -1849,5 +1849,7 @@ window, and reset-all — the full row list is gone.
 prev/play/next one line with play smaller than prev/next;
 shuffle/repeat sit underneath the transport controls as
 bare icons — no chip/circle chrome, minimal padding.
-state is never color alone (content carries the check /
-repeat-one glyph, tooltips carry the words).
+amended oz dec 18 13:40 cst: no checkmark on shuffle/
+repeat — color indicates state. repeat-all is accent,
+repeat-one is cyan (blue/green split legible under
+protanomaly); repeat-one glyph + tooltip words remain.
