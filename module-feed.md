@@ -2,16 +2,22 @@
 
 status: built dec 19 2026 (manifest v2 in ci, hash-diff
 plan + selective apply in shell, module.update approval
-class in daemon). module artifacts activate when the
-module extraction lane lands `modules/<id>/*.csproj`
-projects -- ci discovery is conditional and says so in
-the log; until then the manifest ships daemon+shell
-only. module swap trigger is a seam
-(`UpdateService.ModuleSwapTrigger`) awaiting the module
-host lane; until wired, changed modules stage with a
-pending-swap marker (named gap, below). box mirror sync
-for component assets is owed box-side (below); github
-fallback covers the interim. device proof owed.
+class in daemon). per-artifact versioning added dec 19
+2026 (oz 15:27 cst: "la.pet is totally not on build 272.
+each artifact should have its own build history"): every
+component owns its version + build counter + history
+pointer; the global build is only the feed snapshot id. the module extraction lane landed the
+same day (hot-swap tier 2 core, oz go dec 19): la.pet
+lives at `modules/la.pet/*.csproj`, so ci discovery
+ships `module:la.pet`; its publish generates
+`module.json` (host manifest, sha256) beside the dll.
+`UpdateService.ModuleSwapTrigger` is wired to the
+module host (ui-thread ReloadFrom + promote staged tree
+into `<modules_dir>/<id>` + clear marker); pending
+markers from pre-host builds are consumed at startup.
+box mirror sync for component assets is owed box-side
+(below); github fallback covers the interim. device
+proof owed.
 
 provenance: per-module shipping/feed + hash-diff apply
 brief dec 19 2026, alongside the contracts/module-host/
@@ -30,6 +36,95 @@ shell process, the music, and every window exactly as
 they were. the watcher invariant (hot-swap.md) extends
 to updates: a component change swaps its own tier only.
 
+## per-artifact versioning
+
+each shippable artifact -- `daemon`, `shell`,
+`module:<id>` -- owns its identity:
+
+- **version** is semver `<base>.<build>`. `base` is the
+  major.minor feature epoch, declared per component in
+  `deploy/component-versions.json` and bumped by a human
+  only when a new epoch ships -- never per build.
+- **build** is the component's own counter: the count of
+  commits touching that component's declared input paths
+  (tests/docs excluded), computed in ci by
+  `deploy/component_versions.py` over full history
+  (checkout `fetch-depth: 0`). no stored counter, no
+  manual bump: the number moves only when the artifact's
+  own inputs change, and is reproducible from git alone.
+  inputs may overlap -- shared core/contracts count for
+  every artifact that ships them. legacy pre-extraction
+  paths stay in a module's input set so its history
+  survives the move (`wpf/Pet` counts for la.pet).
+- **stamp** (assembly informational version / daemon
+  ldflags / module.json `version`) is
+  `<semver>+build.<build>.<input-sha7>`, where input-sha
+  is the newest commit touching the inputs, not HEAD:
+  an unchanged artifact keeps a stable identity across
+  snapshots instead of inheriting the deck's number.
+  the shell stamp alone appends `.snapshot.<n>` so the
+  updater can gate feed freshness; it is provenance,
+  never displayed as the shell's version.
+- **history** per artifact: `history_url` (path-filtered
+  commit log) + `history_paths` (the input set) ride
+  every manifest component entry; module.json carries
+  `build` + `history_url` too, so options/diagnostics
+  can point at the running generation's own history.
+  locally: `git log --oneline -- <inputs>`.
+- **the global build is only the feed snapshot id.**
+  top-level manifest `build` (v1 compat name) +
+  `snapshot` (honest name) + `version`
+  `0.0.0+snapshot.<n>.<sha>` name the snapshot, never a
+  component. ui, diagnostics, and manifest display show
+  per-artifact versions (`shell 0.1.207 (build 207)`,
+  `la.pet v0.3.9 (build 9)`); snapshot appears only
+  where feed freshness itself is the subject (update
+  available / staged updater dirs / mirror filenames,
+  which are addressing, not identity). pre-scheme stamps
+  (`0.1.0+build.<snapshot>.<sha>`) still parse, with
+  freshness = that build number, so old installs update
+  exactly once into the scheme.
+- patch never resets on an epoch bump: it is the
+  lifetime input-commit count, so versions stay
+  monotonic across minors (`0.3.9` -> `0.4.10`, never
+  `0.4.0` with a smaller patch than a shipped build).
+
+initial versions, derived from history at scheme
+adoption (base commit 361664a; the adopting commits
+touch all three input sets, so first shipped numbers
+land a few counts higher -- daemon 0.1.72, shell
+0.1.207, la.pet 0.3.9 at the adopting head):
+
+- `daemon 0.1.70` -- base 0.1 is the deck's original
+  0.1.0 lineage; 70 commits touch `go/` excluding tests.
+- `shell 0.1.205` -- same 0.1 lineage, now the shell's
+  own; 205 commits touch `wpf/` excluding `wpf/tests/`.
+- `module:la.pet 0.3.7` -- minor 3 counts shipped
+  feature epochs: slice 1 (desktop pet), slice 2
+  (explode/jet/toy/stack + probability editor), and the
+  post-slice-2 acts (toy carry/shrink, mid-flight catch,
+  cat acts); extraction into `modules/la.pet` is
+  packaging, not an epoch. 7 commits touch the pet
+  inputs (`modules/la.pet`, legacy `wpf/Pet`,
+  `wpf/Laplaya.Core/Pet`, `wpf/CasuDeck.Contracts`).
+  new modules default to `0.1.<count>` until an epoch
+  is declared in the config.
+
+surfaces: ci stamps shell/module assemblies
+(`AssemblyInformationalVersion`; the shell csproj strips
+its version globals from the la.pet project reference
+and passes `LaPet*` properties, so the bundled module
+cannot inherit the shell stamp -- that inheritance is
+how la.pet got deck numbers), daemon via
+`-ldflags -X .../daemon.Version`, `PetModule.Version`
+reads its own assembly stamp. options module list shows
+`id v<semver> (build <n>) gen ...` + history url;
+diagnostics carries `daemon.version/build/history_url`,
+`shell.version/component_build/snapshot`, and per-module
+`version/build/history_url`. module-only staged dirs +
+pending markers are named by the module's own build
+(`la.pet.staged-9`), snapshot recorded as provenance.
+
 ## manifest v2 (version.json)
 
 the rolling `edge` release still publishes one
@@ -40,10 +135,11 @@ keep working untouched (they read `build`/`zip_url`/
 
 ```json
 {
-  "build": 213,
-  "version": "0.1.0+build.213.abc1234",
+  "build": 273,
+  "snapshot": 273,
+  "version": "0.0.0+snapshot.273.abc1234",
   "sha": "abc1234",
-  "zip_url": "https://up.casuconsulto.click/deck/casu-deck-213.zip",
+  "zip_url": "https://up.casuconsulto.click/deck/casu-deck-273.zip",
   "zip_urls": ["<mirror>", "<github casu-deck.zip>"],
   "zip_sha256": "<whole-zip sha256>",
   "zip_size": 12345678,
@@ -52,11 +148,13 @@ keep working untouched (they read `build`/`zip_url`/
     {
       "id": "daemon",
       "kind": "daemon",
-      "version": "0.1.0+build.213.abc1234",
-      "build": 213,
+      "version": "0.1.72+build.72.abc1234",
+      "build": 72,
+      "history_url": "https://github.com/ozmos343/laplaya-remote/commits/main/go",
+      "history_paths": ["go"],
       "artifact_name": "casu-deck-daemon.zip",
       "artifact_urls": [
-        "https://up.casuconsulto.click/deck/casu-deck-daemon-213.zip",
+        "https://up.casuconsulto.click/deck/casu-deck-daemon-273.zip",
         "https://github.com/ozmos343/laplaya-remote/releases/download/edge/casu-deck-daemon.zip"
       ],
       "artifact_sha256": "<artifact zip sha256>",
@@ -105,18 +203,28 @@ contract rules:
   manifest incomplete and the client falls back to the
   v1 whole-zip path rather than trusting a partial
   manifest; a refused module skips only that module.
-- component `version`/`build` track the edge build that
-  published them. build identity on device stays the
-  shell's embedded build; hash-current is the truth for
-  "already updated" (a docs-only build newer than the
-  shell resolves to nothing-to-do by hash).
+- component `version`/`build` are the component's own
+  (per-artifact versioning above), `history_url`/
+  `history_paths` its own build history; a non-http(s)
+  history url refuses the entry like any other remote
+  input. top-level `build`/`snapshot` name the feed
+  snapshot only. hash-current is the truth for "already
+  updated" (a docs-only snapshot newer than the shell
+  resolves to nothing-to-do by hash).
 
 ## ci (build-wpf.yml)
 
+- version computation first (`deploy/component_versions.py`
+  + its unit tests, full-history checkout): per-component
+  version/build/history written to
+  `component-versions.out.json`, logged, and stamped into
+  shell/module assemblies + daemon ldflags + manifest
+  entries. packaging verifies module.json version/build
+  against the computed stamp.
 - module discovery, not a hardcoded list: every
   `modules/<id>/*.csproj` publishes
   (`dotnet publish -r win-x64 --self-contained false`,
-  informational version stamped like the shell) to
+  informational version = the module's own stamp) to
   `dist-modules/<id>/`, joins the whole zip under
   `modules/<id>/` (v1 installs receive modules too),
   and ships as `casu-deck-module-<id>.zip`. no
@@ -182,7 +290,7 @@ flow on apply (hub_update, tray, options -- same path):
      handoff (slice 5 shape). shell unchanged -> **no
      shell handoff, this shell keeps running.**
    - module changed -> stage the verified tree to
-     `<modules_dir>/<id>.staged-<build>/`, then the
+     `<modules_dir>/<id>.staged-<module-build>/`, then the
      module swap trigger only (below).
    - daemon/shell selective swap requires the holder
      split live (`UpdateHandoff.Decide`, same gate as
@@ -196,30 +304,36 @@ flow on apply (hub_update, tray, options -- same path):
      with the plan detail, which is also the audit
      detail daemon-side.
 
-### module swap trigger + pending-host gap
+### module swap trigger + pending marker
 
 `UpdateService.ModuleSwapTrigger` is the host seam:
 `(moduleId, stagedDir) -> swapped`, wired by shell
-composition when the collectible-ALC module host lands.
-until then it is null and a changed module stages beside
-the install plus a marker
+composition to the tier 2 module host (dec 19 2026):
+swap runs on the ui thread via
+`ModuleHost.ReloadFrom`, then the staged tree promotes
+into `<modules_dir>/<id>` and the staged dir + any
+marker are cleared. generations load from a private
+copy, so neither tree is file-locked by the running
+generation. if the swap refuses/fails (or modules are
+disabled), the changed module stages beside the install
+plus a marker
 `<modules_dir>/<id>.pending.json`:
 
 ```json
-{"module_id": "la.pet", "build": 213,
- "version": "0.1.0+build.213.abc1234",
- "staged_dir": "la.pet.staged-213",
+{"module_id": "la.pet", "build": 9, "snapshot": 273,
+ "version": "0.3.9+build.9.abc1234",
+ "staged_dir": "la.pet.staged-9",
  "artifact_sha256": "<hex>",
  "staged_at": "2026-12-19T20:00:00Z"}
 ```
 
 `staged_dir` is a dir name under the modules dir, never
 an absolute path (the install can move). the result
-detail names the pending-host gap explicitly; nothing
-pretends the module swapped. when the host lands it
-either wires the trigger (live swap, marker never
-written on success) or consumes pending markers at
-startup -- both shapes are this contract.
+detail names the refusal explicitly; nothing pretends
+the module swapped. the host wires the trigger (live
+swap, marker never written on success) and consumes
+pending markers at startup -- both shapes are this
+contract, both built.
 
 ## approval: module.update class
 
@@ -267,6 +381,14 @@ same as a not-yet-synced whole zip. the sync script
 rewrites only `zip_url`/`zip_urls` in the mirrored
 `version.json`; component entries pass through
 verbatim because ci already writes mirror-first urls.
+dec 19 2026: module artifact mirror urls 404'd x4
+before github fallback verified -- the box's deployed
+sync copy predates components (repo script handles
+them; box redeploy owed). repo script also fixed to
+backfill: early exit now requires every component
+mirror artifact present, so a zip-synced/
+component-failed build retries components next run
+instead of declaring itself done.
 
 ## fallbacks, honestly
 
@@ -283,7 +405,10 @@ verbatim because ci already writes mirror-first urls.
 
 ## tests
 
-core `UpdateComponentTests`: manifest v1/v2 parse,
+core `ComponentVersionTests`: stamp parse/display,
+snapshot-is-not-shell-build, legacy freshness;
+`UpdateComponentTests`: manifest v1/v2 parse, per-artifact
+version/build/history fields, non-http history refusal,
 malformed/traversal/protected refusal, hash-diff plan
 all tier combinations (none/daemon/shell/module/
 daemon+module/all), module-only restriction,
@@ -294,7 +419,9 @@ module.update default ask, hub.lifecycle cannot ungate
 it, explicit veto config, bus standing-answer absence +
 translation, presentation floor, hub action queueing.
 
-device proof owed (lenovo): docs-only build ->
+device proof owed (lenovo): options/diagnostics show
+shell/daemon/la.pet at their own versions (not the
+snapshot); docs-only snapshot ->
 hash-current nothing-to-do; daemon-only change ->
 brain generation bumps, shell pid unchanged; shell-only
 -> overlap handoff, generation unchanged; module-only
