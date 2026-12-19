@@ -240,16 +240,42 @@ hub hero not rec-pet, dashboard pet, global corner pet when
 alone). scroll-follow floats in a wandering lane tracking
 scroll fraction; `scrollIntensity` scales threshold + chance.
 
-chase settings (theme sheet, pet section, schema-driven):
-`chaseMode` off / probability / always — probability rolls
-`chaseProbability`% per eligible trigger (empty-area
-click/tap, pet click, idle; failed roll resamples another
-act), always = continuous free-float follow of cursor/tap
-(beside the point, flipping at edges) until switched off,
-then he returns home. sliders: `chaseSpeed`,
+chase settings (theme sheet, pet section, schema-driven;
+oz 2026-12-18 15:15): `chaseMode` off / sometimes / always /
+always follow (internal values off/sometimes/wander/follow).
+sometimes rolls `chaseProbability`% per eligible trigger
+(empty-area click/tap, pet click, idle; failed roll
+resamples another act). always = he stays out of his
+container free-roaming the page in view, choosing every
+few seconds (`wanderDecision`, battery-weighted): roam to a
+new spot (`wanderTarget`, in-view inset), chase burst at
+cursor/tap, play act (out-of-cage set + explode-idle at its
+low registry weight),
+or rest/hover; an empty-area click/tap may tempt a chase
+burst (rolled at `chaseProbability`); theme change gets a
+play reaction. always follow = continuous free-float
+follow of cursor/tap (beside the point, flipping at edges).
+switching either persistent mode off returns him home;
+wander↔follow converts in place. sliders: `chaseSpeed`
+(roam ambles at 0.55×, rest 0.3×, chase full),
 `chaseCooldownSec`, `floatSize`, `scrollIntensity`,
-`idleIntensity`; toggles `scrollFollow`, `idleActs`. legacy
-`zoomChase` boolean migrates false→off, true→probability.
+`idleIntensity` (also paces wander decisions); toggles
+`scrollFollow`, `idleActs`. legacy stored values migrate:
+probability→sometimes, always (meant follow)→follow,
+`zoomChase` false→off, true→sometimes.
+
+action probabilities (oz 2026-12-18 19:14): pet settings
+carry a nested expandable "action probabilities" pane — one
+multiplier slider per registry act (0–300%, 100% = authored
+registry weight, 0 = disabled incl. guaranteed poke paths;
+explicit manual api call still wins), reset button, only
+changed multipliers persist in `pet.actionWeights`.
+sampling multiplies registry weight by multiplier, then
+battery affinity. self-explode retuned same ask: no
+4-minute cooldown, no separate wander rare roll —
+`explode-idle` weight 0.25, cooldown 0, rides the idle pool
+and (force-included) the wander pool like everything else;
+in theory it can land on any roll, just rarely.
 
 explode-teleport (oz 2026-12-18 15:01): the particles are
 his **actual glyphs** — captured from the last rendered
@@ -262,14 +288,41 @@ frame paints, body restored same tick at that place.
 
 glyph settings (oz 2026-12-18 15:01/15:02, pet section):
 `glyphPalette` theme/full-ascii/blocks/braille/binary/hex/
-katakana/runes/symbols/custom + `glyphPaletteCustom` chars
-(light→dense as typed, sanitized, fallback theme ramp);
-`glyphRotation` 0–200% (default 50) cycles each cell's
-glyph within its density band over time, 0 = static;
-`glyphEmission` 0–200% (default 100): fast free-float
-movement sheds glyphs opposite the direction of travel —
-jet trail with gravity, culled leaving the viewport, hard
-cap 240 particles, reduced-motion never emits.
+katakana/runes/symbols + all 16 gigglebitch ascii palettes
+imported exact (oz 2026-12-18 15:17: dense, sparse, brutal,
+matrix, baroque, wet_socks, liturgical, meat_printer,
+aphasia, low_tide, braille_fog, debt, static_litany,
+moth_ball, phoneme_soup, wet_socks_2) + custom
+(`glyphPaletteCustom` chars light→dense as typed, sanitized,
+fallback theme ramp); `glyphRotation` 0–200% (default 50)
+cycles each cell's glyph within its density band over time,
+0 = static; `glyphEmission` 0–200% (default 100, label
+"jet trail density", 0 = off): fast free-float movement
+sheds glyphs opposite travel — jet trail with gravity,
+culled leaving viewport, reduced-motion never emits;
+`glyphEmissionThreshold` 0–20 px/frame (default 5, label
+"jet trail speed threshold"): only movement faster than
+this sheds glyphs, higher = triggers less often (oz
+2026-12-18 15:17 asked for density + threshold options;
+only the internal budget shipped then — the user-facing
+threshold + density relabel shipped late, same day).
+emission budget (oz 15:17, was slowing down
+crazy): threshold default 5px/frame, rate cap 80/s, particle cap
+90, life ~0.65–1.1s, adaptive shed-less when frame time
+struggles, batched render (setTransform, font on bucket
+change, dpr ≤1.25). block glyphs ░▒▓█ (oz 15:18, blocks
+palette specifically slow): font-fallback full-ink fillText
+per cell/frame under glow shadowBlur was the cost — they
+now render as alpha rects (`drawGlyph`, density=opacity,
+shadow off) in body, emission, and explode paths.
+`glyphPhysics` off/bounce/full page physics (oz 15:19,
+default bounce): jet glyphs bounce off viewport sides and
+page panes (collision rects sampled throttled 600ms, scan
+cap 120/keep 32, outermost panes win); glyphs spawned while
+pet is over a pane pass through that pane until exit, other
+panes bounce; full = hard hits (impact >180) impart capped
+rooted wobble (≤2.5px/≤0.45deg spring, transform restored,
+own-transform elements skipped, max 8 wobbling).
 
 constraints: floating pet is `pointer-events:none`,
 aria-hidden, tabindex -1 while out; acts time-boxed, one at

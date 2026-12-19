@@ -22,8 +22,9 @@ each component declares:
 ```
 { id, name, version, status: live|declared, description,
   mount: { script, css, autoAttr, manualApi },
-  settings: [ { key, type: boolean|enum|range|text, label,
-    description, default, options?, min?, max?, step?, unit? } ],
+  settings: [ { key, type: boolean|enum|range|text|action-weights,
+    label, description, default, options?, min?, max?, step?,
+    unit?, actions? } ],
   dependencies: [ { id, url?, optional } ],
   interlinks: [ { to, via, status, description } ] }
 ```
@@ -37,7 +38,7 @@ surfaces render from schema, no hand-wired toggles.
 ## settings persistence
 
 per-component namespace in the `casu-components` cookie
-(`{v:1, settings:{pet:{chaseMode:'always'}}}`) on
+(`{v:1, settings:{pet:{chaseMode:'wander'}}}`) on
 `.casuconsulto.click`, localStorage mirror fallback. separate
 from `casu-theme` — theme state stays theme state. writing a
 setting dispatches `casu:component-setting`
@@ -48,15 +49,26 @@ setting dispatches `casu:component-setting`
 live:
 
 - theme-selector → pet, `settings-sheet`: theme sheet renders
-  pet settings from schema (chase mode off/probability/always,
-  probability/speed/cooldown/float-size/scroll/idle sliders,
-  scroll-follow + idle toggles, glyph palette select +
-  custom-glyphs text + rotation/emission sliders;
-  boolean/enum/range/text schema types); changes persist +
-  apply live — always mode sends the
-  actual pet element free-floating after cursor/tap until
-  switched off, then he returns to his container. legacy
-  `zoomChase` boolean migrates false→off, true→probability.
+  pet settings from schema (chase mode off/sometimes/
+  always/always follow — internal off/sometimes/wander/
+  follow, oz 2026-12-18 15:15; probability/speed/cooldown/
+  float-size/scroll/idle sliders, scroll-follow + idle
+  toggles, glyph palette select + custom-glyphs text +
+  rotation/jet-trail-density/jet-trail-speed-threshold
+  sliders (`glyphEmission` 0–200% default 100, 0 = off;
+  `glyphEmissionThreshold` 0–20 px/frame default 5 — oz
+  2026-12-18 15:17, shipped late; action probabilities
+  nested pane — per-act multiplier sliders 0–300%, 0 =
+  disabled, reset, only changes persist in
+  `pet.actionWeights`, oz 2026-12-18 19:14);
+  boolean/enum/range/text/action-weights
+  schema types); changes persist + apply live — always
+  keeps the actual pet element out wandering the page
+  (roam/chase-burst/play/rest, his choice), always follow
+  free-floats after cursor/tap, either switched off returns
+  him to his container. legacy stored values migrate:
+  probability→sometimes, always→follow, `zoomChase`
+  false→off, true→sometimes.
 - theme-selector → pet, `event:casu:theme-change`: every
   committed pick dispatches it; pet reacts (page act) and swaps
   theme feature/toy.
@@ -68,7 +80,7 @@ builder-mode host wiring (gigglebitch/kinesys chats' slice).
 
 ## chase default
 
-default `chaseMode: 'probability'` at 50% — sometimes he
+default `chaseMode: 'sometimes'` at 50% — sometimes he
 leaves his container and chases, sometimes not; oz controls
 mode + probability + speed/cooldown/size/intensities in theme
 settings (2026-12-18 14:22). flip defaults in
