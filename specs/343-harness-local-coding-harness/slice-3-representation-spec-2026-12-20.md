@@ -1,7 +1,8 @@
 # 343-harness slice 3 — representation layer: views as clients
 
-status: spec v0, 2026-12-20. spec only; no build authorized by
-this document alone.
+status: spec v0, 2026-12-20, amended 2026-12-20 16:27 CST
+(oz: chat-only shipped base, input/output layers, a2ui/openui
+concepts). spec only; no build authorized by this document alone.
 baseline: `~/workspace/343-harness-slice1`, branch
 `slice-1-dev-run-kernel`, commit `c942e24`, deployed live on
 cloudzy, 327 workspace tests green (linux). pool: 7 entries
@@ -27,24 +28,36 @@ pattern that was used to build them; the primary goal is that
 process being doable in real time — patching the ui as you go,
 mid-run, without losing the work underneath.
 
+amendment (oz, 2026-12-20 16:27 CST): the only built-in
+component to ship is probably a **base conversational
+interface**, like most ai offer. everything else gets built out
+from an **input layer** and an **output layer**. the base
+component itself is modifiable and extensible through the same
+pattern. terminal and cubicles are therefore **not shipped
+built-ins**: they are generated proof instances, built live on
+description, exactly like an editor view or anything else.
+a2ui and openui are inspiration / concepts to steal (§6.9),
+neither adopted wholesale.
+
 so the product of slice 3 is the **representation-building
 pattern**: a substrate in which a representation is described,
 generated, patched live, diffed, rolled back per patch, and
 promoted — all while the kernel state, the event subscription,
 and any pending approval context continue uninterrupted. seed
 views are proof instances built through the identical pattern,
-with no privileged built-in path: if the office view cannot be
+with no privileged built-in path: if the base chat cannot be
 reshaped by the same loop that reshapes a generated view, the
-pattern has failed and the seed view is a bug.
+pattern has failed and the base is a bug.
 
 slice 3 makes orchestration state renderable however oz wants,
 by whoever builds the rendering, without any rendering owning
 the work. the kernel already tells the truth durably (slice 1)
 and will grow trees (slice 2). this slice adds the contract a
 view consumes, the live patching loop (§6), a registry of
-views, and three proof-instance views built through the pattern
-— terminal, 2d overhead workers in cubicles, chat — plus
-whatever gets described next.
+views, and exactly one shipped component — the base conversational
+interface — plus whatever gets described next. terminal and
+2d overhead workers in cubicles are canonical generated proof
+instances, not shipped views.
 
 - **a view is a client.** it reads a snapshot plus an event
   stream and issues commands through the same authenticated
@@ -72,11 +85,11 @@ whatever gets described next.
   patch is a versioned, provenance-carrying, individually
   reversible step (§6). a representation you cannot reshape
   mid-run is a screenshot with extra steps.
-- **no privileged built-in path.** seed views are bundles in
-  the registry with `builtin` provenance and nothing else
-  special: same contract, same sandbox, same patch loop, same
-  pin/rollback. the binary embedding them is distribution, not
-  privilege.
+- **no privileged built-in path.** the shipped base chat is a
+  bundle in the registry with `builtin` provenance and nothing
+  else special: same contract, same sandbox, same patch loop,
+  same pin/rollback. the binary embedding it is distribution,
+  not privilege. generated views get every capability it has.
 - **presence is derived, and derivation is honest.** every
   visual state a view shows maps to named kernel events or
   snapshot fields. a worker at a desk means a run is executing;
@@ -124,8 +137,11 @@ the restart because the approval row does.
 - agent-authored view generation: prompt → kernel task →
   static bundle artifact → preview → promote. sandboxing, csp,
   no-secrets rules, static fallback.
-- seed views: terminal/log, 2d overhead office, chat. each a
-  registry entry consuming the public contract.
+- shipped: shell + base conversational component only (§9.3),
+  a registry entry consuming the public contract.
+- generated proof instances: terminal/log and 2d overhead
+  office built live through the pattern (§9.1–9.2), never
+  shipped in the binary.
 - presence/activity derivation rules and their honesty bounds.
 - approval cards in views; diff/artifact viewing.
 - replay/time-travel rendering from the event log.
@@ -144,7 +160,7 @@ the restart because the approval row does.
   affordances — file tree, diff panes, terminal pane — not a
   full editor; edits go through tasks like everything else).
 - 3d. the overhead office is 2d. a generated view may do what
-  it wants inside its sandbox, but no seed view or contract
+  it wants inside its sandbox, but no base/generated view or contract
   feature exists for 3d.
 - push notifications, mobile apps, public sharing of views.
   views are served to the operator's authenticated surfaces.
@@ -208,12 +224,12 @@ no new daemon. the harness binary grows:
   (consistent read at a seq), view artifact linkage. the kernel
   stores and serves view bundles; it never executes view code.
 - `crates/harness-cli`: view serving routes, contract endpoints
-  (§5), seed view bundles embedded as static assets, cli
+  (§5), shell + base chat bundle embedded as static assets, cli
   `harness views …`.
-- seed views and generated views are the same kind of object:
-  a bundle + manifest in the registry. built-ins are simply
+- base chat and generated views are the same kind of object:
+  a bundle + manifest in the registry. the base is simply
   pre-registered, first-party provenance, updated with the
-  binary.
+  binary. no terminal, office, or editor bundle ships.
 
 ### 4.2 invariants
 
@@ -285,11 +301,13 @@ does not offer it.
   server-side templating. a bundle must work from its files
   plus the contract; that is what makes the static fallback
   (§6.5) possible.
-- seed views ship embedded in the binary and register
-  themselves on first start (idempotent, versioned with the
-  binary; an operator pin to an older seed version survives a
-  binary upgrade until explicitly moved — upgrade registers
-  the new version, it does not steal the pin).
+- only shell + base chat ship embedded and register on first
+  start (idempotent, versioned with the binary; an operator
+  pin to an older base version, including operator-patched
+  versions, survives a binary upgrade until explicitly moved —
+  upgrade registers the new version, it does not steal the pin).
+  fresh install therefore opens as plain conversation; every
+  other surface is one description away.
 
 ### 4.5 event payload sufficiency
 
@@ -501,7 +519,7 @@ never blocks the event fold.
 ### 6.3 component vocabulary
 
 the pattern ships a vocabulary of contract-aware components
-seed views are built from, and generated views compose first
+base + generated proof views are built from, and generated views compose first
 before writing code:
 
 - `task-tree`, `run-list`, `run-card`, `event-log`,
@@ -586,6 +604,84 @@ always answerable without reading generated code.
   "base moved", with rebase-or-discard choice. the generating
   task never overwrites operator edits unseen.
 
+### 6.8 input layer and output layer
+
+everything beyond the base is built out from two layers; the
+base chat is their first composition, not an exception.
+
+**input layer** — how operator intent enters, each channel a
+patchable component emitting typed intents, never raw api calls:
+
+- `text` — message / description / command entry; routing
+  (talk to run, describe patch, create task) is explicit mode
+  or unambiguous prefix, never guessed silently.
+- `voice` — dictation/transcription into the same text intent
+  (transcription provider is a routing decision; audio itself
+  never enters events, transcript does, labeled).
+- `attachments` — files/images/@file mentions, secret-like
+  paths carded per kernel rules before attach.
+- `approval actions` — decide intents bound to exact
+  `approval_id` (§11), from cards inline or full-screen.
+- `commands` — structured intents (cancel, resume, message,
+  pin, rollback, describe-patch) with idempotency keys.
+- generated input components (sliders, pickers, forms, office
+  click targets) emit the same intent vocabulary; a new intent
+  kind is a contract bump, not a view-side invention.
+
+**output layer** — how kernel truth renders, as **surfaces**:
+bounded render regions composed into the conversation or
+broken out full-screen.
+
+- message stream is the default surface: agent messages, tool
+  entries, approval cards, and generated surfaces inline in
+  the thread, in event order.
+- a generated surface (budget panel, office floor, diff,
+  terminal pane) mounts inline at the point of description,
+  live-bound to the fold; it can expand to full-screen,
+  collapse back inline, pin to a rail, or be promoted to a
+  standalone registry view — same component identity and view
+  state across every move.
+- surfaces nest: a full-screen office can host an inline chat
+  surface; chat can host the office. composition is structure
+  layer (§6.1), patchable live.
+- every surface declares binding + capabilities; inline does
+  not mean weaker sandbox (§6.5 applies per surface frame).
+
+### 6.9 a2ui and openui: steal, don't adopt
+
+**a2ui** (google, apache-2.0): declarative json ui, catalog as
+trust boundary, surfaces, flat component list with ids, data
+model separate from components, `updateComponents` /
+`updateDataModel` incremental updates, actions back to the
+agent. steal: surface concept (§6.8), catalog-as-trust-boundary
+(§6.3 vocabulary is our catalog), flat id-addressed component
+list as the patch/diff unit, data-model separation (binding
+layer holds data shape; components reference it), incremental
+component/data updates as the hot-patch wire shape, typed
+actions back (input intents).
+
+**openui** (thesys, mit): openui lang, a compact
+line-assignment language models emit reliably, streaming parser
+with progressive rendering, prompt generated from component
+library schemas, edit merging. steal: a compact inference
+format for generation (declarative component lines, not raw
+html, as the default generation target), streaming progressive
+render during generation (preview fills in as components
+arrive, labeled generating), prompt-from-schema (the view-author
+brief's vocabulary section is generated from component schemas,
+never hand-maintained prose), edit merging for patch conflicts
+(§6.7).
+
+**not adopted wholesale, either:** a2ui's fixed catalog is
+lock-in if the catalog cannot grow, and openui's language is a
+renderer commitment. resolution: our catalog is extensible via
+accretion — new components proposed as patches, operator
+promoted, contract minor bump (§16.8) — and a sandboxed
+code-component escape hatch exists for what the catalog cannot
+express, re-earning honesty/accessibility (§6.3). generation
+targets the catalog first, escape hatch second, raw bundle
+never by default.
+
 ## 7. view state vs kernel state
 
 - kernel state: tasks, runs, approvals, grants, artifacts,
@@ -629,13 +725,15 @@ generated views inherit honesty instead of re-inventing it —
 a code component that fabricates presence fails review, and
 the vocabulary makes the honest path the easy path.
 
-## 9. proof-instance seed views
+## 9. shipped base and generated proof instances
 
-built through the pattern (§6), registered like any view,
+only §9.3 ships. §9.1 and §9.2 are generated live through the
+pattern (§6) in the acceptance demo, registered like any view,
 patchable like any view. they exist to prove the pattern across
-metaphor distance, not to be the product.
+metaphor distance, not to be the product. shipping them would
+prove nothing about the pattern.
 
-### 9.1 terminal / log
+### 9.1 terminal / log (generated proof instance, not shipped)
 
 full-screen event log + run list + approval queue, keyboard
 first: j/k navigate, enter inspect, a approve, d deny, m
@@ -644,7 +742,7 @@ as lines with seq, time, task, kind, summary. this is the
 reference view: if a fact is renderable anywhere, it is a line
 here. phone-width: single column, queue first.
 
-### 9.2 2d overhead office
+### 9.2 2d overhead office (generated proof instance, not shipped)
 
 top-down floor: cubicles per live run, grouped into
 neighborhoods per tree (parent office, children around),
@@ -656,21 +754,23 @@ is view state. workers are simple shapes/sprites — glitch-cat
 adjacent is welcome, clarity is required. no fake walking
 loops; movement only on spawn/handoff/message events (§8).
 
-### 9.3 chat
+### 9.3 base conversational interface (the only shipped component)
 
 conversational rendering: one thread per tree, agent messages,
 tool calls as collapsible entries, approval cards inline,
-message box routes to the selected run. this is the
-antigravity/conversational example from oz's list, and the
+generated surfaces inline (§6.8), input layer (text, voice,
+attachments, approval actions, commands) at the bottom. this
+is the antigravity/conversational example from oz's list, the
 successor shape to today's web ui compat surface — which
-migrates onto the registry as this view's first version rather
-than being rewritten beside it.
+migrates onto the registry as this component's first version
+rather than being rewritten beside it — and itself a patchable
+component: reshape its layout, add a rail, replace its input
+components, all through §6, rollback included. fresh install
+is this and nothing else.
 
-editor-shaped (vscode/codex-style) is deliberately not a seed:
-it is the canonical first generated view in the acceptance
-demo (§12), proving the pattern can produce a whole-IDE
-rendering on description. midnight-commander-style likewise
-generatable; the pattern, not the gallery, is the deliverable.
+editor-shaped (vscode/codex-style) and midnight-commander-style
+likewise generated on description. the pattern, not the
+gallery, is the deliverable — there is no gallery.
 
 ## 10. accessibility floor
 
@@ -680,7 +780,7 @@ generatable; the pattern, not the gallery, is the deliverable.
   red/green distinctions additionally separated by luminance
   and icon. vocabulary components enforce this; validator
   flags color-only status hooks in code components.
-- **phone-width:** every seed view and vocabulary component
+- **phone-width:** every base/generated view and vocabulary component
   works at ~390px without horizontal scroll; panels stack,
   office floor pans, approval cards are full-width tap targets.
   page never sideways-scrolls; contained scroll only where a
@@ -712,7 +812,7 @@ generatable; the pattern, not the gallery, is the deliverable.
   false, committed vs uncommitted sections labeled. artifact
   viewer: text/json/image by content type, size caps with
   truncation labeled, download via authenticated artifact api.
-- merge/review queue (slice 2) renders in every seed view:
+- merge/review queue (slice 2) renders in every base/generated view:
   child diffs awaiting integration, parent integration state,
   no auto-merge affordance anywhere.
 
@@ -735,10 +835,16 @@ generatable; the pattern, not the gallery, is the deliverable.
 against live cloudzy kernel, real providers, one continuous
 session:
 
+0. **fresh install is chat only.** registry contains shell +
+   base chat and nothing else. in chat, describe "build me
+   cubicles: 2d overhead office for the tree" → surface
+   generates inline, expands full-screen, live-bound. then
+   describe a reshape of the chat itself (rail + compact input)
+   → base patches hot, conversation continuous, rollback hot.
 1. start a tree: parent task spawns ≥3 children (slice 2) in
    separate worktrees on different providers; one child parks
    on an approval.
-2. open terminal view and office view simultaneously; same
+2. describe a terminal view; open it and the generated office simultaneously; same
    tree, same seq, same facts; raised hand in office ≡ queue
    entry in terminal.
 3. **answer the approval from the office view.** child resumes;
@@ -767,7 +873,7 @@ session:
    throughout replay; export static snapshot file and open it
    with daemon stopped.
 9. phone-width pass: office + approval decision at 390px;
-   protanopia simulation pass on all seed views.
+   protanopia simulation pass on all base + generated proof views.
 
 demo fails if any step requires a view reload that loses fold
 state, a second command path, or a fact one view shows that
@@ -797,7 +903,7 @@ another contradicts.
 - accessibility: protanopia simulation screenshot diff on seed
   views, color-only hook validator tests, keyboard-only
   approval flow, 390px layout assertions, reduced-motion.
-- seed views: each renders fixture trees (solo, tree, parked,
+- base + generated proof views: each renders fixture trees (solo, tree, parked,
   failed, interrupted_unknown) identically in facts across
   views (cross-view fact extraction test).
 - replay: fold-to-seq correctness, read-only enforcement,
@@ -855,12 +961,22 @@ another contradicts.
    contract minor bumps with honesty/accessibility review;
    generated views may propose components as patches to the
    vocabulary itself, operator-promoted like any patch.
+9. **shipped surface.** default: shell + base chat only;
+   terminal/cubicles/editor never ship. overturn only by
+   naming what generated proof failed to cover.
+10. **generation format.** default: catalog component lines
+    (openui-style compact format) streaming into preview;
+    code components escape hatch only. overturn: raw bundle
+    generation for whole views.
 
 ## 17. what this slice refuses
 
-- a fixed gallery dressed as flexibility. if reshaping a seed
-  view requires a code change to the binary, slice 3 failed
-  its primary goal regardless of how good the seeds look.
+- a fixed gallery dressed as flexibility, including shipping
+  terminal/cubicles as built-ins. if reshaping the base chat
+  requires a code change to the binary, slice 3 failed its
+  primary goal regardless of how good the base looks.
+- catalog lock-in: a vocabulary that cannot grow by accretion,
+  or generation that must drop to raw code for ordinary panels.
 - presence theater: animated workers implying work the kernel
   cannot name.
 - view-owned state, view-private commands, approval shortcuts
