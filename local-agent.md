@@ -63,7 +63,7 @@ the signature cannot override (section 4, "signed self-update").
 `update_propose` joins the always-exposed tools (R is now 12);
 `grant_status` reports both kinds by request id. one pending
 request across grant and update, shared denial cooldown ladder and
-rate limits, 5-minute expiry. apply is download-verify-stage-swap
+rate limits, 15-minute expiry. apply is download-verify-stage-swap
 with a detached helper supervising the restart and rolling back to
 the previous binary if the new one does not prove health inside
 the window. agent release v0.3.3-phase2b2. bootstrap: oz installs
@@ -623,7 +623,7 @@ flow:
    below; inbound `exec_propose` is legacy/internal only). the
    agent canonicalizes and validates
    it against hard caps, stores it as the single pending request
-   with a fresh 128-bit nonce and a 5-minute expiry, audits it,
+   with a fresh 128-bit nonce and a 15-minute expiry, audits it,
    and returns a request id. no tools appear. the proposal tool
    is rate-limited, refuses while another request is pending, and
    imposes a cooldown after a denial, so approval fatigue cannot
@@ -902,7 +902,7 @@ not deviate): compact json, keys sorted, no html escaping, every
 field explicit — `action` ("update"), `changelog` (string, at most
 500 chars), `current_version` (the running version the proposal
 was made against), `exe_sha256` and `zip_sha256` (lowercase hex),
-`expires_at` and `issued_at` (utc rfc3339; expiry is the 5-minute
+`expires_at` and `issued_at` (utc rfc3339; expiry is the 15-minute
 proposal expiry), `id` (the request id), `issued_by`
 ("oz-phone-passkey"), `node_id`, `rollback` (bool), `url`,
 `version`. challenge is the grant construction unchanged:
@@ -926,7 +926,7 @@ hard caps, enforced at propose time and again on the signed object
 - both hashes are exactly 64 lowercase hex chars. changelog is
   non-empty, at most 500 chars, no U+2028/U+2029 (canonical
   encoding parity, same as grant reasons).
-- one pending request across kinds, 5-minute expiry, 128-bit
+- one pending request across kinds, 15-minute expiry, 128-bit
   single-use nonce burned on any answer addressed to the request,
   shared proposal rate limits (5/hour, 20s gap) and the shared
   denial cooldown ladder. an update denial cools down grant
@@ -1061,7 +1061,7 @@ bounds the blast radius of a coerced or fat-fingered approval to
 - the relay and notification path can censor or delay. denial by
   silence is the failure mode, which fails closed.
 - availability: closed laptop, asleep laptop, dead network. the
-  proposal expires in 5 minutes and tacitus asks again later, in
+  proposal expires in 15 minutes and tacitus asks again later, in
   chat, like a person.
 
 ## 5. tools
@@ -1096,7 +1096,7 @@ bounds the blast radius of a coerced or fat-fingered approval to
   optional rollback flag) for oz to approve or deny by passkey
   signature. always exposed, exposes and issues nothing; one pending
   request across grant and update, shared cooldown/rate limits,
-  5-minute expiry. ask oz in chat first (section 4).
+  15-minute expiry. ask oz in chat first (section 4).
 - `diagnose` — fixed-argv read-only diagnostics by name from a
   built-in catalog (e.g. `disk_suspects`: the known cache/model/temp
   locations and their sizes; `recent_large_files`; `listening_ports`).
@@ -1269,14 +1269,29 @@ key lifecycle:
   not shell confinement, and the card lists them. `expiry-time`
   makes sshd itself refuse the key after the window even if the
   agent is down.
-- sshd integration is installer-owned, one-time elevated: a marked
-  block in sshd_config `Match User <user>` adding the managed file
-  as a second `AuthorizedKeysFile` (oz's own authorized_keys stays
-  untouched and authoritative for break-glass), sshd service
-  autostart verified. if sshd or the managed file is absent,
-  `health` reports ssh unavailable and proposals refuse — the
-  agent never edits sshd_config at runtime and never writes oz's
-  own authorized_keys.
+- sshd integration is installer-owned, one-time elevated. proven
+  broken on device 2026-12-21 (v0.5.0): windows sshd StrictModes
+  refuses an authorized_keys writable by NT SERVICE\local-agent,
+  the default `Match Group administrators` block overrides an
+  earlier `Match User` AuthorizedKeysFile for admin users, and
+  StrictModes is invalid inside Match. AuthorizedKeysCommand is
+  unsupported on windows openssh. route (v0.5.1): agent writes the
+  managed file as above; a SYSTEM sync service
+  (local-agent-ssh-sync, same exe, `ssh-sync` subcommand) polls it,
+  validates every line strictly against the grant-line shape
+  (expiry-time, from=tailnet, forwarding bans, ed25519, grant-id
+  comment; anything else dropped), and copies valid lines
+  atomically to a trusted file
+  (`%ProgramData%\ssh\local-agent_authorized_keys`, acl SYSTEM +
+  Administrators only) that sshd reads. sync stop clears trusted
+  file (fail closed). installer appends marked `Match User <user>`
+  block at END of sshd_config, after administrators block, naming
+  oz's own keys, trusted file, administrators keys; oz's own
+  authorized_keys untouched. sshd + sync autostart verified. if
+  sshd, managed, or trusted file absent, `health` reports ssh
+  unavailable and proposals refuse — agent never edits sshd_config
+  at runtime and never writes oz's own authorized_keys. sync lag
+  ~1s both directions; expiry-time bounds regardless.
 - expiry: agent sweeper removes the grant's line at `expires_at`
   and kills live sessions (below). agent restart does not extend
   anything: grants are memory-only like all grants, and on startup
@@ -1300,7 +1315,7 @@ caps the signature cannot override: ttl default 60m, hard max
 live refuses; revoke or wait); cwd caps as exec; public key must
 parse as exactly one ed25519 key; user must equal config; reason
 non-empty, bounded. one pending proposal across all kinds,
-5-minute proposal expiry, denial cooldown ladder — unchanged.
+15-minute proposal expiry, denial cooldown ladder — unchanged.
 
 audit: proposal, issuance (grant id, fingerprint, ttl, cwd,
 purpose), key authorized/removed, revoke, expiry, session
@@ -1318,6 +1333,25 @@ the casu-mcp local property, intent pickup like exec) or inbound
 exposes/issues nothing). `grant_status` reports kind ssh.
 `ssh_revoke` is exposed only while an ssh grant is live. deck
 fan-out and history ledger carry kind ssh like the other kinds.
+
+agent slice built Dec 18, 2026 (v0.5.0-phase35-ssh, not installed
+on the Lenovo): canonical object + pinned approve fixture
+byte-exact, proposal/approval/revoke/expiry/startup-clear,
+relay intent pickup for kind ssh (request fields exactly
+{public_key, cwd, reason, ttl_seconds}), session kill (windows
+sshd session process trees, blunt all-user-sessions attribution
+audited; linux /proc equivalent) and session audit polling
+(wevtutil fixed argv / journalctl, fingerprint-attributed
+connects, port-matched disconnects), installer sshd setup
+(marked Match block, managed acl, sshd + local-agent autostart
+set + verified), service_list start_type + name filters. config
+gains ssh_user / ssh_managed_dir / ssh_sshd_path (installer
+recorded; note older binaries reject unknown config fields, so
+rollback past the installer run needs the ssh fields removed
+from config first). proof level: go tests + integration ssh
+segment (software authenticator, temp managed file). owed:
+approve-page ssh card + casu-mcp intent route (parallel slices),
+Lenovo elevated installer run, live connect/revoke/expiry drill.
 
 ### screenshot — gated, not R (amended Dec 14, 2026)
 
@@ -1607,7 +1641,7 @@ be written, mutations refuse (principle 6).
   grant from the phone while away from the laptop and the tools
   appear; a replayed assertion refuses; a scope-edited assertion
   refuses; an assertion from an unenrolled key refuses; denial
-  and 5-minute timeout both leave R untouched; someone at the
+  and 15-minute timeout both leave R untouched; someone at the
   laptop with no phone key cannot approve; audit shows proposal,
   signature hash, key name, and outcome for every attempt.
 - **phase 2b.1 — live-drill fixes.** agent slice built Dec 16, 2026
@@ -1819,7 +1853,8 @@ the gate is the product; tests target it first.
   proposal, doorbell only), subscribe authorized by the local cli
   code (section 4, phase 2b.1). chat ask still happens first.
 - proposal expiry and denial cooldown: expiry resolved in slice 1
-  at 5 minutes; the flat 15-minute denial cooldown was replaced in
+  at 5 minutes, raised to 15 minutes dec 18, 2026 (oz missed two
+  ssh proposals inside 5); the flat 15-minute denial cooldown was replaced in
   phase 2b.1 by the 60s/5m/15m-cap ladder (section 4), plus proposal
   rate limits (5/hour, 20s minimum gap).
 - backup key: enroll a second key at the ceremony (another
