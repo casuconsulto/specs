@@ -828,3 +828,62 @@ reshaping not yet driven by it. probe streaming/oversized/auth
 shapes trait-level (adapter trait non-streaming), recorded
 unproven never assumed. clippy unavailable on build toolchain.
 no deploy, no prod flip: acceptance demo (§12) remains oz-present.
+
+## 17. amendment (2026-12-20, slice-4 review fix batch, lane C)
+
+the slice-4 review (`slice-4-review-2026-12-20.md`, verdict
+fix-first) probed claims this spec made too strongly. this
+amendment corrects the record; it does not retroactively
+make the stronger claims true.
+
+- **§4/§13 "prod promotion without oz approval is
+  unreachable from every surface" is false as written and
+  is withdrawn.** the actor-surface machinery (gate policy,
+  api `OperatorOnly` classification, store check) refuses
+  agent/view/policy actors the daemon can distinguish. it
+  does not separate a same-uid task shell from the operator
+  surface: tokenless loopback is an operator principal, a
+  configured token is readable from the daemon environ by a
+  same-uid shell, and the kernel db is directly writable by
+  that shell (all probed Allow). corrected claim: *prod
+  promotion is oz-only for every distinguishable actor
+  surface; against same-uid shell processes it is a
+  tripwire until process isolation exists.*
+- **shell protected-path scanning is a tripwire, named as
+  such.** the shell check is exact-substring matching;
+  relative paths, variable expansion, concatenation,
+  symlinks, and stdin-script shapes evade it (probed).
+  §5.2's "never writable by a kernel task" holds for the
+  structured tools that classify paths (write_file, process
+  cwd) when the protected registry is configured, and is a
+  named tripwire for shell. docs and deploy decisions must
+  use the tripwire wording, not the confinement wording.
+- **full process isolation is its own future slice: slice
+  9, process isolation / operator-surface separation.**
+  decision level only here; it gets a full spec before
+  build, like slices 5–8. scope sketch: operator surface
+  unreachable from task processes (separate uid, or unix
+  socket with peer-cred checks task processes cannot
+  satisfy); task shells under a uid that cannot read the
+  daemon environ, token file, state home, ledger, or kernel
+  db; protected paths enforced by filesystem ownership/
+  permissions rather than string scanning; preview shadow
+  under the same separation. acceptance sketch: the review's
+  B1 probes (loopback operator call, `/proc` environ read,
+  direct db update, relative/symlink/concat shell writes to
+  live paths) all fail from a task shell, with the failures
+  recorded as events. until slice 9 lands, accretion must
+  not start executing registry artifacts on the strength of
+  the withdrawn claim; the fix batch's mitigations (token
+  unreachable from task shells, `/proc` environ deny,
+  legacy-gate protected registry, verification classified
+  through protected paths) are explicitly interim.
+- **gate evidence honesty (B2/H8):** §5.3 gates as built
+  evaluate caller-supplied evidence; nothing yet binds it
+  to task/commit/artifact. the fix batch makes evidence
+  server-derived or hash-bound; until then a passing gate
+  report is shape-checked self-assertion, and
+  `auto_preview` must stay off. detector evasions are pinned
+  as ignored desired-behavior tests
+  (`crates/harness-cli/tests/accretion_detectors_slice4.rs`)
+  for the fixing lane to un-ignore.
