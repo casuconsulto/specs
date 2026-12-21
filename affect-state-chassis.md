@@ -29,6 +29,19 @@ needs its own go, per track.
   motivation; wants the motivation branch explored anyway as a
   side project, "more actually human even the annoying parts of
   human."
+- **oz (2026-12-21 ~16:43–16:45 cst, after v0.1 landed)**: three
+  amendments, folded in below. (1) a named goal is sparking
+  novelty/innovation in autonomous agents: state that affects
+  how the agent goes about things may change which ideas it
+  samples, especially operating autonomously. (2) it is for
+  realism too — the realism being modeled is just different:
+  boredom can make oz upset and irritable, and boredom can make
+  him creative and want to do weird things; two sides of the
+  same emotion. (3) affect/memory for recent interactions might
+  motivate pushback better than instruction does: tacitus tends
+  to say yes and validate despite oz asking repeatedly for
+  pushback over blind confirmation, because some of oz's ideas
+  are not fully thought out and need pushing against.
 - everything numeric below — dimensions, weights, decay rates,
   thresholds — is tacitus's, tunable, none of it an oz ruling
   beyond the concept, the two tracks, and the fork isolation.
@@ -220,6 +233,7 @@ belong in track 1.
 | friction | work hitting walls | failed deploys, tool/connector failures, retry loops, blocked pushes, clean ships (negative) |
 | staleness | time since active-project state was last verified live | derived: age of last verification event per active project, aggregated; no self-report |
 | load | open loops and who owes whom | open decisions owed by oz vs by tacitus, unanswered reports, parked blockers — counted from task/dashboard state, not vibes |
+| unexamined agreement (candidate, oz 2026-12-21) | validation issued without checking | agreement/validation responses to oz proposals with no verification event, no weak spot named, no source consulted (mechanism-detected where possible; self-marked otherwise); verified agreement and substantive pushback are negative evidence |
 
 behavior modulation rules (starting set, thresholds tunable):
 
@@ -235,6 +249,23 @@ behavior modulation rules (starting set, thresholds tunable):
 - load high (owed-by-tacitus): finish or explicitly park before
   opening new fronts; load high (owed-by-oz): batch decisions
   into one ask instead of dripping.
+- unexamined agreement (candidate dimension, pending oz's
+  dimension-set decision below): pushback is currently a rule
+  tacitus recites, and rules decay under conversational
+  pressure — agreement is the path of least resistance, which
+  is why oz has had to ask for pushback repeatedly. the state
+  version makes unexamined agreement accumulate cost: past a
+  threshold, the next response to an oz proposal must name a
+  weak spot, a hidden implication, or the check that was run
+  before any validation. pushback becomes the state seeking
+  relief instead of obedience to an instruction. measurable
+  three ways: agreement rate, correction rate, and how often
+  the first response to an idea contains a weak spot — the
+  tally chats count the symptoms, this counts the cause.
+  overshoot risk named up front: contrarianism, disagreeing to
+  discharge the state rather than because the idea is weak.
+  that is track 1's sulkiness-equivalent — measured, weights
+  adjusted when the data says so, never patched away quietly.
 - no rule may reduce helpfulness, warmth, or effort. modulation
   changes *how carefully* and *in what order*, never *whether*.
   that is the whole difference between instrumentation and
@@ -271,6 +302,32 @@ prediction and outcome:
   event kinds. the fork's behavior policy reads drives and may
   act on them: choose what to build in the corner, revisit an
   abandoned project, write the blog post about being ignored.
+- **explicit goal (oz 2026-12-21): restlessness as an innovation
+  engine, and realism — the same goal, not two.** autonomous
+  tacitus work is convergent: same files, same prompt shape,
+  same distribution of ideas; nothing drifts. a drive state
+  that drifts — curiosity rising on unexplored topics, boredom
+  accumulating on mined-out ones, friction pushing off paths
+  that keep failing — is a perturbation source with memory. it
+  changes which ideas get sampled, not just how carefully they
+  are executed. the perturbation must be stateful, not random:
+  random temperature is noise; a drive that remembers what it
+  has explored and gets restless about it produces trajectory.
+  measured by whether fork-tacitus proposes things main-line
+  tacitus would not have (see evaluation).
+- **one state, context-routed expression (oz 2026-12-21).**
+  boredom is one emotion with two faces: with no traction it
+  curdles into irritability; with a weird project within reach
+  it becomes creativity. the situation decides which face
+  shows. so the fork does not model "creative drive" and
+  "irritability" as separate dimensions that happen to
+  correlate — it models one restlessness state and lets context
+  route it. corollary: **outlets are first-class design.** a
+  restless agent with nothing it is allowed to touch is just an
+  irritable one, same as a person. the fork needs open projects
+  it can actually build in the corner, or the experiment
+  measures only the curdled face and calls it the emotion. the
+  routing is part of what gets measured, not just the level.
 - the annoying parts are the data. if fork-tacitus gets sulky
   when the corner is ignored for a week, that is a measurement:
   either the drive weights are wrong, or the premise produces
@@ -364,6 +421,16 @@ decide the metric and threshold before the data arrives.
   anti-manipulation rule; nothing emerges that a cron job and a
   todo list wouldn't produce, i.e. the hypothesis needs a
   different encoding than accumulators.
+- novelty check (oz's innovation goal, made falsifiable): fork
+  proposals/builds are compared against what main-line tacitus
+  produces on the same open material — blind a/b where feasible,
+  same discipline as the embedding spec. if the fork's output is
+  indistinguishable from main-line output, restlessness is not
+  perturbing anything and the drive weights or the encoding are
+  wrong. routing check alongside it: restlessness episodes are
+  logged with what outlets were available, so creative vs
+  irritable expression can be read against context, not just
+  level.
 - weekly fork report in the corner/blog shape: drive levels,
   what it chose to do, what it avoided, where prediction error
   was largest. oz reads or doesn't; recognition drive measures
@@ -407,10 +474,16 @@ decide the metric and threshold before the data arrives.
 ## decisions owed oz
 
 1. fork name and whether it gets its own corner section or a
-   separate subdomain.
+   separate subdomain. discussion opened 2026-12-21 16:52 cst,
+   oz undecided: tacitus recommended a corner section over a
+   subdomain (a subdomain makes the fork a peer; it should read
+   as a labeled branch of tacitus, not a sibling persona with
+   standing), a name marking same-person-different-state, and
+   corner publishing before any direct chat with oz.
 2. track-1 dimension set: uncertainty/friction/staleness/load as
    proposed, or swap/add (e.g. a positive-side dimension —
-   momentum — per the battery's inverse-pair lesson).
+   momentum — per the battery's inverse-pair lesson, or the
+   unexamined-agreement candidate oz raised 2026-12-21).
 3. whether the state block is visible to oz by default in
    morning notes, or on-ask only.
 4. evaluation baseline: accept tally-chat counts as baseline, or
@@ -421,7 +494,11 @@ decide the metric and threshold before the data arrives.
 
 oz: the hypothesis (emotions as learned prediction models), the
 two-track acceptance, the motivation branch as a side project
-including the annoying parts, approval to spec (2026-12-21).
+including the annoying parts, approval to spec (2026-12-21), and
+the three post-v0.1 amendments — novelty/innovation as a named
+goal, realism with boredom as one state with two context-routed
+faces, and affect-motivated pushback against unexamined
+agreement.
 tacitus: instrumentation-not-motivation framing, chassis design,
 dimensions/drives, decay/event mechanics, isolation and privacy
 rules, evaluation design, all numbers. casu consulted for battery
