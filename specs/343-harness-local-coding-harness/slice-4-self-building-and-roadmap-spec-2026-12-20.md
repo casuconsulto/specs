@@ -808,3 +808,23 @@ slice inherits the rule that made slices 0–1 trustworthy:
 verify first, then work on it if so — and when the harness
 builds itself, it verifies itself the same way, in the open,
 with oz holding the prod key.
+
+## 16. implementation notes (build 2026-12-20, branch slice-4-self-building)
+
+built from live head `3cb57e7` (slices 2+3 deployed), schema v4
+sequential after v3. deviations from §11 shapes, all additive:
+registry tables carry author/risk/updated_at, promotions carry
+id/actor_surface, candidates carry rejection_reason/timestamps,
+quirk fixtures carry detail_json, promotion requests carry
+artifact/provider/target/rollback/requested_by, plus
+`task_artifact_pins`. extra events: `registry.pinned`,
+`registry.pin_violation`, `provider.candidate_registered`,
+`provider.candidate_state_changed`,
+`provider.quirk_fixture_recorded`. deploy checklist records are
+file-backed (`accretion-deploys.json`) pending a kernel deploys
+table. brief-reference carding is a helper, not yet wired at
+creation. degraded wiring is label + ladder policy; executor
+reshaping not yet driven by it. probe streaming/oversized/auth
+shapes trait-level (adapter trait non-streaming), recorded
+unproven never assumed. clippy unavailable on build toolchain.
+no deploy, no prod flip: acceptance demo (§12) remains oz-present.
