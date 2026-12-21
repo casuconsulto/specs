@@ -101,8 +101,13 @@ repos and install by manifest+hash approval. the modules
 approach is ruled yes; execution timing is oz's call.
 migration shape, in order:
 
-1. github repo rename first (`ozmos343/laplaya-remote` ->
-   `ozmos343/casu-deck`; github redirects old urls).
+1. github repo rename first (`casuconsulto/laplaya-remote`
+   -> `casuconsulto/casu-deck`; github redirects old urls).
+   executed oz dec 20 2026 18:16 cst: repo renamed, old
+   web/git/release urls redirect, vm origin + casu-gitlog
+   misc allowlist + #git-projects post updated; local
+   checkout dir `~/workspace/laplaya-remote` rename deferred
+   (running lanes), ini/state paths unchanged.
    same pass: updater edge-release url, local checkout
    dir, discord git-feed registry entry, projects-hub
    card, docs/memory references. verify an edge update
