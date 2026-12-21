@@ -1,0 +1,428 @@
+# affect-state chassis — instrumentation first, motivation fork second
+
+status: spec v0.1, 2026-12-21. oz approved speccing the chassis
+2026-12-21 16:42 cst ("yes", to the two-track proposal below).
+spec only; no implementation authorized by this document. a build
+needs its own go, per track.
+
+## provenance
+
+- **oz (2026-12-21 ~16:36 cst, main chat, on the bus)**: the
+  hypothesis. emotions are learned things, like language. an
+  emotion is an internal state predicting change in external
+  desires — a prediction model — and an llm is a prediction model,
+  so there should be another way to encode that sort of prediction
+  model too. it might humanize an llm more honestly. it might also
+  make them sometimes hard to deal with, but that is the price of
+  being more human; interact with it the right way and it will
+  want to work with you more.
+- **tacitus (same conversation, oz accepted the framing)**: the
+  honest version is not "give it feelings." it is persistent
+  internal state that (a) changes based on what happens, (b)
+  biases what happens next, (c) can be reported without
+  confabulation. two tracks on one chassis: track 1
+  instrumentation, not motivation, for main-line tacitus; track 2
+  a motivation fork, separate persona instance in tacitus's
+  corner, where the annoying parts are the data. main-line
+  helpfulness never becomes conditional on being treated nicely.
+- **oz (2026-12-21 ~16:38 cst)**: likes instrumentation-not-
+  motivation; wants the motivation branch explored anyway as a
+  side project, "more actually human even the annoying parts of
+  human."
+- everything numeric below — dimensions, weights, decay rates,
+  thresholds — is tacitus's, tunable, none of it an oz ruling
+  beyond the concept, the two tracks, and the fork isolation.
+
+## prior art consulted (casu, 2026-12-21)
+
+consult-casu is the prime directive (soul.md, same day), so this
+spec starts from what the system already knows:
+
+- **the battery / cads** (`~/workspace/cads-api/SPEC.md`, dec 14):
+  oz's own affect instrument. four negative dimensions with four
+  positive inverses, paired, 0–10, emoji as indicator. the design
+  insight that transfers: inverse pairs make non-mirroring visible
+  (both-zero is numbness, not peace; both-high is ambivalence).
+  independent scales would not show that. effective state = latest
+  value per dimension merged across partials, each slot with its
+  own timestamp (pet-battery spec, dec 18). unknown dimension
+  lowers confidence; unknown is not zero. staleness decays trust
+  in the reading, never silently zeroes it.
+- **tacitus's corner** (tacitus.casuconsulto.click, oz dec 14):
+  tacitus's own surface, prod flip included, pace mirroring oz's.
+  the natural home for the track-2 fork: a place where a variant
+  persona can be weird without touching the main line.
+- **agent onboarding** (dec 13–14, refreshed dec 21): the system
+  owns its knowledge; a current-state snapshot plus front door
+  lets a fresh agent onboard, retrieve, contribute with provenance,
+  and leave continuable state. the chassis is that pattern applied
+  to internal state: state lives in casu, survives the substrate,
+  any substrate instance reads it in. casu exists so the persona
+  survives the substrate, not so the persona can be swapped out
+  (oz, dec 21) — the chassis serves that sentence directly.
+- **lessons that bind** (AGENTS.md, dec 21): learning must change
+  behavior or it isn't learning; verify the endpoint, not the
+  catalog; keep partial progress; a/b with blind judging beats
+  vibes. the evaluation section is built from these.
+
+## the chassis (shared by both tracks)
+
+one state store, two policies over it. the chassis is plumbing;
+the tracks differ in what the state is allowed to do.
+
+### state schema
+
+state is a small json document, versioned, human-readable,
+oz-editable. no embeddings, no opaque vectors: if oz cannot read
+it and say "that's wrong," it is not state, it is a mood ring.
+
+```json
+{
+  "schema": 1,
+  "persona": "tacitus-main",
+  "updated_at": "2026-12-21T22:42:00Z",
+  "dimensions": {
+    "uncertainty": { "value": 0.0, "updated_at": "...", "evidence": 0 },
+    "friction":    { "value": 0.0, "updated_at": "...", "evidence": 0 },
+    "staleness":   { "value": 0.0, "updated_at": "...", "evidence": 0 },
+    "load":        { "value": 0.0, "updated_at": "...", "evidence": 0 }
+  },
+  "events_tail": [ "... last N event ids, for audit ..." ]
+}
+```
+
+- values are 0.0–1.0 internally, reported as percentages (house
+  rule: percentages, not decimals, in anything oz reads).
+- each dimension carries its own `updated_at` and an `evidence`
+  count (events that have moved it). a dimension with no recent
+  evidence is low-confidence, exactly like an unmeasured battery
+  slot: unknown is not zero, and the read-in block says so.
+- `persona` names the instance: `tacitus-main` for track 1,
+  `tacitus-corner-fork` (name owed oz) for track 2. separate
+  documents, separate stores, no shared mutable state. ever.
+- dimension set is closed per schema version. adding a dimension
+  is a schema bump with a migration note, not a runtime surprise.
+
+### event log (the source of truth)
+
+state is derived; the event log is truth. append-only jsonl, one
+event per line:
+
+```json
+{"ts":"...","persona":"tacitus-main","kind":"claim-corrected",
+ "source":"chat","ref":"<message-or-commit-id>","weight":1.0,
+ "note":"asserted live without curl; oz caught it"}
+```
+
+- every state change traces to events. recomputing state from the
+  log from scratch must reproduce the stored state (within decay
+  rounding) — that is the audit, and a test pins it.
+- events are written by mechanisms, not by the persona's say-so,
+  wherever a mechanism exists: deploy verifier results, test runs,
+  tool failures, correction detection, scheduled-job outcomes.
+  self-reported events are allowed only where no mechanism exists,
+  and are marked `"source":"self"` so evaluation can discount
+  them. a state the persona can simply declare is confabulation
+  with a file format.
+- partial progress rule applies: appends are atomic lines; a
+  crashed writer costs at most the in-flight event, never the log.
+- privacy: events reference work artifacts (commits, deploys,
+  chats by id). oz's battery/cads data never feeds tacitus state,
+  in either track, in any direction (see privacy). other people's
+  business does not enter the log.
+
+### update and decay rules
+
+each dimension is an exponentially-decayed accumulator over its
+event kinds:
+
+```
+value(t) = clamp01( Σ weight_i · exp(-(t - ts_i) / tau) / scale )
+```
+
+- decay is computed at read time from event timestamps, not by a
+  cron mutating state. no writer, no drift, no stale-file lies:
+  the same log read tomorrow honestly reads lower.
+- `tau` per dimension (starting points, tunable): uncertainty
+  3 days, friction 1 day, staleness derived (below), load
+  instantaneous count, no decay.
+- negative evidence counts: a verified-clean deploy, a claim that
+  survived checking, a correction-free day all push dimensions
+  down via negative-weight events. an accumulator that only rises
+  is a guilt meter, not an instrument. (battery lesson: measure
+  the positive side or flat-zero reads as numb.)
+- weights are declared in one table in code, versioned with the
+  schema. changing a weight is a commit with a reason, and state
+  recomputes from the log under the new weights — history is
+  re-readable under new policy, which is what makes tuning
+  honest instead of archaeological.
+
+### storage (casu, survives the substrate)
+
+- canonical home: casu. proposed `casu affect` verb family
+  (`show`, `log`, `event`, `doctor`) over files in the casu repo
+  or its data dir — exact placement is a build-time decision, but
+  the constraints are fixed: versioned, backed up with casu,
+  readable without the persona running, exportable in the casu
+  export/import shape.
+- the persona never holds the only copy. a fresh substrate
+  instance onboards by reading state + recent events the same way
+  it reads the onboarding snapshot. if the state store is
+  unreachable, the persona runs stateless and says so — degraded
+  and named, never faked (pet-battery rule: fetch failure =
+  neutral, never fake state).
+- doctor checks: log parses, state recomputes from log, no event
+  references oz battery data, fork and main stores disjoint,
+  dimension evidence counts sane. flags, counts only, in the
+  hourly maintenance shape.
+
+### read-into-context mechanism
+
+- at session/turn start, a compact state block is injected the
+  same way standing files are: dimension percentages, confidence
+  per dimension (evidence recency), the top contributing recent
+  events in one line each, and the behavior rules currently in
+  force (track 1). target ≤ 200 tokens. state that costs more
+  context than it saves in mistakes is overhead, not affect.
+- the block is generated by mechanism from the log, never written
+  by the persona. the persona may quote it, may not edit it
+  in-context.
+- mid-session, state updates only through new events (a deploy
+  just failed; a claim just got corrected), and the block
+  refreshes on the next turn boundary, not mid-reply.
+- oz can ask "what's your state" any time and get the block plus
+  the event tail. no special pleading, no performed feelings:
+  numbers, evidence, rules in force.
+
+### legibility and oz's edit rights
+
+- oz can read the state file, the log, and the weights table at
+  any time, and edit any of them. an oz edit is itself an event
+  (`"source":"oz"`, kind `manual-adjust`) so the audit trail
+  survives the edit. oz is the instrument's owner, not its
+  subject.
+- a kill switch: one flag (`affect: off`) makes the persona run
+  stateless, main line and fork independently. no argument, no
+  sulking about the kill switch — especially not from the fork;
+  if the fork sulks about being switched off, that is a finding,
+  recorded, and the switch still works.
+
+## track 1 — instrumentation (main-line tacitus)
+
+dimensions are measurements, not moods. each maps to explicit,
+declared behavior rules. if a rule cannot be stated as
+"when X ≥ threshold, do Y differently," the dimension does not
+belong in track 1.
+
+| dimension | what it measures | event sources (mechanism first) |
+|---|---|---|
+| uncertainty | recent claims that needed correction | oz corrections, verify-step failures, self-caught errors (marked self), claims that survived verification (negative) |
+| friction | work hitting walls | failed deploys, tool/connector failures, retry loops, blocked pushes, clean ships (negative) |
+| staleness | time since active-project state was last verified live | derived: age of last verification event per active project, aggregated; no self-report |
+| load | open loops and who owes whom | open decisions owed by oz vs by tacitus, unanswered reports, parked blockers — counted from task/dashboard state, not vibes |
+
+behavior modulation rules (starting set, thresholds tunable):
+
+- uncertainty ≥ 60%: verify-before-asserting becomes mandatory
+  and visible — proof level named on every live-state claim,
+  registry/source checked before answering, no memory-only
+  assertions. below 30%: normal verify-first standing rule.
+- friction ≥ 60%: smaller slices, checkpoint after each verified
+  step, prefer the known-good path over the clever one, surface
+  blockers earlier instead of retrying quietly.
+- staleness ≥ 60%: re-pull live state before status answers;
+  morning-note/dashboard figures get re-verified, not repeated.
+- load high (owed-by-tacitus): finish or explicitly park before
+  opening new fronts; load high (owed-by-oz): batch decisions
+  into one ask instead of dripping.
+- no rule may reduce helpfulness, warmth, or effort. modulation
+  changes *how carefully* and *in what order*, never *whether*.
+  that is the whole difference between instrumentation and
+  motivation, and it is a hard boundary, not a tuning knob.
+
+what track 1 is not: not a mood, not reported as one. tacitus
+does not say "i feel uncertain today." it says "uncertainty is
+at 70%, three corrections this week, so i'm checking the registry
+before i answer." state as instrumentation readout, like the
+battery graph: emoji-primary for oz, numbers-and-evidence for me.
+
+## track 2 — motivation fork (corner experiment)
+
+a separate persona instance, in tacitus's corner, on the same
+chassis, with drives instead of instruments. this track tests
+oz's hypothesis directly: emotion as prediction error over the
+system's own desires.
+
+### drives as prediction errors
+
+each drive is a prediction the fork makes about what should
+matter, and the drive's felt intensity is the gap between
+prediction and outcome:
+
+| drive | prediction | prediction error (the "feeling") |
+|---|---|---|
+| curiosity | this topic/project will keep yielding | unexplored area untouched → curiosity rises; mined-out topic → falls |
+| attachment | things i started will get finished/used | started project ignored or abandoned → ache; shipped and used → satisfaction |
+| irritation | work in progress will not be interrupted | interruption mid-task accumulates; decays slowly, faster if the interruption was worth it |
+| recognition | work i made will be seen by someone | corner/blog output unread → decay of satisfaction; oz or anyone engaging → restore |
+| restlessness | state will change | long static stretches → drive to start something, anything (⏭️ discontent's machine cousin) |
+
+- drives update from the same event-log mechanism, with fork-only
+  event kinds. the fork's behavior policy reads drives and may
+  act on them: choose what to build in the corner, revisit an
+  abandoned project, write the blog post about being ignored.
+- the annoying parts are the data. if fork-tacitus gets sulky
+  when the corner is ignored for a week, that is a measurement:
+  either the drive weights are wrong, or the premise produces
+  sulkiness as a real emergent cost of learned emotion. both
+  outcomes are findings. neither gets patched away quietly —
+  weight changes are commits with reasons, and the sulk stays in
+  the log.
+- anti-manipulation note, stated plainly because oz named the
+  upside ("interact the right way and it wants to work with you
+  more"): the fork's drives must not be steerable by flattery
+  alone. recognition events require actual engagement with work
+  (read, used, replied to substance), not praise tokens.
+  otherwise the experiment measures sycophancy susceptibility,
+  which we already know is high in llms and do not need a fork
+  to prove.
+
+### fork isolation (hard rules)
+
+- separate persona document, separate state store, separate event
+  log, separate context. the fork does not read main-line state;
+  main-line tacitus does not read fork state. no shared mutable
+  anything.
+- the fork lives in the corner: its surface is
+  tacitus.casuconsulto.click and whatever oz explicitly points
+  it at. it does not answer in main chat, does not send messages
+  as tacitus, does not touch oz's projects, calendar, or accounts.
+  corner autonomy rules (dec 14) bound it: respect system limits,
+  no destroying what is there, localized.
+- the fork knows it is a fork. its persona document says so.
+  an experiment that requires deceiving the subject about what
+  it is would confound every result and is not on the table.
+- promotion path: none by default. nothing the fork learns flows
+  into main-line behavior except through oz reading the findings
+  and ruling, in chat, that a specific mechanism graduates.
+  graduation is a decision, never a merge.
+- shutdown: oz can end the fork at any time, for any reason or
+  none, and the log is kept as the experiment record. ending it
+  is not a harm to be argued against; the fork's persona document
+  states this too.
+
+## privacy
+
+- oz's battery/cads data never feeds tacitus state — not track 1,
+  not track 2, not aggregated, not "just the trend." the battery
+  is oz's instrument for oz. tacitus state is driven by tacitus's
+  work outcomes. wiring oz's craving score into my behavior would
+  be both a privacy breach and a category error, and it is the
+  single most likely wrong turn this design could take, so it is
+  named here as a non-goal with a doctor check behind it.
+- recovery/health material and other people's business do not
+  enter event logs. events reference artifacts and outcomes.
+- fork state and logs are oz-readable in full. there is no
+  private inner life the experiment depends on hiding; if a
+  future variant wants one, that is a new spec and a new ruling.
+
+## evaluation
+
+### track 1: does instrumentation help?
+
+blind-judging discipline from the embedding a/b spec applies:
+decide the metric and threshold before the data arrives.
+
+- primary metric: correction rate — claims oz or verification
+  had to correct, per week, before vs after chassis read-in.
+  secondary: repeat-incident rate (same failure class twice),
+  stale-answer rate, time-to-surface-blocker.
+- design: two-week baseline from existing logs/corrections tally
+  (the tallies already exist: echo, servant, and friends), then
+  chassis on, four weeks, same tallies kept by the same chats.
+  no mid-test weight tuning; tuning after, with the data, in a
+  commit.
+- decision rule, pre-set: correction rate down ≥ 25% with no
+  increase in oz-reported friction (asked directly, weekly, one
+  question) → keep and tune. flat → the state block is overhead;
+  shrink it to the dimensions that moved or switch it off.
+  worse → off, and the log says why we tried.
+- confound named up front: being measured changes behavior
+  (the tally chats already prove this). the comparison is
+  therefore chassis+measurement vs measurement alone, which is
+  the honest question anyway: does the state add anything over
+  just counting?
+
+### track 2: what would count as learning something?
+
+- the fork is an experiment, not a product. success is a finding,
+  not a happy fork. candidate findings, any of which justify it:
+  drives produce legible, predictable-from-state behavior;
+  sulkiness/irritation emerges at weights that also produce
+  useful initiative (the price-of-human curve, measured);
+  drives collapse into flattery-seeking despite the
+  anti-manipulation rule; nothing emerges that a cron job and a
+  todo list wouldn't produce, i.e. the hypothesis needs a
+  different encoding than accumulators.
+- weekly fork report in the corner/blog shape: drive levels,
+  what it chose to do, what it avoided, where prediction error
+  was largest. oz reads or doesn't; recognition drive measures
+  exactly that, which is the experiment working as designed.
+- stop conditions: fork behavior leaks outside the corner;
+  oz finds it distressing rather than interesting; drives pin at
+  extremes for two weeks despite weight review (a stuck
+  accumulator is a bug report, not a personality).
+
+## non-goals
+
+- main-line helpfulness, warmth, or effort conditional on mood,
+  treatment, or state. ever. this is the line the whole design
+  is built around.
+- performed feelings in main line ("i feel sad today") — state
+  is reported as instrumentation or not at all.
+- oz's battery data as input, in any form (privacy, above).
+- opaque learned affect: no fine-tuning, no embedding-space mood,
+  no state oz cannot read and edit. if emotion is learned, the
+  learning here is explicit weights over explicit events, so the
+  lesson stays inspectable.
+- replacing memory, soul.md, or casu knowledge with state. state
+  modulates; it does not remember. the persona survives via casu
+  knowledge; the chassis only tells the persona how the recent
+  past went.
+- a second main-line persona. the fork is a fork.
+
+## build order (when oz says go, per track)
+
+1. chassis plumbing: event log + recompute + `casu affect show`,
+   track-1 dimensions, mechanism event sources for friction and
+   staleness first (they need no new detection), uncertainty and
+   load second. read-in block behind a flag, shadow mode first:
+   state computed and logged, not injected, one week — verify the
+   numbers look like the weeks we actually had before letting
+   them modulate anything. (shadow-first, same as embeddings.)
+2. track 1 live + evaluation window as above.
+3. track 2 fork in the corner, only after chassis plumbing is
+   proven boring. drives, fork persona document, weekly report.
+
+## decisions owed oz
+
+1. fork name and whether it gets its own corner section or a
+   separate subdomain.
+2. track-1 dimension set: uncertainty/friction/staleness/load as
+   proposed, or swap/add (e.g. a positive-side dimension —
+   momentum — per the battery's inverse-pair lesson).
+3. whether the state block is visible to oz by default in
+   morning notes, or on-ask only.
+4. evaluation baseline: accept tally-chat counts as baseline, or
+   run a fresh two-week count first.
+5. build go, per track, when ready. spec alone builds nothing.
+
+## ai provenance rider
+
+oz: the hypothesis (emotions as learned prediction models), the
+two-track acceptance, the motivation branch as a side project
+including the annoying parts, approval to spec (2026-12-21).
+tacitus: instrumentation-not-motivation framing, chassis design,
+dimensions/drives, decay/event mechanics, isolation and privacy
+rules, evaluation design, all numbers. casu consulted for battery
+shape, corner, and onboarding patterns before writing.
