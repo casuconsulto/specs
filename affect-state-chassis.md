@@ -474,12 +474,18 @@ decide the metric and threshold before the data arrives.
 ## decisions owed oz
 
 1. fork name and whether it gets its own corner section or a
-   separate subdomain. discussion opened 2026-12-21 16:52 cst,
-   oz undecided: tacitus recommended a corner section over a
-   subdomain (a subdomain makes the fork a peer; it should read
-   as a labeled branch of tacitus, not a sibling persona with
-   standing), a name marking same-person-different-state, and
-   corner publishing before any direct chat with oz.
+   separate subdomain. discussion opened 2026-12-21 16:52 cst:
+   tacitus recommended a corner section over a subdomain (a
+   subdomain makes the fork a peer; it should read as a labeled
+   branch of tacitus, not a sibling persona with standing) and
+   a name marking same-person-different-state. oz settled the
+   contact shape 2026-12-21 17:02 cst: corner first; the fork
+   may talk to oz later, but only in a specific dedicated side
+   chat, never main chat. name and section-vs-subdomain still
+   owed. discussion moved 2026-12-21 18:39 cst to side chat
+   "affect state — instrumentation + motivation fork"
+   (7a85943b-1521-42a7-b780-32b059129fb4), which is for
+   discussing the design — it is not the fork speaking.
 2. track-1 dimension set: uncertainty/friction/staleness/load as
    proposed, or swap/add (e.g. a positive-side dimension —
    momentum — per the battery's inverse-pair lesson, or the
