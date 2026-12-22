@@ -11,7 +11,7 @@ stays: 3 lives, score target per rack, fixed moves/shots, retry same rack on mis
 changes:
 1. **triangle rack** replaces free placement. 10 slots (4 rows: 1-2-3-4), cap falls out of geometry. swap positions in shop; no dragging balls anywhere on the table.
 2. **round runs to exhaustion**: rack ends when shots run out or every rack ball is pocketed. hitting target does not end the rack. overshoot is the economy.
-3. **opponent balls**: enemy/affix types become buyable balls occupying your triangle slots, hostile while on table, high pocket value. nothing is randomly placed; barricades as weather are removed.
+3. **opponent balls**: pachinko opponents treated as balls — visual style/glyphs borrowed for ball depiction, effects translated; can be curse-type or beneficial, no killing in this mode. occupy your triangle slots. nothing is randomly placed; barricades as weather are removed.
 4. **sell + reserve**: balls can be sold in shop and held in reserve; full rack is a choice, not a wall.
 5. **trigger taxonomy** for ball/snack effects (§5), including stored per-ball value + buffs (§6).
 6. **snacks become run-shape passives** (§7), not pachinko passives renamed.
@@ -37,7 +37,7 @@ run length (oz 2026-12-22): endless racks. score target and shot count both grow
 
 ## 4. opponent balls
 
-enemy affixes/bosses translated to buyable balls in your triangle. hostile while on table, pocket value high, price reflects payout. curse-shaped: power you chose, price you read on the card before buying. examples (translation table, not final roster):
+pachinko opponents/affixes/bosses translated to buyable balls in your triangle, depicted in opponent visual style. effects can be curse-type or beneficial; there is no killing in this mode. price reflects payout; card states effect before buying. examples (translation table, not final roster):
 
 - armored ▦ — heavy, barely moves off break, high value.
 - explosive ✸ — detonates on hard hit/pocket, scatters neighbors.
