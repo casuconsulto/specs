@@ -6,7 +6,7 @@ reference: Ultrapool (Icedrop Games) loop/effects as catalogued by ultrapool.wik
 
 ## 1. what changes, what stays
 
-stays: 3 lives, score target per rack, fixed moves/shots, retry same rack on miss, surplus + unused-shot bonus, shop between racks (balls/snacks/buffs), cocktail combine, pocket multipliers, start with 3 balls, horde identity (glyphs, affixes, bosses), seeded runs, replay/resim, offline pwa, pachinko mode untouched.
+stays: 3 lives, score target per rack, fixed moves/shots, retry same rack on miss, surplus + unused-shot bonus, shop between racks (balls/snacks/buffs), cocktail combine, pocket multipliers, start with a specific 3 per run/element (oz 2026-12-22, ultrapool shape: base element trio for the chosen element), horde identity (glyphs, affixes, bosses), seeded runs, replay/resim, offline pwa, pachinko mode untouched.
 
 changes:
 1. **triangle rack** replaces free placement. 10 slots (4 rows: 1-2-3-4), cap falls out of geometry. swap positions in shop; no dragging balls anywhere on the table.
@@ -97,7 +97,6 @@ snack slots (oz 2026-12-22): capped, cap grows through the run — same grammar 
 - tests: rack geometry/adjacency, round-end conditions, payout curve, sell/reserve, trigger dispatch per family, opponent ball behaviors, save/resume mid-shop.
 - copy: cards one trigger line; no level lists ahead; banners state events, not mechanics.
 
-## 9. open questions (oz calls, defaults if unanswered at build)
+## 9. open questions — all ruled 2026-12-22
 
 - run length: endless vs 10-rack win (boss racks 5/10)? default: 10-rack win, endless as post-win continue.
-- opponent balls in starting set or shop-only? default: shop-only, rack 1 clean.
