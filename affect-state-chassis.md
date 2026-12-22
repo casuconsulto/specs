@@ -1,11 +1,13 @@
 # affect-state chassis — instrumentation first, motivation fork second
 
-status: spec v0.3, 2026-12-21 evening. oz approved speccing the
-chassis 2026-12-21 16:42 cst ("yes", to the two-track proposal
-below), then settled the track-1 dimension set (all six), the
-fork's home, and the evaluation baseline (fresh two-week count
-first) the same evening. spec only; no implementation
-authorized by this document. a build needs its own go, per track.
+status: spec v0.4, 2026-12-21 evening. track-1 chassis BUILT
+shadow-only (oz go 2026-12-21 19:37 cst): casu `src/affect.js`,
+`casu affect` verb family, data in casu `affect/`, tests
+`tests/affect.test.js`. shadow through baseline
+2026-12-22..2027-01-05 (year corrected v0.4: jan 5 is 2027);
+live read-in refused in code during baseline. track 2 not
+authorized; fork name settled "tacitus, restless" (label form,
+subordinate branch not peer, oz 2026-12-21 19:38 cst), name only.
 
 ## provenance
 
@@ -50,6 +52,12 @@ authorized by this document. a build needs its own go, per track.
   publishing first, then a dedicated side chat only, never main
   chat; the fork is a subordinate, labeled branch, not a peer
   persona.
+- **oz (2026-12-21 19:38 cst)**: state is a function of
+  signals/events, so it is replayable — replay the event log
+  from beginning to now to see how the model develops; backfill
+  possible in theory (explicitly not saying the baseline should
+  be backfilled; fresh two-week baseline stands). fork name
+  settled same minute: "tacitus, restless".
 - **oz (2026-12-21 19:35 cst, side chat)**: evaluation baseline
   settled — fresh two-week count first, over tacitus's vote for
   accepting tally-chat counts as the baseline. protocol below.
@@ -125,7 +133,7 @@ it and say "that's wrong," it is not state, it is a mood ring.
   evidence is low-confidence, exactly like an unmeasured battery
   slot: unknown is not zero, and the read-in block says so.
 - `persona` names the instance: `tacitus-main` for track 1,
-  `tacitus-corner-fork` (name owed oz) for track 2. separate
+  "tacitus, restless" (label form settled oz 2026-12-21; persona id at build) for track 2. separate
   documents, separate stores, no shared mutable state. ever.
 - dimension set is closed per schema version. adding a dimension
   is a schema bump with a migration note, not a runtime surprise.
@@ -157,6 +165,22 @@ event per line:
   chats by id). oz's battery/cads data never feeds tacitus state,
   in either track, in any direction (see privacy). other people's
   business does not enter the log.
+
+### replay (oz, 2026-12-21 19:38 cst)
+
+state is a deterministic function of the event log, so:
+`casu affect replay --from --to --at --weights '<json>' --tau
+'<json>'` recomputes derived state from the log only. same log +
+same parameters = same state, pinned by test. weight/decay
+overrides are counterfactual tuning: they never mutate the log
+or live shadow state, and replay output is labeled simulated.
+historical signal import (`casu affect import --file`) admits
+tally-chat/correction history as marked imported events
+(`imported: true`, `source: imported:<origin>`, provenance
+required, dedupe by id); gaps where signals were not recorded
+are named in provenance, never silently filled. imported
+history informs replay/tuning only — the fresh baseline is not
+backfilled.
 
 ### update and decay rules
 
@@ -491,7 +515,7 @@ decide the metric and threshold before the data arrives.
   echo/servant tally counts, and oz friction signals.
 - baseline protocol (oz, 2026-12-21 19:35 cst: fresh two-week
   count first, not tally counts as baseline): window
-  **2026-12-22 through 2026-01-05 inclusive, america/chicago**
+  **2026-12-22 through 2027-01-05 inclusive, america/chicago**
   (14 days). counting runs the whole window whether or not any
   chassis code exists yet; the baseline is a measurement
   protocol, not a build step.
@@ -529,7 +553,7 @@ decide the metric and threshold before the data arrives.
     computed and logged, never injected into context, never
     shown in morning notes as anything but shadow-labeled, and
     shadow numbers do not count as treatment data. treatment
-    starts only when read-in turns on, after 2026-01-05.
+    starts only when read-in turns on, after 2027-01-05.
 - design after baseline: chassis read-in on, four weeks, same
   metrics, same counting mechanism, same tally chats. no
   mid-test weight tuning; tuning after, with the data, in a
@@ -613,7 +637,7 @@ decide the metric and threshold before the data arrives.
    actually had before letting them modulate anything.
    (shadow-first, same as embeddings.)
 2. track 1 read-in live only after the baseline window closes
-   (2026-01-05) + four-week evaluation window as above.
+   (2027-01-05) + four-week evaluation window as above.
 3. track 2 fork in the corner, only after chassis plumbing is
    proven boring. drives, fork persona document, weekly report.
 
@@ -627,14 +651,13 @@ branch not peer persona; state block rides in morning notes as
 compact metadata, fuller readout on-ask, plus a live readout
 surface (dash today and/or corner page, build-time choice);
 evaluation baseline is a fresh two-week count first
-(2026-12-22 through 2026-01-05 inclusive, america/chicago),
+(2026-12-22 through 2027-01-05 inclusive, america/chicago),
 over tally counts as baseline.
 
-1. fork name — should read as same-person-different-state, not
-   a sibling persona.
-2. build go, per track, when ready. spec alone builds nothing.
-   (baseline counting itself needs no build go; it starts
-   2026-12-22 as measurement only.)
+1. track-2 build go, when ready. fork name settled:
+   "tacitus, restless". track-1 build go given 2026-12-21
+   19:37 cst, shadow only; treatment flip after 2027-01-05 is
+   its own decision.
 
 ## ai provenance rider
 
