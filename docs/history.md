@@ -1,0 +1,157 @@
+# history / design notes
+
+material relocated from the README during the newcomer readme pass: the duplicate-source listing, the inclusion/exclusion judgment calls, and the coverage limits of the original archive sweep. the archive index in the README also dropped its "source in workspace" column (local paths, meaningless outside oz's machine); the full original table is in git history.
+
+## duplicate sources
+
+identical content found at multiple workspace paths; one copy kept (the canonical source in the table), the rest listed here. the workspace breeds copies the way a photocopier breeds regret.
+
+- `specs/markus-web/MARKUS_SYSTEM_SPEC.md` also at:
+  - `~/workspace/assessment/v2/MARKUS_SYSTEM_SPEC.md`
+- `specs/ipa-phonetic-database/ipa-repository-project-spec.md` also at:
+  - `~/workspace/file-versions/ipa-repository-project-spec/v1/tree/ipa-repository-project-spec.md`
+- `specs/daw-engine/daw-as-api-spec-2026-11-30.md` also at:
+  - `~/workspace/daw-engine-github-prep/docs/daw-as-api-spec-2026-11-30.md`
+- `specs/stateful-dictation/stateful-dictation-spec.md` also at:
+  - `~/workspace/file-versions/stateful-dictation-spec/v1/tree/stateful-dictation-spec.md`
+- `specs/harness-accounting-work/agy_format.md` also at:
+  - `~/workspace/readme-pass/343-harness/docs/agy_format.md`
+  - `~/workspace/harness-model-audit/repos/343-harness/docs/agy_format.md`
+- `specs/tcpbot/AI_AND_OLLAMA.md` also at:
+  - `~/workspace/readme-pass/tcpbot/docs/AI_AND_OLLAMA.md`
+  - `~/workspace/harness-model-audit/repos/tcpbot/docs/AI_AND_OLLAMA.md`
+- `specs/tcpbot/ARCHITECTURE_INVENTORY.md` also at:
+  - `~/workspace/readme-pass/tcpbot/docs/ARCHITECTURE_INVENTORY.md`
+  - `~/workspace/harness-model-audit/repos/tcpbot/docs/ARCHITECTURE_INVENTORY.md`
+- `specs/tcpbot/AUTH_AND_SECURITY.md` also at:
+  - `~/workspace/readme-pass/tcpbot/docs/AUTH_AND_SECURITY.md`
+  - `~/workspace/harness-model-audit/repos/tcpbot/docs/AUTH_AND_SECURITY.md`
+  - `~/workspace/model-name-sweep-2026-12-11/repos/tcpbot/docs/AUTH_AND_SECURITY.md`
+- `specs/tcpbot/DATABASE_AND_STORAGE.md` also at:
+  - `~/workspace/readme-pass/tcpbot/docs/DATABASE_AND_STORAGE.md`
+  - `~/workspace/harness-model-audit/repos/tcpbot/docs/DATABASE_AND_STORAGE.md`
+- `specs/tcpbot/FLOOD_AND_THROTTLING.md` also at:
+  - `~/workspace/readme-pass/tcpbot/docs/FLOOD_AND_THROTTLING.md`
+  - `~/workspace/harness-model-audit/repos/tcpbot/docs/FLOOD_AND_THROTTLING.md`
+  - `~/workspace/model-name-sweep-2026-12-11/repos/tcpbot/docs/FLOOD_AND_THROTTLING.md`
+- `specs/tcpbot/HOT_RELOAD_AND_OPERATIONS.md` also at:
+  - `~/workspace/readme-pass/tcpbot/docs/HOT_RELOAD_AND_OPERATIONS.md`
+  - `~/workspace/harness-model-audit/repos/tcpbot/docs/HOT_RELOAD_AND_OPERATIONS.md`
+  - `~/workspace/model-name-sweep-2026-12-11/repos/tcpbot/docs/HOT_RELOAD_AND_OPERATIONS.md`
+- `specs/tcpbot/PLUGIN_DEVELOPMENT.md` also at:
+  - `~/workspace/readme-pass/tcpbot/docs/PLUGIN_DEVELOPMENT.md`
+  - `~/workspace/harness-model-audit/repos/tcpbot/docs/PLUGIN_DEVELOPMENT.md`
+  - `~/workspace/model-name-sweep-2026-12-11/repos/tcpbot/docs/PLUGIN_DEVELOPMENT.md`
+- `specs/tcpbot/CORE_API.md` also at:
+  - `~/workspace/readme-pass/tcpbot/docs/api/CORE_API.md`
+  - `~/workspace/harness-model-audit/repos/tcpbot/docs/api/CORE_API.md`
+  - `~/workspace/model-name-sweep-2026-12-11/repos/tcpbot/docs/api/CORE_API.md`
+- `specs/tcpbot/PLUGINS_API.md` also at:
+  - `~/workspace/readme-pass/tcpbot/docs/api/PLUGINS_API.md`
+  - `~/workspace/harness-model-audit/repos/tcpbot/docs/api/PLUGINS_API.md`
+  - `~/workspace/model-name-sweep-2026-12-11/repos/tcpbot/docs/api/PLUGINS_API.md`
+- `specs/tcpbot/MARKUS_SYSTEM_SPEC.md` also at:
+  - `~/workspace/goals/markus-character-assessment/files/markus-spec-v3.2.md`
+  - `~/workspace/vercel-apps/markus-mirror/MARKUS_SYSTEM_SPEC.md`
+  - `~/workspace/vercel-apps/markus-mirror/api/MARKUS_SYSTEM_SPEC.md`
+  - `~/workspace/trackist-themes-build/markus-mirror/MARKUS_SYSTEM_SPEC.md`
+  - `~/workspace/trackist-themes-build/markus-mirror/api/MARKUS_SYSTEM_SPEC.md`
+  - `~/workspace/github-sync/split-repos-new/markus-mirror/MARKUS_SYSTEM_SPEC.md`
+  - `~/workspace/github-sync/split-repos/markus-mirror/MARKUS_SYSTEM_SPEC.md`
+  - `~/workspace/github-sync/work/cfg-markus-mirror/MARKUS_SYSTEM_SPEC.md`
+  - `~/workspace/model-name-sweep-2026-12-11/repos/markus-mirror/MARKUS_SYSTEM_SPEC.md`
+  - `~/workspace/readme-pass/tcpbot/etc/MARKUS_SYSTEM_SPEC.md`
+  - `~/workspace/github-sync/split-repos-new/markus-mirror/api/MARKUS_SYSTEM_SPEC.md`
+  - `~/workspace/github-sync/split-repos/markus-mirror/api/MARKUS_SYSTEM_SPEC.md`
+  - `~/workspace/github-sync/work/cfg-markus-mirror/api/MARKUS_SYSTEM_SPEC.md`
+  - `~/workspace/harness-model-audit/repos/tcpbot/etc/MARKUS_SYSTEM_SPEC.md`
+  - `~/workspace/model-name-sweep-2026-12-11/repos/markus-mirror/api/MARKUS_SYSTEM_SPEC.md`
+  - `~/workspace/model-name-sweep-2026-12-11/repos/tcpbot/etc/MARKUS_SYSTEM_SPEC.md`
+  - `~/workspace/github-sync/work/collector/taskitus/markus-mirror/MARKUS_SYSTEM_SPEC.md`
+  - `~/workspace/github-sync/work/collector/taskitus/markus-mirror/api/MARKUS_SYSTEM_SPEC.md`
+  - `~/workspace/github-sync/scratch/taskitus-clone/markus-mirror/MARKUS_SYSTEM_SPEC.md`
+  - `~/workspace/github-sync/scratch/taskitus-clone/markus-mirror/api/MARKUS_SYSTEM_SPEC.md`
+- `specs/tcpbot/MARKUS_SYSTEM_SPEC_DISTILLED.md` also at:
+  - `~/workspace/readme-pass/tcpbot/etc/MARKUS_SYSTEM_SPEC_DISTILLED.md`
+  - `~/workspace/model-name-sweep-2026-12-11/repos/tcpbot/etc/MARKUS_SYSTEM_SPEC_DISTILLED.md`
+- `specs/etymology-explorer/schema-02-affixes-draft.md` also at:
+  - `~/workspace/github-sync/work/cfg-etymography/schema-02-affixes-draft.md`
+- `specs/etymology-explorer/schema-01.md` also at:
+  - `~/workspace/github-sync/work/cfg-etymography/schema-01.md`
+- `specs/gigglebitch-core/ascii-locational-jitter.md` also at:
+  - `~/workspace/github-sync/work/cfg-gigglebitch-core/specs/ascii-locational-jitter.md`
+  - `~/workspace/github-sync/work/gigglebitch-core/specs/ascii-locational-jitter.md`
+- `specs/gigglebitch-core/gigglebitch-dsl-v2.md` also at:
+  - `~/workspace/github-sync/work/cfg-gigglebitch-core/specs/gigglebitch-dsl-v2.md`
+  - `~/workspace/github-sync/work/gigglebitch-core/specs/gigglebitch-dsl-v2.md`
+- `specs/gigglebitch-core/param-range-audit.md` also at:
+  - `~/workspace/github-sync/work/cfg-gigglebitch-core/specs/param-range-audit.md`
+  - `~/workspace/github-sync/work/gigglebitch-core/specs/param-range-audit.md`
+- `specs/gigglebitch-core/rust-engine-core-design.md` also at:
+  - `~/workspace/github-sync/work/cfg-gigglebitch-core/specs/rust-engine-core-design.md`
+  - `~/workspace/github-sync/work/gigglebitch-core/specs/rust-engine-core-design.md`
+- `specs/gigglebitch-core/set-palettes-density-ordered.md` also at:
+  - `~/workspace/github-sync/work/cfg-gigglebitch-core/specs/set-palettes-density-ordered.md`
+  - `~/workspace/github-sync/work/gigglebitch-core/specs/set-palettes-density-ordered.md`
+- `specs/gigglebitch-core/paren-form-layer-optional.md` also at:
+  - `~/workspace/github-sync/work/cfg-gigglebitch-core/specs/paren-form-layer-optional.md`
+- `specs/gigglebitch-core/subs-args-design.md` also at:
+  - `~/workspace/github-sync/work/cfg-gigglebitch-core/specs/subs-args-design.md`
+- `specs/email-signup/harness-accounting-design.md` also at:
+  - `~/workspace/readme-pass/gigglebitch/specs/harness-accounting-design.md`
+  - `~/workspace/github-sync/work/cfg-gigglebitch/specs/harness-accounting-design.md`
+  - `~/workspace/github-sync/work/gigglebitch/specs/harness-accounting-design.md`
+- `specs/email-signup/community-design.md` also at:
+  - `~/workspace/gigglebitch-api/specs/community-design.md`
+  - `~/workspace/github-sync/work/cfg-gigglebitch/specs/community-design.md`
+- `specs/streaming-irc/streaming-irc-spec-v0.2.md` also at:
+  - `~/workspace/harness-model-audit/repos/streaming-irc/specs/streaming-irc-spec-v0.2.md`
+  - `~/workspace/model-name-sweep-2026-12-11/repos/streaming-irc/specs/streaming-irc-spec-v0.2.md`
+- `specs/player/offline-pwa-local-files-DESIGN.md` also at:
+  - `~/workspace/player-viz-overlap-fix/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/player-viz-preload/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/vercel-apps/player-visualizer/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/scratch-art-border-r2/new/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/scratch-cleanup-verify/player/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/scratch-desktop-art/base-m/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/scratch-desktop-art/merged-m/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/scratch-keybinds/merged/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/scratch-keyboard/base/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/scratch-keyboard/new/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/scratch-themes-reskin/base/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/scratch-themes-reskin/new/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/scratch-visualizer/base/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/scratch-visualizer/new/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/scratch-viz-overlap-fix/base/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/scratch-viz-overlap-fix/new/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/scratch-viz-preload/base/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/scratch-viz-preload/new/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/scratch-fonts-build/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/scratch-lb-build/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/scratch-player-bg-off-build/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/scratch-player-mute-build/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/scratch-qs-chevron-build/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/scratch-viz-cover-build/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/scratch-viz-overlap-build/docs/offline-pwa-local-files-DESIGN.md`
+  - `~/workspace/scratch-viz-reskin-build/docs/offline-pwa-local-files-DESIGN.md`
+- `specs/kinesys-service/dsl-spec-2026-12-04--2026-12-10.md` also at:
+  - `~/workspace/suno/lyric-video/dsl/dsl-spec-2026-12-04.md`
+- `specs/343-engine/mobile-layout-spec-2026-12-10.md` also at:
+  - `~/workspace/343-engine/mobile-layout-spec-2026-12-10.md`
+- `specs/themes/schema.md` also at:
+  - `~/workspace/vercel-apps/themes/schema.md`
+  - `~/workspace/scratch-themes-endpoint/schema.md`
+- `specs/themes/CONTRACT.md` also at:
+  - `~/workspace/vercel-apps/themes/CONTRACT.md`
+  - `~/workspace/scratch-themes-endpoint/CONTRACT.md`
+
+## judgment calls
+
+- included when unsure: proposals, roadmaps, redesigns, format docs (tck-format, agy_format), contract/schema docs, spec-provenance notes, tcpbot architecture docs, wake-trigger design docs, orchestration-kit design docs. when in doubt, it went in; the archive errs on the side of hoarding.
+- distinct versions kept: MARKUS_SYSTEM_SPEC exists in at least four distinct contents (assessment, markus-web/assessment-v2, tcpbot/etc — byte-identical to markus-spec-v3.2 — and the distilled variant, plus the earlier markus-spec-draft); wake-trigger SPEC, kinesys dsl-spec, player offline-pwa design, and several tcpbot docs each have two distinct versions, the later ones from the dec 11 model-name sweep. same name, different animal, both kept.
+- excluded: readmes, changelogs, prompt files, lyrics and journal/essay content matching filename patterns (spec-tac-ular, something-specious, poem-perspective, language-design essays), living-wiki corpus copies, docs-site published prose, memory/people staging copies, goal notes (GOAL.md), generated/build output, node_modules. a poem with "spec" in the filename is still a poem.
+- secret scan: collected specs were grepped for credential-shaped values before pushing. the only hits were placeholder api-key examples (`sk-or-v1-...` shape) in the tcpbot ollama doc and prose about generating a token in the dispatch contract. no actual secret values found; nothing withheld. the vault was checked and the vault was empty.
+
+## coverage limits
+
+sweep strategy: filename patterns (*spec*, *design*, *architecture*, *schema*, *contract*, *roadmap*, *proposal*, PROGRAMMATIC) plus docs/ and specs/ directories, maxdepth 6–7 across ~/workspace, pruning node_modules/.git/build output, then hash dedupe. specs that only ever existed in chat, in repos not cloned locally, deeper than the sweep, or under names with no spec/design signal and outside a docs/ directory may be missing — the net has holes and the holes have names. dates are file mtimes, which for copied files can postdate authorship, so the timeline is honest about the files and occasionally optimistic about the writing.
