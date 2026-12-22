@@ -86,7 +86,7 @@ snacks are run-shape passives bought in shop, active rest of run, sellable (sell
 - **trade**: −1 shot, +money each rack; pockets −1 mult, +score each.
 - **build-locked**: only fires inside one family/element build; blank otherwise. allowed, card says so plainly by its trigger text.
 
-snack slots: open question §9 (unlimited vs capped like Balatro jokers).
+snack slots (oz 2026-12-22): capped, cap grows through the run — same grammar as pachinko passive slots.
 
 ## 8. migration / code shape
 
@@ -100,7 +100,6 @@ snack slots: open question §9 (unlimited vs capped like Balatro jokers).
 ## 9. open questions (oz calls, defaults if unanswered at build)
 
 - run length: endless vs 10-rack win (boss racks 5/10)? default: 10-rack win, endless as post-win continue.
-- snack cap? default: 5.
 - reserve size? default: 5.
 - scratch (cue pocketed): penalty? default: lose the shot, cue respots, no score loss.
 - opponent balls in starting set or shop-only? default: shop-only, rack 1 clean.
