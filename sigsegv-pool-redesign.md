@@ -12,7 +12,7 @@ changes:
 1. **triangle rack** replaces free placement. 10 slots (4 rows: 1-2-3-4), cap falls out of geometry. swap positions in shop; no dragging balls anywhere on the table.
 2. **round runs to exhaustion**: rack ends when shots run out or every rack ball is pocketed. hitting target does not end the rack. overshoot is the economy.
 3. **opponent balls**: pachinko opponents treated as balls — visual style/glyphs borrowed for ball depiction, effects translated; can be curse-type or beneficial, no killing in this mode. occupy your triangle slots. nothing is randomly placed; barricades as weather are removed.
-4. **sell + reserve**: balls can be sold in shop and held in reserve; full rack is a choice, not a wall.
+4. **sell + reserve**: balls can be sold in shop and held in reserve — 6 slots, stacked in a mini triangle (oz 2026-12-22); full rack is a choice, not a wall.
 5. **trigger taxonomy** for ball/snack effects (§5), including stored per-ball value + buffs (§6).
 6. **snacks become run-shape passives** (§7), not pachinko passives renamed.
 
@@ -100,6 +100,5 @@ snack slots (oz 2026-12-22): capped, cap grows through the run — same grammar 
 ## 9. open questions (oz calls, defaults if unanswered at build)
 
 - run length: endless vs 10-rack win (boss racks 5/10)? default: 10-rack win, endless as post-win continue.
-- reserve size? default: 5.
 - scratch (cue pocketed): penalty? default: lose the shot, cue respots, no score loss.
 - opponent balls in starting set or shop-only? default: shop-only, rack 1 clean.
