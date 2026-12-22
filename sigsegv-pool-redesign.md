@@ -99,4 +99,3 @@ snack slots (oz 2026-12-22): capped, cap grows through the run — same grammar 
 
 ## 9. open questions — all ruled 2026-12-22
 
-- run length: endless vs 10-rack win (boss racks 5/10)? default: 10-rack win, endless as post-win continue.
