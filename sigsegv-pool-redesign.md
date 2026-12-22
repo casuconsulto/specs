@@ -6,7 +6,7 @@ reference: Ultrapool (Icedrop Games) loop/effects as catalogued by ultrapool.wik
 
 ## 1. what changes, what stays
 
-stays: 3 lives, score target per rack, fixed moves/shots, retry same rack on miss, surplus + unused-shot bonus, shop between racks (balls/snacks/buffs), cocktail combine, pocket multipliers, start with a specific 3 per run/element (oz 2026-12-22, ultrapool shape: base element trio for the chosen element), horde identity (glyphs, affixes, bosses), seeded runs, replay/resim, offline pwa, pachinko mode untouched.
+stays: 3 lives, score target per rack, fixed moves/shots, retry same rack on miss, surplus + unused-shot bonus, shop between racks (balls/snacks/buffs), cocktail combine, pocket multipliers, start with pebbles (oz 2026-12-22: probably just pebbles to start; element trio shape noted from ultrapool, pebble trio is the base), horde identity (glyphs, affixes, bosses), seeded runs, replay/resim, offline pwa, pachinko mode untouched.
 
 changes:
 1. **triangle rack** replaces free placement. 10 slots (4 rows: 1-2-3-4), cap falls out of geometry. swap positions in shop; no dragging balls anywhere on the table.
@@ -26,7 +26,7 @@ changes:
 
 ## 3. round flow
 
-1. shop (except rack 1): buy/sell/swap/reserve/cocktail, reroll.
+1. shop (except rack 1): buy/sell/swap/reserve/cocktail, reroll. drag a ball onto a same-type ball to merge/level it up (oz 2026-12-22); drag between triangle slots, reserve mini-triangle, and sell zone.
 2. rack spawns in triangle slots; cue at head spot.
 3. shots until moves exhausted or all rack balls pocketed. spawned balls don't block rack end unless an effect says so. scratch (oz 2026-12-22): cue respots, shot spent, no further penalty.
 4. target check at rack end: score >= target clears; below loses 1 life, retry same rack after shop. lives 0 = run ends.
