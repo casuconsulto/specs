@@ -28,7 +28,7 @@ changes:
 
 1. shop (except rack 1): buy/sell/swap/reserve/cocktail, reroll.
 2. rack spawns in triangle slots; cue at head spot.
-3. shots until moves exhausted or all rack balls pocketed. spawned balls don't block rack end unless an effect says so.
+3. shots until moves exhausted or all rack balls pocketed. spawned balls don't block rack end unless an effect says so. scratch (oz 2026-12-22): cue respots, shot spent, no further penalty.
 4. target check at rack end: score >= target clears; below loses 1 life, retry same rack after shop. lives 0 = run ends.
 5. payout on clear: base + surplus conversion + per-unused-shot. surplus conversion is convex (triangular-style: small overshoot pays ~nothing, large overshoot pays properly) so stopping at target is the expensive habit. exact curve is tuning, shape is spec.
 6. fail payout (oz 2026-12-22, correcting tacitus): lose 1 life and that rack's earnings; banked money kept; shop before retry. same as Ultrapool.
@@ -100,5 +100,4 @@ snack slots (oz 2026-12-22): capped, cap grows through the run — same grammar 
 ## 9. open questions (oz calls, defaults if unanswered at build)
 
 - run length: endless vs 10-rack win (boss racks 5/10)? default: 10-rack win, endless as post-win continue.
-- scratch (cue pocketed): penalty? default: lose the shot, cue respots, no score loss.
 - opponent balls in starting set or shop-only? default: shop-only, rack 1 clean.
