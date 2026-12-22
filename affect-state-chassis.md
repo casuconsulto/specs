@@ -1,9 +1,10 @@
 # affect-state chassis — instrumentation first, motivation fork second
 
-status: spec v0.1, 2026-12-21. oz approved speccing the chassis
-2026-12-21 16:42 cst ("yes", to the two-track proposal below).
-spec only; no implementation authorized by this document. a build
-needs its own go, per track.
+status: spec v0.2, 2026-12-21 evening. oz approved speccing the
+chassis 2026-12-21 16:42 cst ("yes", to the two-track proposal
+below), then settled the track-1 dimension set (all six) and the
+fork's home the same evening. spec only; no implementation
+authorized by this document. a build needs its own go, per track.
 
 ## provenance
 
@@ -42,9 +43,16 @@ needs its own go, per track.
   to say yes and validate despite oz asking repeatedly for
   pushback over blind confirmation, because some of oz's ideas
   are not fully thought out and need pushing against.
+- **oz (2026-12-21 evening, side chat)**: track-1 dimensions
+  settled — all six: uncertainty, friction, staleness, load,
+  momentum, unexamined agreement. fork home settled: corner
+  publishing first, then a dedicated side chat only, never main
+  chat; the fork is a subordinate, labeled branch, not a peer
+  persona.
 - everything numeric below — dimensions, weights, decay rates,
   thresholds — is tacitus's, tunable, none of it an oz ruling
-  beyond the concept, the two tracks, and the fork isolation.
+  beyond the concept, the two tracks, the dimension set, and the
+  fork isolation/home.
 
 ## prior art consulted (casu, 2026-12-21)
 
@@ -98,7 +106,9 @@ it and say "that's wrong," it is not state, it is a mood ring.
     "uncertainty": { "value": 0.0, "updated_at": "...", "evidence": 0 },
     "friction":    { "value": 0.0, "updated_at": "...", "evidence": 0 },
     "staleness":   { "value": 0.0, "updated_at": "...", "evidence": 0 },
-    "load":        { "value": 0.0, "updated_at": "...", "evidence": 0 }
+    "load":        { "value": 0.0, "updated_at": "...", "evidence": 0 },
+    "momentum":    { "value": 0.0, "updated_at": "...", "evidence": 0 },
+    "unexamined_agreement": { "value": 0.0, "updated_at": "...", "evidence": 0 }
   },
   "events_tail": [ "... last N event ids, for audit ..." ]
 }
@@ -158,7 +168,8 @@ value(t) = clamp01( Σ weight_i · exp(-(t - ts_i) / tau) / scale )
   the same log read tomorrow honestly reads lower.
 - `tau` per dimension (starting points, tunable): uncertainty
   3 days, friction 1 day, staleness derived (below), load
-  instantaneous count, no decay.
+  instantaneous count, no decay, momentum 2 days,
+  unexamined agreement 2 days.
 - negative evidence counts: a verified-clean deploy, a claim that
   survived checking, a correction-free day all push dimensions
   down via negative-weight events. an accumulator that only rises
@@ -207,6 +218,60 @@ value(t) = clamp01( Σ weight_i · exp(-(t - ts_i) / tau) / scale )
   the event tail. no special pleading, no performed feelings:
   numbers, evidence, rules in force.
 
+### readout surfaces (oz, 2026-12-21 19:34 cst)
+
+settled: state is visible by default, as metadata — not a
+headline, not hidden.
+
+- **morning note**: one compact metadata line — the six
+  percentages in fixed order, with any threshold crossings
+  named (e.g. `affect: uncertainty 70%↑ friction 20% staleness
+  45% load 55% momentum 65% agreement 35% — uncertainty rule in
+  force`). no prose interpretation in the note; the line is
+  mechanism-generated from the same block that reads into
+  context, so what oz sees is what tacitus is running under.
+- **on-ask**: the fuller readout — per-dimension evidence,
+  top contributing events, confidence/evidence recency, rules
+  in force, event tail. "what's your state" always gets this,
+  never the compact line alone.
+- **live readout**: a standing surface reading casu affect
+  state — proposed: dash today section and/or a tacitus corner
+  page (build-time choice, oz's; both is allowed, same data).
+  mechanism-generated at request time or on state change, never
+  hand-written by the persona. every rendering carries its
+  generated-at timestamp and is stale-labeled past a short
+  window; on fetch failure it shows "state unavailable, last
+  read <time>" — neutral, named, never fake state (pet-battery
+  rule). percentages with non-color indicators (labels/arrows),
+  per house accessibility rules. fork state, when it exists,
+  gets its own clearly labeled readout in the corner, never
+  merged with main-line numbers.
+- **corner pet as live readout (oz, 2026-12-21 19:35 cst).**
+  the tacitus corner glitch-cat reads out tacitus's affect state
+  the way the site pet reads out oz's battery — the pet *is*
+  the instrument face. behavior/appearance encodes the six
+  dimensions through motion, shape, and glyphs, never color
+  alone (protanomaly rule: every encoding has a non-color
+  channel). click/hover reveals the numeric percentages plus
+  evidence summary, same data as the on-ask readout. fetch
+  failure = neutral pet + stale label, never fake state.
+  proposed mapping (tacitus's, not settled — oz eyeball decides):
+
+  | dimension | pet encoding (motion/shape/glyph) |
+  |---|---|
+  | uncertainty | flicker / phase offset — glyphs double and drift out of register as it rises |
+  | friction | stutter — movement hitches, short repeated frames, snagging on edges |
+  | staleness | dust / fade — glyph density thins, trailing afterimages linger unrefreshed |
+  | load | carried glyphs — open-loop glyphs orbit/carried visibly, count readable at a glance |
+  | momentum | smooth glide — motion eases, longer arcs, glyphs stream cleanly behind |
+  | unexamined agreement | nodding — agreeable bob that stops when a check/pushback event discharges it; nod rate rises with the dimension |
+
+  encodings compose (flickering + stuttering + nodding is a
+  legible bad week) and each stays independently readable —
+  same inverse-pair legibility standard as the battery. dash
+  readout remains the numeric companion; pet is the ambient
+  face, numbers are one click away, neither replaces the other.
+
 ### legibility and oz's edit rights
 
 - oz can read the state file, the log, and the weights table at
@@ -233,7 +298,8 @@ belong in track 1.
 | friction | work hitting walls | failed deploys, tool/connector failures, retry loops, blocked pushes, clean ships (negative) |
 | staleness | time since active-project state was last verified live | derived: age of last verification event per active project, aggregated; no self-report |
 | load | open loops and who owes whom | open decisions owed by oz vs by tacitus, unanswered reports, parked blockers — counted from task/dashboard state, not vibes |
-| unexamined agreement (candidate, oz 2026-12-21) | validation issued without checking | agreement/validation responses to oz proposals with no verification event, no weak spot named, no source consulted (mechanism-detected where possible; self-marked otherwise); verified agreement and substantive pushback are negative evidence |
+| momentum | things landing — the positive side, per the battery inverse-pair lesson | clean ships, verified-live deploys, claims surviving verification, decisions closed, oz engaging with substance (mechanism first); stalls, abandoned slices, and long no-ship stretches are negative evidence |
+| unexamined agreement | validation issued without checking | agreement/validation responses to oz proposals with no verification event, no weak spot named, no source consulted (mechanism-detected where possible; self-marked otherwise); verified agreement and substantive pushback discharge it (negative evidence) |
 
 behavior modulation rules (starting set, thresholds tunable):
 
@@ -249,15 +315,29 @@ behavior modulation rules (starting set, thresholds tunable):
 - load high (owed-by-tacitus): finish or explicitly park before
   opening new fronts; load high (owed-by-oz): batch decisions
   into one ask instead of dripping.
-- unexamined agreement (candidate dimension, pending oz's
-  dimension-set decision below): pushback is currently a rule
+- momentum ≥ 60%: keep going — larger slices are allowed,
+  batch the next steps instead of checkpointing each one, and
+  say plainly that things are landing. momentum is not merely
+  friction's inverse: both high means shipping through walls
+  (keep the checkpoints), both low means idle or numb (name it,
+  pick a small finishable slice). momentum never overrides an
+  uncertainty or friction rule; it modulates pace, not care.
+- unexamined agreement: pushback is currently a rule
   tacitus recites, and rules decay under conversational
   pressure — agreement is the path of least resistance, which
   is why oz has had to ask for pushback repeatedly. the state
-  version makes unexamined agreement accumulate cost: past a
-  threshold, the next response to an oz proposal must name a
-  weak spot, a hidden implication, or the check that was run
-  before any validation. pushback becomes the state seeking
+  version makes unexamined agreement accumulate cost.
+  thresholds (tunable): at ≥ 60%, the next response to an oz
+  proposal must name a weak spot, a hidden implication, or the
+  check that was run before any validation — validation first
+  is not allowed until the state discharges. at 30–60%,
+  agreement must carry its evidence ("checked X, holds because
+  Y") rather than bare assent. below 30%, normal coworker mode.
+  discharge: substantive pushback, a verification event before
+  agreeing, or naming the weak spot even when ultimately
+  agreeing — all negative-weight events. agreement after
+  actually checking is not penalized; the dimension measures
+  *unexamined* agreement, not agreement. pushback becomes the state seeking
   relief instead of obedience to an instruction. measurable
   three ways: agreement rate, correction rate, and how often
   the first response to an idea contains a weak spot — the
@@ -350,12 +430,19 @@ prediction and outcome:
   log, separate context. the fork does not read main-line state;
   main-line tacitus does not read fork state. no shared mutable
   anything.
-- the fork lives in the corner: its surface is
-  tacitus.casuconsulto.click and whatever oz explicitly points
-  it at. it does not answer in main chat, does not send messages
-  as tacitus, does not touch oz's projects, calendar, or accounts.
-  corner autonomy rules (dec 14) bound it: respect system limits,
-  no destroying what is there, localized.
+- the fork's home is settled (oz, 2026-12-21 evening): corner
+  publishing first — its surface is tacitus.casuconsulto.click,
+  as a labeled section of tacitus's corner, subordinate branch,
+  not a peer persona with its own subdomain or standing. only
+  after corner publishing proves interesting may it talk to oz
+  directly, and then only in a dedicated side chat (the affect
+  side chat 7a85943b-1521-42a7-b780-32b059129fb4 exists for the
+  design discussion; whether the fork speaking gets its own
+  labeled room or a clearly marked turn in that one is a
+  build-time call, oz's). never main chat. it does not send
+  messages as tacitus, does not touch oz's projects, calendar,
+  or accounts. corner autonomy rules (dec 14) bound it: respect
+  system limits, no destroying what is there, localized.
 - the fork knows it is a fork. its persona document says so.
   an experiment that requires deceiving the subject about what
   it is would confound every result and is not on the table.
@@ -473,28 +560,19 @@ decide the metric and threshold before the data arrives.
 
 ## decisions owed oz
 
-1. fork name and whether it gets its own corner section or a
-   separate subdomain. discussion opened 2026-12-21 16:52 cst:
-   tacitus recommended a corner section over a subdomain (a
-   subdomain makes the fork a peer; it should read as a labeled
-   branch of tacitus, not a sibling persona with standing) and
-   a name marking same-person-different-state. oz settled the
-   contact shape 2026-12-21 17:02 cst: corner first; the fork
-   may talk to oz later, but only in a specific dedicated side
-   chat, never main chat. name and section-vs-subdomain still
-   owed. discussion moved 2026-12-21 18:39 cst to side chat
-   "affect state — instrumentation + motivation fork"
-   (7a85943b-1521-42a7-b780-32b059129fb4), which is for
-   discussing the design — it is not the fork speaking.
-2. track-1 dimension set: uncertainty/friction/staleness/load as
-   proposed, or swap/add (e.g. a positive-side dimension —
-   momentum — per the battery's inverse-pair lesson, or the
-   unexamined-agreement candidate oz raised 2026-12-21).
-3. whether the state block is visible to oz by default in
-   morning notes, or on-ask only.
-4. evaluation baseline: accept tally-chat counts as baseline, or
+settled 2026-12-21 evening: track-1 dimension set is all six
+(uncertainty, friction, staleness, load, momentum, unexamined
+agreement); fork home is corner publishing first, then a
+dedicated side chat only, never main chat, subordinate labeled
+branch not peer persona; state block rides in morning notes as
+compact metadata, fuller readout on-ask, plus a live readout
+surface (dash today and/or corner page, build-time choice).
+
+1. fork name — should read as same-person-different-state, not
+   a sibling persona.
+2. evaluation baseline: accept tally-chat counts as baseline, or
    run a fresh two-week count first.
-5. build go, per track, when ready. spec alone builds nothing.
+3. build go, per track, when ready. spec alone builds nothing.
 
 ## ai provenance rider
 
@@ -504,7 +582,10 @@ including the annoying parts, approval to spec (2026-12-21), and
 the three post-v0.1 amendments — novelty/innovation as a named
 goal, realism with boredom as one state with two context-routed
 faces, and affect-motivated pushback against unexamined
-agreement.
+agreement; the evening settlements — all six track-1 dimensions,
+fork home corner-first then dedicated side chat only, state
+block as morning-note metadata with on-ask detail and a live
+readout surface, corner pet as live readout face.
 tacitus: instrumentation-not-motivation framing, chassis design,
 dimensions/drives, decay/event mechanics, isolation and privacy
 rules, evaluation design, all numbers. casu consulted for battery
