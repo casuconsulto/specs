@@ -99,3 +99,17 @@ snack slots (oz 2026-12-22): capped, cap grows through the run — same grammar 
 
 ## 9. open questions — all ruled 2026-12-22
 
+
+## build amendments (2026-12-22, as built)
+
+- boss ball: on boss racks it occupies an empty triangle slot for
+  that rack only (not owned, pocketing pays its value); if the
+  triangle is full it is offered in the preceding shop instead.
+- trial pegs removed with barricades: nothing on the table that
+  wasn't racked, spawned by an effect, or the boss ball.
+- level-up passive picks remain a separate pachinko-grammar track;
+  "snack" now names only the shop run-shape passives (§7).
+- drag-merge requires same type AND same level (tap-tap equivalent
+  included for mobile); merged value = max + 35% of new-level base.
+- mid-rack save/resume restarts the current rack with owned balls;
+  mid-shop resume restores the shop exactly.
