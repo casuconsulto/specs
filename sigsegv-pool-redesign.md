@@ -33,7 +33,7 @@ changes:
 5. payout on clear: base + surplus conversion + per-unused-shot. surplus conversion is convex (triangular-style: small overshoot pays ~nothing, large overshoot pays properly) so stopping at target is the expensive habit. exact curve is tuning, shape is spec.
 6. fail payout (oz 2026-12-22, correcting tacitus): lose 1 life and that rack's earnings; banked money kept; shop before retry. same as Ultrapool.
 
-run length: open question §9 (endless racks vs fixed 10-rack win; boss racks every 5 either way).
+run length (oz 2026-12-22): endless racks. score target and shot count both grow proportionally over time. endgame mirrors pachinko: play is endless, but special states can be reached/provoked that trigger an endgame — ultimates translated into pool mechanics, same grammar, different expression. boss racks every 5.
 
 ## 4. opponent balls
 
