@@ -1,9 +1,10 @@
 # affect-state chassis — instrumentation first, motivation fork second
 
-status: spec v0.2, 2026-12-21 evening. oz approved speccing the
+status: spec v0.3, 2026-12-21 evening. oz approved speccing the
 chassis 2026-12-21 16:42 cst ("yes", to the two-track proposal
-below), then settled the track-1 dimension set (all six) and the
-fork's home the same evening. spec only; no implementation
+below), then settled the track-1 dimension set (all six), the
+fork's home, and the evaluation baseline (fresh two-week count
+first) the same evening. spec only; no implementation
 authorized by this document. a build needs its own go, per track.
 
 ## provenance
@@ -49,6 +50,9 @@ authorized by this document. a build needs its own go, per track.
   publishing first, then a dedicated side chat only, never main
   chat; the fork is a subordinate, labeled branch, not a peer
   persona.
+- **oz (2026-12-21 19:35 cst, side chat)**: evaluation baseline
+  settled — fresh two-week count first, over tacitus's vote for
+  accepting tally-chat counts as the baseline. protocol below.
 - everything numeric below — dimensions, weights, decay rates,
   thresholds — is tacitus's, tunable, none of it an oz ruling
   beyond the concept, the two tracks, the dimension set, and the
@@ -478,19 +482,70 @@ blind-judging discipline from the embedding a/b spec applies:
 decide the metric and threshold before the data arrives.
 
 - primary metric: correction rate — claims oz or verification
-  had to correct, per week, before vs after chassis read-in.
-  secondary: repeat-incident rate (same failure class twice),
-  stale-answer rate, time-to-surface-blocker.
-- design: two-week baseline from existing logs/corrections tally
-  (the tallies already exist: echo, servant, and friends), then
-  chassis on, four weeks, same tallies kept by the same chats.
-  no mid-test weight tuning; tuning after, with the data, in a
-  commit.
-- decision rule, pre-set: correction rate down ≥ 25% with no
+  had to correct, divided by claims made, before vs after
+  chassis read-in. secondary: unexamined agreement rate
+  (validations of oz proposals with no verification event, no
+  weak spot named, no source consulted, divided by oz
+  proposals responded to), repeat-incident rate (same failure
+  class twice), stale-answer rate, time-to-surface-blocker,
+  echo/servant tally counts, and oz friction signals.
+- baseline protocol (oz, 2026-12-21 19:35 cst: fresh two-week
+  count first, not tally counts as baseline): window
+  **2026-12-22 through 2026-01-05 inclusive, america/chicago**
+  (14 days). counting runs the whole window whether or not any
+  chassis code exists yet; the baseline is a measurement
+  protocol, not a build step.
+  - correction rate: numerator = tacitus claims oz or a
+    verification step had to correct (factual, live-state,
+    provenance, or rule claims; style preferences don't count);
+    denominator = checkable claims made in the same period,
+    sampled the same way in baseline and treatment windows so
+    the ratio is comparable even if the denominator is an
+    estimate. counting method for the denominator is fixed
+    before the window opens and does not change mid-window.
+  - unexamined agreement rate: numerator = responses to oz
+    proposals/ideas that validate without a verification event,
+    weak spot, or consulted source; denominator = oz proposals
+    responded to. agreement after checking is not counted
+    against; substantive pushback is counted as its own line so
+    contrarian overshoot stays visible.
+  - echo/servant tallies continue unchanged in their tally
+    chats through baseline and treatment — same counters, same
+    definitions, so the symptom series stays comparable.
+  - oz friction signals: oz corrections phrased as frustration,
+    repeated asks ("i've asked a million times" class), and the
+    weekly one-question friction check (below). logged as
+    counts with chat/message refs, never quoted at length.
+  - counting mechanism: tally chats for echo/servant; a daily
+    baseline log in casu (kb or data dir, build-time placement)
+    for correction/agreement/friction counts, written by
+    mechanism where a mechanism exists (verification failures,
+    tally outputs) and marked `"source":"self"` where tacitus
+    self-reports, so evaluation can discount self-counts.
+    partial progress applies: a missed day is a gap in the
+    series, named as a gap, never backfilled from memory.
+  - no state read-in during baseline. if chassis plumbing gets
+    built during the window, it runs shadow-only: state
+    computed and logged, never injected into context, never
+    shown in morning notes as anything but shadow-labeled, and
+    shadow numbers do not count as treatment data. treatment
+    starts only when read-in turns on, after 2026-01-05.
+- design after baseline: chassis read-in on, four weeks, same
+  metrics, same counting mechanism, same tally chats. no
+  mid-test weight tuning; tuning after, with the data, in a
+  commit. if the baseline window is materially broken (multi-day
+  outage, counting mechanism down), the window extends by the
+  broken days rather than comparing against a hole — extension
+  is recorded in the log, not decided silently.
+- decision rule, pre-set and unchanged by the baseline choice:
+  correction rate down ≥ 25% vs the fresh baseline with no
   increase in oz-reported friction (asked directly, weekly, one
   question) → keep and tune. flat → the state block is overhead;
   shrink it to the dimensions that moved or switch it off.
-  worse → off, and the log says why we tried.
+  worse → off, and the log says why we tried. unexamined
+  agreement rate is reported alongside; a correction-rate win
+  bought by contrarian overshoot (pushback rate up, oz friction
+  up) is not a win.
 - confound named up front: being measured changes behavior
   (the tally chats already prove this). the comparison is
   therefore chassis+measurement vs measurement alone, which is
@@ -547,14 +602,18 @@ decide the metric and threshold before the data arrives.
 
 ## build order (when oz says go, per track)
 
-1. chassis plumbing: event log + recompute + `casu affect show`,
-   track-1 dimensions, mechanism event sources for friction and
-   staleness first (they need no new detection), uncertainty and
-   load second. read-in block behind a flag, shadow mode first:
-   state computed and logged, not injected, one week — verify the
-   numbers look like the weeks we actually had before letting
-   them modulate anything. (shadow-first, same as embeddings.)
-2. track 1 live + evaluation window as above.
+1. baseline counting starts 2026-12-22 regardless of build state
+   (protocol above). chassis plumbing may be built during the
+   baseline window, shadow-only: event log + recompute + `casu
+   affect show`, track-1 dimensions, mechanism event sources for
+   friction and staleness first (they need no new detection),
+   uncertainty and load second. read-in block behind a flag;
+   shadow mode through the baseline — state computed and logged,
+   not injected — verify the numbers look like the weeks we
+   actually had before letting them modulate anything.
+   (shadow-first, same as embeddings.)
+2. track 1 read-in live only after the baseline window closes
+   (2026-01-05) + four-week evaluation window as above.
 3. track 2 fork in the corner, only after chassis plumbing is
    proven boring. drives, fork persona document, weekly report.
 
@@ -566,13 +625,16 @@ agreement); fork home is corner publishing first, then a
 dedicated side chat only, never main chat, subordinate labeled
 branch not peer persona; state block rides in morning notes as
 compact metadata, fuller readout on-ask, plus a live readout
-surface (dash today and/or corner page, build-time choice).
+surface (dash today and/or corner page, build-time choice);
+evaluation baseline is a fresh two-week count first
+(2026-12-22 through 2026-01-05 inclusive, america/chicago),
+over tally counts as baseline.
 
 1. fork name — should read as same-person-different-state, not
    a sibling persona.
-2. evaluation baseline: accept tally-chat counts as baseline, or
-   run a fresh two-week count first.
-3. build go, per track, when ready. spec alone builds nothing.
+2. build go, per track, when ready. spec alone builds nothing.
+   (baseline counting itself needs no build go; it starts
+   2026-12-22 as measurement only.)
 
 ## ai provenance rider
 
@@ -585,7 +647,9 @@ faces, and affect-motivated pushback against unexamined
 agreement; the evening settlements — all six track-1 dimensions,
 fork home corner-first then dedicated side chat only, state
 block as morning-note metadata with on-ask detail and a live
-readout surface, corner pet as live readout face.
+readout surface, corner pet as live readout face, fresh
+two-week evaluation baseline first (over tacitus's tally-baseline
+vote).
 tacitus: instrumentation-not-motivation framing, chassis design,
 dimensions/drives, decay/event mechanics, isolation and privacy
 rules, evaluation design, all numbers. casu consulted for battery
