@@ -1,9 +1,14 @@
 # affect-state chassis — instrumentation first, motivation fork second
 
-status: spec v0.4, 2026-12-21 evening. track-1 chassis BUILT
+status: spec v0.5, 2026-12-22. track-1 chassis BUILT
 shadow-only (oz go 2026-12-21 19:37 cst): casu `src/affect.js`,
 `casu affect` verb family, data in casu `affect/`, tests
-`tests/affect.test.js`. shadow through baseline
+`tests/affect.test.js`. readout publish automation (oz
+2026-12-22 01:17 cst): publish on every affect event
+(mechanism produce + event/adjust append; 30s debounce,
+pending flag in `affect/publish-state.json`, publish failure
+never fails the append), hourly casu maintenance step 6 as
+batch fallback clearing pending. shadow through baseline
 2026-12-22..2027-01-05 (year corrected v0.4: jan 5 is 2027);
 live read-in refused in code during baseline. track 2 not
 authorized; fork name settled "tacitus, restless" (label form,
