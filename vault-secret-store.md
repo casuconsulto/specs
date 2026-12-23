@@ -70,7 +70,7 @@ is never rebuilt per request.
 - **builder**: `casu vault widget <id> [--out path]`
   (`renderVaultWidget` in casu `src/vault.js`,
   `VAULT_FORM_BUILDER` descriptor). output is the fixed versioned
-  template (`vault-widget/5`, sha256 of template body in footer)
+  template (`vault-widget/7`, sha256 of template body in footer)
   with per-request cfg substituted into one slot only:
   `{requestId, fillToken, base, identityPubkey, manifestEnvelope,
   templateVersion, templateHash}`. `manifestEnvelope` is the
@@ -85,7 +85,13 @@ is never rebuilt per request.
   in-widget at load with zero network fetch — name, purpose,
   recipient and scope displayed before inputs as labeled chips
   (v5, oz 2026-12-23: title, one-line purpose, chips, fields,
-  submit — no raw json, no explanation copy);
+  submit — no raw json, no explanation copy; v7 same day:
+  muse secure-entry visual language — centered lock icon,
+  title, muted purpose subtitle, small scope chips under it,
+  grouped rounded surface fields with placeholder labels and
+  dividers, ~20px padding, big pill primary submit,
+  cancel/reopen affordance, tiny hash footer; sent collapses
+  to title + chips + ● sent and persists across replay);
   declared fields rendered by kind: `secret` (password input),
   `text`, `textarea`; label defaults to name, required defaults
   true, optional marked. unknown kind, duplicate or malformed
