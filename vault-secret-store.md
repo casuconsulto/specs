@@ -42,8 +42,25 @@ rulings; oz can veto any of them and the spec amends:
   identity endpoints carry the same cors as fill (any origin, no
   credentials, errors and preflight included) — the ios chat widget
   iframe fetch fails opaque ("Load failed") without it. no
-  paste-back fallback: fetch + post must work, with the ciphertext
+  paste-back fallback: post must work, with the ciphertext
   state bridge as the in-chat transport if a post is blocked.
+  the widget performs zero manifest fetch (v4, 2026-12-23): the
+  generator fetches the vault-signed manifest envelope from vault
+  and embeds it verbatim in the widget, which verifies the
+  signature against the pinned identity before rendering inputs.
+  observed failure behind this: the widget sat at its initial
+  "fetching signed manifest" status >40 minutes on ios while
+  preflight, manifest, and health endpoints all verified healthy
+  server-side. two defects compounded: the load-time manifest
+  fetch had no timeout (an ios iframe fetch can hang
+  indefinitely with no error), and the generated widget script
+  did not parse at all (mis-escaped quotes in field rendering),
+  so it never ran regardless. consequences: no widget fetch is
+  ever unbounded, data that can ride signed at generation time
+  is never fetched at load, and a regression test parses the
+  generated script. the one remaining widget network call, the fill POST,
+  carries a 10s abort timeout, a visible error, and a retry that
+  re-posts the same sealed ciphertext without re-entry.
 
 ## generic widget form builder (oz, 2026-12-23)
 
@@ -53,25 +70,35 @@ is never rebuilt per request.
 - **builder**: `casu vault widget <id> [--out path]`
   (`renderVaultWidget` in casu `src/vault.js`,
   `VAULT_FORM_BUILDER` descriptor). output is the fixed versioned
-  template (`vault-widget/3`, sha256 of template body in footer)
+  template (`vault-widget/4`, sha256 of template body in footer)
   with per-request cfg substituted into one slot only:
-  `{requestId, fillToken, base, identityPubkey, templateVersion,
-  templateHash}`. no field names, scope, recipient key, or
-  algorithm in the generated html.
-- **form definition**: the signed manifest fetched at load —
-  name, purpose, recipient, canonical scope json displayed before
-  inputs; declared fields rendered by kind: `secret` (password
-  input), `text`, `textarea`; label defaults to name, required
-  defaults true, optional marked. unknown kind, duplicate or
-  malformed field name, or empty field list refuses with no
-  inputs (`normalizeVaultFormFields`, source embedded verbatim
-  in the widget so it runs the tested code).
+  `{requestId, fillToken, base, identityPubkey, manifestEnvelope,
+  templateVersion, templateHash}`. `manifestEnvelope` is the
+  vault-signed manifest envelope the generator fetched from vault
+  and embedded verbatim — the only place field names, scope,
+  recipient key, or algorithm appear in the generated html, and
+  trustworthy only because the widget verifies the vault
+  signature against the pinned identity before inputs render;
+  the generating agent cannot forge or alter it. no envelope,
+  no widget: generation fails closed.
+- **form definition**: the embedded signed manifest, verified
+  in-widget at load with zero network fetch — name, purpose,
+  recipient, canonical scope json displayed before inputs;
+  declared fields rendered by kind: `secret` (password input),
+  `text`, `textarea`; label defaults to name, required defaults
+  true, optional marked. unknown kind, duplicate or malformed
+  field name, or empty field list refuses with no inputs
+  (`normalizeVaultFormFields`, source embedded verbatim in the
+  widget so it runs the tested code).
 - **submit**: required-empty refuses without sealing; values
-  sealed client-side (suite from manifest), inputs cleared,
-  ciphertext POSTed to `fill_endpoint` with the one-time fill
-  token; sealed envelope also rides widget state (ciphertext
-  only) as in-chat transport. plaintext never in widget state,
-  transcript, or localStorage; no paste-back.
+  sealed client-side (suite from manifest), inputs cleared once
+  sealing succeeds, ciphertext POSTed to `fill_endpoint` with
+  the one-time fill token under a 10s abort timeout; a timeout
+  or http failure shows a visible error and a retry button that
+  re-posts the same sealed ciphertext byte-for-byte, no
+  re-entry and no re-seal. sealed envelope also rides widget
+  state (ciphertext only) as in-chat transport. plaintext never
+  in widget state, transcript, or localStorage; no paste-back.
 - **reuse**: any new secret request is data (fields/scope/
   recipient declared at request creation), not new widget code.
   template changes bump the version + hash; already-generated
@@ -99,16 +126,20 @@ is refused with a named error.
   ecdsa p-256 sha-256 (der form; webcrypto consumers convert der to
   raw r||s) over the canonical json of the manifest — recursive
   sorted keys, compact separators.
-- **fill surfaces** (fill page and in-chat widget alike) fetch the
-  manifest, verify the signature against the vault identity public
-  key, refuse on mismatch or unknown suite, render the declared
-  fields, encrypt client-side (aes-gcm-256, canonical scope as aad,
-  data key wrapped rsa-oaep sha-256 to the recipient key from the
-  manifest), and post ciphertext only to `fill_endpoint`. the fill
-  page pins the identity key embedded at render, since vault serves
-  the page itself; the widget pins the identity key it was handed
-  with the request, so a swapped manifest or recipient key fails
-  verification before any secret is typed.
+- **fill surfaces** (fill page and in-chat widget alike) obtain
+  the signed manifest, verify the signature against the vault
+  identity public key, refuse on mismatch or unknown suite,
+  render the declared fields, encrypt client-side (aes-gcm-256,
+  canonical scope as aad, data key wrapped rsa-oaep sha-256 to
+  the recipient key from the manifest), and post ciphertext only
+  to `fill_endpoint`. the fill page pins the identity key
+  embedded at render, since vault serves the page itself; the
+  widget pins the identity key it was handed with the request
+  and carries the manifest envelope embedded verbatim at
+  generation (generator fetched it from vault; zero manifest
+  fetch in the widget, per the ios iframe fetch hang above), so
+  a swapped manifest or recipient key fails verification before
+  any secret is typed.
 - plaintext never enters widget state or the transcript under this
   design either: values live only in the iframe inputs until submit
   and are cleared after; widget state may carry the sealed
