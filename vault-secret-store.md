@@ -4,7 +4,7 @@ status: ratified 2026-12-23 (oz, 12:14 cst). build authorized: minimal vault sli
 
 provenance: [provenance/vault-secret-store.provenance.md](provenance/vault-secret-store.provenance.md)
 
-## ratified defaults (tacitus defaults, oz can veto)
+## ratified defaults (tacitus defaults, oz can veto; provisional while encryption-location is open)
 
 these four were tacitus-labeled defaults at ratification, not oz-originated
 rulings; oz can veto any of them and the spec amends:
@@ -39,6 +39,31 @@ rulings; oz can veto any of them and the spec amends:
   live only in the iframe's inputs until submit, are encrypted there,
   and are cleared after submit; widget state carries at most the request
   id and token, never a secret value.
+
+## open call: encryption location (oz, 2026-12-23 12:18 cst)
+
+oz is unsure whether encryption should happen client-side (browser /
+widget webcrypto, plaintext never leaves the fill surface) or
+vault-side (fill surface posts plaintext over tls, vault seals it
+immediately to the recipient public key). discussing; not decided.
+until oz calls it:
+
+- **default in code and pages is client-encrypt**, as described above.
+- the fill endpoint also accepts a flagged vault-side form
+  (`{plaintext_fields: {...}, encryption: "vault-side"}`): the server
+  seals it immediately into the identical envelope (aes-gcm-256,
+  canonical scope aad, rsa-oaep wrap via openssl) or refuses with 501
+  and stores nothing. plaintext is never persisted or logged either
+  way; the audit row records `encryption=vault-side` by name.
+- widget crypto is **not finalized** pending the call: the widget may
+  end up encrypting in-iframe or posting flagged plaintext over tls to
+  the token endpoint. either way plaintext never enters widget state
+  or the transcript.
+- request creation does not wait on this call: declared fields, scope,
+  recipient, and expiry are identical under both locations.
+- the ratified defaults above are provisional in the same sense: they
+  stand unless oz vetoes, and the fill-surface details amend with
+  whichever location he picks.
 
 ## idea in one paragraph
 
