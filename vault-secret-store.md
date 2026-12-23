@@ -92,13 +92,15 @@ is never rebuilt per request.
   dividers, ~20px padding, big pill primary submit,
   cancel affordance, tiny hash footer; sent collapses
   to title + chips + ● sent and persists across replay;
-  v8: cancel is terminal and agent-visible — widget state
-  `{status: cancelled, request_id}` plus POST
-  `/api/requests/<id>/cancel` (fill token or oz session),
-  request status `cancelled` distinct from expired/denied,
-  waiter wakes with it, no reopen; on load, persisted
-  cancelled state or server status (GET `.../status`,
-  token-auth, authoritative) renders cancelled-only);
+  v9 (oz redesign 2026-12-23): cancel requires no
+  communication — local terminal state only. widget state
+  `{status: cancelled, request_id}` persists across replay
+  and is the agent's cancel signal; no server POST, no
+  retry/error surface (nothing can fail); the server
+  request closes itself via expiry if never filled and
+  doctor reconciles expired-unfilled. no reopen. (server
+  `POST .../cancel` + `cancelled` status remain for agent
+  reconciliation; widget never calls it.)
   declared fields rendered by kind: `secret` (password input),
   `text`, `textarea`; label defaults to name, required defaults
   true, optional marked. unknown kind, duplicate or malformed
