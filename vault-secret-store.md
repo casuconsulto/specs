@@ -45,6 +45,38 @@ rulings; oz can veto any of them and the spec amends:
   paste-back fallback: fetch + post must work, with the ciphertext
   state bridge as the in-chat transport if a post is blocked.
 
+## generic widget form builder (oz, 2026-12-23)
+
+one callable builder presents every vault request in chat; the form
+is never rebuilt per request.
+
+- **builder**: `casu vault widget <id> [--out path]`
+  (`renderVaultWidget` in casu `src/vault.js`,
+  `VAULT_FORM_BUILDER` descriptor). output is the fixed versioned
+  template (`vault-widget/3`, sha256 of template body in footer)
+  with per-request cfg substituted into one slot only:
+  `{requestId, fillToken, base, identityPubkey, templateVersion,
+  templateHash}`. no field names, scope, recipient key, or
+  algorithm in the generated html.
+- **form definition**: the signed manifest fetched at load —
+  name, purpose, recipient, canonical scope json displayed before
+  inputs; declared fields rendered by kind: `secret` (password
+  input), `text`, `textarea`; label defaults to name, required
+  defaults true, optional marked. unknown kind, duplicate or
+  malformed field name, or empty field list refuses with no
+  inputs (`normalizeVaultFormFields`, source embedded verbatim
+  in the widget so it runs the tested code).
+- **submit**: required-empty refuses without sealing; values
+  sealed client-side (suite from manifest), inputs cleared,
+  ciphertext POSTed to `fill_endpoint` with the one-time fill
+  token; sealed envelope also rides widget state (ciphertext
+  only) as in-chat transport. plaintext never in widget state,
+  transcript, or localStorage; no paste-back.
+- **reuse**: any new secret request is data (fields/scope/
+  recipient declared at request creation), not new widget code.
+  template changes bump the version + hash; already-generated
+  widgets keep working until their fill token is superseded.
+
 ## encryption location: client-side, signed manifest (oz, 2026-12-23 12:18 cst)
 
 decided: **client-side encryption**. details are retrieved from the
