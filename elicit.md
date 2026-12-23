@@ -259,3 +259,138 @@ renderers and results stay uniform:
 - **provenance** (creating agent, pool + version, strategy, seed,
   session/batch lineage, timestamps) — recorded with the session and
   exported with results, so labeled data stays interpretable later.
+
+## proposed: corpus providers (discussion, not ratified build scope)
+
+provenance labels for this whole section: **oz-proposed** 2026-12-22
+23:17 cst (the direction: point elicit at a corpus, described in
+freeform, and let the corpus ship its own presentation logic or use
+elicit's defaults); **tacitus-shaped** (the manifest, tier mechanics,
+boundary, and vocabulary below are tacitus's shaping, aligned with
+`casu-audit-module.md`'s provider pattern, not oz's words except where
+noted). nothing here is ratified build scope; it is captured so the
+design discussion survives. a spec amendment / oz go turns any of it
+into build work.
+
+### pointing elicit at a corpus
+
+- instead of an agent hand-building every item list, elicit can be
+  pointed at a **corpus**: a body of information oz's answers are
+  wanted over. the corpus is introduced by a **freeform description
+  of what the information is** — plain language, what the items are
+  and what an answer over them means — not only by a schema.
+- a **corpus provider** is the adapter that lives with the corpus,
+  translating its native items into the format elicit core speaks
+  (the data-agnostic envelope in the pool + sampler proposal above:
+  subject ref, renderer kind, prompt, response schema, shown vs
+  sealed metadata, provenance). same pattern as casu audit providers
+  translating service data into the format casu audit speaks.
+- the corpus may ship its own presentation logic, or use elicit's
+  defaults. defaults are the expectation; custom presentation is the
+  exception with a stated reason (presentation tiers below).
+
+### corpus manifest
+
+a corpus provider declares a manifest before any session runs over it:
+
+- **what it is**: the freeform description above, plus a stable corpus
+  id and provider version.
+- **item identity / source ids**: how an item is stably identified in
+  the source system (the subject ref results join back on). identity
+  is provider-owned and stable across sessions, so already-seen
+  exclusion and later joins work.
+- **fields**: the item fields the provider emits into the envelope,
+  and which of them are shown to oz.
+- **sampling hooks**: what the provider can do for the pool + sampler
+  proposal — enumerate the pool, draw or stratify by declared keys,
+  report pool version/state, support adaptive draws — declared as
+  capabilities, not assumed. a corpus with no sampling hooks can
+  still serve explicit item lists.
+- **response schema**: which response shapes answers over this corpus
+  take (verdict, select-many, rank, …) and their options; results
+  validate against it.
+- **sealed fields**: fields declared sealed (a/b mappings, model
+  names, stratum, sampler scores). sealed values never enter the
+  service or the page — redaction at source, in the provider, per
+  the built sealed-data rule; they stay with the creating
+  agent/provider and join back by item identity when results return.
+  naming them in the manifest lets core reject an item that arrives
+  carrying one, rather than trusting every provider to remember.
+
+### presentation tiers
+
+aligned with `casu-audit-module.md`'s shipped-presentation tiers; a
+corpus picks the lowest tier that expresses its items:
+
+- **tier 0 — generic.** no shipped presentation. items render through
+  elicit's default renderer for their kind/envelope, static-first as
+  built. default, and the expectation for most corpora.
+- **tier 1 — declarative descriptor.** the provider ships a json
+  descriptor: field order/labels, grouping, which shown fields a
+  card leads with, formatters from a core-owned allowlist. no code,
+  no expressions beyond allowlisted formatters, validated against
+  schema; an invalid descriptor falls back to tier 0.
+- **tier 2 — sandboxed iframe.** for items generic presentation
+  genuinely cannot express (spatial/interactive subjects). the corpus
+  serves a self-contained page from its own origin; elicit embeds it
+  in a sandboxed iframe (`sandbox="allow-scripts"`, no
+  `allow-same-origin`, so no elicit cookies, no elicit dom). data
+  crosses by postMessage with a typed contract: elicit sends the
+  already-authorized item envelope + theme tokens; the component
+  sends back height and response intents, which core validates
+  against the response schema and records — the component never
+  writes responses itself and never receives tokens. load failure,
+  timeout, version mismatch, or contract violation → tier 0
+  rendering of the same item, failure named, not hidden.
+
+custom presentation is an enhancement over generic truth, never the
+only copy of it: every item must remain presentable and answerable
+through the generic renderer, and fallback to generic rendering is
+always available if custom presentation breaks. presentation rules
+bind all tiers: mobile-first, labels never color-only, lowercase,
+theme/palette selector honored.
+
+### core / adapter boundary
+
+- **elicit core owns**: sessions, progress, auth, response capture
+  and storage, results export, the generic renderer, and the tier
+  seams. who may answer, what has been answered, and what an answer
+  record is are core facts.
+- **the corpus/provider owns**: semantics (what the items are, what
+  the fields and answers mean), presentation within its tier, and
+  results interpretation (what the labeled data implies back in the
+  source system).
+- core/adapter: no corpus shapes leak into core. corpus vocabulary
+  appears only inside provider-owned descriptions, field names,
+  prompts, and descriptors. a second corpus is a new provider, not a
+  core change; if adding one requires core changes, the envelope
+  leaked a corpus shape — fix the envelope, record it.
+
+### renderer pinned per session
+
+- the renderer (tier + provider/descriptor/component version) is
+  **pinned per session** and recorded in session provenance,
+  alongside sampler seed/strategy/pool version. answers are
+  comparable only under the same presentation: how an item was shown
+  is part of what oz answered, so a provider shipping new
+  presentation mid-session does not change what an open session
+  shows, and results export names the renderer + version that
+  produced them. a new presentation version starts with new
+  sessions/batches, explicitly.
+
+### relation to pool + sampler; worked example
+
+the corpus provider is where the pool + sampler proposal's machinery
+lives: the pool is the corpus, the sampling hooks are the provider's,
+and the frozen sample, seed, strategy, and pool version recorded per
+batch are recorded against that provider. explicit-item sessions stay
+as built; corpus sessions are the same session/response core with a
+provider feeding it.
+
+worked example that motivated this, factual and brief:
+**groups-families-1**, a session over reaction-prosthesis families
+whose item payloads already carry family/kind/member source ids —
+i.e. a corpus with stable source identity and its own semantics,
+hand-carried into elicit items by the creating agent. under this
+proposal that hand-carrying is the provider's job, declared once in
+a manifest instead of re-derived per session.
