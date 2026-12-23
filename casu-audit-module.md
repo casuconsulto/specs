@@ -1,10 +1,8 @@
 # casu audit module
 
-status: spec, 2026-12-22. formalized at oz's request; not yet built, no build authorization implied by this document alone.
+status: spec, 2026-12-22. not yet built, no build authorization implied by this document alone. entity shapes, vocabulary, seams, and migration order are unratified inference until oz or a build slice ratifies them at point of use.
 
-provenance: oz, 2026-12-22 16:05 cst, verbatim: "I wanted to formalize the idea of the casu audit module. let individual . services habe their own audit providers that handle translating wherever data they need tk report on to a format that the casu audit module speaks. maybe also allow them to ship presentation logic for things that don't follow a generic presentation strategy"
-
-typos read as: habe = have, tk = to, wherever = whatever (tacitus reading, uncontested). everything below beyond that quote — entity shapes, vocabulary, seams, migration order — is tacitus inference, unratified, until oz or a build slice ratifies it at point of use.
+provenance: [provenance/casu-audit-module.provenance.md](provenance/casu-audit-module.provenance.md)
 
 ## idea in one paragraph
 
@@ -138,7 +136,7 @@ provider contract:
 
 ## shipped presentation logic
 
-oz's "maybe also allow them to ship presentation logic for things that don't follow a generic presentation strategy" — formalized as three tiers. a service picks the lowest tier that expresses its data; tier is declared in the manifest and doctor-nagged when a higher tier is chosen without a stated reason.
+shipped presentation logic for data that doesn't follow a generic presentation strategy, formalized as three tiers. a service picks the lowest tier that expresses its data; tier is declared in the manifest and doctor-nagged when a higher tier is chosen without a stated reason.
 
 - **tier 0 — generic.** no shipped presentation. findings/events/series render through the strategy above. default, and the expectation for most providers.
 - **tier 1 — declarative descriptor.** the provider ships a json descriptor: ledger column order/labels/formatters (from a core-owned allowlist: number, whole-percent, duration, timestamp-local, icon+label verdict), summary-card definitions (label, field, aggregation), detail-field grouping, series chart choice (line/bar/step) with unit. no code, no expressions beyond allowlisted formatters, validated against schema at ingest; invalid descriptor falls back to tier 0 with a finding. this covers most "generic doesn't fit" cases — the harness ledger explorer's by-family cards and filter set are tier 1 expressible.

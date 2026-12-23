@@ -1,18 +1,13 @@
 # elicit — structured elicitation from oz over arbitrary data
 
-provenance: oz, 2026-12-22 21:46 cst: "we build a lot of things like this
-where you want to get reinforcement from me to figure out which way to do a
-thing or you're trying to get feedback... formalize the system for doing
-this with any general data, use the EC2 box, have an API for doing this work
-and submit live results to it, then i can just tell you okay i'm done and
-you can check it."
+status: built (dev), 2026-12-22. ratification sessions, api, ui, and mcp interface built; prod promotion authorized 2026-12-22 but blocked (see prod promotion). sections marked proposed are unratified discussion, not build scope; their mechanics are unratified inference until a spec amendment / oz go.
 
-rename provenance: built 2026-12-22 under the former name **ratify**.
-renamed **elicit** the same night on oz's "call it elicit"
-(2026-12-22 23:04 cst). reason for the rename: ratification is one
-session type, not the system. elicit is structured elicitation —
-agents pose small answerable questions over arbitrary data, oz taps,
-answers return as labeled data.
+provenance: [provenance/elicit.provenance.md](provenance/elicit.provenance.md)
+
+built 2026-12-22 under the former name **ratify**; renamed **elicit**
+the same night. ratification is one session type, not the system.
+elicit is structured elicitation — agents pose small answerable
+questions over arbitrary data, oz taps, answers return as labeled data.
 
 replaces the recurring one-off surfaces (markus a/b judge, ratify.html,
 groups.html, hn calibration, corrections) that each reinvented verdict
@@ -86,7 +81,7 @@ deploy dist so redeploys never wipe responses. dev channel via driver,
 token observed live. prod flip is oz's call. static fallback: session
 export json via results endpoint.
 
-urls (rename targets, oz 2026-12-22 23:04 cst):
+urls (rename targets):
 
 - prod: elicit.casuconsulto.click
 - dev: elicit.dev.casuconsulto.click
@@ -107,7 +102,7 @@ this rename authorizes opening/running/editing the flagged repo.
   oz's hosting call — until then those sessions wait or run against a
   local instance.
 
-## mcp interface (oz dec 22 2026, built same night as ratify)
+## mcp interface (built 2026-12-22 as ratify)
 
 target: casu-mcp per-property endpoint
 `POST https://mcp.casuconsulto.click/elicit`
@@ -124,33 +119,27 @@ names remain the ratify ones: endpoint `.../ratify`, module
 `casu_mcp/modules/ratify.py`, tools `ratify_*`, env
 `RATIFY_AGENT_TOKEN` + `RATIFY_API_BASE`, helper `bin/ratify.py`.
 
-## prod promotion (oz authorized dec 22 2026 22:35 cst, blocked)
+## prod promotion (authorized 2026-12-22, blocked)
 
-oz authorized canonical ratify.casuconsulto.click (now
-elicit.casuconsulto.click under the rename). blocked same night
+canonical ratify.casuconsulto.click (now
+elicit.casuconsulto.click under the rename) is authorized. blocked same night
 by an execution-risk flag on ~/workspace/ratify: no running/building/
 copying that source, so the driver service-channel deploy cannot run
 until oz clears the flag. manifest currently dev-channel only; prod
 needs a service spec added to the registry manifest (canonical caddy
 host, unit, env_files mirroring dev, verify checks) plus dns for
 elicit.casuconsulto.click (prod curl 000 at authorization time, under
-the old name). the rename reconsideration that was open in chat at
-authorization time (ratify -> maybe feedback, sampling-from-pool) was
-settled later the same night: elicit, oz 23:04 cst. a rename touches
+the old name). the rename was settled later the same night: elicit. a rename touches
 domain, registry slug, repo, env var names, mcp endpoint path/tool
 prefix, and session urls already handed out — all pending flag
 clearance.
 
 ## proposed: pool + sampler sessions (discussion, not ratified build scope)
 
-provenance labels for this whole section: **oz-proposed** 2026-12-22
-~22:37 cst (the direction: sessions over a pool with sampling, and
-select-many passes over a grid, rather than only explicit item lists);
-**tacitus-shaped** (the mechanics, vocabulary, and distinctions below
-are tacitus's shaping/inference from that proposal, not oz's words,
-except where quoted from earlier sections). nothing here is ratified
-build scope; it is captured so the design discussion survives. a spec
-amendment / oz go turns any of it into build work.
+status: proposed, unratified. nothing here is ratified build scope;
+it is captured so the design discussion survives. a spec amendment /
+oz go turns any of it into build work. attribution in the provenance
+twin.
 
 ### pool + sampler sessions
 
@@ -262,15 +251,10 @@ renderers and results stay uniform:
 
 ## proposed: corpus providers (discussion, not ratified build scope)
 
-provenance labels for this whole section: **oz-proposed** 2026-12-22
-23:17 cst (the direction: point elicit at a corpus, described in
-freeform, and let the corpus ship its own presentation logic or use
-elicit's defaults); **tacitus-shaped** (the manifest, tier mechanics,
-boundary, and vocabulary below are tacitus's shaping, aligned with
-`casu-audit-module.md`'s provider pattern, not oz's words except where
-noted). nothing here is ratified build scope; it is captured so the
-design discussion survives. a spec amendment / oz go turns any of it
-into build work.
+status: proposed, unratified. nothing here is ratified build scope;
+it is captured so the design discussion survives. a spec amendment /
+oz go turns any of it into build work. attribution in the provenance
+twin.
 
 ### pointing elicit at a corpus
 

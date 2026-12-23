@@ -1,8 +1,51 @@
 # elicit — provenance
 
 spec: ../elicit.md. quotes and attribution live here, not in the
-spec body (oz 2026-12-22 ruling; earlier quote blocks still in the
-spec body predate the twin and are flagged by casu spec doctor).
+spec body (oz 2026-12-22 ruling).
+
+## origin + rename (2026-12-22)
+
+oz, 2026-12-22 21:46 cst: "we build a lot of things like this
+where you want to get reinforcement from me to figure out which way to do a
+thing or you're trying to get feedback... formalize the system for doing
+this with any general data, use the EC2 box, have an API for doing this work
+and submit live results to it, then i can just tell you okay i'm done and
+you can check it."
+
+rename: built 2026-12-22 under the former name **ratify**. renamed
+**elicit** the same night on oz's "call it elicit"
+(2026-12-22 23:04 cst). reason for the rename: ratification is one
+session type, not the system. url rename targets date from the same
+23:04 cst ruling.
+
+## mcp interface + prod promotion (2026-12-22)
+
+- mcp interface: oz, dec 22 2026; built same night as ratify.
+- prod promotion: oz authorized dec 22 2026 22:35 cst (canonical
+  ratify.casuconsulto.click, now elicit.casuconsulto.click under the
+  rename), blocked same night by the execution-risk flag. the rename
+  reconsideration open in chat at authorization time (ratify -> maybe
+  feedback, sampling-from-pool) was settled later the same night:
+  elicit, oz 23:04 cst.
+
+## proposed: pool + sampler sessions (2026-12-22)
+
+provenance labels for that spec section: **oz-proposed** 2026-12-22
+~22:37 cst (the direction: sessions over a pool with sampling, and
+select-many passes over a grid, rather than only explicit item lists);
+**tacitus-shaped** (the mechanics, vocabulary, and distinctions in
+that section are tacitus's shaping/inference from that proposal, not
+oz's words, except where quoted from earlier sections).
+
+## proposed: corpus providers (2026-12-22)
+
+provenance labels for that spec section: **oz-proposed** 2026-12-22
+23:17 cst (the direction: point elicit at a corpus, described in
+freeform, and let the corpus ship its own presentation logic or use
+elicit's defaults); **tacitus-shaped** (the manifest, tier mechanics,
+boundary, and vocabulary in that section are tacitus's shaping,
+aligned with `casu-audit-module.md`'s provider pattern, not oz's
+words except where noted).
 
 ## forms proposal (2026-12-23)
 
