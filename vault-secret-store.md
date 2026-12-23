@@ -70,7 +70,7 @@ is never rebuilt per request.
 - **builder**: `casu vault widget <id> [--out path]`
   (`renderVaultWidget` in casu `src/vault.js`,
   `VAULT_FORM_BUILDER` descriptor). output is the fixed versioned
-  template (`vault-widget/4`, sha256 of template body in footer)
+  template (`vault-widget/5`, sha256 of template body in footer)
   with per-request cfg substituted into one slot only:
   `{requestId, fillToken, base, identityPubkey, manifestEnvelope,
   templateVersion, templateHash}`. `manifestEnvelope` is the
@@ -83,7 +83,9 @@ is never rebuilt per request.
   no widget: generation fails closed.
 - **form definition**: the embedded signed manifest, verified
   in-widget at load with zero network fetch — name, purpose,
-  recipient, canonical scope json displayed before inputs;
+  recipient and scope displayed before inputs as labeled chips
+  (v5, oz 2026-12-23: title, one-line purpose, chips, fields,
+  submit — no raw json, no explanation copy);
   declared fields rendered by kind: `secret` (password input),
   `text`, `textarea`; label defaults to name, required defaults
   true, optional marked. unknown kind, duplicate or malformed
@@ -99,6 +101,13 @@ is never rebuilt per request.
   re-entry and no re-seal. sealed envelope also rides widget
   state (ciphertext only) as in-chat transport. plaintext never
   in widget state, transcript, or localStorage; no paste-back.
+- **wake on fill**: presenting a widget without a waiter is a
+  defect (oz 2026-12-23, filled with no reaction). the presenting
+  agent starts `casu vault wait <id> --timeout <seconds>` as a
+  background/blocking call in the same turn; wait long-polls and
+  returns on fill/expiry, and that return wakes the agent to
+  pull + verify without oz announcing done. doctor
+  filled-never-pulled is backstop, not mechanism.
 - **reuse**: any new secret request is data (fields/scope/
   recipient declared at request creation), not new widget code.
   template changes bump the version + hash; already-generated
