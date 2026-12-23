@@ -394,3 +394,119 @@ i.e. a corpus with stable source identity and its own semantics,
 hand-carried into elicit items by the creating agent. under this
 proposal that hand-carrying is the provider's job, declared once in
 a manifest instead of re-derived per session.
+
+## proposed: forms — reusable, multi-respondent, optionally public (discussion, not ratified build scope)
+
+### form vs session
+
+- a **session** is what exists today: one respondent (oz), one
+  fixed item list, one set of answers, done when oz says done.
+- a **form** is a reusable template: item definitions or a pool +
+  sampler, response schema, auth mode, identity mode, caps, and
+  expiry. opening a form creates a **submission** per respondent;
+  each submission is session-shaped internally (items presented,
+  responses saved live, progress, done), so the response core is
+  reused, not forked. the form owns the template and aggregation;
+  the submission owns one respondent's answers.
+- form definition is versioned and pinned per submission, same
+  rule as renderer pinning: editing a form starts new submissions
+  on the new version; in-flight submissions finish on the version
+  they opened. answers are comparable only within a version.
+
+### auth modes
+
+declared per form, shown to the respondent before item one:
+
+- **oz-passcode**: today's mode. only oz, passkey/passcode
+  session. default for anything decision-bearing.
+- **link-token**: unguessable per-form (or per-invitee) token in
+  the url; possession is the credential. revocable, rotatable,
+  optionally single-submission. for named other people without
+  accounts.
+- **public-no-auth**: anyone with the link may submit. only for
+  forms whose items and aggregate exposure are safe public;
+  creating one is an explicit agent/oz act, never a default, and
+  doctor flags public forms that are open past expiry or uncapped.
+
+auth mode is part of the form version; widening (passcode →
+public) is a new version and a new link, never an edit in place.
+
+### respondent identity
+
+declared per form, independent of auth mode:
+
+- **anonymous**: no identity collected; submission carries only a
+  server-minted submission id. results cannot be attributed, by
+  design, and the form says so up front.
+- **optional**: respondent may attach a name/handle; absence is
+  recorded as absent, not as a blank identity.
+- **required**: submission cannot complete without the declared
+  identity fields (name, contact, whatever the form declares).
+  identity fields are response data like any other: same storage,
+  same export, never shown to other respondents.
+
+no account system is implied. identity is form data, not login.
+
+### per-submission sampling
+
+- a form over a pool samples per submission: each respondent gets
+  their own draw under the recorded strategy (random, stratified,
+  disagreement, uncertainty), seed recorded per submission.
+- sampling can be coverage-aware across submissions (prefer items
+  with fewest answers so far) or independent per respondent
+  (prevalence measurement); the choice is declared in the form
+  and recorded with results, because it changes what the
+  aggregate means.
+- consistency re-asks and fatigue budget apply per submission,
+  same as sessions. a respondent who stops halfway leaves a
+  partial submission, labeled partial, never silently dropped or
+  silently completed.
+
+### abuse controls
+
+public and link-token forms assume hostile or careless traffic:
+
+- **rate limit** per ip/token on submission creation and response
+  writes; **submission cap** per form (and per token where
+  applicable); **expiry** after which the form refuses new
+  submissions (in-flight ones finish or expire by declared rule).
+- **honeypot** field invisible to humans; filled = submission
+  quarantined, labeled, excluded from aggregates, never deleted
+  silently.
+- response size/count bounds per item; unknown fields round-trip
+  only within declared schema for public forms (tighter than
+  oz sessions, where the envelope is freeform).
+- no captcha by default; if abuse shows up, the escalation is
+  link-token or passcode, recorded as a form version change.
+
+### results aggregation
+
+- results export is per form: submissions list (id, version,
+  identity mode + identity if any, partial/complete, timestamps,
+  sampler seed/strategy) plus per-item aggregates across
+  respondents (counts per option, rating distribution, notes
+  verbatim) with respondent count always attached — an aggregate
+  without its n is not a result.
+- aggregation never merges across form versions without naming
+  both. partial submissions are included or excluded by declared
+  rule, stated in the export.
+- **sealed mappings stay outside**: a/b identity, answer keys,
+  and scoring data never enter elicit, same as sessions. a public
+  form must be safe to fully read: everything a respondent can
+  fetch is public by construction.
+- **respondents never see other submissions**: no counts, no
+  notes, no identities, no "x people answered" unless the form
+  explicitly declares a public aggregate view — and that view is
+  aggregate-only, computed server-side, never raw rows.
+
+### relation to sessions; open calls
+
+- sessions remain the oz-only, decision-bearing shape; forms are
+  for other people and repeatability. a form with auth
+  oz-passcode and cap 1 is a session with extra steps — don't.
+- open: does a form submission wake the requesting agent (the
+  blocking human-request primitive) per submission, at cap, or
+  never? recommendation: per-form declared, default never for
+  public, at-cap-or-expiry for link-token.
+- open: respondent edit-after-submit window. recommendation:
+  editable until expiry via submission token, edits versioned.
