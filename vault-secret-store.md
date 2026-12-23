@@ -116,13 +116,18 @@ is never rebuilt per request.
   re-entry and no re-seal. sealed envelope also rides widget
   state (ciphertext only) as in-chat transport. plaintext never
   in widget state, transcript, or localStorage; no paste-back.
-- **wake on fill**: presenting a widget without a waiter is a
-  defect (oz 2026-12-23, filled with no reaction). the presenting
-  agent starts `casu vault wait <id> --timeout <seconds>` as a
-  background/blocking call in the same turn; wait long-polls and
-  returns on fill/expiry, and that return wakes the agent to
-  pull + verify without oz announcing done. doctor
-  filled-never-pulled is backstop, not mechanism.
+- **wake on form interaction**: submit and cancel are both
+  submissions; acting on the form must wake + react the agent
+  (oz 2026-12-23). presenting a widget without a watcher is a
+  defect. presenting pattern, same turn as embedding: spawn one
+  watcher subagent polling widget state (widget.state /
+  muse.db runtime.widgets) + `casu vault status <id>` every
+  ~10-15s until filled/cancelled/expired; its return is the
+  wake, parent reacts (pull+verify / acknowledge cancel / name
+  expiry) without oz announcing done. background exec cannot
+  read widget state and `casu vault wait` never sees local
+  cancel, hence agent-side watcher. doctor filled-never-pulled
+  is backstop, not mechanism.
 - **reuse**: any new secret request is data (fields/scope/
   recipient declared at request creation), not new widget code.
   template changes bump the version + hash; already-generated
