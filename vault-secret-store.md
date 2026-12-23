@@ -1,15 +1,8 @@
 # vault secret store + blocking human-request primitive
 
-status: spec capture, 2026-12-22. discussion formalized; nothing built, no build authorization implied by this document alone.
+status: proposed, 2026-12-22. discussion formalized; nothing built, no build authorization implied by this document alone. design beyond the originating direction is unratified inference until ratified at point of use.
 
-provenance: oz, 2026-12-22, elicit chat, verbatim (dictation noise preserved):
-
-- 23:48 cst: "We could also make like another API thing for sharing soups like this where they can be secrets with any arbitrary format and you can just use that to pull the information in sort of like what we can elicits but you can call it like a vault or something."
-- 23:49 cst: "Well I was looking at the ads and actually vault potentially like store the stuff in encrypted and then anytime you need it you can pull it out of the vault you just decrypt it."
-- 23:51 cst: "Yeah it would also be cool if we could have it like you know when you send approvals to the local agent you can immediately respond once the approvals there it would be useful for this if it could be the same thing where you can pull on a thing and like just send a link to me to collective data and then you pull on it and when I submit it it would like do something in the back end and you see it's there and then you can respond or react to it immediately."
-- 23:52 cst: "I think we need a way or a notion of like having a scope for the secret too just like a news vault does or like Bitwarden has a a host associated to a username and password but this should be like a more general general scope and you can associate any sort of data with the scope and as much as is necessary to do the thing. So if it's like an API key that has like four components for some reason it could have four components and scope to be used in a very specific scope or whatever. And then anything that uses it has to present that scope."
-
-dictation read as: "sharing soups" = sharing secrets; "looking at the ads" = looking at it as (tacitus reading); "collective data" = collect the data; "news vault" = muse vault. everything below beyond those quotes — entity shapes, crypto choices, seams, migration order — is tacitus inference, unratified, until oz or a build slice ratifies it at point of use.
+provenance: [provenance/vault-secret-store.provenance.md](provenance/vault-secret-store.provenance.md)
 
 ## idea in one paragraph
 
@@ -17,13 +10,13 @@ elicit asks oz structured questions and answers come back as labeled data. vault
 
 ## verified starting state (2026-12-22)
 
-- **keydrop** (`~/workspace/keydrop/`, built 2026-12-21): static page, browser-side encryption to tacitus's public key, `KEYDROP1:` ciphertext pasted in chat, vm-side decrypt + installer. oz chose it over one-at-a-time secure credential cards because the same keys also need to land in the 343 harness, which vault credentials cannot be filled into arbitrarily. proof of concept for the fill/encrypt/install leg; transport (ciphertext through chat) and custody (private key on the vm) are the parts this spec replaces.
+- **keydrop** (`~/workspace/keydrop/`, built 2026-12-21): static page, browser-side encryption to tacitus's public key, `KEYDROP1:` ciphertext pasted in chat, vm-side decrypt + installer. the same keys also need to land in the 343 harness, which muse vault credentials cannot be filled into arbitrarily. proof of concept for the fill/encrypt/install leg; transport (ciphertext through chat) and custody (private key on the vm) are the parts this spec replaces.
 - **muse secure vault**: one secret per provider, surrogate-swap on approved requests to registered hosts. declines multi-secret schemes (porkbun key pair is the live example, 2026-12-22). vault here is not a replacement for it; it covers arbitrary-format, multi-field, install-where-needed secrets the muse vault cannot express. name collision in conversation is real; "keydrop" already means this thing in our vocabulary (open call below).
-- **casu secrets ruling** (oz, 2026-12-19): secrets inventory-only in v1 — names/required/owner/last rotation, presence check, leak scan, **values never in casu**; rotation workpath v2. this spec reconciles rather than breaks it: casu/vault holds ciphertext + inventory, never plaintext values. casu knows `porkbun-dns` exists, who it is for, when it rotated, who pulled it last; it never knows the value.
-- **the failure mode that prompted it** (2026-12-22 night): casu dns module built dec 20, left unprovisioned — no porkbun key ever created, provisioning choice left hanging, nothing nagging. the env file *was* the provisioning step, and its absence was invisible until elicit prod needed a dns record. a vault request would have made "requested, never filled" a doctor-visible state from day one.
+- **casu secrets ruling** (2026-12-19): secrets inventory-only in v1 — names/required/owner/last rotation, presence check, leak scan, **values never in casu**; rotation workpath v2. this spec reconciles rather than breaks it: casu/vault holds ciphertext + inventory, never plaintext values. casu knows `porkbun-dns` exists, who it is for, when it rotated, who pulled it last; it never knows the value.
+- **provisioning-gap failure mode** (observed 2026-12-22): a module built but left unprovisioned, provisioning choice hanging, nothing nagging; the env file *was* the provisioning step and its absence was invisible until needed. a vault request makes "requested, never filled" a doctor-visible state from day one.
 - **local-agent approvals**: agent creates a proposal, oz approves/denies, agent responds immediately once the approval lands. existing tenant of the request/wake shape, currently its own implementation.
 - **elicit** (live 2026-12-22): agent creates session via api/mcp, oz taps through items, says "done", agent reads results server-side. second tenant; the done/submit moment is the wake event, currently polled or oz-announced rather than pushed.
-- **auth precedents**: passkey per-host rp (oz 2026-12-22), passcode bootstrap/fallback, enrollment session-only; infra panel session-gated payloads absent logged out.
+- **auth precedents**: passkey per-host rp, passcode bootstrap/fallback, enrollment session-only; infra panel session-gated payloads absent logged out.
 
 ## part 1: vault secret store
 
@@ -52,7 +45,7 @@ an agent declares what it needs; the declaration is the provenance record.
 
 ### scope
 
-generalizes muse vault host binding / bitwarden uri-host association into a general claim set (oz 2026-12-22 23:52 cst). a secret is not just *for* a recipient; it is for a **use**, and anything using it must present that scope.
+generalizes muse vault host binding / bitwarden uri-host association into a general claim set. a secret is not just *for* a recipient; it is for a **use**, and anything using it must present that scope.
 
 - **shape**: structured claims declared at request/drop time — `service`/`property`, `host`/`origin`, `purpose`, `environment` (prod/preview/dev), `consumer` identity, `operations` (read/write, specific verbs), plus arbitrary associated data as much as the use requires. multi-component secrets (a four-component api key) carry one scope over the whole component set; components are fields of one secret, not four secrets with four scopes to drift apart.
 - **examples**: porkbun pair — `{service: casu-dns, domain: casuconsulto.click, ops: [dns-read, dns-write], env: prod}`; gemini pool — `{service: harness, purpose: inference, env: prod}`. scope says what the secret may be spent on, in terms a checker can verify, not prose a reader must interpret.
@@ -113,19 +106,19 @@ consent rule carries over: yes binds to what was shown. the link page shows the 
 - not a notification system: it wakes the requesting agent; how oz is reached (chat link, push) is the caller's existing channel.
 - not a replacement for the muse secure vault or 1password: provider credentials that fit those stay there; vault covers arbitrary-format secrets that must land in our own services.
 
-## migration sketch (inference, unratified)
+## migration sketch (unratified)
 
 1. **request/wake core** over the existing approval path: extract shape, local-agent approvals as first tenant, parity proven before anything new rides it.
-2. **vault fill + store** as second tenant, keydrop page generalized (declared fields, envelope to recipient keys), porkbun pair as first real secret — replacing tonight's manual keydrop paste.
+2. **vault fill + store** as second tenant, keydrop page generalized (declared fields, envelope to recipient keys), porkbun pair as first real secret — replacing the manual keydrop paste.
 3. **elicit done-wake** as third tenant; sessions gain immediate agent reaction.
 4. **doctor nags** + infra panel surface (inventory only: names, recipients, ages, pull log — values absent by construction, not by filtering).
 
-## open calls (tacitus recommendation first)
+## open calls (recommendation first)
 
-- **name**: keydrop (already our word for this) vs vault (oz's word tonight, collides with muse secure vault in conversation). recommendation: keydrop for the service, "vault" as the concept in prose if oz prefers; his call.
+- **name**: keydrop (existing vocabulary for this) vs vault (collides with muse secure vault in conversation). recommendation: keydrop for the service, "vault" as the concept in prose.
 - **recipient key custody for vm-side consumers**: per-consumer keys on the vm (better blast radius, more keys to manage) vs one vm recipient key (keydrop status quo). recommendation: per-consumer from the start; re-wrapping makes it cheap.
 - **wake transport**: long-poll (simple, agent holds connection) vs webhook/wake-bus (agent can die and be revived). recommendation: pollable state + wake-bus push; long-poll as the degenerate case of the same api.
 - **request expiry default**: 24h vs 7d. recommendation: 72h, doctor nag at 24h unfilled.
-- **oz-side recovery**: if recipient private keys are lost, ciphertext is unrecoverable by design — re-fill from source is the recovery path. recommendation: accept and document; an escrow key reintroduces the master-key problem. oz call, explicitly.
-- **scope grammar expressiveness vs checkability**: free-form claim map (any associated data, oz's "as much as is necessary") vs closed claim vocabulary (service/host/purpose/env/consumer/ops only). recommendation: closed core claims that the vault itself checks, plus an opaque `extra` map carried in aad and shown at fill but not interpreted — expressiveness where oz needs it, checkability where the vault enforces it. a scope claim nobody checks is documentation, and should be labeled as such.
-- **build order**: request/wake core first vs vault first (porkbun pain is live). recommendation: vault fill/store minimal slice on the existing approval wake if it generalizes cleanly, core extraction second — pain first, abstraction proven by second tenant.
+- **recovery**: if recipient private keys are lost, ciphertext is unrecoverable by design — re-fill from source is the recovery path. recommendation: accept and document; an escrow key reintroduces the master-key problem.
+- **scope grammar expressiveness vs checkability**: free-form claim map (any associated data the use requires) vs closed claim vocabulary (service/host/purpose/env/consumer/ops only). recommendation: closed core claims that the vault itself checks, plus an opaque `extra` map carried in aad and shown at fill but not interpreted — expressiveness where needed, checkability where the vault enforces it. a scope claim nobody checks is documentation, and should be labeled as such.
+- **build order**: request/wake core first vs vault first (porkbun provisioning pain is live). recommendation: vault fill/store minimal slice on the existing approval wake if it generalizes cleanly, core extraction second — pain first, abstraction proven by second tenant.
