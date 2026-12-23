@@ -283,3 +283,18 @@ dependency on grouping, hosting, or classification completeness.
 - preview promotion is oz's call.
 - later: hardchats `/meme` surface, hotkey/clipboard daemon shape,
   learned per-speaker taste from chat-log corrections.
+
+## slice 5 description-first (dec 22 2026, oz)
+
+local classification without global context is the error surface;
+description first, reconstruct what's needed from that. stage 1:
+detailed per-image descriptions, no taxonomy, parallel across
+gemini key pool, resumable. stage 2 text-only: schema discovery
+from sample, field extraction over all descriptions, global
+pattern parse (corpus measured ~902k est tokens at 3,240
+descriptions, full projection ~1.0M — hierarchical chunks, not
+whole-context), multi-kind multi-membership families, primary
+family dedupe, digest for tacitus pattern pass with disagreements
+flagged for oz. partial coverage 3,240/3,602 canonicals dec 22
+night (quota), remainder resumable; late descriptions merge
+incrementally. detail: repo docs/spec.md slice 5.
