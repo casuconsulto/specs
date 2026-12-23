@@ -76,3 +76,28 @@ call. static fallback: session export json via results endpoint.
 - ratify/groups: image-verdict items reference images by url only;
   collection derivatives stay unpublished until oz's hosting call —
   until then those sessions wait or run against a local instance.
+
+## mcp interface (oz dec 22 2026, built same night)
+
+casu-mcp per-property endpoint `POST https://mcp.casuconsulto.click/ratify`
+(module `casu_mcp/modules/ratify.py` in casuconsulto/casu-mcp), same
+oauth/bearer chassis as every property. tools: ratify_create_session,
+ratify_list_sessions, ratify_get_session, ratify_results,
+ratify_close_session, ratify_reopen_session. no respond/done tool —
+answers and done are oz's. upstream bearer `RATIFY_AGENT_TOKEN` +
+`RATIFY_API_BASE` in the casu-mcp box env (dev host until prod flip).
+helper: custom.casu-mcp connector `bin/ratify.py`.
+
+## prod promotion (oz authorized dec 22 2026 22:35 cst, blocked)
+
+oz authorized canonical ratify.casuconsulto.click. blocked same night
+by an execution-risk flag on ~/workspace/ratify: no running/building/
+copying that source, so the driver service-channel deploy cannot run
+until oz clears the flag. manifest currently dev-channel only; prod
+needs a service spec added to the registry manifest (canonical caddy
+host, unit, env_files mirroring dev, verify checks) plus dns for
+ratify.casuconsulto.click (prod curl 000 at authorization time).
+rename reconsideration (ratify -> maybe feedback, sampling-from-pool)
+was open in chat at the same time, unratified: a rename after prod
+would touch domain, registry slug, repo, env var names, mcp endpoint
+path/tool prefix, and session urls already handed out.
