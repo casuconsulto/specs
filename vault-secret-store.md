@@ -1,8 +1,44 @@
 # vault secret store + blocking human-request primitive
 
-status: proposed, 2026-12-22. discussion formalized; nothing built, no build authorization implied by this document alone. design beyond the originating direction is unratified inference until ratified at point of use.
+status: ratified 2026-12-23 (oz, 12:14 cst). build authorized: minimal vault slice first (fill + ciphertext store + pull + doctor), porkbun pair as first real secret; request/wake core extraction second, proven by second tenant.
 
 provenance: [provenance/vault-secret-store.provenance.md](provenance/vault-secret-store.provenance.md)
+
+## ratified defaults (tacitus defaults, oz can veto)
+
+these four were tacitus-labeled defaults at ratification, not oz-originated
+rulings; oz can veto any of them and the spec amends:
+
+- **name: vault** — service and host (`vault.casuconsulto.click` canonical,
+  dev first). conversation collision with the muse secure vault accepted.
+- **wake: pollable state + long-poll** — request state is the truth;
+  `GET /api/requests/<id>/wait` long-polls until filled/expired/cancelled.
+  no webhook/wake-bus in the first slice; push remains an optimization
+  over pollable truth, never the only copy.
+- **expiry: 72h** — unfilled requests expire after 72 hours by default
+  (per-request override at creation); expiry is a visible state, not a
+  deletion. doctor flags unfilled requests approaching expiry (<24h left).
+- **no escrow** — there is no master/escrow key. recipient key loss =
+  secret loss, plainly: if a recipient's private key is lost, its sealed
+  secrets are unrecoverable and re-fill from source is the only recovery
+  path. an escrow key would reintroduce the filing-cabinet problem below.
+
+## fill surfaces
+
+- **fill page**: `GET /fill/<id>` on the vault host, oz passcode session
+  or a one-time fill token. shows name, purpose, recipient, scope, and
+  declared fields plainly before anything is handed over; encrypts in the
+  browser (aes-gcm-256 data key, scope as aad, data key wrapped
+  rsa-oaep sha-256 to the recipient public key); server receives
+  ciphertext only.
+- **widget fill**: an in-chat html widget may render the same declared
+  fields and encrypt in the widget iframe, posting ciphertext only to the
+  token-only fill endpoint (`POST /api/requests/<id>/fill`, cors any
+  origin, no credentials — the one-time fill token is the auth).
+  plaintext never enters widget state or the transcript: field values
+  live only in the iframe's inputs until submit, are encrypted there,
+  and are cleared after submit; widget state carries at most the request
+  id and token, never a secret value.
 
 ## idea in one paragraph
 
