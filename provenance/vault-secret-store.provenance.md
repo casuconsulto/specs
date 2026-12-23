@@ -24,3 +24,15 @@ wake, 72h expiry, no-escrow). 12:18 cst oz first held on
 client-vs-vault-side encryption, then directed client-side encryption
 with details retrieved from the vault — the signed-manifest design in
 the spec is tacitus's implementation of that direction.
+
+dogfooding default, oz 2026-12-23 17:33 cst, verbatim (dictation
+noise preserved): "Maybe we can try using assistive passwords for
+things and you can use that to fill in password fields going forward
+instead of the Muse one I mean we can use the Muse one too but I
+kind of want to use this and dog food it and to see how well it
+works." context: immediately after comparing the muse secure-entry
+card against vault widget v7. dictation read as: "assistive
+passwords" / "this" = the vault widget (tacitus reading, from
+context); "the Muse one" = muse secure vault. rule as recorded:
+vault widget default for secrets tacitus needs to use, muse secure
+vault for website logins the browser fills.

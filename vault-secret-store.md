@@ -119,6 +119,17 @@ is never rebuilt per request.
   template changes bump the version + hash; already-generated
   widgets keep working until their fill token is superseded.
 
+## default routing: dogfood vault first (oz, 2026-12-23 17:33 cst)
+
+the vault widget is the default fill surface for secrets tacitus
+needs to use: api keys, key pairs, tokens, env-shaped secrets.
+presenting agent creates the request, embeds the widget, and starts
+the wait in the same turn. the muse secure vault remains the route
+for website logins the browser fills (saved-login sign-in), and
+stays available generally — vault-first is deliberate dogfooding,
+so friction in real fills is vault work, not a reason to route
+around it. provenance twin holds the originating message.
+
 ## encryption location: client-side, signed manifest (oz, 2026-12-23 12:18 cst)
 
 decided: **client-side encryption**. details are retrieved from the
@@ -260,7 +271,7 @@ consent rule carries over: yes binds to what was shown. the link page shows the 
 
 - not a general task queue: requests are human-blocking by design, small, and expire. agent-to-agent work stays with bidipoqo/delegate shapes.
 - not a notification system: it wakes the requesting agent; how oz is reached (chat link, push) is the caller's existing channel.
-- not a replacement for the muse secure vault or 1password: provider credentials that fit those stay there; vault covers arbitrary-format secrets that must land in our own services.
+- not a replacement for the muse secure vault or 1password: website logins the browser fills stay there; per the dogfooding default above, secrets tacitus needs to use route through vault first even when they would fit elsewhere.
 
 ## migration sketch (unratified)
 
