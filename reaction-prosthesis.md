@@ -298,3 +298,15 @@ family dedupe, digest for tacitus pattern pass with disagreements
 flagged for oz. partial coverage 3,240/3,602 canonicals dec 22
 night (quota), remainder resumable; late descriptions merge
 incrementally. detail: repo docs/spec.md slice 5.
+
+## slice 6 contextual retrieval (dec 23 2026, oz)
+
+labels derived from description text only (function/register/
+target/intensity, situational tags, keywords), 3,601/3,601
+canonicals, overlay precedence corrected > derived > v2 > v1.
+embedding index gemini-embedding-001 256d over
+description+labels, stamped + incremental; semantic query with
+label rerank (`tools/retrieve query`). app scoring: situational
+tags + description overlap + semantic when reachable, degrades
+per signal. eval 30 prompts: hit@3 29/30 new vs ~10/30 pre-label
+heuristic baseline. detail: repo docs/spec.md slice 6.
