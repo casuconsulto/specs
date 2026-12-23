@@ -37,8 +37,13 @@ rulings; oz can veto any of them and the spec amends:
   origin, no credentials — the one-time fill token is the auth).
   plaintext never enters widget state or the transcript: field values
   live only in the iframe's inputs until submit, are encrypted there,
-  and are cleared after submit; widget state carries at most the request
-  id and token, never a secret value.
+  and are cleared after submit; widget state carries at most the
+  sealed ciphertext envelope, never a secret value. manifest and
+  identity endpoints carry the same cors as fill (any origin, no
+  credentials, errors and preflight included) — the ios chat widget
+  iframe fetch fails opaque ("Load failed") without it. no
+  paste-back fallback: fetch + post must work, with the ciphertext
+  state bridge as the in-chat transport if a post is blocked.
 
 ## encryption location: client-side, signed manifest (oz, 2026-12-23 12:18 cst)
 
@@ -74,7 +79,8 @@ is refused with a named error.
   verification before any secret is typed.
 - plaintext never enters widget state or the transcript under this
   design either: values live only in the iframe inputs until submit
-  and are cleared after.
+  and are cleared after; widget state may carry the sealed
+  ciphertext envelope only.
 
 ## idea in one paragraph
 
