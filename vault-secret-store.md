@@ -90,8 +90,15 @@ is never rebuilt per request.
   title, muted purpose subtitle, small scope chips under it,
   grouped rounded surface fields with placeholder labels and
   dividers, ~20px padding, big pill primary submit,
-  cancel/reopen affordance, tiny hash footer; sent collapses
-  to title + chips + ● sent and persists across replay);
+  cancel affordance, tiny hash footer; sent collapses
+  to title + chips + ● sent and persists across replay;
+  v8: cancel is terminal and agent-visible — widget state
+  `{status: cancelled, request_id}` plus POST
+  `/api/requests/<id>/cancel` (fill token or oz session),
+  request status `cancelled` distinct from expired/denied,
+  waiter wakes with it, no reopen; on load, persisted
+  cancelled state or server status (GET `.../status`,
+  token-auth, authoritative) renders cancelled-only);
   declared fields rendered by kind: `secret` (password input),
   `text`, `textarea`; label defaults to name, required defaults
   true, optional marked. unknown kind, duplicate or malformed
