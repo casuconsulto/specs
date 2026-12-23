@@ -7,8 +7,9 @@ provenance: oz, 2026-12-22, elicit chat, verbatim (dictation noise preserved):
 - 23:48 cst: "We could also make like another API thing for sharing soups like this where they can be secrets with any arbitrary format and you can just use that to pull the information in sort of like what we can elicits but you can call it like a vault or something."
 - 23:49 cst: "Well I was looking at the ads and actually vault potentially like store the stuff in encrypted and then anytime you need it you can pull it out of the vault you just decrypt it."
 - 23:51 cst: "Yeah it would also be cool if we could have it like you know when you send approvals to the local agent you can immediately respond once the approvals there it would be useful for this if it could be the same thing where you can pull on a thing and like just send a link to me to collective data and then you pull on it and when I submit it it would like do something in the back end and you see it's there and then you can respond or react to it immediately."
+- 23:52 cst: "I think we need a way or a notion of like having a scope for the secret too just like a news vault does or like Bitwarden has a a host associated to a username and password but this should be like a more general general scope and you can associate any sort of data with the scope and as much as is necessary to do the thing. So if it's like an API key that has like four components for some reason it could have four components and scope to be used in a very specific scope or whatever. And then anything that uses it has to present that scope."
 
-dictation read as: "sharing soups" = sharing secrets; "looking at the ads" = looking at it as (tacitus reading); "collective data" = collect the data. everything below beyond those quotes — entity shapes, crypto choices, seams, migration order — is tacitus inference, unratified, until oz or a build slice ratifies it at point of use.
+dictation read as: "sharing soups" = sharing secrets; "looking at the ads" = looking at it as (tacitus reading); "collective data" = collect the data; "news vault" = muse vault. everything below beyond those quotes — entity shapes, crypto choices, seams, migration order — is tacitus inference, unratified, until oz or a build slice ratifies it at point of use.
 
 ## idea in one paragraph
 
@@ -33,12 +34,13 @@ an agent declares what it needs; the declaration is the provenance record.
 - `request_id`, `name` (stable, namespaced by consumer: `casu-dns.porkbun`, `harness.gemini-pool`), `purpose` (one line, what it unlocks — numbers a choice needs, no mechanism narration).
 - `fields[]`: declared shape for the fill page — label, kind (single-line / multiline / file), required. fields are presentation + validation hints only; the payload is **opaque bytes** to the vault. key pair, env file, json blob, pem — vault never parses it, consumer does.
 - `recipients[]`: who may pull (see below). declared at request time, amendable by oz.
+- `scope`: structured claim set the secret is bound to (see scope, below). declared at request time, shown to oz at fill, presented by the consumer at pull.
 - `expires_at`: unfilled requests expire; expiry is a visible state, not a silent deletion. one-time semantics: a filled request cannot be re-filled in place — rotation is a new request/version, old version retired explicitly.
 - requester identity from registry/auth, never self-asserted in payload alone.
 
 ### fill
 
-- oz opens the link, passkey-gated (per-host rp, passcode fallback), sees exactly the declared fields + purpose + recipients — what he is handing over and to whom, before he hands it.
+- oz opens the link, passkey-gated (per-host rp, passcode fallback), sees exactly the declared fields + purpose + recipients + **scope** — what he is handing over, to whom, and for what use, before he hands it. consent binds to the scope shown; a scope he did not see is a scope he did not grant.
 - encryption happens **in the browser** to the recipient public keys (envelope, below). plaintext exists in exactly two moments: oz's browser at fill, and the consuming process at pull. the server receives ciphertext + inventory metadata only.
 - submit fires the blocking-request wake (part 2): the requesting agent learns "filled" immediately and can pull + continue in the same breath.
 
@@ -47,6 +49,17 @@ an agent declares what it needs; the declaration is the provenance record.
 - per-secret data key, generated in the browser at fill; payload encrypted under it; data key **wrapped to each recipient's public key**. rotate a recipient = re-wrap data keys, no payload re-encryption. revoke a recipient = delete their wrapped copy; they lose future pulls (already-pulled plaintext is, as always, already out).
 - store: per-service sqlite (wal), ciphertext + wrapped keys + inventory (name, owner, recipients, created/rotated, last pull). no plaintext column exists to leak.
 - versions retained for rollback until retired; corrections/rotations are new versions, never edits.
+
+### scope
+
+generalizes muse vault host binding / bitwarden uri-host association into a general claim set (oz 2026-12-22 23:52 cst). a secret is not just *for* a recipient; it is for a **use**, and anything using it must present that scope.
+
+- **shape**: structured claims declared at request/drop time — `service`/`property`, `host`/`origin`, `purpose`, `environment` (prod/preview/dev), `consumer` identity, `operations` (read/write, specific verbs), plus arbitrary associated data as much as the use requires. multi-component secrets (a four-component api key) carry one scope over the whole component set; components are fields of one secret, not four secrets with four scopes to drift apart.
+- **examples**: porkbun pair — `{service: casu-dns, domain: casuconsulto.click, ops: [dns-read, dns-write], env: prod}`; gemini pool — `{service: harness, purpose: inference, env: prod}`. scope says what the secret may be spent on, in terms a checker can verify, not prose a reader must interpret.
+- **binding**: scope is part of the envelope metadata and the AEAD additional authenticated data (aad) over the payload, so it cannot be silently widened, swapped between secrets, or stripped without decryption failing. the stored inventory copy and the aad copy must agree; disagreement is a finding, not a fallback.
+- **pull presentation**: pull requires recipient auth **plus** presenting a scope that matches (is contained by) the declared scope. mismatch — wrong host, broader operations, wrong environment, different consumer — is refused and audited by name. presenting no scope is a mismatch.
+- **widening**: never an edit. broader scope = new version + re-consent on the fill page showing the new scope; narrowing likewise a new version (cheap, and keeps history honest). old versions retire explicitly.
+- **doctor**: scope drift is a named nag — consumer presenting broader than declared, repeated pull attempts outside scope, scope naming a dead service/host/environment, declared operations never exercised (over-broad grant worth narrowing).
 
 ### recipients
 
@@ -59,6 +72,7 @@ an agent declares what it needs; the declaration is the provenance record.
 - pull = decrypt + inject at point of use: process env, a mode-600 file the consumer already expects, or straight into an api call. **never persist plaintext** as vault state; an env file written by a pull is a cache of that pull, not the source of truth — regenerable, doctor-checkable, disposable.
 - every pull audit-logged **by name, never value**: secret name, recipient, time, outcome. failed pulls (revoked, expired, wrong recipient) logged and surfaced, never silent.
 - pull auth: recipient credential scoped to its own secrets; a recipient cannot enumerate or pull another recipient's secrets. cors is never auth; tokens never reach a browser.
+- pull presents scope (above); the vault checks presented ⊆ declared before releasing the wrapped data key. refusal is audited with the presented scope, so drift attempts are visible rather than silent.
 
 ### doctor surface
 
@@ -69,6 +83,7 @@ the reporting hole is the point. doctor nags, by name:
 - stale rotation (age vs declared rotation cadence).
 - dead recipient (recipient service gone from registry, wrapped key still held).
 - env-cache drift where checkable (consumer's cached file hash vs current vault version, hash only).
+- scope drift: out-of-scope pull attempts, presented-broader-than-declared, scope pointing at dead service/host/env, declared ops never used.
 
 ## part 2: blocking human-request primitive
 
@@ -87,7 +102,7 @@ generalizes local-agent approvals + elicit done + vault fill into one shape.
 | tenant | request payload | oz action | wake outcome carries |
 |---|---|---|---|
 | elicit session | items + decision rule | tap through, done | results reference |
-| vault drop | declared fields + recipients | fill + encrypt in browser | filled (ciphertext stored; agent pulls) |
+| vault drop | declared fields + recipients + scope | fill + encrypt in browser | filled (ciphertext stored; agent pulls presenting scope) |
 | approval grant | proposed action + scope | approve / deny | grant or denial, scope shown = scope consented |
 
 consent rule carries over: yes binds to what was shown. the link page shows the actual request — fields, recipients, action scope — never a summary of it.
@@ -112,4 +127,5 @@ consent rule carries over: yes binds to what was shown. the link page shows the 
 - **wake transport**: long-poll (simple, agent holds connection) vs webhook/wake-bus (agent can die and be revived). recommendation: pollable state + wake-bus push; long-poll as the degenerate case of the same api.
 - **request expiry default**: 24h vs 7d. recommendation: 72h, doctor nag at 24h unfilled.
 - **oz-side recovery**: if recipient private keys are lost, ciphertext is unrecoverable by design — re-fill from source is the recovery path. recommendation: accept and document; an escrow key reintroduces the master-key problem. oz call, explicitly.
+- **scope grammar expressiveness vs checkability**: free-form claim map (any associated data, oz's "as much as is necessary") vs closed claim vocabulary (service/host/purpose/env/consumer/ops only). recommendation: closed core claims that the vault itself checks, plus an opaque `extra` map carried in aad and shown at fill but not interpreted — expressiveness where oz needs it, checkability where the vault enforces it. a scope claim nobody checks is documentation, and should be labeled as such.
 - **build order**: request/wake core first vs vault first (porkbun pain is live). recommendation: vault fill/store minimal slice on the existing approval wake if it generalizes cleanly, core extraction second — pain first, abstraction proven by second tenant.
