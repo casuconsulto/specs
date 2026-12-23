@@ -17,3 +17,10 @@ attribution: the direction (arbitrary-format secret sharing, encrypted store, pu
 context: prompted by the porkbun key-pair provisioning gap on 2026-12-22 night (casu dns module built dec 20, left unprovisioned, absence invisible until elicit prod needed a dns record) and by muse secure vault limits (one secret per provider, multi-secret schemes declined).
 
 correction, oz 2026-12-22 23:52 cst: verbatim messages do not belong in specs; provenance goes in a provenance document, specs are specifically about the specifications. this file exists because of that correction; the quotes above were moved out of the spec body the same night.
+
+ratification + direction, oz 2026-12-23: spec ratified 12:14 cst with
+tacitus-labeled defaults oz can veto (name vault, pollable+long-poll
+wake, 72h expiry, no-escrow). 12:18 cst oz first held on
+client-vs-vault-side encryption, then directed client-side encryption
+with details retrieved from the vault — the signed-manifest design in
+the spec is tacitus's implementation of that direction.

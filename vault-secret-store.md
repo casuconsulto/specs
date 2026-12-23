@@ -4,7 +4,7 @@ status: ratified 2026-12-23 (oz, 12:14 cst). build authorized: minimal vault sli
 
 provenance: [provenance/vault-secret-store.provenance.md](provenance/vault-secret-store.provenance.md)
 
-## ratified defaults (tacitus defaults, oz can veto; provisional while encryption-location is open)
+## ratified defaults (tacitus defaults, oz can veto)
 
 these four were tacitus-labeled defaults at ratification, not oz-originated
 rulings; oz can veto any of them and the spec amends:
@@ -40,30 +40,41 @@ rulings; oz can veto any of them and the spec amends:
   and are cleared after submit; widget state carries at most the request
   id and token, never a secret value.
 
-## open call: encryption location (oz, 2026-12-23 12:18 cst)
+## encryption location: client-side, signed manifest (oz, 2026-12-23 12:18 cst)
 
-oz is unsure whether encryption should happen client-side (browser /
-widget webcrypto, plaintext never leaves the fill surface) or
-vault-side (fill surface posts plaintext over tls, vault seals it
-immediately to the recipient public key). discussing; not decided.
-until oz calls it:
+decided: **client-side encryption**. details are retrieved from the
+vault as a **signed manifest**; the fill surface verifies, then
+encrypts. plaintext never leaves the fill surface, and the fill
+endpoint accepts ciphertext envelopes only — a plaintext submission
+is refused with a named error.
 
-- **default in code and pages is client-encrypt**, as described above.
-- the fill endpoint also accepts a flagged vault-side form
-  (`{plaintext_fields: {...}, encryption: "vault-side"}`): the server
-  seals it immediately into the identical envelope (aes-gcm-256,
-  canonical scope aad, rsa-oaep wrap via openssl) or refuses with 501
-  and stores nothing. plaintext is never persisted or logged either
-  way; the audit row records `encryption=vault-side` by name.
-- widget crypto is **not finalized** pending the call: the widget may
-  end up encrypting in-iframe or posting flagged plaintext over tls to
-  the token endpoint. either way plaintext never enters widget state
-  or the transcript.
-- request creation does not wait on this call: declared fields, scope,
-  recipient, and expiry are identical under both locations.
-- the ratified defaults above are provisional in the same sense: they
-  stand unless oz vetoes, and the fill-surface details amend with
-  whichever location he picks.
+- **vault identity key**: ecdsa p-256 (browser webcrypto verifies it),
+  generated on first boot, persisted beside the db outside the deploy
+  dist, mode 600. `GET /api/identity` publishes
+  `{identity_pubkey_spki_b64, alg: "ECDSA-P256-SHA256"}`.
+- **manifest**: `GET /api/requests/<id>/manifest`, authed by the
+  one-time fill token or oz session, returns `{manifest,
+  signature_b64, identity_pubkey_spki_b64}`. the manifest carries
+  `request_id, name, purpose, fields, scope, recipient,
+  recipient_pubkey_spki_b64, suite
+  ("RSA-OAEP-3072-SHA256+AES-256-GCM"), fill_endpoint, expires_at,
+  template_version: 1, sig_format: "ecdsa-der"`. the signature is
+  ecdsa p-256 sha-256 (der form; webcrypto consumers convert der to
+  raw r||s) over the canonical json of the manifest — recursive
+  sorted keys, compact separators.
+- **fill surfaces** (fill page and in-chat widget alike) fetch the
+  manifest, verify the signature against the vault identity public
+  key, refuse on mismatch or unknown suite, render the declared
+  fields, encrypt client-side (aes-gcm-256, canonical scope as aad,
+  data key wrapped rsa-oaep sha-256 to the recipient key from the
+  manifest), and post ciphertext only to `fill_endpoint`. the fill
+  page pins the identity key embedded at render, since vault serves
+  the page itself; the widget pins the identity key it was handed
+  with the request, so a swapped manifest or recipient key fails
+  verification before any secret is typed.
+- plaintext never enters widget state or the transcript under this
+  design either: values live only in the iframe inputs until submit
+  and are cleared after.
 
 ## idea in one paragraph
 
