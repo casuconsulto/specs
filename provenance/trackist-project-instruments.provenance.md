@@ -20,3 +20,16 @@
   backend process, no mcp preview channel — flip is oz's call).
   template pool-form re-author waits on that deploy; converter
   normalization covers the ui meanwhile.
+
+- 2026-12-23 ~23:41 cst oz authorized flipping the
+  modality+pool batch canonical. executed same night:
+  backend d14ee14 driver dev deploy, casu-mcp b0d6018
+  deploy.sh from clean worktree (dirty local-proposal work
+  in main tree not shipped; exit 1 caddy reload
+  pre-existing, service verified manually), frontend
+  service sync + ingest bundle 1e2c4cfbd552237a @ 93e8ef37
+  inst-3 token_verified canonical, switch prod before/after.
+  template pool-form proposals acid #3 / phonk #4 pending
+  oz accept; pool bake verified on throwaway
+  p-9e5fee4c83a0ae77f998 proposal #5. rollback bundle
+  17b1048da9954173 @ d4b8b7be.
