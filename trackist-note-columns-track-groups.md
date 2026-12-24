@@ -334,3 +334,35 @@ the rectangle; one undo step per batch.
 3. casu-mcp deploy: validator + schema tool learn columns/groups.
 4. verify on canonical: phonk fixture opens, inspector edit saves
    back as a new version, reload keeps it.
+
+## build + flip notes (dec 24 2026)
+
+- built preview-first: hats noise-only + kit typing pad-per-key +
+  pad remap (`121ae064` inst-4), columns/groups/selection core
+  (`43871be0`), editor ui + inspector + save-back (`7386195a`
+  cache sid-inst-2, atop sid merge `23132963` retained).
+  backend `e50ae60`, casu-mcp `e9c6f81`.
+- canonical flip landed dec 24 2026 ~00:19 cst on oz
+  authorization: service-channel deploy token observed live
+  canonical (commit `7386195a`), ingest bundle
+  `75f247b6569d612f` @ `7386195a` token_verified, previous
+  bundle `1e2c4cfbd552237a` @ `93e8ef37` inst-3 is the rollback.
+  switch prod before and after.
+- backend deployed (driver dev channel, canonical caddy proxies
+  the unit): healthz ok, unauthenticated save refused 403 named
+  ("save-back is oz-session only; agents propose"). oz-session
+  save round-trip + stale-base 409 live check owed oz (no forged
+  session); headless/backend tests cover both paths.
+- casu-mcp deployed `e9c6f81` (service restarted; deploy.sh
+  caddy-reload log-permission error pre-existing): unauth 401,
+  12 tools, schema tool carries `trackStructure`, columns/groups
+  create round-trip warning-free (throwaway
+  `p-8d844191571e3a9289ae`), column 12 rejected named.
+- recipient surface canonical: phonk loop
+  `p-96cba6c913405c4bd55e`, acid/phonk templates,
+  `/api/templates`, smoke project, chiptunes.json, demo.xrns all
+  200; sid-inst-2 cache + inspector/selection markers served.
+- owed oz: eyeball/ear (hats, kit typing, columns polyphony,
+  group mixer, selection gestures, inspector), inspector
+  save-back live round-trip, template proposals #3/#4 and bake
+  proposal #2 accepts.

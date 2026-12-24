@@ -79,3 +79,7 @@ drums track, 3 note columns, headless converter proof.
 - phonk fixture fetched live from canonical api: tracks
   drums/hats/sub bass/cowbell/bell lead, kit defaultInstrument 5 on
   the three drum tracks, 1 pattern, 29 lines with notes.
+
+- dec 24 2026 ~00:19 cst: oz authorized the canonical flip
+  ("flip it canonical" on the batch options widget). flip
+  executed same night; verification detail in spec build notes.
