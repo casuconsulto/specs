@@ -109,6 +109,16 @@ a template is a project with the notes left out: preformed instruments, tracks, 
 - seed templates ship with phase 1b, authored as projects through the same api agents use (dogfood): at minimum an acid template (live subtractive bass + live drums + section skeleton) and one contrasting skeleton (oz picks the second). templates are starting points agents and oz both instantiate, then propose/build on.
 - tests: instantiate copies without mutating the template, derived_from recorded, template list summaries match stored songs, seed templates open warning-free.
 
+## sub-instruments: the pool (ratified 2026-12-23 late, builds after input-modality slice, same preview batch)
+
+meta children are not top-level numbered instruments competing with the kit. they are sub-instruments in a shared pool, membership not ownership:
+
+- song json: `instrumentPool[]` of full instrument definitions (same shapes as `instruments[]`: synth/sample/meta for nesting, depth cap 4) each with a stable string `id`. meta mapping pads/layers/zones reference pool ids (`child: "<pool-id>"`). two metas can reference the same sub-instrument; editing it affects both. authored canonical form is pool; legacy `children`/index references (current templates/projects) are accepted by converter + validator and normalized into the pool. dangling pool references are rejected named.
+- pool instruments have no instrument number, do not appear in the main instrument list, and cannot be written into pattern columns directly (pattern referencing a pool id is rejected by the validator, normalized with a named warning by the converter). they appear under expanded meta rows (membership label when shared: "in acid kit, phonk kit") and in a pool management view (all pool instruments including orphans; promote pool -> top-level, demote top-level -> pool; deleting an in-use pool instrument is refused naming the kits, never silent). a sub is selectable for synth-lab editing/audition from expand/pool view; pattern entry, bottom sheet, and typing audition address the meta.
+- bake api: baking a pool sub-instrument and baking a meta per-pad work; agent = proposal, oz session = direct, unchanged.
+- export (xrns/mod/xm/...): pool subs write out as actual instruments, deduplicated (a shared snare exports once), split-mapped where the format supports it, else flattened with pattern note/instrument rewrite. semantics that do not survive (choke, layer) are named in export-loss reporting where that exists. import: an xrns split-map instrument folds into a meta kit + pool subs.
+- templates acid/phonk re-authored pool-form via the api (new versions, ids kept).
+
 ## phase 2 — sample assets (eventually, not the foundation)
 
 the actual api expansion, deliberately after synthesis and templates. the primary path is people uploading their own samples to use in their projects; agent upload is secondary. samples are content-addressed blobs owned by the project backend, referenced from song json by hash.
