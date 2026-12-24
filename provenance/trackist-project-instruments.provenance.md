@@ -13,3 +13,10 @@
 - 2026-12-23 ~23:24-23:26 cst oz, playing the acid kit: meta kit needs its own note-input modality in the bottom sheet like the piano; "when a selected instrument is a meta kit the piano button shouldn't be a piano. it should change if it's like a meta drum kit or whatever"; symptom was the same kick drum over and over. tacitus verified root cause in code: project load left selection at index 0 (kick child), pads existed only in a sidebar tab. oz also proposed nano mouse-wheel scrubbing over a step as the desktop form of drag up/down.
 - 2026-12-23 ~23:28 cst oz amended: switching the pattern cursor to a track selects that track's defaultInstrument, so playing/entering in that track plays that instrument; folded into the modality slice. sub-instruments (meta children nested, flatten on export) raised same stretch as a separate later slice.
 - 2026-12-23 ~23:27-23:29 cst oz ratified sub-instruments (pool/membership version) to build after the modality slice in the same preview batch: meta children should not be top-level numbered instruments competing with the kit; shared pool with stable ids, membership not ownership, export flatten/dedupe, xrns split-map import folds to kit + pool. canonical flip remains oz's call.
+
+- 2026-12-23 ~23:37 cst: pool slice built same preview batch as
+  modality. frontend 93e8ef37 preview token observed; backend
+  d14ee14 + mcp b0d6018 pushed undeployed (shared canonical
+  backend process, no mcp preview channel — flip is oz's call).
+  template pool-form re-author waits on that deploy; converter
+  normalization covers the ui meanwhile.
