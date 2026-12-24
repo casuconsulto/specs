@@ -1,6 +1,6 @@
 # trackist project instruments
 
-status: draft, 2026-12-23, amended same night per oz direction (live drum synth, template songs, synthesis before samples). spec-first; build starts on ratification. preview-first, canonical flips are oz's call.
+status: draft, 2026-12-23, amended same night per oz direction (live drum synth, template songs, synthesis before samples, meta instrument in scope). spec-first; build starts on ratification. preview-first, canonical flips are oz's call.
 
 provenance: [provenance/trackist-project-instruments.provenance.md](provenance/trackist-project-instruments.provenance.md)
 
@@ -23,6 +23,7 @@ a server project carries its instruments, not just its grid. an agent builds a s
 - `instruments[]` entries, one per instrument index notes reference:
   - synth: `{name, kind:"synth", engine, params:{...}, settings:{...}, preset?}` — `engine` is one of the six synth-gen engines; `params` keyed by that engine's stable param ids; `settings` carries non-automatable structural choices (osc types, filter type, drum model, wave type) where the engine has them. `preset` names a published preset id whose params/settings the entry inherits and may override.
   - sample (phase 2): `{name, kind:"sample", asset:"sha256:<hex>", baseNote, transpose, finetune, volume, panning, loop:{mode,start,end}}` — fields mirror the frontend `Sample` model.
+  - meta (phase 1c): `{name, kind:"meta", children:[instrument indices], mapping:[...], params:{...}}` — children are ordinary entries in the same `instruments[]` list; mapping shapes below.
   - common: `name`, optional `volume`/`panning` defaults.
 - `tracks[]` entries stop being name-only: `{name, volume, panning, mute, solo, color?, defaultInstrument}`. a note without an explicit instrument resolves to its track's `defaultInstrument`, then instrument 0.
 - patterns, sequence, bpm, lpb, note/effect columns keep their current loose shapes, including P/Q parameter commands against live synth instruments.
@@ -58,11 +59,28 @@ the second live engine, built on the subtractive prototype's architecture rather
 
 - `js/synth.js` generalizes from subtractive-only to per-engine live voices: typed param schema with stable ids, stored `paramOrder`, P/Q pattern commands, schema-generated sliders, baked fallback sample re-baked on save. subtractive behavior does not change.
 - drum voice: one-shot webaudio voice per hit — tone oscillator with pitch envelope, filtered noise with its own envelope, click transient, drive — parameterized from the existing drum/advanced-drum param vocabulary in `js/synth-gen.js` (model, start/base pitch, pitch decay, tone/noise mix and decays, noise cutoff/resonance, click level, snap, drive), narrowed to a typed schema with ranges. models: kick, snare, hihat-closed, hihat-open, clap, tom, rimshot, crash.
-- one instrument = one drum voice. a kit is several drum instruments plus tracks whose `defaultInstrument` points at them — which is exactly what a template song carries (below). the consolidated one-row kit / meta instrument from the dec 11 design remains a later ui/file-format pass; it is not a prerequisite for building with drums, and dragging it in now would stall this on meta-instrument load semantics.
+- one instrument = one drum voice. a kit is several drum instruments tied together by a meta instrument (phase 1c) — the child instruments stay ordinary, visible, editable, playable directly; the meta row consolidates them. tracks may still point `defaultInstrument` at a single child where a lane is one drum.
 - note pitch transposes the voice from its base pitch, tracker-style; velocity/volume column scales the hit. P/Q commands drive drum params from the pattern (decay shortening across a fill, cutoff opening on hats) with the same per-voice vs per-instrument scope split as subtractive.
 - synth lab commits drum presets as live drum instruments, same as subtractive today; drum presets publish in `instrument-schema.json`.
 - further live engines queue behind drum in this order unless oz reorders: fm (2-operator, small param set), then basic/additive/sfxr only if a song or template actually wants them live — bake-from-params covers them until then. new engine types are additive to the schema, never a schema break.
 - tests: drum voice param/command tests mirroring test-synth, fallback bake round-trip, headless proof a template-instantiated project plays distinct live drums with pattern-driven decay.
+
+## phase 1c — meta instrument
+
+per oz, in scope with the drum work, following the meta design in the instrument-system spec (section 5): a meta instrument triggers other instruments in a predefined way. classes are roles, not types — meta has parameters, automation can target it later, children can themselves be meta within limits.
+
+- representation: `{name, kind:"meta", children:[...], mapping:[...], params:{...}}` in song json and the frontend model. children are ordinary instruments in the song's list (live drum, live subtractive, baked synth, sample when phase 2 lands); the meta instrument owns no audio of its own.
+- mapping shapes, in build order, one mapping table:
+  1. **kit/pads**: note -> child, with per-pad transpose, velocity scale, choke group (closed hat chokes open hat). this is the drum kit: one track, one instrument index, notes are pads. touch pads ui is a view over this mapping — pads audition and, with record armed, write notes like the piano does.
+  2. **layer**: note -> several children at once, per-layer detune/velocity offsets (stacked kick, detuned saws as one instrument).
+  3. **split**: note range -> child, generalizing sample splitMap to instruments (bass below C3, lead above, one lane).
+  4. **generator** (chord/strum/arp: note in, timed notes out, scheduler-native on the tick grid) is designed in the instrument-system spec but builds only after kit/layer/split prove out; it is the one meta shape that changes note timing, so it does not ride along silently.
+- meta parameters (pad velocity curve, layer mix, choke behavior) are schema parameters like any other: typed, stable ids, P/Q-addressable from patterns, published in `instrument-schema.json`.
+- ui: one consolidated instrument row with expand-to-children, per the dec 11 shape. children remain directly selectable; collapsing is presentation, not hiding. pads view on mobile is a first-class surface, not a desktop afterthought.
+- validation: child indices resolve, no mapping to self, cycle check on load and edit, recursion depth cap 4. a note hitting an unmapped pad is silent and warned at create/propose time when statically knowable.
+- file/export fallback: xrns export writes child instruments plus the meta extension json, and bakes a per-pad fallback — one sample per mapped pad in a split-mapped instrument, the classic tracker drumkit shape — so other trackers play the kit instead of silence. real-renoise tolerance of the extension remains unverified and is named as such wherever export is described.
+- templates carry a meta kit as a single instrument entry; seed templates use it (acid template: meta drum kit + live subtractive bass).
+- tests: mapping resolution per shape, choke behavior, cycle/depth rejection, pads write/audition, export fallback shape, headless proof a one-track kit pattern plays distinct children.
 
 ## template songs
 
@@ -99,7 +117,7 @@ the actual api expansion, deliberately after synthesis and templates. the primar
 
 - base64 sample audio embedded in song json (512kb cap, version duplication).
 - sample-by-external-url as a stored reference (permanence/cors); url is an import path into the asset store only.
-- multi-sample kits, split maps/keyzones, meta instruments, automation envelopes — later schema versions ride this shape.
+- multi-sample split maps/keyzones within a sample instrument, automation instruments/envelopes — later schema versions ride this shape. (meta instruments moved in scope, phase 1c.)
 - server-side audio render/export; render stays browser WebAudio.
 - editor save-back (oz edits a loaded project and persists it) — named open call below, not smuggled into either phase.
 - any mcp accept/reject tool; accept stays oz-session only.
@@ -107,7 +125,7 @@ the actual api expansion, deliberately after synthesis and templates. the primar
 ## rollout
 
 - phase 1: frontend converter + schema json (preview first), casu-mcp validation/schema/list tools, backend proposal patch + base-version. each surface preview/dev-proven before its canonical flip; flips are oz's call, batched or separate.
-- phase 1b: live drum engine + template instantiation/list + seed templates, preview-proven with a template-instantiated song.
+- phase 1b/1c: live drum engine, meta instrument (kit/layer/split + pads), template instantiation/list + seed templates, preview-proven with a template-instantiated song built on a meta kit.
 - phase 2 (when oz calls it): backend asset store (dev first, doctor-visible), converter sample fetch, frontend upload surface, mcp asset/xrns tools. canonical flip after a real sample project round-trips on preview.
 - docs ride along: trackist readme, trackist-projects readme, casu-mcp connector doc trackist section, kb trackist entry — updated in the same feature sets, not after.
 
@@ -118,6 +136,8 @@ the actual api expansion, deliberately after synthesis and templates. the primar
 - proposal tool naming: extend `trackist_pattern_propose` with patch payloads, or add `trackist_project_propose` and keep the old name as a deprecated alias. proposed: new name, alias kept.
 - editor save-back: when oz edits a loaded `p-<id>` project, does saving write a new version directly (oz session), land as a self-proposal, or stay local-export only? proposed: direct new version under oz session, agent path unchanged. separate slice either way.
 - preset ids: publish synth-lab presets in the schema json as referenceable ids, or params-only in v1? proposed: publish; agents compose better from named starting points.
-- kit shape: several drum instruments + template tracks (proposed, ships in 1b) vs waiting for the consolidated meta kit instrument. proposed: ship the several-instruments shape; meta kit remains its own design pass.
+- meta fallback: per-pad baked split-mapped fallback on xrns export (proposed, classic kit shape) vs silent degradation in other trackers. proposed: bake the fallback; silence where the kit was is a bad export.
+- nested meta: depth cap 4 with cycle check (proposed) vs depth 1 only. proposed: cap 4, it costs a check, not a design.
+- generator meta (arp/chord/strum): after kit/layer/split prove out (proposed), or in the same build? proposed: after; it is the only shape that rewrites note timing.
 - second seed template: acid is proposed as one; oz picks the contrasting second (phonk skeleton exists as the smoke project lineage, chip, ambient, other).
 - live engine order after drum: fm proposed next; oz reorders freely.
