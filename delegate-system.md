@@ -29,8 +29,13 @@ whether a delegate is even online is oz-only information.
   runs a named workload, returns artifacts. one agent binary serves
   every consumer; workloads are named handlers, not arbitrary shell.
 - **delegate**: one enrolled agent instance in the registry, with a
-  name, capabilities, and a state. delegate-zero is the master's own
-  local workers claiming through the same path (pond precedent).
+  name, capabilities, speed profile, presence, and a state. every
+  execution site is a delegate entry — lenovo, vm, ec2, cloudzy,
+  macbook — none is a special case outside the system. the vm is a
+  delegate. delegate-zero is the generalized form: a master's own
+  local workers are its local delegate entry, claiming through the
+  same path (pond precedent), and "run it here" is just routing to
+  the local delegate.
 - **capability**: an opaque string the master routes on, e.g.
   `kinesys-render`, `gigglebitch-render`, `pond-download`. the library
   never inspects job payloads.
@@ -122,7 +127,11 @@ a delegate record carries:
   narrows effective today and widens again when the agent advertises
   more; it never permanently rewrites the grant. (pond conflated
   these and hello narrowed forever; that behavior is not extracted.)
-- load + host facts from heartbeat (§ heartbeat).
+- load + host facts from heartbeat (§ heartbeat), and a speed
+  profile (cpu, concurrency, os/arch, measured job timings as they
+  accumulate) — routing input, so "juice certain things more
+  heavily" is policy over named entries with known speeds, not
+  folklore about which box is fast.
 - breaker state per capability (§ failure classes).
 
 maintenance rules:
@@ -164,7 +173,12 @@ submit (consumer-side, oz-gated — § auth) creates a job:
 `{job_id, capability, workload, payload (opaque), input_artifacts[],
 routing_policy, submitter, deadline?, max_attempts}`.
 
-routing policy, per job, chosen by oz's option in the consumer ui:
+routing policy, per job, chosen by oz's option in the consumer ui.
+a job may also name an explicit target delegate (by name or id):
+only that delegate may claim it, the local delegate included —
+routing to the vm is the same act as routing to the lenovo. with
+`prefer`, an offline explicit target falls back named
+(`target_delegate_offline`); with `require` it queues to deadline.
 
 - `auto`: delegate if one is available and effective for the
   capability, else delegate-zero/local, else queue.
@@ -222,10 +236,23 @@ finished work is held durably before the first upload attempt
 (pond hold-store pattern: persist-before-delivery, bounded persisted
 retries, stranded-with-reason, never delete held bytes).
 
-delegate-zero: the master's own workers are a delegate record
-(`dlg_zero`, no token, never revocable) claiming through the identical
-path — same leases, caps, pacing, breakers, no priority. capability
-restriction + one-shot probe levers are config (pond precedent).
+delegate-zero, generalized: every execution site is a delegate
+entry with capabilities, speed profile, and presence; masters route
+by policy/capability/target, and "run it here" is routing to the
+local delegate. the master's own workers are that local entry
+(`dlg_zero`, named for the site — vm, ec2, … — no token, never
+revocable) claiming through the identical path: same leases, caps,
+pacing, breakers, no priority. capability restriction + one-shot
+probe levers are config (pond precedent).
+
+result delivery names where the work ran: every job view carries
+`delegate_name` and a `result_delivery` naming the delegate that ran
+it plus, per output artifact, the master-side path and the
+delegate-local path where the artifact lives on that machine. an
+artifact on the vm is not openable by oz locally, and one on the
+lenovo is — delivery says which, with the path, instead of leaving
+oz to guess which machine holds the file. agents keep outputs under
+their workdir `results/<job_id>/` so the named path stays true.
 
 ## failure classes and breakers
 
@@ -415,6 +442,8 @@ tombstone veto) when oz calls it. nothing in slice 1 modifies pond.
 ## slices
 
 1. **this slice**: spec + repo `casuconsulto/delegate`: python master
+   (the vm-local agent in the e2e is a delegate entry named for the
+   vm, routed to explicitly, delivery naming delegate + path)
    library + go agent, registry + discovery (seeded + tailscale scan/
    probe + first-use approval state; mdns candidate ingest),
    heartbeat/capabilities, claim/lease/progress/cancel, chunked

@@ -14,6 +14,14 @@
   approval, then trusted; no heavyweight enrollment for tailscale
   path; scoped token anyway, invisible in normal use; mDNS/local
   stays candidate-only until approved; seeded unchanged.
+- oz amendment, 2026-12-24 ~00:10 cst (relayed verbatim): "unless
+  the vm is the delegate." context: a preview had been generated on
+  the vm instead of the lenovo. meaning ratified with it: the vm is
+  itself a delegate node in the list, not a special case outside the
+  system; every execution site (lenovo, vm, ec2, cloudzy, macbook)
+  is a delegate entry with capabilities, speed profile, and
+  presence; "run it here" is routing to the local delegate; result
+  delivery names which delegate ran it and where the artifact lives.
 - verified current state 2026-12-23 by three read-only inventories in
   `~/workspace/delegate-build/`:
   - `inventory-pond.md`: pond master `retention-pond/app.py` (python
