@@ -82,3 +82,16 @@ five-round foreign test, 2026-12-23 (gemini): boundary,
 retrieval depth, round-trip handoff, error recovery (6/6
 false claims caught), work task audit. register and
 verify-first transmitted through the front door unprompted.
+
+## phase 2 — chaining the map
+
+clients do not chain mcp servers or discover tools
+mid-session, so chaining happens server-side: /casu mounts
+other modules' tools (wiki mount is the precedent), grant
+scope filters tool visibility and call access. every endpoint
+is designed for an agent to operate; the operator agent is a
+foreign caller holding the full grant. tiers are grant scope,
+not foreign-safety classes: read, propose (review-gated
+writes), operator (full grant only). tool names stay
+namespaced by property. casu_check's tool map generates from
+what is mounted for the grant, never hand-written prose.
