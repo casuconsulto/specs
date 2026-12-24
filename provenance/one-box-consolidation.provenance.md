@@ -25,7 +25,7 @@ dictation reading: "tk" = "to". plain mistyping/dictation noise with clear inten
 
 ## 1gb-fit ruling, 2026-12-23 18:20 cst
 
-oz ruled 2026-12-23 18:20 cst: no 2gb upgrade; fit 1gb by redesign — less memory, not everything running. (relayed to the amending agent as a paraphrase of oz's ruling; oz's verbatim words were not included in the relay, so no quote is fabricated here. parent/main chat: replace this parenthetical with the verbatim quote from the 18:20 message when amending next.)
+oz, 2026-12-23 18:20 cst, verbatim: "We're not doing the two gigabyte thing I've told you that we can't do that Like we should be able to if we have everything in one box redesign everything so it uses less fucking memory and not have to have everything running."
 
 effect on the spec body, same day: the 2gb sizing option is removed as a live choice (superseded text below), ram is fixed at the current 1gb t3.micro, and a memory architecture section is added — single multi-tenant router, static-first, lazy python + node tenant hosts on shared runtimes, socket activation/on-demand with 10–15m idle shutdown/eviction, per-tenant memory budgets/footprint caps (`MemoryMax`, node heap cap, malloc arena/trim, bounded caches, sqlite mmap), S/L/K/A classification, Σrss/Σpss <700mb targets (628mb budgeted, ~532mb steady), doctor memory checks, and a defined first slice (canonical-shell ×3 + preview-host into the router, measured).
 
