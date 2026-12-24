@@ -1,6 +1,6 @@
 # trackist project instruments
 
-status: draft, 2026-12-23, amended same night per oz direction (live drum synth, template songs, synthesis before samples, meta instrument in scope, bake-instrument api). spec-first; build starts on ratification. preview-first, canonical flips are oz's call.
+status: ratified 2026-12-23 ~22:46 cst, oz: build phase 1 through 1d. phase 2 (sample uploads) spec'd, builds when oz calls it. preview-first, canonical flips are oz's call. open-call proposed defaults stand as ratified defaults; second seed template and editor save-back remain oz picks/slices.
 
 provenance: [provenance/trackist-project-instruments.provenance.md](provenance/trackist-project-instruments.provenance.md)
 
