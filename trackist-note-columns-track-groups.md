@@ -366,3 +366,17 @@ the rectangle; one undo step per batch.
   group mixer, selection gestures, inspector), inspector
   save-back live round-trip, template proposals #3/#4 and bake
   proposal #2 accepts.
+- lag fix + duplicate validator canonical flip landed dec 24
+  2026 ~00:55 cst on oz authorization: frontend `947ff575`
+  cache lag-1 (adaptive schedule-ahead, meter/viz layout
+  reads out), service sync + ingest bundle `f5a08476356d`
+  token_verified canonical, switch prod; rollback bundle
+  `75f247b6569d612f` @ `7386195a` sid-inst-2. backend
+  `16d88cc` driver-deployed, healthz ok; duplicate-cell
+  rejection live in deployed code. casu-mcp validator
+  `f894c64` already live (06:47 utc deploy with relay/passkey
+  on top): unauth 401, 12 tools, duplicate create rejected
+  named via helper, schema `trackStructure` documents the
+  reject. recipient surface: orchestra/loop/templates/smoke
+  200 lag-1, library unregressed. proposals #6/#7 duplicate
+  fixes, template #3/#4, bake #2 pending oz accept.
