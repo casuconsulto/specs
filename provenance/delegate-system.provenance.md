@@ -47,6 +47,27 @@
 - prior proof on record (inventory-consumers): kinesys render
   package 26mb shipped to the lenovo via a local-agent ssh grant,
   rendered 163.9s at 37.7fps, mp4 back, grant revoked.
+- oz amendment, 2026-12-24 00:14 cst (relayed verbatim): "for the
+  delegate thing, all this really needs to be is a system that can
+  relay messages to delegate instances, as well as a mechanism for
+  enumerating and querying those instances of their capabilities.
+  then consumers of it will look for delegate that advertise the
+  right capabilities, and when they find one, they ship a control
+  message and payload to whatever delegate satisfies their criteria"
+  and "ideally the delegation system doesn't need to know anything
+  about the actual logic or structure of the things using it, it
+  just exists basically as infrastructure to facilitate
+  communication and discovery". meaning ratified with it: the core
+  is communication + discovery infrastructure only — addressing,
+  presence, capability advertisement/query, delivery, auth — with
+  capability names, control messages, and payloads opaque. the
+  earlier framing with the job lifecycle (claim/lease, routing
+  policies, failure classes, breakers, first-complete-wins,
+  tombstone veto) inside the core is superseded by this ruling; that
+  lifecycle moves to a consumer-side pattern layer
+  (`delegate_jobs`, the slice 1 implementation retained as the
+  reference pattern) on top of the relay, and the core relay must
+  not depend on it.
 - tacitus framing/inference, unratified unless oz says otherwise:
   protocol message shapes beyond pond's eleven, routing policy names
   (auto/prefer/require/never), chunk size 4mib, enrollment-delivery
