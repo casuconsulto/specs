@@ -138,10 +138,11 @@ the actual api expansion, deliberately after synthesis and templates. the primar
 - editor save-back (oz edits a loaded project and persists it) — named open call below, not smuggled into either phase.
 - any mcp accept/reject tool; accept stays oz-session only.
 
-## build notes (2026-12-23, phase 1-1d landed preview/dev)
+## build notes (2026-12-23, phase 1-1d landed; canonical flip same night)
 
-- instrument-schema.json is preview-published pre-flip; mcp and backend schema fetches try canonical first, then preview, so validation/bake work before the flip and self-heal after it.
-- canonical flip checklist (oz): frontend bundle + instrument-schema.json staging on canonical, caddy handles for `/api/templates` and `/api/assets/*` on canonical (preview proxy already routes both), then mcp template_list/schema succeed canonical-first.
+- canonical flip landed 2026-12-23 ~23:23 cst on oz authorization: service-channel deploy (registry a259d21; instrument-schema.json synced to canonical-statics, caddy `/api/templates` + `/api/assets/*` + `/instrument-schema.json` handles on trackist + tracker hosts, driver token observed live canonical, commit d4b8b7be) and frontend ingest bundle 17b1048da9954173 @ d4b8b7be activated (73 files, token_verified, previous bundle e74933fe is the rollback). switch mode prod before and after.
+- verified live canonical after flip: instrument-schema.json 200 json, /api/templates returns both seeds, acid/phonk template pages 200, baked asset from e2e proposal #2 serves audio/wav (proposal left pending oz accept), mcp trackist_template_list + trackist_instrument_schema succeed canonical-side, smoke project + library player + chiptunes.json unregressed.
+- mcp and backend schema fetches try canonical first, then preview (pre-flip scaffolding, now self-healed to canonical).
 - seed templates authored through mcp: acid `p-51cf9c5dc5aa26212601`, phonk `p-477eae54a992decb962c` (second seed stands as phonk unless oz swaps it).
 
 ## rollout
