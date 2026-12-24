@@ -1,6 +1,6 @@
 # imap connector
 
-status: spec, 2026-12-22. formalized at oz's request; not yet built, no build authorization implied by this document alone.
+status: spec, 2026-12-22. formalized at oz's request; credential seam probed 2026-12-24 (see credential seam), connector not yet built, credential capture awaiting oz's ruling on the mail-password credential.
 
 provenance: oz, 2026-12-22 22:56 cst, verbatim: "I think we need to build an IMAP thing an IMAP connector so you can access like my other email accounts that aren't Gmail accounts and are IMAP only."
 
@@ -50,7 +50,7 @@ options, honestly graded:
 3. **oauth2 / xoauth2 where available.** right answer for google/microsoft-hosted mailboxes, but those already have connectors; for self-hosted box.fukt.cc it almost certainly doesn't exist. adapter supports it, v1 doesn't depend on it.
 4. **local-agent relay.** helper runs on oz's lenovo where a mail client already holds credentials. rejected as primary: mail access shouldn't depend on the laptop being awake, and it widens the local-agent grant surface. noted for completeness.
 
-recommendation: probe (1) first, fall back to (2) with an app password. never the account's main password if an app password or mail-only credential exists; if the server offers neither, that fact goes to oz before capture, not after.
+probe result, 2026-12-24: option (1) is dead as written — the muse custom-connector flow supports api keys and oauth 2.0 over https with surrogate swap, and declines password login; there is no raw-secret retrieval for a local helper speaking imap/smtp. the seam that replaced it is the casu vault (oz's 2026-12-23 dogfooding ruling: secrets tacitus needs to use go through the casu vault widget, muse secure vault stays for browser-filled website logins): oz fills a vault widget, the service stores ciphertext only, tacitus pulls and decrypts locally to a mode-600 env file the helper reads. vault checked live 2026-12-24 (`casu vault doctor` reachable, no imap request pending). that is option (2)'s storage with a real capture surface in front of it. app passwords: no evidence either host offers them — mail-in-a-box manual config names "your mail password" as the imap/smtp credential, and cock.li account protection rests on the password alone with no documented two-factor or app-password route. so the credential on offer is the mailbox password itself, full read + send-as power regardless of which verbs the helper exposes first. per the rule below, that fact goes to oz before capture; capture waits on his explicit ok.
 
 hard rules regardless of option: secret never in chat, never in argv, never in env visible to other processes, never in logs/docs/commits, never printed even partially. helper reads it into memory, uses it for LOGIN/AUTH, drops it. auth failures report as "auth rejected for <account>", never with server banners that might echo input.
 
@@ -117,7 +117,7 @@ sending as oz is the consequential operation; gates mirror standing rules, not n
 
 ## oz rulings needed
 
-1. credential seam: vault probe first (recommended) vs keydrop-style mode-600 app-password file? and does box.fukt.cc support app passwords / mail-only credentials?
+1. credential seam probed 2026-12-24 (above): muse vault route dead, casu vault widget → mode-600 env file is the seam, and no app-password route found on either host. remaining ruling: oz ok capturing the fbi.systems mail password itself through casu vault, read-only slice first?
 2. ~~imap/smtp hostnames + ports + username form~~ answered 2026-12-22: box.fukt.cc, imap 993 / smtp 465+587 probed live (above); oz 23:07 cst: username is the full email address for both box.fukt.cc and cock.li, imap and smtp.
 3. ~~which other accounts beyond oz@fbi.systems?~~ answered 2026-12-22 23:01 cst: oz@420blaze.it, oz@cocaine.ninja, oz@national.shitposting.agency, oz@tfwno.gf, markvs@aaathats3as.com (dns findings above). remaining: tfwno.gf has no mail dns — where does that mailbox actually live? and cock.li app-password support, same question as box.fukt.cc in ruling 1.
 4. send scope v1: full send/reply/forward (recommended — it's the motivating gap) or read+draft only first?
