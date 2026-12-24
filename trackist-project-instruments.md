@@ -23,7 +23,7 @@ a server project carries its instruments, not just its grid. an agent builds a s
 - `instruments[]` entries, one per instrument index notes reference:
   - synth: `{name, kind:"synth", engine, params:{...}, settings:{...}, preset?}` — `engine` is one of the six synth-gen engines; `params` keyed by that engine's stable param ids; `settings` carries non-automatable structural choices (osc types, filter type, drum model, wave type) where the engine has them. `preset` names a published preset id whose params/settings the entry inherits and may override.
   - sample (phase 2): `{name, kind:"sample", asset:"sha256:<hex>", baseNote, transpose, finetune, volume, panning, loop:{mode,start,end}}` — fields mirror the frontend `Sample` model.
-  - meta (phase 1c): `{name, kind:"meta", children:[instrument indices], mapping:[...], params:{...}}` — children are ordinary entries in the same `instruments[]` list; mapping shapes below.
+  - meta (phase 1c): `{name, kind:"meta", children:[instrument indices], mapping:{type:"kit"|"layer"|"split", pads|layers|zones:[...]}, params:{...}}` (mapping object shape settled at build; spec originally said mapping:[...]) — children are ordinary entries in the same `instruments[]` list; mapping shapes below.
   - common: `name`, optional `volume`/`panning` defaults.
 - `tracks[]` entries stop being name-only: `{name, volume, panning, mute, solo, color?, defaultInstrument}`. a note without an explicit instrument resolves to its track's `defaultInstrument`, then instrument 0.
 - patterns, sequence, bpm, lpb, note/effect columns keep their current loose shapes, including P/Q parameter commands against live synth instruments.
@@ -95,7 +95,7 @@ the api can run a prebaked/synth instrument server-side and materialize the resu
 - result: rendered wav stored content-addressed by sha256 — this is the phase 2 asset store arriving early in its narrowest form (server-rendered assets only; user uploads generalize it later, same table, same addressing). the instrument entry becomes `{kind:"sample", asset:"sha256:...", baseNote, loop, baked_from:{engine, params, settings, preset}}` — provenance rides in the entry, so a bake is reversible (re-specify the synth entry) and re-bakeable (same params, same hash, dedupe).
 - writes follow the existing rule: an agent bake lands as a proposal pending oz accept, never a direct overwrite of the accepted song. oz-session bake may apply directly as a new version. create-time shorthand: an instrument entry with `"bake": true` in a create/propose payload is rendered server-side before storing, with a warning naming any instrument whose render failed and was kept as a synth entry instead.
 - mcp: `trackist_project_bake_instrument` wrapping the above; response carries the asset hash, proposal id (agent path), and the resulting instrument entry. render-by-hash read is public-by-hash like phase 2 assets, so a baked instrument is auditionable by link before accept.
-- caps: render duration and sample rate bounded (proposed <= 10s, 44.1khz), render rate limit shared with project writes, identical params hit the existing asset instead of re-rendering.
+- caps: render duration and sample rate bounded (proposed <= 10s, 44.1khz), render rate limit shared with project writes, identical params hit the existing asset instead of re-rendering (render-spec cache keyed with the vendored-engine hash, since noise engines are not byte-deterministic).
 - tests: bake preset into project end-to-end, bake existing live instrument, dedupe on identical params, proposal-vs-direct write paths, create-time `bake:true`, failed render keeps synth entry with warning, baked project opens warning-free and plays the sample.
 
 ## template songs
@@ -137,6 +137,12 @@ the actual api expansion, deliberately after synthesis and templates. the primar
 - full song/pattern server-side render/export; single-instrument bake (phase 1d) is in scope, rendering a whole project to audio is not.
 - editor save-back (oz edits a loaded project and persists it) — named open call below, not smuggled into either phase.
 - any mcp accept/reject tool; accept stays oz-session only.
+
+## build notes (2026-12-23, phase 1-1d landed preview/dev)
+
+- instrument-schema.json is preview-published pre-flip; mcp and backend schema fetches try canonical first, then preview, so validation/bake work before the flip and self-heal after it.
+- canonical flip checklist (oz): frontend bundle + instrument-schema.json staging on canonical, caddy handles for `/api/templates` and `/api/assets/*` on canonical (preview proxy already routes both), then mcp template_list/schema succeed canonical-first.
+- seed templates authored through mcp: acid `p-51cf9c5dc5aa26212601`, phonk `p-477eae54a992decb962c` (second seed stands as phonk unless oz swaps it).
 
 ## rollout
 
