@@ -1,6 +1,6 @@
 # trackist project instruments
 
-status: draft, 2026-12-23, amended same night per oz direction (live drum synth, template songs, synthesis before samples, meta instrument in scope). spec-first; build starts on ratification. preview-first, canonical flips are oz's call.
+status: draft, 2026-12-23, amended same night per oz direction (live drum synth, template songs, synthesis before samples, meta instrument in scope, bake-instrument api). spec-first; build starts on ratification. preview-first, canonical flips are oz's call.
 
 provenance: [provenance/trackist-project-instruments.provenance.md](provenance/trackist-project-instruments.provenance.md)
 
@@ -82,6 +82,22 @@ per oz, in scope with the drum work, following the meta design in the instrument
 - templates carry a meta kit as a single instrument entry; seed templates use it (acid template: meta drum kit + live subtractive bass).
 - tests: mapping resolution per shape, choke behavior, cycle/depth rejection, pads write/audition, export fallback shape, headless proof a one-track kit pattern plays distinct children.
 
+## phase 1d — bake an instrument into a project
+
+the api can run a prebaked/synth instrument server-side and materialize the result into a project as a sample instrument. live synth stays the editable default; baking is the deliberate freeze.
+
+- why bake when live exists: timbre frozen against future engine changes, portable to xrns/other trackers without extension tolerance questions, zero synth cpu on playback, sample manipulation (loop points, transpose, slicing later) applies, and meta pad fallback stops being an export-time special case.
+- render path: the server runs the same `js/synth-gen.js` engines the browser runs (pure js, one wav-helper import; node on the box, no port, no drift between what synth lab bakes and what the api bakes). live subtractive/drum instruments bake through their engine's bake function with their current params/settings.
+- api: `POST /api/projects/<p-id>/bake-instrument` (oz session or agent bearer) with one of:
+  - `{instrument_index}` — bake an instrument already in the project, at its specified params;
+  - `{preset}` or `{engine, params, settings}` — bake a prebaked/preset instrument into the project as a new instrument entry (append, or replace `instrument_index` when given);
+  - optional `note`/`duration` for pitched engines (defaults: base note, engine default duration).
+- result: rendered wav stored content-addressed by sha256 — this is the phase 2 asset store arriving early in its narrowest form (server-rendered assets only; user uploads generalize it later, same table, same addressing). the instrument entry becomes `{kind:"sample", asset:"sha256:...", baseNote, loop, baked_from:{engine, params, settings, preset}}` — provenance rides in the entry, so a bake is reversible (re-specify the synth entry) and re-bakeable (same params, same hash, dedupe).
+- writes follow the existing rule: an agent bake lands as a proposal pending oz accept, never a direct overwrite of the accepted song. oz-session bake may apply directly as a new version. create-time shorthand: an instrument entry with `"bake": true` in a create/propose payload is rendered server-side before storing, with a warning naming any instrument whose render failed and was kept as a synth entry instead.
+- mcp: `trackist_project_bake_instrument` wrapping the above; response carries the asset hash, proposal id (agent path), and the resulting instrument entry. render-by-hash read is public-by-hash like phase 2 assets, so a baked instrument is auditionable by link before accept.
+- caps: render duration and sample rate bounded (proposed <= 10s, 44.1khz), render rate limit shared with project writes, identical params hit the existing asset instead of re-rendering.
+- tests: bake preset into project end-to-end, bake existing live instrument, dedupe on identical params, proposal-vs-direct write paths, create-time `bake:true`, failed render keeps synth entry with warning, baked project opens warning-free and plays the sample.
+
 ## template songs
 
 a template is a project with the notes left out: preformed instruments, tracks, and structure, ready to build on. formalizing it is mostly naming what a project already can carry, plus instantiation.
@@ -118,14 +134,14 @@ the actual api expansion, deliberately after synthesis and templates. the primar
 - base64 sample audio embedded in song json (512kb cap, version duplication).
 - sample-by-external-url as a stored reference (permanence/cors); url is an import path into the asset store only.
 - multi-sample split maps/keyzones within a sample instrument, automation instruments/envelopes — later schema versions ride this shape. (meta instruments moved in scope, phase 1c.)
-- server-side audio render/export; render stays browser WebAudio.
+- full song/pattern server-side render/export; single-instrument bake (phase 1d) is in scope, rendering a whole project to audio is not.
 - editor save-back (oz edits a loaded project and persists it) — named open call below, not smuggled into either phase.
 - any mcp accept/reject tool; accept stays oz-session only.
 
 ## rollout
 
 - phase 1: frontend converter + schema json (preview first), casu-mcp validation/schema/list tools, backend proposal patch + base-version. each surface preview/dev-proven before its canonical flip; flips are oz's call, batched or separate.
-- phase 1b/1c: live drum engine, meta instrument (kit/layer/split + pads), template instantiation/list + seed templates, preview-proven with a template-instantiated song built on a meta kit.
+- phase 1b/1c/1d: live drum engine, meta instrument (kit/layer/split + pads), bake-instrument api with render-asset store, template instantiation/list + seed templates, preview-proven with a template-instantiated song built on a meta kit.
 - phase 2 (when oz calls it): backend asset store (dev first, doctor-visible), converter sample fetch, frontend upload surface, mcp asset/xrns tools. canonical flip after a real sample project round-trips on preview.
 - docs ride along: trackist readme, trackist-projects readme, casu-mcp connector doc trackist section, kb trackist entry — updated in the same feature sets, not after.
 
