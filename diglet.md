@@ -1,6 +1,6 @@
 # diglet — file forensics applet, layer 0
 
-status: building
+status: layer 0 live at diglet.casuconsulto.click
 provenance twin: provenance/diglet.provenance.md
 
 ## purpose
@@ -99,6 +99,8 @@ degrades to an error entry; the report still ships.
 
 ## placement
 
-standalone property with a stub casu module, pending oz's
-call on casu-module vs standalone. preview-first if it
-gets a public web surface; prod flip is oz's.
+standalone property with a stub casu module. canonical
+host diglet.casuconsulto.click serves the preview build
+(switch mode preview; no separate prod build exists);
+diglet.preview.casuconsulto.click is the same unit.
+deploys through the driver manifest; a prod flip is oz's.

@@ -46,6 +46,7 @@ pattern; caps from observation; normalized fact layer with
 patterns over facts; worker-sandboxed parse; v1 format set
 png/jpeg/wav/mp3/pdf/zip + generic.
 
-open: placement (casu module vs standalone property) —
-oz didn't answer; default standalone + stub casu module,
-flagged in the build report.
+placement resolved 2026-12-24: oz, "diglet.casuconsulto.click
+for the interface" — standalone property, canonical host
+named by oz. deployed same day via the driver, preview
+channel, switch flipped to preview (no prod build).
