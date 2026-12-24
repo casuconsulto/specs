@@ -31,7 +31,10 @@ the core is infrastructure for communication and discovery. it knows
 addressing, presence, capability advertisement and query, delivery,
 and auth. capability names, control messages, and payloads are
 opaque to it: the core knows nothing about what a kinesys render or a
-gigglebitch job is, and no consumer semantics live in it. anything
+gigglebitch job is, and no consumer semantics live in it. it ferries
+bytes blissfully ignorant. a property that wants the protocol to
+speak something specific about its domain vendors its own extension
+(§ extensions); the core never learns the vocabulary. anything
 that interprets a payload — job lifecycle, routing policy, retry,
 failure classes — lives in a consumer pattern layer above the relay
 (§ consumer pattern layer). the core relay must not depend on any
@@ -54,6 +57,10 @@ relay directly.
   (`echo`, `kinesys-render`, …) that receives a control message +
   payload and replies. handlers advertise the capabilities they
   serve; a message names a capability, never a command line.
+- **extension**: a property's vendored delegate vocabulary —
+  handler + capability schema + message shapes for its domain
+  (e.g. a kinesys-render extension), plugged into the agent and
+  consumer without core changes (§ extensions).
 - **capability advertisement**: what a delegate claims it can do — a
   named, versioned capability plus attributes (§ registration). the
   name is opaque to the core; consumers query on it.
@@ -325,6 +332,32 @@ one on the lenovo is — delivery says which, with the path, instead
 of leaving oz to guess which machine holds the file. agents keep
 outputs under their workdir `results/<message_id>/` so the named
 path stays true.
+
+## extensions: properties vendor their own vocabulary
+
+a property may vendor its own delegate extension if it wants the
+delegate protocol to speak something specific about its domain. it
+does not have to: plain relayed control messages + payloads are
+enough, and core ferries the bytes blissfully ignorant either way.
+
+an extension is three things, all owned by the property: a handler
+registered on the agent under a capability name, a capability
+schema (what the advertisement's version/attributes mean), and a
+message vocabulary (control message, progress, and reply payload
+shapes). the seam is fixed so extensions plug in without core
+changes: agent side, registering a handler advertises its
+capability and receives relayed messages addressed to it, with
+progress/cancel reporting and reply + output artifacts; consumer
+side, querying by the extension's capability criteria and shipping
+control messages is the whole integration. versioning is the
+extension's problem, advertised as capability version/attributes
+so consumers can check compatibility through enumeration. unknown
+capabilities nack dead-letter with a named error; handlers stay
+named and pre-authorized, never caller-supplied command lines, and
+the local-agent grant (§ local-agent composition) authorizes
+extension capabilities by name. builtin `echo` and `render-stub`
+are extensions in exactly this shape; `delegate_jobs` is a consumer
+pattern that extensions may speak or ignore.
 
 ## consumer pattern layer: delegate_jobs (reference pattern)
 

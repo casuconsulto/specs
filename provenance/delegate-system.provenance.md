@@ -73,3 +73,13 @@
   (auto/prefer/require/never), chunk size 4mib, enrollment-delivery
   mechanics for the tailscale token, 30d standing-grant ttl proposal,
   slice ordering after slice 1, discord feed pick (#git-projects).
+- oz amendment, 2026-12-24 ~00:16 cst (relayed verbatim): "yeah.
+  and then individual properties can vendor their own specific
+  extensions for it, if they want the delegate protocol to speak
+  something specific about their language. but it doesn't have to,
+  it can just ferry bytes blissfully ignorant." meaning ratified
+  with it: properties may vendor delegate extensions (handler +
+  capability schema + message vocabulary) plugging into agent/core
+  without core changes; core remains byte-ferrying and blissfully
+  ignorant; extension versioning is the extension's problem,
+  advertised as capability attributes.
