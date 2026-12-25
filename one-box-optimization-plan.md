@@ -1,6 +1,6 @@
 # one-box optimization plan: consolidate into ec2 1gb
 
-status: proposed, 2026-12-23. execution plan for [one-box-consolidation.md](one-box-consolidation.md); nothing built by this document alone, no wave starts without its entry criteria and, where marked, oz authority. numbers are from the 2026-12-23 live inventory; targets are inference until measured at each gate.
+status: ratified, 2026-12-23. execution plan for [one-box-consolidation.md](one-box-consolidation.md); nothing built by this document alone, no wave starts without its entry criteria and, where marked, oz authority. numbers are from the 2026-12-23 live inventory; targets are inference until measured at each gate.
 
 provenance: [provenance/one-box-optimization-plan.provenance.md](provenance/one-box-optimization-plan.provenance.md)
 
@@ -256,10 +256,10 @@ critical path: 0b → 3a (cap unknowns), 1a → everything (router), 2a → 2c/3
 
 ## open calls
 
-1. ratify this plan / wave 0 start.
-2. cloudzy renewal date confirmation (oz account act) — forced deadline or chosen.
-3. tailscaled keep (27mb) or drop.
-4. 343-harness placement: ec2 A unit as budgeted, or vm/delegate.
-5. vault in python host with partition proof, or own K/A unit from the start.
-6. music-audio tiering to object storage vs ebs (disk headroom makes this optional).
-7. cloudzy snapshot retention after decommission.
+resolved 2026-12-25: tailscaled stays (delegate system; 27mb stays in system bucket, no banked saving). 343-harness on ec2 as budgeted A unit. vault on ec2; shared python host only with partition proof, else own unit on ec2. everything consolidates onto ec2.
+
+still open:
+
+1. cloudzy renewal date confirmation (oz account act) — forced deadline or chosen.
+2. music-audio tiering to object storage vs ebs (disk headroom makes this optional).
+3. cloudzy snapshot retention after decommission.
