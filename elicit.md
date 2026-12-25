@@ -57,7 +57,10 @@ sampling-from-pool sessions are proposed, not built — see
   invisible): value adds listen:{<label>:{played_s,plays,max_pos_s}}
   — played seconds are actual playback (seeking cannot inflate
   them), totals survive re-answering and page reloads, server
-  clamps/merges. audio members may carry peaks (normalized
+  clamps/merges. totals flush on pause/ended, periodically while
+  playing, and page hide as listen-only saves that preserve
+  selection/note and never count as answered before an answer.
+  audio members may carry peaks (normalized
   amplitudes): waveform fills along progress with playhead,
   furthest-listened tick, and time readout, tap seeks, plain player
   without peaks.
