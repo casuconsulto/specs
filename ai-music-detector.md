@@ -82,6 +82,17 @@ signals whose underlying intuition has no known measurable feature yet
 research questions, not approximated by a proxy that measures
 something else.
 
+feature principle: ignore length, amplitude, and their kin; attend to
+sonic structures. trivial/global properties (duration, loudness,
+peak level, sample rate, file metadata) are excluded as model inputs
+and normalized away in preprocessing, because they encode dataset
+provenance, not generation. admissible features describe structure:
+spectral-envelope and formant trajectories, harmonic relations,
+embedding trajectories over time, microtiming patterning, lyric
+structure. every feature is audited for leakage from excluded
+properties (e.g. a structural feature that secretly tracks loudness
+is rejected or corrected).
+
 ## data
 
 - ai side: documented generated tracks with known generator and
