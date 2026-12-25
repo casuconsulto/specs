@@ -82,11 +82,15 @@ signals whose underlying intuition has no known measurable feature yet
 research questions, not approximated by a proxy that measures
 something else.
 
-feature principle: ignore length and global level; attend to sonic
-structures, amplitude structure included. trivial/global properties
-(duration, overall loudness, peak level, sample rate, file metadata)
-are excluded as model inputs and normalized away in preprocessing,
-because they encode dataset provenance, not generation. but amplitude
+feature principle: length is the confound to distrust most; attend to
+sonic structures, amplitude structure included. duration is excluded
+as a model input and treated as low-priority evidence at most —
+generated and human tracks differ in length for reasons of platform
+and dataset construction, not of generation itself, and any feature
+that scales with duration is normalized or rejected. other
+trivial/global properties (overall loudness, peak level, sample rate,
+file metadata) are likewise excluded and normalized away in
+preprocessing, because they encode dataset provenance, not generation. but amplitude
 *structure* is a candidate signal in its own right: envelope dynamics,
 transient shape, decay curves, compression behavior, amplitude
 modulation patterning — how level moves, not where it sits.
