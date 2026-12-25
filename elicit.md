@@ -36,12 +36,32 @@ sampling-from-pool sessions are proposed, not built — see
   kinds: pairwise {prompt, a, b, a_label?, b_label?},
   verdict {prompt, subject?, options[] default right/wrong/other},
   choice {prompt, options[]}, rating {prompt, min, max},
-  note {prompt}, image-verdict {prompt, image_url, options[]}.
+  note {prompt}, image-verdict {prompt, image_url, options[]},
+  tuple {prompt, type: audio|image|text, members: [{src|text, label?}]}
+  (custom presentation as a declarative kind, not arbitrary code:
+  generalized x-tuple of one data type, audio is a supported member
+  type alongside text/image, a future type is a new member renderer
+  not a new kind; labels default a/b/c/… by position, no other
+  labeling; answer is subset selection — which members match the
+  prompt — so a 2-member tuple reads a, b, neither (empty), both
+  (all), and neither/both are valid perception data even when the
+  sealed truth is one of each; freeform note per item).
   payload is opaque beyond the fields the renderer reads; unknown fields
   round-trip. sealed data (a/b mappings, model names) never enters the
   service — it stays with the creating agent.
 - response: item_id (unique — re-answering replaces), value (json:
   {choice} | {rating} | {note} combos), note, created_at, updated_at.
+  tuple value: {selected: [labels]} (empty = neither, distinct from
+  unanswered). audio tuples may opt in to listen telemetry with
+  payload track_listen: true (absent/false = nothing tracked or
+  submitted; listened time is shown in the player ui, never
+  invisible): value adds listen:{<label>:{played_s,plays,max_pos_s}}
+  — played seconds are actual playback (seeking cannot inflate
+  them), totals survive re-answering and page reloads, server
+  clamps/merges. audio members may carry peaks (normalized
+  amplitudes): waveform fills along progress with playhead,
+  furthest-listened tick, and time readout, tap seeks, plain player
+  without peaks.
   partial saves are the norm; progress = answered/total.
 
 ## api (bearer agent token, or oz session cookie)
@@ -72,6 +92,9 @@ session list -> list view (all items) or one-by-one (next unanswered).
   path; still ~/.config/ratify/agent-token until the in-repo rename
   lands), assembled into the box .env by the driver (env_files), never
   in git/chat/logs.
+- media: images under /media/… ungated; audio (mp3/m4a/ogg) gated
+  behind oz session cookie or agent bearer with http range support,
+  private cache only — private test audio is never public.
 - fails closed: unconfigured auth = 503, never a placeholder secret.
 
 ## storage / deploy
