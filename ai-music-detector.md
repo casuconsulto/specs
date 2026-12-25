@@ -98,6 +98,22 @@ something else.
   not enter training.
 - uploads are analyzed, not retained by default; retention for
   training requires explicit opt-in per upload.
+- **paired regeneration data**: purpose-made human test songs (with
+  and without lyrics) uploaded to the generator and regenerated as
+  covers with minimal style tags, low variety/weirdness/style
+  influence, and high audio influence (~80%). each pair shares
+  composition, genre, era, and lyrics; the only systematic difference
+  is the generator's transformation. this is the cleanest available
+  isolation of generator artifacts from dataset confounds, and the
+  difference between pair members is itself a training signal.
+  constraints: cover artifacts are not assumed identical to
+  from-scratch generation artifacts — transfer from paired-cover
+  training to unpaired generated tracks is an explicit evaluation
+  slice. slider settings are recorded per pair and swept as a
+  dose-response variable (audio influence especially), not fixed
+  silently. test songs are original material with clean rights.
+  generation spends credits and follows the standing confirmation
+  rule for exact settings.
 
 ## evaluation protocol
 
