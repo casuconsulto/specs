@@ -63,3 +63,20 @@ infrastructure gets at least a stub casu module + infra viewer
 entry. the forms design in the spec (form/submission split, auth
 and identity modes, sampling, abuse controls, aggregation) is
 tacitus formalization, unratified.
+
+## tuple member types (2026-12-24)
+
+oz, 2026-12-24 19:08 cst (relayed from ai-music calibration probe
+chat): "we should probably take some time to think of other types of
+data that might be beneficial because like we have the tuple type now
+which means we never have to worry about making any specific like
+group we can just have a group of any given data type. but you know
+you get what i'm saying i'm sure."
+
+inventory presented in elicit chat (text/image/audio built;
+code/diff, structured record, pattern-grid, theme/palette/font worth
+building; video/gif, web snapshot, document, chart, map, generic
+file named debt; one engagement flag shape; sealed rule; text
+fallback). oz, 2026-12-24 20:14 cst: "Yes." — inventory recorded in
+spec, text/record/code-diff slice built dev-first; pattern-grid,
+theme, video remain named debt.

@@ -37,11 +37,10 @@ sampling-from-pool sessions are proposed, not built — see
   verdict {prompt, subject?, options[] default right/wrong/other},
   choice {prompt, options[]}, rating {prompt, min, max},
   note {prompt}, image-verdict {prompt, image_url, options[]},
-  tuple {prompt, type: audio|image|text, members: [{src|text, label?}]}
+  tuple {prompt, type, members: [{label?, ...type fields}]}
   (custom presentation as a declarative kind, not arbitrary code:
-  generalized x-tuple of one data type, audio is a supported member
-  type alongside text/image, a future type is a new member renderer
-  not a new kind; labels default a/b/c/… by position, no other
+  generalized x-tuple of one data type; a future type is a new member
+  renderer not a new kind; labels default a/b/c/… by position, no other
   labeling; answer is subset selection — which members match the
   prompt — so a 2-member tuple reads a, b, neither (empty), both
   (all), and neither/both are valid perception data even when the
@@ -63,6 +62,44 @@ sampling-from-pool sessions are proposed, not built — see
   furthest-listened tick, and time readout, tap seeks, plain player
   without peaks.
   partial saves are the norm; progress = answered/total.
+
+## tuple member types
+
+grouping is free (x-tuple, subset selection); member type is the only
+design surface. built types, presentation, sealed concern per type:
+
+- text {text}: plain/markdown-length-aware; long text head + expand.
+  sealed: author/model.
+- image {src, alt?}: zoom/lightbox. sealed: source/family.
+- audio {src, peaks?}: waveform-with-progress when peaks, plain player
+  otherwise. sealed: artist/model.
+- record {record: object}: structured key/value rows, nested values
+  expand; the generic floor every corpus can emit. sealed: any field,
+  by provider allowlist before creation.
+- code {code|diff, lang?, path?}: pre block; diff lines marked +/- in
+  text, never color alone. sealed: author, which side is the refactor.
+
+named debt, not built: pattern-grid (midi/tracker grid + play; sealed:
+generator), theme/palette/font (live specimen; sealed: name),
+video/gif (player + watch progress; sealed: source), web snapshot
+(sandboxed iframe; sealed: origin), document/page, chart/series,
+map/geo, generic file (metadata + download, last resort).
+
+rules every type carries:
+
+- sealed data never enters the service: member carries an opaque id /
+  label only; mappings, model names, authors stay with the creator.
+- text fallback: every type renders a text equivalent (alt text,
+  record rows, code/diff as text, audio src reachable) so no-js and
+  screen-reader sessions still answer.
+- engagement is one opt-in flag shape, not bespoke per type:
+  payload track_engagement: true (absent/false = nothing tracked or
+  submitted; tracked time is shown in the ui, never invisible) adds
+  value engagement:{<label>:{dwell_s, expands, max_frac}} — dwell
+  while visible, expand count, max visible fraction; server
+  clamps/merges by max across re-answers. audio's track_listen /
+  listen:{played_s,plays,max_pos_s} is the same shape specialized to
+  playback (consumed fraction + dwell), kept as-is.
 
 ## api (bearer agent token, or oz session cookie)
 
