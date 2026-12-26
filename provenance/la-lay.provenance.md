@@ -70,3 +70,23 @@
   rule the same night; implementation detects focus
   loss rather than intercepting the click, so the
   click still reaches the game.
+- slice 2 + dim layer from oz in-game device
+  feedback 2026-12-26 ~01:12 cst, verbatim: "feedback
+  from inside of overlay in game: it hides certain
+  elements in the game but that isn' thee overlays
+  fault i don't think? no obvious way on how to pin
+  overlaid windows. when overlay mode is on it should
+  darken the screen underneath it to clarify that it
+  is on. and also when the overlay window is on,
+  la.pet and la.pet toy are visible on screen".
+  rulings taken from it: pinning needs an obvious
+  surface (header toggle + tab label + palette
+  commands), dim layer while overlay mode is on,
+  pet/toy hide during overlay mode as host policy
+  (shell seam, casu-deck lane; la.lay does not reach
+  into la.pet). game elements covered by the pane:
+  no rule change, drag/resize geometry persistence
+  already covers it. tacitus framing: pinned windows
+  hide during overlay mode and return on dismiss,
+  full surface at pinned geometry (no compact mode),
+  dim on the pane display only.

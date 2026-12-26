@@ -1,7 +1,8 @@
 # la.lay — generalized overlay layer
 
 status: spec, 2026-12-25. slice 1 shipped (snapshot
-456); slices 2-3 below not yet built.
+456), slice 2 (pinning + dim layer) shipped
+2026-12-26; slice 3 (canvas) not yet built.
 la.lay is a casu-deck module that hosts overlay elements
 from other casu-deck modules over borderless/windowed
 games. first tenant: la.lay:irc.
@@ -98,7 +99,19 @@ shell. on top of that:
 - summoned: pane visible and interactive, tenant tabs
   at the top, focus lands in the tenant per its focus
   callback. summon lands on the last tenant used,
-  persisted across restarts.
+  persisted across restarts. a dim layer darkens the
+  pane display's monitor bounds underneath the pane
+  while overlay mode is on, so overlay-on reads at a
+  glance over a game; click-through, never activates,
+  `[lay] dim_opacity` (default 0.45, 0 disables).
+  pinned windows hide while overlay mode is on and
+  return on dismiss. other displays are not dimmed.
+- host policy: la.pet and its toy hide while overlay
+  mode is on. the shell publishes overlay-mode state
+  (summoned/dismissed) like ceremony/fullscreen state
+  and la.pet reacts; la.lay never reaches into la.pet.
+  seam owned by the casu-deck lane, not built with
+  slice 2.
 - not modal, and focus loss dismisses: clicks outside
   the pane reach the game — never intercepted, never
   swallowed, no mouse hook — and the resulting focus
@@ -126,7 +139,8 @@ shell. on top of that:
 
 - la.lay declares commands in the one registry:
   `lay.toggle`, `lay.next-tenant`, `lay.prev-tenant`,
-  and one `lay.<tenant>` per registered tenant,
+  `lay.pin-toggle`, `lay.unpin-all`, and one
+  `lay.<tenant>` per registered tenant,
   generated from the element snapshot, so a new tenant
   gets its command without la.lay code changes.
 - chords are not la.lay's to handle. la.keys owns
@@ -152,8 +166,8 @@ shell. on top of that:
   carry its own palette. opacity is the one overlay-
   specific visual knob, per element.
 - la.lay settings rows cover overlay behavior only
-  (default opacity, summon behavior). tenant settings
-  stay in the tenant's existing rows.
+  (default opacity, dim opacity, summon behavior).
+  tenant settings stay in the tenant's existing rows.
 
 ## la.lay:irc and the surface extraction
 
@@ -189,12 +203,22 @@ extraction:
    contract and shell aggregation, la.irc surface
    extraction, `lay.toggle` default chord. pinning and
    canvas are contract-shaped but not shipped.
-2. pinning. pinned elements render click-through while
-   the overlay is closed: pure display, never focus,
-   never eat a click. pin/unpin while summoned.
+2. pinning + dim layer (shipped 2026-12-26). pinned
+   elements render click-through while the overlay is
+   closed: pure display, never focus, never eat a
+   click, separate surface instance over tenant shared
+   state at the element's persisted geometry (full
+   surface; no compact mode). pin toggle is obvious
+   in the pane header (words + weight + underline,
+   never color alone), tab label carries `(pinned)`,
+   `lay.pin-toggle`/`lay.unpin-all` in the palette.
+   pinned state persists per element and restores at
+   activate; tenant drain removes the pinned surface,
+   pin survives in ini for the next generation.
    a pinned element is visible on stream if the game
    is streamed; pinning is a deliberate per-element
    choice and the ui says so where the choice is made.
+   dim layer per overlay-states above.
 3. canvas. free placement of multiple elements while
    summoned, z-order, per-element geometry already
    persisted from slice 1. tab switcher remains for
@@ -223,7 +247,10 @@ against the extension test above.
   alt-tab does not list the overlay,
   exclusive fullscreen hides it, passkey ceremony is
   not covered by it, last-tenant persistence across a
-  deck restart.
+  deck restart, pin irc and dismiss with the pin
+  staying click-through over the game, unpin from
+  pane and palette, dim visible under the pane with
+  outside clicks still landing and dismissing.
 
 ## lanes
 
@@ -244,7 +271,11 @@ against the extension test above.
 - dpi scaling differences between game and desktop.
 - interactive pins, per-game profiles, streaming-aware
   hiding: deferred, named in non-goals.
-- whether elements need a compact rendering mode for
-  pinning distinct from their full surface, or the full
-  surface at small size is enough. decided in slice 2
-  with a real element in hand.
+- compact pinned rendering: decided against in
+  slice 2 with irc.full in hand -- full surface at
+  pinned geometry. revisit only if a tenant declares
+  a compact mode.
+- dim layer vs windows automatic-dnd heuristics: a
+  monitor-covering topmost window can trip them
+  (la.pet particle lesson). dim exists only while
+  overlay mode is on; device check owed.
