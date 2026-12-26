@@ -156,3 +156,16 @@ provenance: [provenance/la-logia.provenance.md](provenance/la-logia.provenance.m
 - per-module log files vs one stream: one stream,
   module field filters. separate files only if a
   module's volume demands it (named exception).
+
+## deferred: structure snapshots + probing
+
+not now, revisit after the base system is built (oz,
+2026-12-26): in severe cases, log serialized data
+structures as embedded objects rich enough that the
+viewer can reconstruct them and let oz probe them —
+inspect fields, query inside the snapshot, diff two
+snapshots of the same structure. design constraints
+noted for later: data-only reconstruction (no arbitrary
+type instantiation from log content), type/schema
+version carried with the snapshot, size caps and
+redaction as for any embedded object.

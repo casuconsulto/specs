@@ -27,3 +27,7 @@
 - module boundary rule (oz 2026-12-19/25): own window
   = own hotswappable module, developed as module from
   day one.
+- oz, 2026-12-26 ~01:51 cst, la.logia chat: serialized
+  data structures in severe cases, viewer reconstructs
+  and allows probing; explicitly a special case, not to
+  implement now, to discuss after the base is built.
