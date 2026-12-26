@@ -65,8 +65,11 @@ travel computation happens in exactly one place; surfaces render.
   score components, each exposed per chain so the ranking can
   be inspected and reweighted without code archaeology:
   arrival slack against the deadline (asymmetric: late is
-  penalized far more than early; excessive early arrival and
-  long exposed waits are penalized mildly), total duration,
+  penalized far more than early; early arrival itself is
+  near-neutral to mildly positive and never a heavily weighted
+  criterion in either direction — a long exposed wait en route
+  is what gets penalized, under longest-wait, not earliness at
+  the destination), total duration,
   transfer count, total walk distance, longest single wait,
   missed-connection recovery (headway of the connecting route:
   a 10-minute-headway transfer is cheaper than a
