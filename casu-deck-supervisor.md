@@ -150,6 +150,29 @@ version in the manifest, daemon half updates first,
 back-compat window, the other half degrades by name
 instead of failing weird.
 
+local-agent is the named external instance this shape
+is waiting for: ultimately a daemon module integrated
+into casu-deck and orchestrated by the supervisor.
+tier 2 sidecar, never in-process — it is a trust
+boundary (grant authority, passkey-signed proposals,
+exec/ssh issuance), so lifecycle integration must not
+become trust merger. supervisor owns ensure/stop/
+restart/health/capture for it like any subordinate and
+interprets none of its commands; ensure takes the
+declared, hash-verified dependency id, never a command
+line. local-agent keeps its own identity, state dir,
+approver registry, audit, and update channel; proposal
+creation stays at the casu-mcp local endpoint, the
+agent claims outbound, casu-deck shell remains a
+display/signing surface for its cards. restart policy
+is grant-aware: supervisor restart must not silently
+drop live grants or the proposal queue — state is
+externalized and readopted, or restart waits for drain.
+its stdout/stderr and lifecycle events feed la.logia
+like everything else; grant/proposal contents follow
+local-agent's own redaction, supervisor capture does
+not widen who can read them.
+
 ## tray: dispatch table, not logic
 
 the supervisor presents the tray icon; it does not

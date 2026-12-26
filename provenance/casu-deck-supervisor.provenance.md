@@ -21,3 +21,15 @@
   daemon watchdog shell relaunch since build 147;
   contract v16 shell dependency supervision snapshot
   445; shell crash-loop night of 2026-12-25/26.
+
+## 2026-12-26 local-agent endgame
+
+oz, la.logia chat ~04:00 cst: "also local-agent is
+ultimately going to be a daemon module integrated into
+casu-deck and orchestrated with the whole supervisor
+structure we were discussign earlier" [sic]. captured
+as named external daemon-module instance, tier 2
+sidecar. trust-boundary constraints (lifecycle
+integration ≠ trust merger, own identity/state/
+approver registry/update channel, grant-aware restart)
+are tacitus framing, unratified beyond the direction.
