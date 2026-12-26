@@ -53,7 +53,7 @@ each spec usually glosses its own project in its first lines.
 - [elicit.md](elicit.md) — elicit — structured elicitation from oz over arbitrary data (formerly ratify)
 - [hot-swap.md](hot-swap.md) — casu-deck update-in-place / hot-swap roadmap
 - [interface-patterns.md](interface-patterns.md) — interface patterns — all interfaces
-- [irc-predicate-search.md](irc-predicate-search.md) — structured predicate search (oz, 2026-12-16 20:04 cst)
+- [irc-predicate-search.md](irc-predicate-search.md) — structured predicate search over irc logs
 - [irc-sessions.md](irc-sessions.md) — sessions + holder/brain — uniform accounts, reload without disconnect
 - [irc-state-store.md](irc-state-store.md) — irc state store — central layout/prefs for la.irc + hardchats
 - [la-cast.md](la-cast.md) — la.cast — casu-deck sends media to the tv, and drives it
