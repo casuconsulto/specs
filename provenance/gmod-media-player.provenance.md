@@ -49,3 +49,11 @@
   spike". ratification covers the design as drafted including the
   webm vp9/opus substitution; slice 1 build remains unauthorized until
   slice 0 results are in.
+- oz, 2026-12-26 08:44 cst, right after ratifying: "i think it would be
+  interesting with the jellyfin thing to be able to present this as an
+  actual \"library\" analog you can walk in and pick movies or whatever
+  from cases and by picking one it would select what would be streamed".
+  the library-analog section is that idea developed by tacitus —
+  pick-up-to-inspect vs insert-to-play, queue as a visible case stack,
+  box sets, poster-as-material performance budget are tacitus framing,
+  unratified in detail.

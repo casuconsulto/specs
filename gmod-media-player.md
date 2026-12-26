@@ -197,6 +197,44 @@ contract tests.
   youtube captions are a later slice via yt-dlp subtitle download,
   converted to vtt by the backend. neither is slice 1.
 
+### the library analog (jellyfin browsing as a place)
+
+the jellyfin library is presented as a physical library you walk into, not
+only as a menu. shelves in the world hold movie cases; each case is an
+entity carrying its item's poster art and title. picking a case up — or
+using it in place — is the selection gesture: the case is what gets
+queued or played on the linked screen. browsing is walking the shelves.
+
+- shelves are organized the way a real shelf is: by library, then genre /
+  decade / alphabetical runs, with end-cap signage rendered as text.
+  a search box still exists in the request ui for when walking is not the
+  point; the shelf is the default surface, search is the shortcut.
+- a case shows poster (jellyfin primary image), title, year, runtime, and
+  watched/resume state on its spine or back. using a case opens its
+  detail — overview, cast, resume point — before anything plays; a second
+  deliberate action (insert / play) starts the stream. picking a thing up
+  to read the back is not the same act as putting it in the player.
+- the selected case has a physical state while its item plays: it sits by
+  the screen / in the player, and returning it to the shelf is how you
+  stop or eject. queueing is a stack of cases by the screen, in order,
+  visible to everyone in the room — the queue is furniture, not a list
+  only one player can see.
+- series are box sets: one case per season or one box per series with
+  episode discs inside; the episode pick happens on the case, not in a
+  menu tree. exact granularity is an open call.
+- performance is the design constraint, not an afterthought: poster art
+  is fetched through the backend, cached client-side as image files, and
+  drawn as materials — never one `DHTML` panel per case. shelves page or
+  stream cases by distance, poster resolution is capped, and a shelf of
+  a thousand-item library is a room you walk through in sections, not a
+  thousand entities spawned at once. slice 2 includes a case-count /
+  fps budget measured on a real library before the shelf layout is
+  committed.
+- the youtube source gets the same furniture treatment where it makes
+  sense: a queued youtube item is a blank labeled case / tape in the
+  stack, so both sources read as objects in the room. it does not get
+  shelves — there is no library to shelve.
+
 ### audio
 
 - `<video>` audio in a `DHTML` panel is not spatialized by the engine.
@@ -237,9 +275,12 @@ contract tests.
    addon screen entity, queue, server clock, drift correction, request
    ui. one screen type, sandbox-friendly. this is the proof the whole
    idea stands on.
-2. **jellyfin browse-and-play**: library browse/search in the request ui,
-   playback through the backend proxy, progress reporting, subtitle
-   track selection. shape depends on slice 0's jellyfin answer.
+2. **jellyfin library-and-play**: the library analog — shelves, cases,
+   pick-up-to-inspect, insert-to-play, queue as a case stack — plus
+   search in the request ui as the shortcut. playback through the
+   backend proxy, progress reporting, subtitle track selection. shape
+   depends on slice 0's jellyfin answer and on the case-count/fps budget
+   measured against a real library.
 3. **polish**: captions for youtube, per-client rendition selection if
    probe data warrants it, playlist handling, workshop packaging with
    self-host docs, contribution back upstream where a fix belongs to the
@@ -262,7 +303,13 @@ contract tests.
 - whether the screen entity is a tv prop, a resizable panel, a theater
   screen, or all three; and whether this ever becomes a gamemode
   (cinema-shaped) rather than an addon. addon-first is the draft
-  position.
+  position. the library analog pushes toward a room/map of its own;
+  whether shelves are spawnable furniture for any map or a dedicated
+  library map ships with the addon is open.
+- library analog details: case granularity for series (box per series vs
+  case per season), shelf organization default (genre / decade /
+  alphabetical), and how much of the pick-up/inspect/insert ritual is
+  mandatory vs a fast path for people who just want the movie on.
 - copyright posture beyond the private-infrastructure stance above:
   what, if anything, is said publicly about the youtube source, and
   whether the backend repo is public code with the rip path included or
