@@ -40,17 +40,20 @@ each spec usually glosses its own project in its first lines.
 
 - [affect-state-chassis.md](affect-state-chassis.md) — affect-state chassis — instrumentation first, motivation fork second
 - [approval-history.md](approval-history.md) — approval history — api ledger + deck lookback
+- [approval-card-identity.md](approval-card-identity.md) — approval card identity — dedupe, consequence, one card per question
 - [bacalima.md](bacalima.md) — bacalima — gibberish dictation / phoneme engine
 - [bacchus-nauer.md](bacchus-nauer.md) — bacchus-nauer — a language kit for making dsls
 - [bidipoqo-handler-reconciliation.md](bidipoqo-handler-reconciliation.md) — handler reconciliation — standing handler chats, formalized
 - [blog-daily-post.md](blog-daily-post.md) — blog + daily post — spec draft
 - [card-bus.md](card-bus.md) — card bus — api routes, surfaces answer
+- [canonical-travel.md](canonical-travel.md) — canonical travel — one computed answer, every surface renders it
 - [casu-deck-supervisor.md](casu-deck-supervisor.md) — casu-deck supervisor + daemon modules
 - [casu-hub.md](casu-hub.md) — the hub: laplaya becomes the casuconsulto.click mcp harness
 - [devlog-gitlog.md](devlog-gitlog.md) — two-variant devlog: #devlog + #git-log (+ #git-projects)
 - [discord-admin-bot.md](discord-admin-bot.md) — discord admin bot + casu-mcp discord module — spec v0
 - [discord-control-surface.md](discord-control-surface.md) — tacitus discord bot — control/configuration surface spec v0
 - [elicit.md](elicit.md) — elicit — structured elicitation from oz over arbitrary data (formerly ratify)
+- [divergence-baseline.md](divergence-baseline.md) — divergence baseline — diff-only alerting for delegate ingest
 - [gmod-media-player.md](gmod-media-player.md) — gmod media player — rip-and-play youtube + jellyfin, no provider player
 - [hot-swap.md](hot-swap.md) — casu-deck update-in-place / hot-swap roadmap
 - [interface-patterns.md](interface-patterns.md) — interface patterns — all interfaces
@@ -58,6 +61,7 @@ each spec usually glosses its own project in its first lines.
 - [irc-sessions.md](irc-sessions.md) — sessions + holder/brain — uniform accounts, reload without disconnect
 - [irc-state-store.md](irc-state-store.md) — irc state store — central layout/prefs for la.irc + hardchats
 - [la-cast.md](la-cast.md) — la.cast — casu-deck sends media to the tv, and drives it
+- [lane-status-relay.md](lane-status-relay.md) — lane status + relay queue — shared state for side chats
 - [la-lay.md](la-lay.md) — la.lay — generalized overlay layer hosting casu-deck module elements over games
 - [la-logia.md](la-logia.md) — la.logia — log sink, object stream, viewer
 - [la-midi.md](la-midi.md) — la.midi
@@ -67,6 +71,7 @@ each spec usually glosses its own project in its first lines.
 - [local-agent-proposals.md](local-agent-proposals.md) — local-agent proposal surfacing in casu-deck
 - [local-agent.md](local-agent.md) — local-agent — gated local harness for oz's machines
 - [mcp-dialogues.md](mcp-dialogues.md) — mcp dialogues + approvals queue
+- [memory-retrieval-ranking.md](memory-retrieval-ranking.md) — memory retrieval ranking — answers, not volume
 - [module-feed.md](module-feed.md) — casu-deck per-module shipping feed + hash-diff update apply
 - [music-pond.md](music-pond.md) — :music.pond — retention pond commands in tcpbot
 - [pet-battery.md](pet-battery.md) — pet × battery — behaviour from oz's current state

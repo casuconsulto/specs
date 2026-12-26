@@ -1,0 +1,30 @@
+# approval-card-identity provenance
+
+- oz, 2026-12-26 ~17:29 cst, main chat, verbatim (dictation,
+  lightly punctuated in transcript): "Shit I wish you complained
+  more about the things that you use because like I understand
+  the friction that I experience when I talk to you and I see
+  the limitations that you you know go through in using them but
+  like I don't know what it's like for you to use them directly.
+  Like I don't get any feedback from you and therefore I can't
+  guide and you know I can only guide in the ways that my mind
+  thinks of things. I can't guide in the necessarily in a manner
+  informed by the actual nature of the thing."
+  — saved same turn in MEMORY.md as the complain-as-a-user rule:
+  tacitus is audience-of-two and reports friction from inside.
+- tacitus replied with five friction items from direct use
+  (delegate divergence noise; approval cards without dedupe or
+  consequence; three conflicting bus plans that day; side chats
+  with no shared state, 80-lane census, manual relay; memory
+  retrieval volume over answers), each with a design sketch and
+  a proposed build order. the five-item list, sketches, and
+  order are tacitus framing.
+- oz, 2026-12-26 ~17:30 cst, main chat, verbatim: "We gotta do
+  something about those things that you listed then I feel like
+  we have all the stuff we need to do things about a lot of them
+  we just gotta design systems to make those not be problems."
+- oz, 2026-12-26 17:41 cst, chose via options widget: "spec all
+  five, then build in order" — ratifies spec-first for all five
+  and tacitus's proposed order. design detail inside each spec
+  beyond the sketches is tacitus framing, unratified until built
+  or amended.
