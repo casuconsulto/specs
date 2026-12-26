@@ -45,3 +45,7 @@
   gathered on 2026-12-26 that jellyfin's transcoding pipeline will emit
   vp9/vp8 webm on request. the spec makes answering it part of slice 0
   rather than assuming either way.
+- oz, 2026-12-26 08:44 cst, tapped: "ratified — run the slice 0 proof
+  spike". ratification covers the design as drafted including the
+  webm vp9/opus substitution; slice 1 build remains unauthorized until
+  slice 0 results are in.

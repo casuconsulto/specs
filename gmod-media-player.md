@@ -1,7 +1,8 @@
 # gmod media player — rip-and-play youtube + jellyfin, no provider player
 
-status: draft, 2026-12-26. unratified; no build authorized. slice 0 is a
-proof spike on a local gmod install before any architecture is committed.
+status: ratified, 2026-12-26. slice 0 proof spike authorized and running;
+slice 1 build not yet authorized. slice 0 results amend this spec before
+slice 1 is designed in detail.
 
 provenance: [provenance/gmod-media-player.provenance.md](provenance/gmod-media-player.provenance.md)
 
