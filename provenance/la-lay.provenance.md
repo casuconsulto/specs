@@ -56,3 +56,17 @@
   standalone shells (oz, via la.logos); overwolf is
   installed on purpose for overlay instrumentation
   interest.
+- slice 1 shipped 2026-12-25 night, snapshot 456
+  (host contract v17, la.irc surface extraction,
+  la.lay pane). oz device-tested outside a game
+  ~23:48 cst: overlay popped up, everything worked.
+  his feedback reversed one spec rule: clicking
+  outside the overlay should hide it and go back to
+  the game — and even with elements pinned, clicking
+  outside exits overlay mode while pinned elements
+  stay visible. this supersedes the earlier
+  click-through-and-pane-stays ruling from the same
+  evening's discussion. spec body amended to the new
+  rule the same night; implementation detects focus
+  loss rather than intercepting the click, so the
+  click still reaches the game.

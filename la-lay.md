@@ -1,6 +1,7 @@
 # la.lay — generalized overlay layer
 
-status: spec, 2026-12-25. build authorized; slices below.
+status: spec, 2026-12-25. slice 1 shipped (snapshot
+456); slices 2-3 below not yet built.
 la.lay is a casu-deck module that hosts overlay elements
 from other casu-deck modules over borderless/windowed
 games. first tenant: la.lay:irc.
@@ -98,17 +99,24 @@ shell. on top of that:
   at the top, focus lands in the tenant per its focus
   callback. summon lands on the last tenant used,
   persisted across restarts.
-- not modal: clicks outside the pane pass through to
-  the game. the game takes focus back and the pane
-  stays visible; clicking the pane refocuses it. this
-  summoned-but-unfocused state is normal, not an error.
+- not modal, and focus loss dismisses: clicks outside
+  the pane reach the game — never intercepted, never
+  swallowed, no mouse hook — and the resulting focus
+  change exits overlay mode. alt-tab away dismisses
+  the same way. tenant-owned focus is not outside:
+  tenant popups, tenant child windows, tenant dialogs,
+  and a passkey ceremony on the tenant's behalf keep
+  the pane up. dismiss ends overlay mode only; pinned
+  elements stay visible through it.
 - dismiss: the overlay hotkey toggles from anywhere.
   esc dismisses only while the overlay has focus, and
   tenant-local esc layers win first (popup, then search,
   then dismiss — the la.irc layering is the model).
   no global esc swallow: the game's own esc is never
-  stolen. dismiss returns focus to the window that had
-  it before summon, when that window still exists.
+  stolen. esc/hotkey dismiss returns focus to the
+  window that had it before summon, when that window
+  still exists; focus-loss dismiss never yanks focus
+  back, it is already where the user clicked.
 - notifications follow the existing deck rule: they
   queue rather than paint over a fullscreen game.
   pinned elements are the user's deliberate exception
@@ -210,8 +218,9 @@ against the extension test above.
   done: summon over a borderless game, focus lands in
   composer, type and send, esc dismiss returns focus to
   the game, hotkey toggle from in-game, click outside
-  pane reaches the game and pane stays, click pane
-  refocuses, alt-tab does not list the overlay,
+  pane reaches the game and overlay hides, alt-tab
+  away hides, tenant popup/dialog does not dismiss,
+  alt-tab does not list the overlay,
   exclusive fullscreen hides it, passkey ceremony is
   not covered by it, last-tenant persistence across a
   deck restart.
