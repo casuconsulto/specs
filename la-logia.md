@@ -9,7 +9,9 @@ click-filtered leg owed to slice 3). slice 3 built
 2026-12-26 (viewer panes/filter/follow-tail/export,
 crash banner, tray, settings rows; snapshot 497,
 ci core 1086/1086 wpf 247/247; device check over a
-game + toast cap owed). slice 4 not yet authorized.
+game + toast cap owed). building slice 4,
+authorized by oz 2026-12-26 (producers structured
+per source, legacy tailing retired per source).
 supervisor spec remains evaluation-stage.
 
 provenance: [provenance/la-logia.provenance.md](provenance/la-logia.provenance.md)
