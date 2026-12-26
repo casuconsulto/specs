@@ -18,7 +18,7 @@ was looking at was not. both directions are the same
 defect: what oz sees and what tacitus can pull are two
 different sets.
 
-provenance: [provenance/la-log.provenance.md](provenance/la-log.provenance.md)
+provenance: [provenance/la-logia.provenance.md](provenance/la-logia.provenance.md)
 
 ## sources (verified current state)
 
