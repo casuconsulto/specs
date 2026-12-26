@@ -4,6 +4,13 @@ status: spec formalized 2026-12-26; build order 3 of 5 in the
 friction-systems set (proposed order item 2, partly blocked on
 surfaces outside this estate). implementation lanes: casu-deck +
 local-agent for estate-owned cards; muse surface is upstream.
+slice 1 built 2026-12-26 (casu-deck ab38ea0, snapshot 510):
+dedupe key + ask-count + coalescing on daemon cards
+(approval/dialogue/proposal), consequence line opening every
+card body, ledger carries key + count. resolution-reuse after
+resolution and agent-side pre-ask (slices 3) not built;
+consequence templates are kind/policy-level, per-action-kind
+templates (slice 2 remainder) still open.
 
 provenance: [provenance/approval-card-identity.provenance.md](provenance/approval-card-identity.provenance.md)
 
