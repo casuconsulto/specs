@@ -1,7 +1,7 @@
-# la.log — log aggregator + viewer
+# la.logia — log aggregator + viewer
 
 status: spec, 2026-12-26. not built.
-la.log is a casu-deck module that aggregates every deck
+la.logia is a casu-deck module that aggregates every deck
 log source into one structured stream and renders it:
 a viewer window, error surfacing, and the same stream
 behind diagnostics. it exists because tonight's shell
@@ -10,7 +10,13 @@ relaunches, WER dumps, no managed exception line)
 could not be diagnosed from what diagnostics returns:
 the wpf tail is capped, download-progress spam evicts
 the crash lines, module errors land in the log without
-toasts, and external pollers re-read whole tails.
+toasts, and external pollers re-read whole tails. the
+mirror failure the same night: a la.logos asr error
+toast on oz's screen that diagnostics could not return
+at all — host errors were pullable, the module error he
+was looking at was not. both directions are the same
+defect: what oz sees and what tacitus can pull are two
+different sets.
 
 provenance: [provenance/la-log.provenance.md](provenance/la-log.provenance.md)
 
@@ -35,7 +41,7 @@ provenance: [provenance/la-log.provenance.md](provenance/la-log.provenance.md)
 
 ## shape
 
-- la.log is a module (own window = own module), plus a
+- la.logia is a module (own window = own module), plus a
   core stream type every producer writes through. the
   shell owns the sink; modules keep calling the host
   seam, which gains structure instead of string prefix.
@@ -50,10 +56,10 @@ provenance: [provenance/la-log.provenance.md](provenance/la-log.provenance.md)
   producers need no contract bump; unknown kinds render
   as plain lines.
 - ring buffer in shell memory (default 20k entries,
-  ini `[log] ring_entries`), persisted append-only
+  ini `[logia] ring_entries`), persisted append-only
   jsonl beside the exe with size rotation
-  (`[log] max_mb`, default 16, keep 3). the plain-text
-  logs stay during migration; la.log reads them as
+  (`[logia] max_mb`, default 16, keep 3). the plain-text
+  logs stay during migration; la.logia reads them as
   legacy sources until producers move.
 - legacy ingestion: tail the four existing files,
   parse stamps, dedupe daemon/daemon_stderr twins by
@@ -66,7 +72,7 @@ provenance: [provenance/la-log.provenance.md](provenance/la-log.provenance.md)
 
 ## viewer
 
-- `log.open` palette command + bar/tray entry; slide-out
+- `logia.open` palette command + bar/tray entry; slide-out
   pane like other modules, units get panes: sources as
   tabs (all / shell / daemon / update / per-module),
   not a scroll-through-chunks stack.
@@ -81,7 +87,7 @@ provenance: [provenance/la-log.provenance.md](provenance/la-log.provenance.md)
   unclean-boot entries surface at top with dump name
   and relaunch count until dismissed; dismissal is
   per-entry, persisted.
-- settings rows declared by la.log: ring size, rotation,
+- settings rows declared by la.logia: ring size, rotation,
   error-toast floor (below), progress collapsing.
 
 ## error surfacing (toasts missing today)
@@ -89,12 +95,16 @@ provenance: [provenance/la-log.provenance.md](provenance/la-log.provenance.md)
 - module `LogError` and shell `Log.Error` currently
   write log-only; only some call sites also toast.
   rule: every error/fatal entry raises an error toast
-  unless its kind is in `[log] toast_suppress_kinds`
+  unless its kind is in `[logia] toast_suppress_kinds`
   or it repeats inside the dedupe window
-  (`[log] toast_dedupe_secs`, default 300: same
+  (`[logia] toast_dedupe_secs`, default 300: same
   source+kind+message-hash aggregates into one toast
   with a count, la.toasts aggregate shape).
-- toast click opens la.log filtered to that entry.
+- every toast shown is itself an entry (kind `toast`,
+  carrying title/body/route), whatever its level: if oz
+  saw it, it is in the stream and pullable. no toast
+  path bypasses the sink.
+- toast click opens la.logia filtered to that entry.
 - toast max lifetime cap applies as to all toasts.
 - fatal/native-crash entries toast on next boot if the
   process died before surfacing (crash banner + toast,
@@ -121,8 +131,10 @@ provenance: [provenance/la-log.provenance.md](provenance/la-log.provenance.md)
    dedupe/progress-collapse + diagnostics cursor.
    acceptance: crash-line survival test (progress flood
    cannot evict error), daemon twin dedupe test,
-   cursor delta + dead-boot resync test.
-2. la.log module viewer + error-toast rule + crash
+   cursor delta + dead-boot resync test, and the
+   founding test: a module error toast shown on screen
+   is returned by a diagnostics cursor poll.
+2. la.logia module viewer + error-toast rule + crash
    banner. acceptance: module LogError toasts once per
    dedupe window, click lands filtered; device check
    over a game (toast cap respected).
