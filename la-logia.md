@@ -1,8 +1,10 @@
 # la.logia — log sink, object stream, viewer
 
-status: building slice 1, authorized by oz 2026-12-26
-(sink daemon module, store, capture/legacy ingest,
-diagnostics cursor, trap points). slices 2+ not yet
+status: slice 1 built and device-verified 2026-12-26
+(founding toast-to-cursor test, dispatch handled
+entries, snapshot 475). building slice 2, authorized
+by oz 2026-12-26 (library go + shell seam, default-on
+routing, error-toast rule). slices 3+ not yet
 authorized. supervisor spec remains evaluation-stage.
 
 provenance: [provenance/la-logia.provenance.md](provenance/la-logia.provenance.md)
