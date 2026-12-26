@@ -57,3 +57,11 @@
   pick-up-to-inspect vs insert-to-play, queue as a visible case stack,
   box sets, poster-as-material performance budget are tacitus framing,
   unratified in detail.
+
+## 2026-12-26 17:44 cst — library form ruling
+
+oz: "yeah. I want the level and the generated stuff itself can be themed
+and built around the level but they sgojod be usable anywhere"
+(sgojod = should, dictation/typing noise). settles the spawnable-furniture
+vs dedicated-map open call: both, generated pieces themed around the
+level, no dependency on it.

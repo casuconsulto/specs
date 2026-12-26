@@ -200,7 +200,11 @@ contract tests.
 ### the library analog (jellyfin browsing as a place)
 
 the jellyfin library is presented as a physical library you walk into, not
-only as a menu. shelves in the world hold movie cases; each case is an
+only as a menu. both forms ship: a dedicated library level, and the
+generated shelves/cases as spawnable furniture usable in any map. the
+generated pieces are themed and built around the level's look, but nothing
+about them requires the level — the level is the home, not a dependency.
+shelves in the world hold movie cases; each case is an
 entity carrying its item's poster art and title. picking a case up — or
 using it in place — is the selection gesture: the case is what gets
 queued or played on the linked screen. browsing is walking the shelves.
@@ -303,9 +307,8 @@ queued or played on the linked screen. browsing is walking the shelves.
 - whether the screen entity is a tv prop, a resizable panel, a theater
   screen, or all three; and whether this ever becomes a gamemode
   (cinema-shaped) rather than an addon. addon-first is the draft
-  position. the library analog pushes toward a room/map of its own;
-  whether shelves are spawnable furniture for any map or a dedicated
-  library map ships with the addon is open.
+  position. library form is settled: dedicated level plus generated
+  shelves/cases themed around it, usable anywhere.
 - library analog details: case granularity for series (box per series vs
   case per season), shelf organization default (genre / decade /
   alphabetical), and how much of the pick-up/inspect/insert ritual is
