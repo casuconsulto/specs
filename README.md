@@ -56,6 +56,7 @@ each spec usually glosses its own project in its first lines.
 - [irc-sessions.md](irc-sessions.md) — sessions + holder/brain — uniform accounts, reload without disconnect
 - [irc-state-store.md](irc-state-store.md) — irc state store — central layout/prefs for la.irc + hardchats
 - [la-cast.md](la-cast.md) — la.cast — casu-deck sends media to the tv, and drives it
+- [la-lay.md](la-lay.md) — la.lay — generalized overlay layer hosting casu-deck module elements over games
 - [la-midi.md](la-midi.md) — la.midi
 - [la-pet.md](la-pet.md) — la.pet — desktop tacitus pet
 - [la-toys.md](la-toys.md) — la.toys — little toys in casu-deck
