@@ -1,0 +1,285 @@
+# gmod media player — rip-and-play youtube + jellyfin, no provider player
+
+status: draft, 2026-12-26. unratified; no build authorized. slice 0 is a
+proof spike on a local gmod install before any architecture is committed.
+
+provenance: [provenance/gmod-media-player.provenance.md](provenance/gmod-media-player.provenance.md)
+
+## idea in one paragraph
+
+a garry's mod addon that plays video on an in-world screen without ever
+embedding a provider's player. a small backend service resolves a youtube
+url to an actual media file (yt-dlp + ffmpeg remux, cached), or resolves a
+jellyfin library item to a stream, and serves plain media over https with
+range requests. the addon loads one tiny self-owned html page containing a
+bare `<video>` element pointed at that file. the gmod server owns the
+playback clock and the queue; every client seeks to the server's offset.
+youtube's player, its codec negotiation, its ads, its error states, and its
+javascript never enter the room. jellyfin is the same player surface with a
+library behind it instead of a url box.
+
+## why the existing shape fails
+
+the established addons — samuel maddock's media player (mit), its
+community continuation media player redux, and the cinema gamemode lineage
+(pixeltail, now cinema fixed edition) — all share one architecture: a
+per-service lua adapter that loads the provider's own embed page in a
+`DHTML` panel and drives it with javascript. playback quality is therefore
+whatever the provider's player does inside gmod's embedded chromium.
+
+that embedded chromium is the weak joint:
+
+- stock gmod ships cef 86 (chromium 86, 2020) on windows; linux main/dev
+  still ships awesomium (chromium ~17), linux x86-64 ships cef 80.
+- valve's cef build is compiled without proprietary codecs. stock `DHTML`
+  panels cannot decode h.264 video or aac audio — which is to say, mp4 as
+  normally produced does not play on a stock install.
+- the community fix, gmodpatchtool (formerly gmodcefcodecfix), replaces
+  cef with a chromium 137 build with `proprietary_codecs=true`. it is
+  client-side, per-player, opt-in, and it re-enables site isolation,
+  which breaks addons that call `AddFunction` / `QueueJavascript` /
+  `RunJavascript` before the page begins loading.
+- youtube has also dropped the old encodings the original media player
+  relied on, which is what broke it on the default branch.
+
+consequence: any design whose media is h.264/aac silently requires every
+viewer to have patched their game. that is a support burden and an
+exclusion, not a default. this spec treats stock cef as the target and
+patched cef as a capability upgrade, never a requirement.
+
+## the codec decision (load-bearing)
+
+the canonical rendition is **webm: vp9 video + opus audio**, because that
+pair decodes in stock cef 86 and youtube already publishes it — the rip is
+a download plus a container remux (`ffmpeg -c copy`), not a transcode.
+vp8 + vorbis is the fallback pair for sources with no vp9. av1 is not
+assumed: cef 86's av1 support is not something to bet a screen on without
+the slice 0 probe.
+
+- default cap 720p. a screen texture in-world rarely justifies 1080p, and
+  every viewer pulls their own copy of the stream, so bitrate multiplies
+  by audience. the cap is a server convar, not a constant.
+- format selection prefers `bestvideo[height<=720][vcodec^=vp9]` +
+  `bestaudio[acodec^=opus]`, falling back down the vp9/vp8 ladder before
+  it ever considers a transcode. a source with only h.264 (rare, old
+  uploads) gets transcoded to vp9 by the backend, queued as a slower job
+  and labeled as such in the queue ui.
+- each client probes `video.canPlayType()` for the canonical pair and for
+  h.264/aac on first use and reports the result to the server. the probe
+  result is shown in the player ui (stock / patched) so a black screen is
+  diagnosable from inside the game. slice 1 serves one rendition to
+  everyone regardless; per-client rendition selection is a later slice
+  only if the probe data says the audience is actually split.
+- the player page is ours: one html file, one `<video>`, a javascript
+  bridge (`AddFunction` callbacks registered after document load, so the
+  page works under both stock cef and gmodpatchtool's site isolation).
+  no provider javascript, no tracking, no autoplay policy fights — the
+  page is loaded by the addon and told what to play.
+
+## shape
+
+three parts, one contract between each pair:
+
+1. **addon** (glua, `casuconsulto` org repo, name open) — a spawnable
+   screen entity, a queue, server-authoritative playback state, a request
+   ui (paste url / browse jellyfin), and the player page. client lua owns
+   the `DHTML` panel, reads its html material, and draws it on the screen
+   entity; the panel is pooled and reused, not created per video.
+2. **backend** (go, per house convention) — resolves urls and library
+   items to media, downloads/remuxes/caches files, serves them with range
+   support, and holds every credential. the addon never sees a jellyfin
+   token or a youtube cookie; clients never see either.
+3. **sources** — adapters behind one backend interface: `youtube`
+   (yt-dlp), `jellyfin` (api client), and later `direct` (a plain media
+   url the backend fetches and normalizes). a source turns a request into
+   `{title, duration, thumbnail, rendition}` or a typed failure.
+
+the backend is a separate process from the gmod server and from every
+client. it can run on the same box as a dedicated server, on a home
+machine, or on a hosted box; the addon only needs its https base url and
+a shared secret. where it runs for any given group is an open call below,
+because egress is the real cost: a 720p vp9 stream is roughly 1–2.5
+mbit/s per viewer, so a two-hour film for four viewers is on the order of
+4–9 gb of egress from wherever the backend lives.
+
+## contract
+
+### playback state and sync
+
+- the gmod server is the only clock. state per screen:
+  `{item, state: playing|paused|buffering|idle, started_at (CurTime),
+  offset_at_start, rate}`. a client's target position is
+  `offset_at_start + (CurTime() - started_at) * rate` while playing.
+- state changes (play, pause, seek, skip, queue edit) are server lua
+  decisions broadcast over `net` messages; clients never originate
+  position truth. every `net.Receive` handler re-checks permission
+  server-side and rate-limits per player — no handler trusts client-sent
+  values, and nothing received over the network is ever fed to
+  `RunString`/`CompileString`.
+- drift correction is tiered: under ~0.25s, ignore; 0.25–2s, nudge
+  `playbackRate` (0.95 / 1.05) until converged; over 2s, hard seek.
+  thresholds are convars. cef's `currentTime` on a playing video is
+  known-unreliable (gmod-html issue #6982), so the client treats its own
+  reported position as approximate and the server clock as truth; slice 0
+  measures how bad the reporting actually is before thresholds are tuned.
+- late joiners and players who walk into range get current state on
+  request and seek straight to the live offset. nobody waits for a
+  restart, nobody hand-syncs two players.
+- buffering is a first-class state, not an error: when a queued item is
+  still downloading/remuxing, the screen shows title, thumbnail, and
+  progress; playback starts when the backend marks the rendition ready,
+  or earlier only if progressive serving proves reliable in slice 0.
+
+### backend api
+
+all endpoints require the shared secret (`Authorization: Bearer …`) except
+signed media urls. json in/out; field names are the contract and get
+contract tests.
+
+- `POST /resolve` `{source, url|item_id}` → metadata + a job id, or a
+  typed error (`unsupported`, `private`, `too_long`, `unavailable`).
+- `GET /jobs/{id}` → `{state: queued|fetching|remuxing|ready|failed,
+  progress, error}`. polling at a polite interval from server lua via
+  `http.Fetch`; no websocket requirement in slice 1.
+- `GET /media/{rendition_id}?sig=…&exp=…` → the file, `Range` honored,
+  correct `Content-Type: video/webm`. signatures are short-lived and
+  bound to the rendition, so a leaked url is a leaked viewing window, not
+  a public catalog.
+- `GET /jellyfin/libraries`, `GET /jellyfin/items?parent=…&search=…` →
+  browse/search results normalized to the same metadata shape.
+- `GET /health` → version, yt-dlp version, cache size, queue depth. the
+  addon surfaces backend-down as a screen state, not a lua error.
+
+### youtube source
+
+- yt-dlp is invoked as a subprocess with an argv array, never a shell
+  string; the url is validated to a youtube host and a single video id
+  before it reaches yt-dlp. playlists are out of slice 1 (a playlist url
+  resolves to its first video only if that is unambiguous, else a typed
+  error — open call).
+- caps, all configurable: max duration, max file size, max concurrent
+  jobs, per-requester cooldown. a request that exceeds a cap fails at
+  resolve time with the reason shown in the queue ui, not after a
+  download.
+- cache key is video id + rendition parameters. a second request for the
+  same video is a cache hit and starts immediately. eviction is lru by
+  total bytes with a configured ceiling; eviction never deletes a
+  rendition currently playing on any screen the backend knows about.
+- age-gated / members-only / region-locked videos fail typed. the backend
+  does not carry a logged-in youtube session in slice 1; whether it ever
+  should is an open call with account-risk attached, not a default.
+
+### jellyfin source
+
+- the backend authenticates to jellyfin (`POST /Users/AuthenticateByName`
+  or an api key) and keeps the token server-side. browse goes through
+  `/UserViews` and `/Items`; playback negotiation through
+  `POST /Items/{id}/PlaybackInfo` with a device profile that declares
+  only what stock cef can decode (webm container, vp9/vp8 video,
+  opus/vorbis audio).
+- the open technical question is whether jellyfin will actually emit that
+  profile — direct-play a webm file as-is, remux to webm, or transcode to
+  vp9/vp8 — or whether its transcoding pipeline only realistically
+  produces h.264/aac hls, which stock cef cannot play. slice 0 includes
+  answering this against a real jellyfin server before the jellyfin slice
+  is designed around an assumption. if jellyfin cannot emit a stock-safe
+  stream, the fallback is the backend pulling jellyfin's stream and
+  transcoding/remuxing it itself with ffmpeg — workable, but realtime
+  vp9 encode is expensive and vp8 or a lower cap becomes the honest
+  setting. that trade is decided with numbers, not vibes.
+- stream urls handed to clients are backend proxy urls with signatures,
+  never jellyfin urls carrying `api_key`. progress reporting
+  (`/Sessions/Playing`, `/Progress`, `/Stopped`) is sent by the backend
+  so watched-state and resume points stay true in jellyfin.
+- subtitles: jellyfin subtitle streams are exposed as a selectable track
+  rendered by the player page (`<track>` / vtt) in the jellyfin slice;
+  youtube captions are a later slice via yt-dlp subtitle download,
+  converted to vtt by the backend. neither is slice 1.
+
+### audio
+
+- `<video>` audio in a `DHTML` panel is not spatialized by the engine.
+  the addon attenuates volume by listener distance to the screen
+  (lua computes, javascript applies), with per-player volume and mute
+  convars and a mute-when-unfocused option. that is the slice 1 answer
+  and it matches what the existing addons do.
+- true positional audio would mean splitting audio out to
+  `sound.PlayURL` with a 3d channel and keeping two clocks in agreement;
+  named here as a possible later slice, not assumed.
+
+### permissions and abuse posture
+
+- who may queue, skip, seek, and clear is server configuration: everyone /
+  screen owner / admin, per action. defaults are permissive for a private
+  server and restrictive enough that a public server is not an open
+  ripper by accident.
+- the backend is private infrastructure. it serves signed urls to one
+  group's screens; it is not a public youtube-download service, publishes
+  no catalog, and keeps no index of what was watched beyond its cache.
+  cache contents are deletable on demand, per item and wholesale.
+- the workshop addon, if it ever ships there, contains no backend address
+  and no credentials; self-hosting the backend is documented in the repo
+  readme so any server owner can run their own. shipping a hosted backend
+  for strangers is explicitly not part of this spec.
+
+## slices
+
+0. **proof spike** (local gmod, no repo commitment beyond notes): a
+   throwaway addon entity whose `DHTML` panel plays a vp9/opus webm from
+   an https range server; measure seek accuracy, `currentTime` reporting,
+   drift over ten minutes, texture update cost at 720p, and behavior on
+   stock cef vs gmodpatchtool. in parallel, probe a real jellyfin server
+   with a webm-only device profile and record what `PlaybackInfo`
+   actually returns. slice 0 answers: does the canonical rendition play,
+   does sync hold, can jellyfin feed it.
+1. **youtube rip-and-play**: backend resolve/fetch/remux/cache/serve;
+   addon screen entity, queue, server clock, drift correction, request
+   ui. one screen type, sandbox-friendly. this is the proof the whole
+   idea stands on.
+2. **jellyfin browse-and-play**: library browse/search in the request ui,
+   playback through the backend proxy, progress reporting, subtitle
+   track selection. shape depends on slice 0's jellyfin answer.
+3. **polish**: captions for youtube, per-client rendition selection if
+   probe data warrants it, playlist handling, workshop packaging with
+   self-host docs, contribution back upstream where a fix belongs to the
+   existing addons instead of this one.
+
+## open calls
+
+- project name and repo name (`casuconsulto` org either way); license
+  (mit matches the ecosystem this sits beside).
+- where the backend lives for the first real users: hosted box (egress
+  cost, always-on), the host player's own machine (free, only up when
+  they are), or each group self-hosts. this decides whether slice 1
+  needs multi-tenant secrets or one shared secret.
+- quality cap default: 720p as specced, or 1080p for film nights with
+  the egress bill named.
+- cache ceiling and retention: how many gb, how long, whose disk.
+- playlist urls: reject, first-video-only, or queue-the-playlist.
+- a logged-in youtube session for age-gated videos: account risk vs
+  coverage; default no.
+- whether the screen entity is a tv prop, a resizable panel, a theater
+  screen, or all three; and whether this ever becomes a gamemode
+  (cinema-shaped) rather than an addon. addon-first is the draft
+  position.
+- copyright posture beyond the private-infrastructure stance above:
+  what, if anything, is said publicly about the youtube source, and
+  whether the backend repo is public code with the rip path included or
+  the rip path is a documented-but-separate component.
+
+## references
+
+- samuelmaddock/gm-mediaplayer — the original addon, mit; per-service
+  browser embeds in `DHTML` panels.
+- PurrCoding/gm-mediaplayer (media player redux) and PurrCoding/cinema
+  (cinema fixed edition) — current community continuations; both note
+  playback depends on the cef codecs in the player's install and
+  recommend gmodpatchtool.
+- solsticegamestudios/GModPatchTool — cef 137 replacement with
+  proprietary codecs; site-isolation breaking change for early
+  javascript calls; lua detection snippet via `canPlayType`.
+- gmod wiki, html web engine — cef 86 stock on windows, awesomium on
+  linux main/dev, known media issues including unreliable `currentTime`.
+- jellyfin api — `AuthenticateByName`, `/UserViews`, `/Items`,
+  `POST /Items/{id}/PlaybackInfo` with device profile, direct stream vs
+  transcoding url, `/Sessions/Playing*` progress reporting.

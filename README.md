@@ -51,6 +51,7 @@ each spec usually glosses its own project in its first lines.
 - [discord-admin-bot.md](discord-admin-bot.md) — discord admin bot + casu-mcp discord module — spec v0
 - [discord-control-surface.md](discord-control-surface.md) — tacitus discord bot — control/configuration surface spec v0
 - [elicit.md](elicit.md) — elicit — structured elicitation from oz over arbitrary data (formerly ratify)
+- [gmod-media-player.md](gmod-media-player.md) — gmod media player — rip-and-play youtube + jellyfin, no provider player
 - [hot-swap.md](hot-swap.md) — casu-deck update-in-place / hot-swap roadmap
 - [interface-patterns.md](interface-patterns.md) — interface patterns — all interfaces
 - [irc-predicate-search.md](irc-predicate-search.md) — structured predicate search over irc logs

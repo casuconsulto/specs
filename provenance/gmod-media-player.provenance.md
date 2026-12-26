@@ -1,0 +1,47 @@
+# gmod media player provenance
+
+- direction, attribution, quotes, and incident narrative for
+  `gmod-media-player.md` live here, not in the spec body.
+- status of the design (proposed/ratified, what is inference) is stated in
+  the spec status line; evidence for it accumulates here.
+
+## origin
+
+- 2026-12-26, discord conversation oz pasted into main chat: 【𝄹🆨🆧】⟅𒀱﷽
+  "hello, world!" (NFA) was watching youtube in a gmod media player addon
+  with his grill; videos played about a minute, then the player errored.
+  the same error occurred in waterfox outside gmod. it did not occur in
+  ungoogled-chromium — oz tagged that as the important datum. the
+  workaround was a browser on another monitor, hand-syncing two players.
+  a separate oom/tty death during the workaround had btrfs blamed; not
+  part of this project.
+- oz's proposal, same conversation: "what about a gmod media player that
+  takes a youtube video, rips the video file, then plays the mp4 locally
+  without any bullshit codec problems implicit in using youtube's
+  player". hello, world suggested he would be interested in a mechanism
+  to integrate a jellyfin viewer/player into gmod. oz: "so i think we
+  have a project before us".
+- oz, main chat 2026-12-26 08:41 cst: "yeah, spec draft, side chat. and i
+  got gmod too so i can actually test it". that authorizes this draft and
+  local testing; it does not ratify the design or authorize a build.
+
+## tacitus framing (unratified, in the spec as draft position)
+
+- one addon, two sources behind the same player surface: youtube-via-rip
+  is the proof, jellyfin is the library. backend mediates both so
+  credentials never reach clients and both sources normalize to one
+  stream contract.
+- the mp4 in oz's proposal becomes webm vp9/opus in the spec, because
+  research (2026-12-26) found stock gmod cef 86 has no h.264/aac
+  decoding; mp4 would require every viewer to run gmodpatchtool. this
+  substitution is tacitus's, flagged in the spec as the load-bearing
+  decision, and is oz's to overrule — if the intended audience all runs
+  patched cef, mp4/h.264 is back on the table and jellyfin gets easier.
+- server-owns-the-clock sync, tiered drift correction, signed media urls,
+  slice order (proof spike → youtube → jellyfin → polish), and the
+  private-infrastructure abuse posture are all tacitus draft positions,
+  not oz rulings.
+- the jellyfin webm-emission question is genuinely open: no evidence was
+  gathered on 2026-12-26 that jellyfin's transcoding pipeline will emit
+  vp9/vp8 webm on request. the spec makes answering it part of slice 0
+  rather than assuming either way.
