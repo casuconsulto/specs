@@ -2,10 +2,13 @@
 
 status: slice 1 built and device-verified 2026-12-26
 (founding toast-to-cursor test, dispatch handled
-entries, snapshot 475). building slice 2, authorized
-by oz 2026-12-26 (library go + shell seam, default-on
-routing, error-toast rule). slices 3+ not yet
-authorized. supervisor spec remains evaluation-stage.
+entries, snapshot 475). slice 2 built 2026-12-26
+(library go + shell seam, default-on routing,
+error-toast rule; ci-proven, device cursor live,
+click-filtered leg owed to slice 3). building
+slice 3, authorized by oz 2026-12-26 (viewer module
++ crash banner). slice 4 not yet authorized.
+supervisor spec remains evaluation-stage.
 
 provenance: [provenance/la-logia.provenance.md](provenance/la-logia.provenance.md)
 
