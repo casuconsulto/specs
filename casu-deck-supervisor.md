@@ -1,0 +1,230 @@
+# casu-deck supervisor + daemon modules
+
+status: spec, 2026-12-26. not built. discussion converged
+in the la.logia chat; oz approved capturing it in spec
+form. build sequencing is oz's call.
+
+provenance: [provenance/casu-deck-supervisor.provenance.md](provenance/casu-deck-supervisor.provenance.md)
+
+related: [la-logia.md](la-logia.md) (first consumer),
+[hot-swap.md](hot-swap.md), [module-feed.md](module-feed.md).
+
+## the layer
+
+casu-deck is a supervisor process. it maintains the
+daemons, ensures the shell runs, and facilitates
+reloading where reloading needs to be done. the shell is
+responsible for its own logic; when the shell (or a
+module in it) needs a sidecar dependency — another
+daemon, a brain — it calls the supervisor to get that
+working instead of spawning anything itself.
+
+today three fragmented supervisors exist: the holder
+supervises daemon brain generations and handoff, the
+daemon watchdog relaunches the shell, the shell host
+supervises module dependencies (contract v16). this spec
+unifies them into one dumb process: the holder,
+generalized.
+
+## dumb is the requirement
+
+the supervisor stays dumb. it owns facts about processes,
+never meaning. test: if it has to understand a payload,
+it is in the wrong layer. if its code changes weekly,
+it has failed.
+
+its whole job list:
+
+- reconciliation loop: desired state on disk, actual
+  state from the process table, converge. level-triggered,
+  not event-triggered; missed events and supervisor
+  restarts self-heal by re-deriving.
+- spawn/reap, exit-code capture, heartbeat staleness,
+  crash-loop caps with backoff, restart policy per
+  component manifest. clean exits are never resurrected
+  unless desired state says running.
+- reload facilitation: start new generation, wait for
+  its ready signal, flip the registry pointer, tell the
+  old generation to drain, enforce timeout, kill tree
+  if it will not, roll back if the new one never
+  readies. what drain means is the child's business;
+  the supervisor enforces the clock. overlap vs
+  stop-start is a per-component manifest flag.
+- dependency leases (below).
+- capture: stdout/stderr of everything it spawns, from
+  birth, forwarded to la.logia, spooled capped while
+  la.logia is down. it records that a thing died and
+  how; why is la.logia/diagnostics territory.
+- endpoint allocation: loopback ports handed out and
+  published in the registry; components stop hardcoding
+  port constants and ask.
+- shutdown order (reverse dependency order, timeouts
+  enforced), single-instance lock, job-object resource
+  guardrails (memory/cpu caps, kill tree).
+
+explicitly not its job: message routing between
+components (daemon broker), gating/approvals, log query,
+business config interpretation. supervisor reads
+manifests and desired state only. a supervisor-adjacent
+layer freezing business config at boot caused the
+2026-12-25 brain-handoff refusal; that class is designed
+out here.
+
+api is lifecycle only: `ensure / stop / restart /
+status / lease`. `ensure` takes a declared dependency
+id from a hash-verified manifest, never a command line.
+a general spawn api for modules is an arbitrary-process
+launcher and is refused by construction.
+
+## who supervises the supervisor
+
+desired-state registry on disk; a new supervisor
+readopts running children by pid + start-time + hash
+where adoption is safe, restarts them cleanly where it
+is not. per-component orphan policy: job-object
+kill-on-supervisor-death for things that must not
+orphan, detached-and-readopted for things like the
+player where surviving is the point. supervisor
+self-update is rare and whole-deck-restart-acceptable
+precisely because it is dumb. autostart via os
+mechanism.
+
+## dependency leases and scopes
+
+a dependency declaration gains an owner scope:
+
+- shell-module scope: dies with the module generation
+  (la.logos brain today, contract v16 shape).
+- daemon-module scope: survives shell death, module
+  unload, viewer swaps; dies with the daemon
+  (la.logia sink/store).
+- host/shared scope: multiple consumers, refcounted,
+  idle-evicted per the laziness rule. not built until
+  a real shared dependency exists.
+
+`ensure(dependency-id, scope, owner-generation)`
+returns endpoint + state. supervisor refcounts,
+restarts on crash, and on owner death applies the
+scope rule: module-scoped dies, daemon-scoped persists,
+shared idles out. lease transfer across shell
+generation swaps keeps heavy state (loaded models)
+alive through ui restarts, with a grace period instead
+of instant kill.
+
+## daemon modules
+
+a module is one identity with parts placed where their
+lifecycle fits: shell part, daemon part, dependencies.
+la.logia = shell viewer + daemon sink. la.logos =
+shell module + brain dependency.
+
+daemon modules already exist unnamed (shell watchdog,
+diagnostics, command gating/routing, audit, player
+engine, holder/handoff). naming them modules buys a
+uniform manifest — id, version, state dir, topics/
+endpoints, gateable commands, health, restart policy,
+config section, protocol version — and uniform
+diagnostics.
+
+daemon module does not mean hot-loadable go plugin.
+two tiers:
+
+1. in-process package with manifest + lifecycle
+   interface (start/drain/health/degraded-by-name),
+   state externalized to its own dir/db with schema
+   migrations. update is a daemon generation swap
+   through holder handoff; no shell download dragged
+   along.
+2. daemon-supervised sidecar process when crash
+   isolation or native/heavy work demands it: same
+   manifest, own channel, supervisor owns restart.
+
+no generic daemon-module loader for n=1. manifest +
+registry + lifecycle, la.logia as first instance, then
+retrofit watchdog or diagnostics as the second to prove
+the shape is not la.logia-shaped. generic hot-attach
+waits for an actual external daemon module.
+
+version skew between halves is a named cost: protocol
+version in the manifest, daemon half updates first,
+back-compat window, the other half degrades by name
+instead of failing weird.
+
+## tray: dispatch table, not logic
+
+the supervisor presents the tray icon; it does not
+concern itself with what the tray icon and menu do.
+subordinates expose their own control surface as
+declarative contributions; the supervisor builds a
+dispatch table from what its subordinates tell it,
+renders it, and routes clicks back as opaque
+`{owner, action_id}` dispatch. same pattern as module
+commands and settings rows, at the bootstrap layer.
+
+- fixed small schema: `{section, item_id, label, state,
+  order_hint}`; state is enabled/disabled/checked/
+  badge-count only. no callbacks, no custom rendering,
+  no markup in labels, one submenu level max, item cap
+  per subordinate.
+- items are static; the list is dynamic. presence,
+  enabled, checked, badge change as state pushes.
+  content does not change, except rare negotiated
+  hooks (below).
+- contributions are lease-bound to a subordinate
+  generation; subordinate dies, its items vanish.
+  supervisor's fixed core section always remains:
+  status line, restart shell, restart daemon, open
+  la.logia, quit. shell death shrinks the menu, never
+  deletes it.
+- a subordinate can only register items dispatching to
+  itself. state is pushed, never derived by the
+  supervisor. icon variant is mechanical aggregation:
+  worst declared severity by fixed precedence
+  (ok/degraded/down) plus count.
+- versioned descriptor sets, atomic swap; stale
+  generation contributions refused.
+- dynamic content hook, rare and negotiated: provider
+  declares in its manifest that an item's label is
+  computed; supervisor accepts or refuses at
+  registration based on caps, provider degrades to its
+  static fallback label if refused. hook is pull on
+  menu-open only, tight latency budget (~150ms), menu
+  renders last-known label if the hook misses, result
+  re-validated against the same schema and caps.
+  supervisor invokes, enforces timeout, renders the
+  opaque string, logs failure to la.logia. it never
+  knows why the label says what it says.
+- tray is bootstrap and control, not a primary surface.
+  anything needing dynamic content or explanation is a
+  shell window.
+
+## slices
+
+1. supervisor = holder generalized: desired-state
+   registry, reconciliation, shell + daemon lifecycle,
+   capture forwarding, tray core section. watchdog
+   role moves out of the daemon. acceptance: shell
+   kill self-heals with tray present throughout;
+   crash-loop caps and names degraded state; supervisor
+   restart readopts or cleanly restarts per orphan
+   policy.
+2. dependency leases with scopes; shell host dependency
+   supervision (contract v16) re-expressed as lease
+   requests. acceptance: la.logos brain survives shell
+   generation swap with model loaded; module unload
+   still kills module-scoped dependencies.
+3. daemon-module manifest + registry; la.logia sink as
+   first instance (see la-logia.md), watchdog or
+   diagnostics retrofitted as second.
+4. tray contributions from subordinates + negotiated
+   content hooks.
+
+## open questions
+
+- supervisor binary identity: holder renamed, or new
+  small binary with holder retired into it?
+- tray rendering native win32 in the supervisor vs a
+  minimal ui helper process it supervises.
+- adoption safety per current component (player,
+  daemon brain, shell): which are readoptable, which
+  restart cleanly.

@@ -1,0 +1,23 @@
+# casu-deck supervisor provenance
+
+- oz, 2026-12-26 ~01:41-01:50 cst, la.logia chat:
+  sink is a daemon-side dependency, "now we need to
+  have the notion of daemon modules too"; supervisor
+  process is what casu-deck actually is, maintains
+  daemons, ensures shell runs, shell owns its logic and
+  calls supervisor for sidecar dependencies; supervisor
+  stays dumb, just keeps things running and facilitates
+  reloading; supervisor presents tray icon but does not
+  concern itself with what tray/menu do — subordinates
+  expose control surface, supervisor builds a dispatch
+  table from what subordinates tell it; tray items
+  static, list dynamic, content dynamic only via a
+  hook the provider negotiates.
+- tacitus framing, unratified beyond oz approving spec
+  capture 2026-12-26 ~01:55 cst: holder-generalized
+  unification, lease scopes, daemon-module tiers,
+  tray schema/caps/hook mechanics, slices.
+- grounding: holder/brain split live since 2026-12-17;
+  daemon watchdog shell relaunch since build 147;
+  contract v16 shell dependency supervision snapshot
+  445; shell crash-loop night of 2026-12-25/26.

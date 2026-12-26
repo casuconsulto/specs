@@ -1,171 +1,294 @@
-# la.logia — log aggregator + viewer
+# la.logia — log sink, object stream, viewer
 
-status: spec, 2026-12-26. not built.
-la.logia is a casu-deck module that aggregates every deck
-log source into one structured stream and renders it:
-a viewer window, error surfacing, and the same stream
-behind diagnostics. it exists because tonight's shell
-crashes (2026-12-25 23:52 + 23:59 cst watchdog
-relaunches, WER dumps, no managed exception line)
-could not be diagnosed from what diagnostics returns:
-the wpf tail is capped, download-progress spam evicts
-the crash lines, module errors land in the log without
-toasts, and external pollers re-read whole tails. the
-mirror failure the same night: a la.logos asr error
-toast on oz's screen that diagnostics could not return
-at all — host errors were pullable, the module error he
-was looking at was not. both directions are the same
-defect: what oz sees and what tacitus can pull are two
-different sets.
+status: spec, 2026-12-26. not built. shape converged in
+the la.logia chat; oz approved capturing it in spec
+form. build sequencing is oz's call.
 
 provenance: [provenance/la-logia.provenance.md](provenance/la-logia.provenance.md)
 
-## sources (verified current state)
+related: [casu-deck-supervisor.md](casu-deck-supervisor.md)
+(supervisor, daemon modules, leases, tray dispatch).
 
-- shell: `casu-deck.log` beside the exe, queued writer
-  (`wpf/Services/Hub/Log.cs`), `[yyyy-MM-dd HH:mm:ss]`
-  local stamps, `error:` prefix + full exception chain.
-  native-crash line appended synchronously by CrashHook.
-- daemon: `laplaya-daemon.log` + `laplaya-daemon-stderr.log`
-  in cache dir, UTC ISO stamps, lines duplicated across
-  both files (diagnostics shows every daemon line twice).
-- update: update log beside the exe.
-- modules: host `Log`/`LogError` seam
-  (`IModuleHostContext`), lines interleaved into the
-  shell log with no structured module field; dependency
-  sidecar stdout/stderr forwarded as shell-log lines.
-- diagnostics (go daemon): tails 4 files, `recent_errors`
-  regex-classified, 80KB budget trim, mandatory
-  redaction. external polling = repeated full-tail
-  reads; no cursor, no delta.
+la.logia exists because what oz sees and what tacitus
+can pull are two different sets: a la.logos asr error
+toast on screen that diagnostics could not return at
+all, shell watchdog relaunches whose crash lines were
+evicted from a capped tail by download-progress spam,
+module errors that land in a log without toasts.
+founding acceptance test: a module error toast shown
+on screen is returned by a diagnostics cursor poll.
 
 ## shape
 
-- la.logia is a module (own window = own module), plus a
-  core stream type every producer writes through. the
-  shell owns the sink; modules keep calling the host
-  seam, which gains structure instead of string prefix.
-- one entry: `{seq, ts_utc, source, module?, level,
-  kind, message, exception?, fields?}`. seq is a
-  monotonic per-boot counter; boot id rides the stream
-  header so cursors survive restarts honestly (cursor
-  from a dead boot = named resync, never silent gap).
-- levels: debug/info/warn/error/fatal. kinds are
-  open strings (`update-progress`, `module-swap`,
-  `native-crash`, `watchdog`, `toast`, ...) so new
-  producers need no contract bump; unknown kinds render
-  as plain lines.
-- ring buffer in shell memory (default 20k entries,
-  ini `[logia] ring_entries`), persisted append-only
-  jsonl beside the exe with size rotation
-  (`[logia] max_mb`, default 16, keep 3). the plain-text
-  logs stay during migration; la.logia reads them as
-  legacy sources until producers move.
-- legacy ingestion: tail the four existing files,
-  parse stamps, dedupe daemon/daemon_stderr twins by
-  (ts, message), collapse progress spam
-  (`downloading … NN%`) into one updating entry per
-  artifact. a crash line can never be evicted by
-  progress again: progress entries are replaceable,
-  error/fatal entries are pinned in the ring until
-  acknowledged or rotated by count of errors alone.
+la.logia is one module identity with parts placed by
+lifecycle (see supervisor spec):
+
+- sink/store: a daemon module (in-process tier),
+  daemon-scoped dependency. survives shell death,
+  module unload, viewer swaps. the viewer module never
+  owns the sink; unloading the viewer must not blind
+  the log.
+- viewer: shell module, own window, hotswappable.
+- capture: the supervisor forwards stdout/stderr of
+  everything it spawns, from birth, spooling capped
+  while the sink is down.
+
+producers publish to the sink; consumers subscribe
+with a filter. broker with replay, not pairwise
+reciprocal subscriptions: subscribe means
+`since_seq + filter`, sink replays from the store then
+tails live, no gap between replay and live. a closed
+viewer loses nothing. diagnostics stays pull-with-
+cursor for remote intermittent polling.
+
+routing happens in the sink by rule, not by each
+producer remembering: error/fatal entries raise a
+toast (dedupe window, suppress kinds), fatal/crash
+entries surface on next boot, everything goes to the
+store, live entries go to subscribers. every toast
+shown is itself an entry (kind `toast`, title/body/
+route), whatever its level: if oz saw it, it is in the
+stream and pullable. no toast path bypasses the sink.
+
+## error trapping: no error escapes
+
+no matter what happens, every error is trapped
+immediately and redirected to the logging system.
+unrecoverable errors are still trapped and logged
+before the process dies. trapping is not swallowing:
+after logging, policy decides recover, degrade by name,
+restart the component, or die — but the entry exists
+first, and no error path is silent.
+
+trap points, every layer, installed by default, not
+opt-in per module:
+
+- shell: unhandled exception, dispatcher exception,
+  unobserved task exception, native crash hook.
+  module boundaries (load, activate, command dispatch,
+  keybind dispatch, drain) trap per module: one
+  module's exception degrades that module by name,
+  never takes the shell or its neighbours with it.
+- daemon: panic recovery per daemon module and per
+  request/goroutine boundary the module declares;
+  recovered panic is an error entry with stack, module
+  degrades or restarts per manifest.
+- sidecars/dependencies: exit code, signal, stderr
+  capture, health-check failure — supervisor traps
+  process death itself, so even a sidecar that dies
+  before its logger initializes is logged with source,
+  exit facts, and its last captured output.
+- supervisor: child crash, crash-loop cap trip,
+  handoff refusal, lease failure are entries, not
+  just state.
+- webview/js surfaces: window error and unhandled
+  rejection forwarded as entries tagged with surface.
+
+fatal path: trap handler writes synchronously to the
+emergency append-only file (and flushes the spool)
+before exit; sink ingests on next boot and the crash
+banner surfaces it. native crash: crash hook appends
+the line synchronously, dump referenced as a blob
+object. if the logging path itself fails, fallback is
+the emergency file, then stderr capture by the
+supervisor — the trap never throws, never recurses,
+and a logging failure is itself recorded by the next
+layer out.
+
+acceptance: kill -9 a sidecar, throw in a module
+command, panic a daemon module, native-crash the
+shell — four entries, correctly tagged, toast/banner
+per rule, no silent death and no neighbour damage.
+
+## store
+
+sqlite, WAL, single writer (the sink), typed tables,
+indexes on time/source/module/level/kind, FTS5 on
+message. per-module files rejected: cross-module
+causality becomes a merge across files with clock skew,
+diagnostics re-implements a query engine with regexes.
+one monolithic text log rejected for the same reason.
+
+- raw entry json stored alongside indexed columns;
+  unknown extension keys survive round-trip.
+- blob store by content hash for embedded objects too
+  large to inline; same blob referenced by many
+  entries stored once.
+- retention by level and type; error/fatal pinned
+  longer; progress spam collapses at ingest into one
+  updating entry per artifact, so a crash line can
+  never be evicted by progress again.
+- per-source rate limits; debug/info droppable under
+  flood with a dropped-count entry; warn-and-up never
+  silently dropped, spool to disk.
+- nobody opens the db directly. viewer and diagnostics
+  query through the sink; redaction and caps live at
+  that egress. local-only: no upload, no telemetry.
+
+## entry schema
+
+rich object stream, not a text stream. message is the
+caption, not the payload. plain text lines always
+allowed: message is the only required payload, fields
+and objects are evidence attached when available.
+requiring an object manufactures dummy attachments and
+friction at sanity-test time.
+
+```json
+{
+  "v": 1,
+  "seq": 104822,
+  "ts": "2026-12-26T07:53:55.123Z",
+  "ts_ingest": "2026-12-26T07:53:55.131Z",
+  "source": {
+    "component": "shell | daemon | supervisor | sidecar",
+    "module": "la.logos",
+    "generation": 15,
+    "boot_id": "b-9f31",
+    "pid": 41364,
+    "version": "0.2.0+build.15"
+  },
+  "level": "debug | info | warn | error | fatal",
+  "kind": "asr.take-failed",
+  "message": "transcription failed, audio kept",
+  "fields": { "take_id": "t-881", "decode_ms": 1040 },
+  "objects": [
+    {
+      "type": "logos.take-record",
+      "schema_version": 3,
+      "summary": "take t-881, 5.2s, kept",
+      "inline": { "...": "small json, or absent" },
+      "blob": { "hash": "sha256:...", "size": 812340,
+                "media_type": "audio/wav" }
+    }
+  ],
+  "exception": { "type": "...", "message": "...",
+                 "stack": "...", "inner": null },
+  "correlation_id": "act-5521",
+  "span_id": "sp-91",
+  "parent_span_id": "sp-90"
+}
+```
+
+three zones: envelope reserved and versioned (seq and
+ts_ingest assigned by the sink, never the producer);
+`fields` fully freeform typed json, size/depth capped,
+no registration; unknown top-level keys preserved in
+raw json, rendered, queryable. promotion path: field
+everyone queries gets an index, universal field joins
+the envelope at the next `v`.
+
+level is how bad, kind is what sort of thing. sanity
+emits are `level: info, kind: test` (`log.test(...)`
+sugar): filterable, short retention, excluded from
+error routing. plain stdout lines land message-only,
+kind `stdout`/`stderr`; a line parsing as structured
+json is ingested as an entry.
+
+objects: small json inline; large things by blob hash.
+typed + schema-versioned from day one. viewer renders
+known types, unknown as json tree or download, never
+as a crash. caps per entry/field/blob; redaction at
+the library and again at diagnostics egress. objects
+are evidence attached to an event, not state: routinely
+queried data promotes to a typed table owned by its
+module, log keeps the reference.
+
+sink never rejects an entry for schema sins: oversize
+truncates and flags, unknown level coerces with
+original preserved, malformed object becomes a blob of
+its raw bytes.
+
+## library and api
+
+logging is a first-class citizen in all of the things:
+an api and a library modules include, present by
+default, all output routed to the log tagged with
+metadata about where it came from, time, level, and
+anything else relevant.
+
+- shell modules: logger injected by the host, module/
+  generation bound. existing string `Log` calls keep
+  working as kind `legacy` with metadata around them.
+- daemon modules and sidecars: same library in go,
+  sink endpoint handed over at spawn by the supervisor.
+- everything else: supervisor capture. nothing a
+  supervised process prints escapes the log.
+
+api: `debug/info/warn/error/fatal(kind, message,
+fields)`, `event(kind, message, object)`, `test(msg)`,
+child loggers binding context, scoped spans with
+duration. correlation id propagates shell -> daemon ->
+sidecar: one user action, one traceable thread.
+
+library contract: async bounded queue, never blocks
+the producer, never throws into producer code. fatal
+takes the synchronous emergency path. error trapping
+(above) is installed by the library/host, not left to
+each module to remember.
 
 ## viewer
 
-- `logia.open` palette command + bar/tray entry; slide-out
-  pane like other modules, units get panes: sources as
-  tabs (all / shell / daemon / update / per-module),
-  not a scroll-through-chunks stack.
-- filter: level floor, module, kind, substring/regex
-  search, errors-only toggle. follow-tail toggle;
-  scrolling up pauses follow, badge counts new errors
-  while paused.
+- `logia.open` palette command + tray contribution.
+  sources as tab panes (all / shell / daemon /
+  supervisor / per-module), units get panes.
+- filter: level floor, module, kind, substring/regex,
+  errors-only. follow-tail; scrolling up pauses,
+  badge counts new errors while paused.
 - entry row: time, level shape+label (never color
-  alone), source/module, message; expand for exception
-  chain + fields. copy entry / copy filtered set.
+  alone), source/module, message; expand for fields,
+  objects, exception chain. copy entry / filtered set.
+  export jsonl/text.
 - crash banner: native-crash / watchdog-relaunch /
-  unclean-boot entries surface at top with dump name
-  and relaunch count until dismissed; dismissal is
-  per-entry, persisted.
-- settings rows declared by la.logia: ring size, rotation,
-  error-toast floor (below), progress collapsing.
-
-## error surfacing (toasts missing today)
-
-- module `LogError` and shell `Log.Error` currently
-  write log-only; only some call sites also toast.
-  rule: every error/fatal entry raises an error toast
-  unless its kind is in `[logia] toast_suppress_kinds`
-  or it repeats inside the dedupe window
-  (`[logia] toast_dedupe_secs`, default 300: same
-  source+kind+message-hash aggregates into one toast
-  with a count, la.toasts aggregate shape).
-- every toast shown is itself an entry (kind `toast`,
-  carrying title/body/route), whatever its level: if oz
-  saw it, it is in the stream and pullable. no toast
-  path bypasses the sink.
-- toast click opens la.logia filtered to that entry.
-- toast max lifetime cap applies as to all toasts.
-- fatal/native-crash entries toast on next boot if the
-  process died before surfacing (crash banner + toast,
-  once).
+  unclean-boot entries at top, dump name, relaunch
+  count, dismissed per-entry persisted.
+- toast click opens viewer filtered to that entry.
+- settings rows: retention, error-toast floor and
+  suppress kinds, progress collapsing.
 
 ## external polling / diagnostics
 
-- diagnostics gains a cursor: `log_since={boot_id,seq}`
-  returns only newer entries + `next_cursor`, still
-  redacted, still budget-trimmed oldest-first with
-  `truncated` named. no cursor = current tail shape
-  (back-compat for existing pollers).
-- errors-only polling is a filter on the same cursor,
-  not a re-scan.
-- the stream is local-only: no upload, no telemetry.
-  redaction (token + secret-shaped values) applies at
-  diagnostics egress exactly as today; the on-disk
-  jsonl is the user's own file beside the exe, same
-  trust as today's logs.
+- cursor `log_since={boot_id,seq}`: only newer
+  entries plus `next_cursor`, redacted, budget-trimmed
+  oldest-first with `truncated` named. dead-boot
+  cursor is a named resync, never a silent gap. no
+  cursor keeps current tail shape for back-compat.
+- errors-only is a filter on the same cursor. query by
+  module/level/kind/time/field through the sink.
+- sink unreachable is unknown/stale, never health.
 
 ## slices
 
-1. core entry type + ring + legacy tail ingestion with
-   dedupe/progress-collapse + diagnostics cursor.
-   acceptance: crash-line survival test (progress flood
-   cannot evict error), daemon twin dedupe test,
-   cursor delta + dead-boot resync test, and the
-   founding test: a module error toast shown on screen
-   is returned by a diagnostics cursor poll.
-2. la.logia module viewer + error-toast rule + crash
-   banner. acceptance: module LogError toasts once per
-   dedupe window, click lands filtered; device check
-   over a game (toast cap respected).
-3. producers move to structured writes (shell Log,
-   module seam fields, daemon jsonl), legacy tailing
-   retired per source as each lands. daemon line
+1. sink daemon module: entry type, sqlite + blob
+   store, ingest from supervisor capture + legacy tails
+   (daemon twin dedupe, progress collapse), diagnostics
+   cursor, error-trapping trap points in shell/daemon/
+   supervisor. acceptance: founding test, crash-line
+   survival under progress flood, twin dedupe, cursor
+   delta + dead-boot resync, four-way kill test above.
+2. library (go + shell seam), default-on routing,
+   error-toast rule. acceptance: LogError toasts once
+   per dedupe window, click lands filtered; plain text
+   and kind:test land tagged; library-less sidecar
+   stdout lands tagged.
+3. viewer module + crash banner; device check over a
+   game, toast cap respected.
+4. producers move to structured writes per source;
+   legacy tailing retired per source; daemon line
    duplication dies with its move.
-
-## open questions
-
-- daemon structured log: go-side jsonl file the shell
-  tails, or protocol push to shell sink? tailing keeps
-  daemon independent of shell liveness (crash evidence
-  survives shell death); lean tail.
-- ring persistence across shell restart: jsonl tail on
-  boot replays last N; how far back does the viewer
-  promise? lean: replay to ring capacity, name the
-  horizon in the ui.
-- per-module log files vs one stream: one stream,
-  module field filters. separate files only if a
-  module's volume demands it (named exception).
 
 ## deferred: structure snapshots + probing
 
-not now, revisit after the base system is built (oz,
-2026-12-26): in severe cases, log serialized data
-structures as embedded objects rich enough that the
-viewer can reconstruct them and let oz probe them —
-inspect fields, query inside the snapshot, diff two
-snapshots of the same structure. design constraints
-noted for later: data-only reconstruction (no arbitrary
-type instantiation from log content), type/schema
-version carried with the snapshot, size caps and
-redaction as for any embedded object.
+not now, revisit after the base is built: serialized
+data structures in severe cases, viewer reconstructs
+and allows probing — inspect fields, query inside,
+diff snapshots. data-only reconstruction, type/schema
+version carried (already required), caps and redaction
+as for any embedded object.
+
+## open questions
+
+- sink in-process in daemon vs daemon-supervised
+  sidecar: lean in-process first.
+- retention defaults per level/type, total store budget.
+- slice 4 producer order.

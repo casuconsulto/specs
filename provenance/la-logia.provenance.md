@@ -31,3 +31,17 @@
   data structures in severe cases, viewer reconstructs
   and allows probing; explicitly a special case, not to
   implement now, to discuss after the base is built.
+- oz, 2026-12-26 ~01:39-01:56 cst, la.logia chat:
+  la.logia as log sink for all modules/services, sqlite
+  queryable by service floated, pubsub shape; logging
+  first-class, api + library, default-on, all output
+  routed tagged with origin/time/level; rich object
+  stream, embed actual objects; plain text lines must
+  stay possible, object optional, TEST type floated;
+  schema freeform with certain fields plus extension
+  keys; all errors immediately trapped and redirected
+  to logging, unrecoverable ones still logged.
+  oz approved capturing the converged design in spec
+  and relaying the batch to casu-deck ~01:55 cst.
+  design details beyond oz's points are tacitus
+  framing, unratified as build decisions.

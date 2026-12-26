@@ -45,6 +45,7 @@ each spec usually glosses its own project in its first lines.
 - [bidipoqo-handler-reconciliation.md](bidipoqo-handler-reconciliation.md) — handler reconciliation — standing handler chats, formalized
 - [blog-daily-post.md](blog-daily-post.md) — blog + daily post — spec draft
 - [card-bus.md](card-bus.md) — card bus — api routes, surfaces answer
+- [casu-deck-supervisor.md](casu-deck-supervisor.md) — casu-deck supervisor + daemon modules
 - [casu-hub.md](casu-hub.md) — the hub: laplaya becomes the casuconsulto.click mcp harness
 - [devlog-gitlog.md](devlog-gitlog.md) — two-variant devlog: #devlog + #git-log (+ #git-projects)
 - [discord-admin-bot.md](discord-admin-bot.md) — discord admin bot + casu-mcp discord module — spec v0
@@ -57,6 +58,7 @@ each spec usually glosses its own project in its first lines.
 - [irc-state-store.md](irc-state-store.md) — irc state store — central layout/prefs for la.irc + hardchats
 - [la-cast.md](la-cast.md) — la.cast — casu-deck sends media to the tv, and drives it
 - [la-lay.md](la-lay.md) — la.lay — generalized overlay layer hosting casu-deck module elements over games
+- [la-logia.md](la-logia.md) — la.logia — log sink, object stream, viewer
 - [la-midi.md](la-midi.md) — la.midi
 - [la-pet.md](la-pet.md) — la.pet — desktop tacitus pet
 - [la-toys.md](la-toys.md) — la.toys — little toys in casu-deck
