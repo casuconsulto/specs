@@ -1,8 +1,9 @@
 # la.logia — log sink, object stream, viewer
 
-status: spec, 2026-12-26. not built. shape converged in
-the la.logia chat; oz approved capturing it in spec
-form. build sequencing is oz's call.
+status: building slice 1, authorized by oz 2026-12-26
+(sink daemon module, store, capture/legacy ingest,
+diagnostics cursor, trap points). slices 2+ not yet
+authorized. supervisor spec remains evaluation-stage.
 
 provenance: [provenance/la-logia.provenance.md](provenance/la-logia.provenance.md)
 
