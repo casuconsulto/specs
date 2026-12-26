@@ -33,3 +33,15 @@ sidecar. trust-boundary constraints (lifecycle
 integration ≠ trust merger, own identity/state/
 approver registry/update channel, grant-aware restart)
 are tacitus framing, unratified beyond the direction.
+
+local-agent lane conflicts relayed same night and folded
+in: restart clears memory grants/queue + managed
+authorized_keys (grant-aware/deferred or audited
+revoke-all, never routine); NT SERVICE identity + acl'd
+config/audit/approver registry cannot collapse into deck
+user process; la.logia capture redacts tokens/canonical/
+nonce/signatures/approve urls/private keys, audit hash
+chain agent-owned; signed self-update channel stays,
+ensure must not resurrect revoked/stopped-for-security
+state or bypass kill switch; shell no signing-key
+custody. otherwise tier 2 sidecar fits, per that lane.

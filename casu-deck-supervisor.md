@@ -164,14 +164,30 @@ line. local-agent keeps its own identity, state dir,
 approver registry, audit, and update channel; proposal
 creation stays at the casu-mcp local endpoint, the
 agent claims outbound, casu-deck shell remains a
-display/signing surface for its cards. restart policy
-is grant-aware: supervisor restart must not silently
-drop live grants or the proposal queue — state is
-externalized and readopted, or restart waits for drain.
-its stdout/stderr and lifecycle events feed la.logia
-like everything else; grant/proposal contents follow
-local-agent's own redaction, supervisor capture does
-not widen who can read them.
+display/signing surface for its cards, with no
+signing-key custody in the shell.
+
+invariants the integration must preserve, from the
+local-agent lane:
+
+- restart clears in-memory grants, the proposal queue,
+  and managed authorized_keys. supervisor restart is
+  therefore never routine lifecycle: grant-aware and
+  deferred until drain/expiry, or an explicit audited
+  revoke-all. no silent grant death.
+- service identity stays separate: NT SERVICE account
+  with acl'd config/audit/approver registry never
+  collapses into the deck user process.
+- la.logia capture redacts tokens, canonical proposal
+  bytes, nonces, signatures, approve urls, and private
+  keys; the audit hash chain stays agent-owned,
+  supervisor capture does not widen who can read them.
+- update stays local-agent's signed self-update
+  channel. supervisor ensure must not resurrect a
+  revoked or stopped-for-security state, and never
+  bypasses the kill switch — desired state records
+  stopped-for-security as a state, not a failure to
+  reconcile away.
 
 ## tray: dispatch table, not logic
 
