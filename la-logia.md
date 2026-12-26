@@ -101,6 +101,37 @@ command, panic a daemon module, native-crash the
 shell — four entries, correctly tagged, toast/banner
 per rule, no silent death and no neighbour damage.
 
+## dispatch resolution entries
+
+open sets route through dispatch tables populated by
+declaration, never hardcoded switches; unknown values
+fail loud, never silent fall-through. dispatch tables
+trade switch readability for open-set safety, and
+la.logia pays the traceability back: every dispatch
+resolution is a first-class entry, kind `dispatch`,
+so "who handled X" is a query, not an excavation.
+
+fields: `action`, `owner` (module/component that
+declared it), `handler` (what actually ran),
+`outcome` (handled / unresolved / refused / error),
+`duration_ms`, plus correlation id tying the dispatch
+to entries the handler emits. resolved dispatches log
+at debug/info with short retention; unresolved or
+refused dispatch is warn-or-up and never silently
+dropped — a dispatch nobody handled is an error
+surface, not a no-op. high-frequency resolved
+dispatches may collapse/sample at ingest like progress
+spam, with counts preserved; unresolved never
+collapses away.
+
+slice 1 includes the host action dispatch seam
+(module actions/commands) emitting these entries as
+it converts to a table. other dispatch surfaces
+(keybinds, tray contributions, daemon commands,
+tenants) emit the same kind as they convert; the
+kind and fields are fixed now so queries span all
+of them.
+
 ## store
 
 sqlite, WAL, single writer (the sink), typed tables,

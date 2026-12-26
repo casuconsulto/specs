@@ -45,3 +45,14 @@
   and relaying the batch to casu-deck ~01:55 cst.
   design details beyond oz's points are tacitus
   framing, unratified as build decisions.
+
+## 2026-12-26 dispatch resolution entries
+
+oz go ~02:58 cst in la.logos chat: "yeah throw that in
+there" — dispatch resolution as first-class la.logia
+entry. context: dispatch-table-first rule for open sets
+(AGENTS.md, oz 2026-12-26) after DispatchActionAsync
+hardcoded switch silently dropped logos-hold press edge;
+la.logia logging pays traceability back. relayed from
+la.logos chat to la.logia chat same night, slice 1
+already authorized and building.
