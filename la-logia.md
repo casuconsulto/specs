@@ -5,9 +5,11 @@ status: slice 1 built and device-verified 2026-12-26
 entries, snapshot 475). slice 2 built 2026-12-26
 (library go + shell seam, default-on routing,
 error-toast rule; ci-proven, device cursor live,
-click-filtered leg owed to slice 3). building
-slice 3, authorized by oz 2026-12-26 (viewer module
-+ crash banner). slice 4 not yet authorized.
+click-filtered leg owed to slice 3). slice 3 built
+2026-12-26 (viewer panes/filter/follow-tail/export,
+crash banner, tray, settings rows; snapshot 497,
+ci core 1086/1086 wpf 247/247; device check over a
+game + toast cap owed). slice 4 not yet authorized.
 supervisor spec remains evaluation-stage.
 
 provenance: [provenance/la-logia.provenance.md](provenance/la-logia.provenance.md)
