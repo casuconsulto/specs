@@ -28,3 +28,13 @@
   and tacitus's proposed order. design detail inside each spec
   beyond the sketches is tacitus framing, unratified until built
   or amended.
+- oz, 2026-12-26 17:56 cst, main chat, verbatim: "canonical
+  travel should also return all possible feasible routes that
+  realistically can navigate between the two endpoints. this
+  means we need to figure out how best to rank them" — after
+  riding to 4110 Guadalupe and himself naming the 7 northbound
+  to Vic Mathias transfer and the 7-to-Duval walk as real
+  alternatives the single-answer plan had not returned.
+  enumeration bounds, Pareto reduction, score components, and
+  default-weight placement are tacitus framing implementing
+  that requirement, unratified in detail.

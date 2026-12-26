@@ -46,9 +46,36 @@ travel computation happens in exactly one place; surfaces render.
   centroid) live in the registry the endpoint reads. changing a
   preferred chain is one edit; every surface follows.
 - **alternatives are chains, not generators**: "any other routes"
-  is answered from the same computation's chain list, ranked by
-  arrival then slack. a chain a surface invents on its own is a
-  bug by definition.
+  is answered from the same computation's chain list. a chain a
+  surface invents on its own is a bug by definition.
+- **all feasible routes, ranked**: the endpoint returns every
+  realistic chain between the endpoints, not only a preferred
+  one. enumeration is a bounded graph search over routes, stops,
+  walk legs, and transfers within a departure window; a chain is
+  feasible when it arrives by the deadline plus a stated grace
+  window (or, with no deadline, within a stated horizon), walk
+  legs stay under a stated maximum, transfers stay under a
+  stated maximum, and each transfer buffer meets a minimum
+  scaled by the connecting route's headway. infeasible chains
+  are excluded, never ranked low and shown anyway.
+- **ranking is transparent and tunable**: chains are first
+  reduced to the Pareto frontier (a chain dominated on arrival,
+  duration, transfers, and walk by another chain is dropped,
+  with the dominator named in debug output), then scored.
+  score components, each exposed per chain so the ranking can
+  be inspected and reweighted without code archaeology:
+  arrival slack against the deadline (asymmetric: late is
+  penalized far more than early; excessive early arrival and
+  long exposed waits are penalized mildly), total duration,
+  transfer count, total walk distance, longest single wait,
+  missed-connection recovery (headway of the connecting route:
+  a 10-minute-headway transfer is cheaper than a
+  30-minute-headway one at equal buffer), and registry
+  preference/familiarity as a small tiebreaker only.
+  `chosen` is the top-ranked chain; the full ranked list with
+  component scores is the answer, so "why this one" and "what
+  else" are both answerable from the same payload. default
+  weights are data in the registry, not constants in code.
 - **return leg included**: every answer carries the return chain
   for the event's end time when known, same shape.
 
@@ -66,6 +93,13 @@ travel computation happens in exactly one place; surfaces render.
 4. destination registry editing surface (small): list/add/edit
    destinations + preferred chain, so new recurring trips are
    data entry, not code.
+5. feasible-route enumeration + ranking: bounded graph search,
+   feasibility filters, Pareto reduction, exposed score
+   components, weights as registry data. surfaces render the
+   ranked list; chosen remains the top rank. fixture: the
+   4110 Guadalupe trip must return at least 310→801,
+   7→801 via Vic Mathias, and 7→Duval walk, ranked with
+   reasons, from the same payload.
 
 ## acceptance tests
 
@@ -81,6 +115,10 @@ travel computation happens in exactly one place; surfaces render.
   time is known; omits it cleanly when not.
 - no route/chain literals remain in surface code (grep test over
   view/space sources for route numbers in travel context).
+- fixture trip returns all feasible chains (310→801, 7→801 via
+  Vic Mathias, 7→Duval walk for 4110 Guadalupe), each with
+  component scores; no dominated chain in the list; changing a
+  weight in registry data re-ranks with no code change.
 
 ## reuses
 
