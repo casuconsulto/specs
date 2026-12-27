@@ -1,7 +1,8 @@
 # gmod media player — rip-and-play youtube + jellyfin, no provider player
 
-status: ratified, 2026-12-26. slice 0 proof spike authorized and running;
-slice 1 build not yet authorized. slice 0 results amend this spec before
+status: ratified, 2026-12-26. slice 0 gmod half measured 2026-12-26
+(results below); jellyfin probe still owed. slice 1 build not yet
+authorized. slice 0 results amend this spec before
 slice 1 is designed in detail.
 
 provenance: [provenance/gmod-media-player.provenance.md](provenance/gmod-media-player.provenance.md)
@@ -264,6 +265,34 @@ queued or played on the linked screen. browsing is walking the shelves.
   and no credentials; self-hosting the backend is documented in the repo
   readme so any server owner can run their own. shipping a hosted backend
   for strangers is explicitly not part of this spec.
+
+## slice 0 results (gmod half, 2026-12-26, oz's lenovo, stock 64-bit)
+
+- cef is chromium 86, stock. `canPlayType`: vp9+opus "probably",
+  vp8+vorbis "probably", av1+opus "probably", h264+aac "" (empty).
+  h264/aac mp4 fails with media error 4 (src not supported), exactly as
+  predicted. the webm substitution is confirmed necessary and sufficient
+  on stock installs.
+- vp9 and vp8 both play from an https range server; seek to 60 lands
+  frame-exact (seeked event at 60.015 against a 60.000 server offset).
+- `DHTML` hangs forever loading `http://127.0.0.1` — panel never paints,
+  `loading` never clears. https on a real host loads immediately. media
+  and player page must be https in every deployment shape, including
+  self-hosted on the same machine as the client.
+- `currentTime` reporting is unreliable after seek: reported position
+  raced ahead of the server clock by seconds within a few samples
+  (drift +2.2s growing to +8.7s, +9.4s) while pre-seek samples held a
+  near-constant offset. whether playback itself sped up or only the
+  reported clock races is not yet separated; either way the server clock
+  is truth and client position is approximate, as designed. slice 1
+  drift correction must not chase reported position naively.
+- dev loop that works: dev-fetch bootstrap addon pulling lua from github
+  raw (`gmp_reload`), media/player on a preview https vhost with range
+  support. per-iteration grants are dead.
+
+still owed from slice 0: jellyfin device-profile probe against a real
+server, ten-minute drift run, texture/fps cost at 720p, patched-cef
+behavior, and the sped-up-playback vs lying-clock separation.
 
 ## slices
 
