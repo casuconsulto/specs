@@ -123,6 +123,16 @@ mobile-first, sticky progress, large tap targets, labels never color-only.
 session list -> list view (all items) or one-by-one (next unanswered).
 "i'm done" button sets status done. theme/palette selector (hub rule).
 
+front matter once, questions are just questions: a fresh session opens
+on a welcome screen (title, purpose, decision rule, question count,
+start) exactly once. after start — and on every later open, including
+resumed and partially answered sessions — question screens (one-by-one
+and list, all item kinds) carry no explanation block: compact bar
+(sessions link, progress, view toggle, collapsed about), the question
+filling the screen, answer buttons, back/skip/done nav. purpose and
+decision rule live only in the welcome, the collapsed about panel, and
+the session list; they are never replicated above questions.
+
 ## auth
 
 - oz ui writes: passcode (shared casu passcode hash) -> hmac session

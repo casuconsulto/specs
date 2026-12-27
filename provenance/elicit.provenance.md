@@ -80,3 +80,11 @@ file named debt; one engagement flag shape; sealed rule; text
 fallback). oz, 2026-12-24 20:14 cst: "Yes." — inventory recorded in
 spec, text/record/code-diff slice built dev-first; pattern-grid,
 theme, video remain named debt.
+
+## front matter once (2026-12-27)
+
+oz, 2026-12-27 14:24 cst, screenshot of ansi session: expected opening
+to go straight into the thing; explanation block at top is separate
+from the survey itself — "the survey is just the questions." follow-up
+same minute: all elicit sessions, front matter/welcome once, question
+screens never replicate explanation; general rule spec+ui.
