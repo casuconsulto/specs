@@ -141,3 +141,11 @@ just having just this TV."
 oz asked how searching works while something is playing. tacitus
 proposed picture-in-picture corner + queue-next (play-now only via
 skip), esc back to full video. oz: "your call is good"
+
+## 2026-12-26 22:44 cst — wheel scrolls, click selects
+
+oz: "Okay so it does track where I'm looking but like it tracks where
+I'm looking not the scroll the scroll wheel is the thing it needs to
+capture and have it be what scrolls it not where I happen to be looking
+at. Also maybe allowing it to be the case you can left click to select
+it as well would be a good idea I think. I'ma try using E to select it."

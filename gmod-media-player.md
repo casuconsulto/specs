@@ -227,13 +227,18 @@ title/channel/length of the highlighted result, updating as the
 highlight moves. capture starts at the computer only; screen use
 queues the highlighted result or toggles play/pause, never typing.
 
+results interaction: the wheel is what scrolls the list — captured
+for the whole results phase, never weapon switch; look-hover sets the
+highlight only when aim moves to a new row and never fights the wheel.
+left click on the screen selects, e selects too.
+
 no menu at all: look at the computer, press use, and keystrokes are
 captured in-world until enter — characters appear in the search
 interface on the tv as typed, enter submits, results page draws on the
 tv and is interacted with by looking at it. escape releases capture.
 the derma panel is retired as the input surface.
 
-screen tool: a toolgun-style tool draws the display surface — aim at
+screen tool (built 2026-12-26): a toolgun-style tool draws the display surface — aim at
 one corner, drag, release at the opposite corner, and a pane of that
 size appears on the wall, video sized to it. projector setup on any
 wall, tv entity is just the preset. drawn panes link to the same queue/
