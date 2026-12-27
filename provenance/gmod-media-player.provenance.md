@@ -65,3 +65,9 @@ and built around the level but they sgojod be usable anywhere"
 (sgojod = should, dictation/typing noise). settles the spawnable-furniture
 vs dedicated-map open call: both, generated pieces themed around the
 level, no dependency on it.
+
+## 2026-12-26 21:23 cst — request computer
+
+oz: "I think it would be hilarious if for the YouTube thing it would
+require you to actually go to a computer in game and then look at a
+keyboard and you have to type in what you want to watch and find it."

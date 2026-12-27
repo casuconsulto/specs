@@ -198,6 +198,18 @@ contract tests.
   youtube captions are a later slice via yt-dlp subtitle download,
   converted to vtt by the backend. neither is slice 1.
 
+### the request computer (youtube browsing as a place)
+
+the youtube request surface is a physical computer in the world: a desk,
+a monitor, a keyboard. to queue something you walk to it, look at the
+keyboard, and type what you want to watch; the monitor shows the search
+and results as you type, and picking a result queues it on the linked
+screen. typing is the ritual the same way picking up a case is — the
+request happens in the room, visible to everyone in it, not in a private
+menu. a fast path (chat command / menu) may exist as the shortcut, the
+same way search is the shortcut to walking the shelves; the computer is
+the default surface.
+
 ### the library analog (jellyfin browsing as a place)
 
 the jellyfin library is presented as a physical library you walk into, not
