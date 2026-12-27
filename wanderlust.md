@@ -1,6 +1,6 @@
 # wanderlust — walking telemetry, template instance 1
 
-status: ratified, 2026-12-26. build authorized same day, preview deploy only; no canonical/prod flip, no public signup, no billing, no recurring ingest in this slice.
+status: ratified, 2026-12-26. slice 1 preview deploy only. slice 2 authorized 2026-12-26: authenticated private real-data instance, apple health ingest cadence, timeline ingest path, journey-threshold tuning when real segments exist. no public canonical flip, no public signup, no billing, no managed free-tier decision.
 
 provenance: [provenance/wanderlust.provenance.md](provenance/wanderlust.provenance.md)
 
@@ -14,9 +14,9 @@ one project, three parts, same as every later instance:
 
 1. **repo** — `casuconsulto/wanderlust`, public, code-first. runs end-to-end on the owner's box; the repo is the explanation.
 2. **docs** — readme front door plus `docs/setup.md`, `docs/how-it-works.md`, `docs/decisions.md`, `docs/api.md`. a stranger goes from clone to running without asking anything.
-3. **managed version** — documented shape and limits only in this slice. no public signup exists; private use is local/self-hosted until authenticated hosting is designed.
+3. **managed version** — documented shape and limits only. no public signup exists. slice 2 adds one authenticated private instance for the owner; that is not the managed offering.
 
-shared pieces are declared, not reinvented: identity (passkeys + discord/github oauth) and billing (stripe) arrive with the managed slice; inference is 343-harness if a feature ever needs it; the hub lists the project with two doors, "do it yourself" (repo) and "managed" (when it exists).
+shared pieces are declared, not reinvented: private identity is the casu passcode+passkey shape; discord/github oauth and billing (stripe) arrive with the managed slice; inference is 343-harness if a feature ever needs it; the hub lists the project with two doors, "do it yourself" (repo) and "managed" (when it exists).
 
 free/paid line: the repo is free forever self-hosted. a future managed free tier is limited by history length and import volume; paid buys capacity, history, and support. payment is for compute and time, never for the idea or the code.
 
@@ -24,17 +24,25 @@ free/paid line: the repo is free forever self-hosted. a future managed free tier
 
 ### sources and import
 
-- file import first, manual cadence. drag-and-drop upload in the ui; the same parsers run from the cli.
-- apple health-style telemetry: daily aggregates and timestamped samples (steps, distance, flights, walking speed, step length, asymmetry, double support, energy, headphone audio exposure). accepted shapes: the json export this project defines in `docs/api.md`, and apple health `export.xml` records for the walking quantity types.
-- google timeline/takeout-style segments: activity segments with mode, start/end, distance, and place visits. accepted shapes: takeout semantic-location-history json (`activitySegment` / `placeVisit`) and the project's own segment json.
-- recurring takeout ingest is a later, separately authorized step. nothing in this slice reads a mailbox.
+- file import first. drag-and-drop upload in the ui; the same parsers run from the cli.
+- apple health-style telemetry: aggregates and timestamped samples (steps, distance, flights, walking speed, step length, asymmetry, double support, energy, headphone audio exposure). accepted shapes: the json export this project defines in `docs/api.md`, and apple health `export.xml` records for the walking quantity types. the owner's cadence converts synced apple health metric buckets to wanderlust json and imports them into the private store on a schedule; fidelity is bucket aggregates, not raw samples, and partial current buckets are excluded so re-import stays idempotent.
+- google timeline/takeout-style segments: activity segments with mode, start/end, distance, and place visits. accepted shapes: takeout semantic-location-history json (`activitySegment` / `placeVisit`), modern device `Timeline.json`, a takeout zip containing either, and the project's own segment json. coordinates and raw paths are never stored; only segment mode/time/distance/place label and minimal non-coordinate metadata persist.
+- takeout delivery is owner-generated (drive zip, scheduled export if google offers it) or device-exported `Timeline.json`; ingest checks for new exports and imports idempotently. no google credential is held.
 - imports are idempotent: re-importing the same file changes nothing. every record keeps its source and import batch.
 
 ### store
 
 - per-service sqlite, typed tables, wal. no kv shim.
 - raw imported records are preserved as imported; derived legs/journeys are rebuildable from raw at any time.
-- the public repo and any public preview contain synthetic demo data only. real health/location data never enters git, a public preview, or logs.
+- the public repo and any public preview contain synthetic demo data only. real health/location data never enters git, a public preview, screenshots, or logs. the private instance has its own database outside the staged app directory and outside git, mode-restricted, demo mode off.
+
+### private instance and auth
+
+- one authenticated private host serves the owner's real store. the public preview remains a separate synthetic instance with import refused.
+- auth is the casu shape: passcode bootstrap/fallback (sha256 hash in env, rate-limited), passkey enrollment only from a session, discoverable passkey login, per-host rp equal to the private host, resident key required, transports internal+hybrid, rp name = host, user name/display name `oz@<host>`, user handle `sha256('oz:'+rp)[:16]`, challenge bound to purpose and rp, counter regression refused.
+- session cookie is hmac-signed, 24h, httponly, samesite=strict, secure on https. logout clears it. auth fails closed when unconfigured; a corrupt credential store fails closed rather than resetting.
+- unauthenticated surface is the login page, minimal health (no counts), deploy token, and static assets the login page needs. panes, api, export, and import require a session; private data is absent unauthenticated, not hidden. html redirects to login, api answers 401.
+- secrets live in driver-assembled env files mode 600, never in git, chat, or logs. credential store holds public keys only, mode 600, beside the private database.
 
 ### legs and journeys
 
@@ -62,12 +70,11 @@ free/paid line: the repo is free forever self-hosted. a future managed free tier
 - repo layout, docs skeleton, deploy shape, and free/paid line are the template instance 2 copies without re-deciding.
 - static fallback: same renderer and data shape, standalone, stamped, verified, not deployed.
 - embed/og identity declared at scaffold and verified on the preview surface.
-- preview-first deploy through the driver; canonical flip is a separate decision.
-- laziness default: no always-on process beyond the declared service; the store and renderer load on demand.
+- preview-first deploy through the driver; the private instance deploys through the driver service channel with token observed live; public canonical flip is a separate decision.
+- laziness default: the private instance is socket-activated with idle exit; no unjustified always-on process.
 
 ## open calls
 
 - managed free-tier history limit (natural lever; decided with the managed slice).
-- recurring takeout ingest cadence and mailbox route (separately authorized).
-- authenticated private hosting shape for real data (passkey per-host rp per site convention).
-- journey gap threshold tuning against real data once private use starts.
+- journey gap threshold tuning against real timeline segments once an export lands; synthetic data does not tune thresholds.
+- phone-width visual proof on the owner's device for the private surface.
