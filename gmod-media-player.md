@@ -310,9 +310,17 @@ queued or played on the linked screen. browsing is walking the shelves.
   raw (`gmp_reload`), media/player on a preview https vhost with range
   support. per-iteration grants are dead.
 
-still owed from slice 0: jellyfin device-profile probe against a real
-server, ten-minute drift run, texture/fps cost at 720p, patched-cef
-behavior.
+jellyfin probe (2026-12-26, jellyfin 12.4.0 on oz's lenovo, three test
+items h264/hevc/mp3-audio): best case. a webm-only device profile gets
+`SupportsTranscoding=true` with an http `stream.webm` transcoding url,
+`VideoCodec=vp9,vp8&AudioCodec=opus,vorbis`, for every item. jellyfin
+does the transcode; the backend proxies it and never transcodes
+jellyfin media itself. auth note: 12.4 wants the api key in
+`Authorization: MediaBrowser ..., Token="..."`; `X-Emby-Token` and
+`api_key=` query both 401.
+
+still owed from slice 0: ten-minute drift run, texture/fps cost at
+720p, patched-cef behavior.
 
 ## slices
 
