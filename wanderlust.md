@@ -60,6 +60,7 @@ free/paid line: the repo is free forever self-hosted. a future managed free tier
 ### ui
 
 - mobile-first, sensible desktop; units get panes/tabs (days, trips, patterns, import), scrolling is for reading.
+- granular reporting: hourly health buckets are the finest synced grain; each day drills down to hours and every leg; patterns aggregate by hour. daily-only reporting is not sufficient.
 - lowercase display typography; theme/palette/font selection per site convention, persisted, applied immediately.
 - nothing depicted by color alone: mode, conflict, and estimate states carry shape/label encodings alongside color.
 - finished surfaces carry no process narration: no placeholder, pending, or not-wired naming. a feature is wired or absent.
@@ -72,6 +73,19 @@ free/paid line: the repo is free forever self-hosted. a future managed free tier
 - embed/og identity declared at scaffold and verified on the preview surface.
 - preview-first deploy through the driver; the private instance deploys through the driver service channel with token observed live; public canonical flip is a separate decision.
 - laziness default: the private instance is socket-activated with idle exit; no unjustified always-on process.
+
+## later slice: coarse live location transitions
+
+approved in principle, not built in the private retrospective slice:
+
+- coarse state only: home / not-home / known-place. transitions between
+  those states are the record; there is no trail, no coordinate stream,
+  and no stored path.
+- current state plus a transition log the owner controls (view, export,
+  delete). nothing finer is retained, and nothing leaves the private
+  instance.
+- known places are owner-named labels; the mechanism that detects a
+  transition never persists where the owner was between places.
 
 ## open calls
 

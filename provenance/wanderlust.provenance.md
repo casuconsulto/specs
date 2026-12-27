@@ -24,3 +24,10 @@
 - 2026-12-26 evening: tacitus recommended private real-data slice next (canonical flip and free-tier limits premature until oz lives in it and thresholds survive real legs); oz tapped/chose "build the private real-data wanderlust slice". scoped as authenticated private hosting, apple health + timeline ingest cadence, journey-threshold tuning against real data, 390px mobile check. public preview stays synthetic. not authorized: public signup/billing, managed free-tier decisions, exposing real data publicly, public canonical marketing flip.
 - 2026-12-26: oz said "I'll do takeout." instructed: takeout.google.com, deselect all, location history (timeline) only, zip, monthly scheduled export if offered, destination google drive, tell us done. fallback: iphone google maps settings → location & privacy → timeline → export Timeline.json if takeout yields only settings/encrypted backups.
 - verified before build: no real takeout/timeline export or apple export.xml in workspace (only synthetic fixture); apple health metrics synced 2026-10-30..2026-12-26, raw sample types empty, so cadence uses metric buckets.
+
+- 2026-12-26 evening: oz approved coarse live location transitions
+  (home/not-home/known-place, no trail, current state plus a transition
+  log he controls) as a later slice, reviving a dec 15 idea; spec-only
+  in the private slice. same evening oz asked for more granular
+  reporting; hourly buckets + per-leg + day drill-down + patterns by
+  hour became a slice requirement.
