@@ -82,3 +82,13 @@ host runs backend + server, clients auto-download addon lua on join.
 ## 2026-12-26 21:48 cst — backend on host computer
 
 oz: "backend on host computer (aka lenovo in this case)".
+
+## 2026-12-26 22:12 cst — hdmi search + loading ui
+
+oz, after slice 1 proof: "the computer is crazy. but the proof of
+concept works. it needs some sort of ui showing that it is loading,
+etc, as well as finding a way to put the actual search and results on
+the computer screen. for youtube could just have it ike te computer is
+connected via hdmi to the tv and the seearch interface pops up on the
+tv, you select it on the tv, etc, and then "now loading..." until the
+video plays"

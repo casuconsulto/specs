@@ -222,6 +222,14 @@ menu. a fast path (chat command / menu) may exist as the shortcut, the
 same way search is the shortcut to walking the shelves; the computer is
 the default surface.
 
+the request computer is connected to the screen like a pc over hdmi:
+using the computer puts the search interface on the tv itself, results
+render on the tv, selection happens there, and the tv shows a loading
+state ("now loading...", title, progress where known) from queue until
+playback starts. the computer monitor mirrors or idles; the tv is the
+display. loading state is part of the screen at every stage — resolving,
+fetching, buffering — never a silent black rectangle.
+
 ### the library analog (jellyfin browsing as a place)
 
 the jellyfin library is presented as a physical library you walk into, not
