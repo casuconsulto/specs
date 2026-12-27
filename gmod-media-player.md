@@ -222,6 +222,12 @@ menu. a fast path (chat command / menu) may exist as the shortcut, the
 same way search is the shortcut to walking the shelves; the computer is
 the default surface.
 
+no menu at all: look at the computer, press use, and keystrokes are
+captured in-world until enter — characters appear in the search
+interface on the tv as typed, enter submits, results page draws on the
+tv and is interacted with by looking at it. escape releases capture.
+the derma panel is retired as the input surface.
+
 diegetic rule: any random person walking up can see what you are doing
 in the world, no private menus. the search surface replicates the
 visuals of a video streaming website — query typed letter by letter,

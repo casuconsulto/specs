@@ -106,3 +106,14 @@ and scroll the list while looking at it. basically you go to the
 computer to type in the search and then interact with the screen to do
 the rest. or we could just have it all on the screen itself, with a
 button next to it to enable the search mode or whatever"
+
+## 2026-12-26 22:24 cst — keystroke capture, no menu
+
+oz: "yeah it not show anything on tv.really it shouldn't pop up a menu
+at all. i know this probably is difficult but it would be cool if what
+it popped up was a search interface on the tv, and then it captured
+your keystrokes while you were looking at the computer (look at it,
+press e, then captures keystrokes until you hit enter) and while you
+are typing it puts the characters in the interface on the tv, then upon
+pressing enter it submits it and draws a results page that you interact
+with by looking at"
