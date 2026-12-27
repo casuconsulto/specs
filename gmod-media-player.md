@@ -222,6 +222,17 @@ menu. a fast path (chat command / menu) may exist as the shortcut, the
 same way search is the shortcut to walking the shelves; the computer is
 the default surface.
 
+diegetic rule: any random person walking up can see what you are doing
+in the world, no private menus. the search surface replicates the
+visuals of a video streaming website — query typed letter by letter,
+thumbnails and titles popping up, selection, loading — without
+embedding the provider's own page. interaction split: type the query at
+the computer, then interact with the screen itself for the rest: look
+at a result and use to select it, scroll the list while looking at it.
+an all-on-screen variant (button by the screen enables search mode) is
+acceptable where no computer is spawned; the tv remains the display
+either way.
+
 the request computer is connected to the screen like a pc over hdmi:
 using the computer puts the search interface on the tv itself, results
 render on the tv, selection happens there, and the tv shows a loading

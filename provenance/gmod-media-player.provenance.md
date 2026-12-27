@@ -92,3 +92,17 @@ the computer screen. for youtube could just have it ike te computer is
 connected via hdmi to the tv and the seearch interface pops up on the
 tv, you select it on the tv, etc, and then "now loading..." until the
 video plays"
+
+## 2026-12-26 22:15 cst — diegetic search
+
+oz: "it should be the case that any random person can walk up on the
+thing and seee what youre doing diegetically. obviously we can't
+directly ebed youtube in there but whatever we can do to replicate the
+visuals of loading up a video streaming website, typing in a query,
+thumbnails and titles etc popping up, then selecting a video. maybe
+could have it be that the results pop up on the screen and then you can
+look at the result you want and interact with it to select it somehow.
+and scroll the list while looking at it. basically you go to the
+computer to type in the search and then interact with the screen to do
+the rest. or we could just have it all on the screen itself, with a
+button next to it to enable the search mode or whatever"
