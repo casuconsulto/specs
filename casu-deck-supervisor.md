@@ -2,7 +2,11 @@
 
 status: spec, 2026-12-26. not built. discussion converged
 in the la.logia chat; oz approved capturing it in spec
-form. build sequencing is oz's call.
+form. build sequencing is oz's call. evaluated
+2026-12-27 against casu-deck main `5e40d38` (la.logia
+slices 1-4 + sqlite store landed since capture; the
+sink runs in-process in the daemon, tier 1 de facto,
+without manifest or registry yet).
 
 provenance: [provenance/casu-deck-supervisor.provenance.md](provenance/casu-deck-supervisor.provenance.md)
 
@@ -19,12 +23,21 @@ module in it) needs a sidecar dependency — another
 daemon, a brain — it calls the supervisor to get that
 working instead of spawning anything itself.
 
-today three fragmented supervisors exist: the holder
-supervises daemon brain generations and handoff, the
-daemon watchdog relaunches the shell, the shell host
-supervises module dependencies (contract v16). this spec
-unifies them into one dumb process: the holder,
-generalized.
+today the fragmented supervisors are: the shell
+spawns the daemon and kill-escalates a wedged one
+(DaemonService, respawn backoff); the daemon watchdog
+relaunches the shell (it runs in the inline daemon or
+the brain generation, not the holder); the holder
+supervises daemon brain generations and handoff only
+when `holder_enabled` + `holder_process_split` are on
+(both default off in the shipped ini; the holder is a
+mode of casu-daemon.exe, not its own binary); the
+shell host supervises module dependencies (contract
+v16); the bootstrapper casu-deck.exe parents the shell
+and propagates its exit code; the staged updater
+(shell exe `--apply-update`) owns whole-zip apply.
+this spec unifies them into one dumb process: the
+holder, generalized.
 
 ## dumb is the requirement
 
@@ -83,8 +96,9 @@ readopts running children by pid + start-time + hash
 where adoption is safe, restarts them cleanly where it
 is not. per-component orphan policy: job-object
 kill-on-supervisor-death for things that must not
-orphan, detached-and-readopted for things like the
-player where surviving is the point. supervisor
+orphan, detached-and-readopted where surviving is
+the point (the daemon: the player lives in its
+brain). supervisor
 self-update is rare and whole-deck-restart-acceptable
 precisely because it is dumb. autostart via os
 mechanism.
@@ -252,18 +266,26 @@ commands and settings rows, at the bootstrap layer.
    requests. acceptance: la.logos brain survives shell
    generation swap with model loaded; module unload
    still kills module-scoped dependencies.
-3. daemon-module manifest + registry; la.logia sink as
-   first instance (see la-logia.md), watchdog or
-   diagnostics retrofitted as second.
+3. daemon-module manifest + registry; la.logia sink
+   retrofitted as first instance (it already runs
+   in-process in the daemon; the slice adds manifest,
+   lifecycle, and registry, not the sink — see
+   la-logia.md), watchdog or diagnostics retrofitted
+   as second.
 4. tray contributions from subordinates + negotiated
    content hooks.
 
 ## open questions
 
-- supervisor binary identity: holder renamed, or new
-  small binary with holder retired into it?
+- supervisor binary identity: the holder is a mode of
+  casu-daemon.exe, not a binary, so the options are
+  that mode generalized, the bootstrapper casu-deck.exe
+  grown into it (it already parents the shell), or a
+  new small binary with holder retired into it.
 - tray rendering native win32 in the supervisor vs a
   minimal ui helper process it supervises.
-- adoption safety per current component (player,
+- adoption safety per current component (daemon,
   daemon brain, shell): which are readoptable, which
-  restart cleanly.
+  restart cleanly. the player lives in the daemon
+  brain, so player survival is daemon survival, not a
+  separate orphan policy.

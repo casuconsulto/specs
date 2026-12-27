@@ -45,3 +45,16 @@ chain agent-owned; signed self-update channel stays,
 ensure must not resurrect revoked/stopped-for-security
 state or bypass kill switch; shell no signing-key
 custody. otherwise tier 2 sidecar fits, per that lane.
+
+## 2026-12-27 evaluation
+
+evaluated against casu-deck main `5e40d38` (fresh
+worktree, read-only). factual corrections folded into
+the spec body: fragmented-supervisor inventory (shell
+DaemonService, watchdog in brain/inline daemon, holder
+flag-gated mode of casu-daemon.exe, v16 host,
+bootstrapper parent, staged updater), la.logia sink
+already in-process tier 1 de facto, player lives in
+daemon brain. conflict verdicts, first-slice and
+sequencing recommendations delivered in the evaluation
+report, not spec law.
