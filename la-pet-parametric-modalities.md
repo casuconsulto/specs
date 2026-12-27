@@ -1,0 +1,201 @@
+# la.pet — parametric acts, chains, movement modalities, room mode
+
+status: spec, 2026-12-27. not built. extends
+[la-pet.md](la-pet.md); the behavior registry
+(`themes/pet-registry.json`, vendored into the module)
+and act stack remain the base.
+
+provenance: [provenance/la-pet-parametric-modalities.provenance.md](provenance/la-pet-parametric-modalities.provenance.md)
+
+## shape
+
+- acts are what the pet does; modalities are the physics
+  he does them under. modalities compose with any act
+  and with each other; no act hardcodes its own edge,
+  depth, or gravity behavior.
+- autonomy is the identity on every surface. user
+  control (possess mode, user insert) is a guest mode,
+  never the primary loop.
+- the cat's whim is always a weight. an act or chain may
+  declare a preference (wrap vs wall, target, strength);
+  the preference biases the roll and never zeroes the
+  alternatives. forced outcomes exist only in explicit
+  preview/dispatch.
+- terrarium first: new modalities are proven in room
+  mode (own rect, own platforms) before graduating to
+  the desktop, where furniture is real windows.
+
+## parametric acts
+
+registry acts gain declared parameters with types,
+ranges, and defaults; sampling fills parameters,
+preview/dispatch can set them, the behavior editor
+exposes them. an act instance is (act, params).
+
+first parametric acts:
+
+- `bat-toy(strength, angle)`: paw bat against the toy.
+  strength scales both the impulse into toy physics and
+  the windup pose; a barely-touch and a full send do
+  not animate the same. angle aims the rally.
+  `cat-knock-toy` is the unparameterized ancestor and
+  is subsumed.
+- `pounce(target, arc, miss-chance)`: stalk, crouch,
+  butt-wiggle, launch. target is cursor, toy, insert,
+  or a point. miss chance is load-bearing.
+- `hide-peek(edge, peek-fraction)`: behind a window or
+  room-platform edge, ears/eyes out.
+- existing acts parameterized in place: `cat-zoomies`
+  (speed, path shape straight/zigzag/arc, direction
+  changes), `explode` (scatter radius, reassembly
+  target, glyph spin), `orbit-loop` (radius,
+  revolutions, center self/cursor/toy), `barrel-roll`
+  (direction, revolutions, travel distance),
+  `echo-ghost`/`split-echo` (delay, count, offset),
+  glyph/shape morphs (target character; chained morphs
+  spell), follow/chase (kept distance, spring lag —
+  temperament as numbers).
+
+## chains
+
+- a chain is a list of steps: (act, params,
+  wait-condition). wait-conditions include act-complete,
+  toy-at-intercept, cursor-near, timer, landed.
+- chains are sampled like acts (weight, cooldown,
+  battery affinity) and can also be dispatched.
+- user wins: grabbing the toy, poking, or dragging the
+  pet cancels a chain cleanly at the next step boundary
+  (immediately for toy grabs).
+- reference chain, self-rally: bat-toy(hard) → predict
+  toy trajectory (toy physics is deterministic) → wrap
+  to intercept → stalk/wait → bat-toy back. exchange
+  count capped; cooldown after.
+- other named chains: hunt (stalk → pounce(toy) →
+  bat → wrap → intercept), zoomie-lap (zoomies → wrap
+  → zoomies), perch-knock (perch → knock toy off →
+  dive-swoop → catch), ambush (hide-peek → cursor-near
+  → pounce(cursor)), wind-down (knead → loaf →
+  sleep-curl → ear-twitch, battery picks entry point),
+  morph-spell (glyph morphs spelling a short word).
+
+## bat-cursor frequency
+
+- `cat-bat-cursor` happens more often: fatter idle
+  weight and a cursor-reactive trigger (cursor near +
+  moving gives a bat chance outside the idle pool).
+- cursor-reactive batting must not fight the user:
+  suppressed while a mouse button is down, during
+  passkey ceremony, fullscreen-hide, and overlay-summon
+  hide; rate-limited so working near the cat is not a
+  slap fight. click pass-through behavior is unchanged.
+
+## wrap / wall modality (topology)
+
+- wrap is a movement modality, not an act: coordinates
+  are toroidal on the wrap axis, so any travel crosses
+  the edge and re-enters opposite with momentum kept.
+  an explicit wrap act also exists as a performed bit,
+  invocable away from edges.
+- crossing renders split-body: tail still leaving one
+  edge while the head enters the other, same height,
+  one continuous step. this is a deliberate, scoped
+  exception to the no-clipping rule; everywhere else
+  the full body stays inside its field. implementation:
+  mirror window on the opposite edge drawing the same
+  glyphs offset by one work-area width, alive only for
+  the crossing (particle-window pattern).
+- edges are negotiable: each edge contact resolves as
+  wrap, wall-bounce/parkour, wall-run (travel along
+  the edge), or wall-cling. the act declares a
+  preference (zoomies lean parkour, follow leans wrap);
+  whim is always a weight in the roll.
+- follow/chase use shortest toroidal path: cursor near
+  one edge, cat near the other, he cuts through the
+  wall. targets (home, perch, examine, toy) are
+  unwrapped to the nearest copy by the movement layer.
+- climbing needs a surface: window sides/frames and
+  room platforms are climbable; the bare screen edge
+  is topology (wrap/parkour/cling), climbable only
+  reluctantly when it is the only way up.
+
+## z modality (depth)
+
+- position is (x, y, z); scale is how z renders.
+  scale alone reads as growing, so depth couplings are
+  part of the modality: screen-speed scales with z
+  (same world-speed), y drifts toward a horizon as z
+  recedes (soft floor; acts may override), glyph
+  density shifts with z (near = larger/sparser glyphs,
+  far = finer).
+- min/max scale limits: readability floor, screen-
+  eating ceiling. hit ellipse and click pass-through
+  follow scale.
+- acts compose: zoomies toward viewer, pounce in z,
+  bat toy away shrinking into distance, loaf at max
+  near scale.
+
+## gravity modality
+
+- toggleable mode. ground is the bottom of the work
+  area (desktop) or room floor; gravity pulls, landing
+  squashes, idle acts happen on the floor.
+- ascent only by effort: jump impulse, climbing
+  surfaces, pounce arcs as real parabolas. no flying
+  in gravity mode.
+- perches are platforms: window top edges standable,
+  sides climbable. a window moving/closing under him
+  drops him. acts reinterpret rather than disable:
+  zoomies sprint the floor, bat-toy rally becomes
+  juggling, loaf on a window top.
+- flipping gravity on mid-air drops him from wherever
+  he is. that is a feature.
+
+## room mode, insert, possess, open world
+
+tiers, in build order:
+
+1. desktop autonomous (exists) + modalities above.
+2. room mode: a dedicated window, the cat's own space —
+   platforms, shelves, perches, toy, things to knock
+   off shelves. autonomous, same acts/modalities.
+   terrarium for proving modalities.
+3. user insert: an embodied avatar in room mode (and
+   later desktop) the user controls to interact —
+   bat the toy back, get pounced on, get rubbed
+   against — instead of being a disembodied cursor.
+4. possess mode: direct control of the cat. optional,
+   same physics.
+5. open world: explore the computer as a glitch cat,
+   windows/folders as terrain. someday tier, named so
+   it does not haunt smaller slices.
+
+## slices
+
+1. parametric act schema + bat-toy(strength, angle) +
+   bat-cursor frequency (weight + cursor-reactive).
+2. chains + self-rally reference chain.
+3. wrap/wall modality on desktop (split-body mirror
+   window, edge resolution roll, toroidal targets).
+4. room mode terrarium with gravity + platforms;
+   gravity graduates to desktop after.
+5. z modality (couplings, limits), room first.
+6. pounce + hide-peek + parameterized zoomies/orbit.
+7. user insert; possess mode; open world stays named,
+   unsliced.
+
+each slice: registry/editor/preview surfaces updated,
+tests for sampling/chain/edge-resolution logic in
+core, device check named before calling it done.
+
+## open questions
+
+- does the toy wrap too (rally through the wall), or
+  is wrap cat-only?
+- wrap axis: horizontal only, or vertical too (through
+  the taskbar, in from the top)?
+- multi-monitor: wrap within one work area or across
+  the virtual screen?
+- room mode persistence: does the room keep state
+  (knocked-off things stay knocked off) between opens?
+- insert appearance and controls (keyboard-first).
+- z limits and horizon strength, on device.

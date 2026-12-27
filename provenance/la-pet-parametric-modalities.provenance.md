@@ -1,0 +1,64 @@
+# la.pet parametric modalities — provenance
+
+- origin 2026-12-27 ~02:08 cst, la.pet chat. oz noticed
+  he never sees la.pet batting at the mouse anymore.
+  checked in code: `cat-bat-cursor` is idle-pool only,
+  weight 0.9 against ~40 idle acts, 100s cooldown,
+  idle sampling off in follow/wander, 20s since last
+  interaction, reduced motion disables it. oz: batting
+  is fine to happen more often, cats do that a lot.
+  tacitus proposed fatter idle weight + cursor-reactive
+  trigger; oz: "both rly".
+- oz's two behaviors: wrap, imagined as Mortal Kombat
+  Scorpion — flies off one side, comes in the other;
+  and batting the toy with different strengths, barely
+  hit to flying. chained: bat it, step off to the
+  side, come around where the ball is about to be, bat
+  it again, play with itself. chaining behaviors
+  generally to make other interesting ones.
+- oz on wrap rendering: he had asked for no clipping
+  outside the pet's area, but wrap is the exception —
+  walking into thin air on the left while reappearing
+  on the right at the same time. split-body across
+  both edges, one continuous step.
+- tacitus's parametric candidates (pounce, hide-peek,
+  mirror, chase-tail, bonk, fall; parameterizing
+  zoomies/explode/orbit/echo/barrel-roll/morphs/follow)
+  and chain examples were proposed in chat; oz did not
+  pick among them before the spec — pounce/hide-peek/
+  zoomies/orbit in slices are tacitus's short list,
+  unratified.
+- oz: any act could compose with wrap; wrap should not
+  be just a behavior (explicit wraps away from screen
+  edges can be), it should be a movement modality.
+- oz: edges can be walls too — zoomie up to them and
+  parkour off them. walls are mostly suggestions
+  depending on what the behavior wants; screen edges
+  can be a wall or a path as needed. he can climb
+  walls; most cats climb surfaces. side edge climbable
+  in theory, sometimes the only way to get anything
+  done.
+- tacitus proposed act preference + whim roll for
+  wrap-vs-wall; oz: that sounds right, but cat's whim
+  should always be a weight.
+- oz: third dimension — grow bigger/smaller within a
+  limit to simulate moving in z. depth couplings
+  (speed/y/glyph density) and soft floor are tacitus's
+  framing, unratified in detail.
+- oz: gravity mode toggle — pet bound to the bottom of
+  the screen, ascend only by climbing perches etc.
+  current floating behavior stays fine as the other
+  mode.
+- oz: this is slowly becoming a game; a game mode
+  where the cat has its own actual space to explore
+  more freely. autonomous like desktop; maybe a mode
+  where you control him; someday a weird little open
+  world "explore your computer as a glitch cat";
+  primary mode autonomy, maybe with a user insert to
+  interact embodied rather than using the mouse.
+- terrarium-first slice order and tier list are
+  tacitus's structuring of oz's pieces, unratified.
+- open questions in the spec (toy wrap, vertical wrap,
+  multi-monitor, room persistence, insert controls,
+  z limits) were asked in chat and not yet answered;
+  spec does not decide them.
