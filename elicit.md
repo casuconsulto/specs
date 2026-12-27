@@ -557,3 +557,16 @@ public and link-token forms assume hostile or careless traffic:
   public, at-cap-or-expiry for link-token.
 - open: respondent edit-after-submit window. recommendation:
   editable until expiry via submission token, edits versioned.
+
+## ansi bursts + general shape
+
+- verdict payload `ansi_lines[]` renders an irc burst as appeared
+  (mirc incl. extended 16-98, hex, ansi sgr; black monospace block),
+  `context` carries channel/nick/time, `keys` maps options to
+  shortcut characters. sealed classifier verdicts never enter the
+  service; items carry an opaque burst id for post-label scoring.
+- shape across item types: one item at a time by default (first
+  unanswered, resumable, back/skip nav; list view linked),
+  phone-sized answer buttons, desktop shortcut keys (pairwise a/b,
+  verdict keys or 1..n, rating digits, tuple member labels toggle,
+  s skip, u back). answering advances to the next unanswered.
