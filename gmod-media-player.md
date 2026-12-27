@@ -1,8 +1,8 @@
 # gmod media player — rip-and-play youtube + jellyfin, no provider player
 
-status: ratified, 2026-12-26. slice 0 gmod half measured 2026-12-26
-(results below); slice 1 authorized by oz
-2026-12-26 21:27 cst and built same night: backend + addon + player,
+status: ratified 2026-12-26; slice 0 answered, slice 1 built and
+proven end-to-end on oz's lenovo 2026-12-26 (host backend, youtube
+rip, webm playback in stock cef). slice 2 not yet authorized.
 deployed preview at gmp.preview.casuconsulto.click (socket-activated,
 driver token verified live). open empirical blocker: youtube
 bot-checks both hosted-box ips (ec2, cloudzy) even with a po-token
