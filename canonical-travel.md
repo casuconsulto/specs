@@ -96,7 +96,15 @@ travel computation happens in exactly one place; surfaces render.
 4. destination registry editing surface (small): list/add/edit
    destinations + preferred chain, so new recurring trips are
    data entry, not code.
-5. feasible-route enumeration + ranking: bounded graph search,
+5. next-event travel page: one openable endpoint/page that
+   shows, for the next calendar event with a known destination,
+   the ranked list of travel plans (all feasible chains with
+   legs, depart/arrive per leg, generated-at, chosen marked),
+   plus the return plans when the event end is known. no
+   destination picking, no parameters required for the common
+   case — open it, read the plans. same payload as the api;
+   the page is a renderer, not a second computation.
+6. feasible-route enumeration + ranking: bounded graph search,
    feasibility filters, Pareto reduction, exposed score
    components, weights as registry data. surfaces render the
    ranked list; chosen remains the top rank. fixture: the

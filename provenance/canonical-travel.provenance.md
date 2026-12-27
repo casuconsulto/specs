@@ -39,3 +39,4 @@
   default-weight placement are tacitus framing implementing
   that requirement, unratified in detail.
 - oz, 2026-12-26 17:58 cst, main chat, verbatim: "arriving 40 minutes early isn't necessarily undesirable I like getting to places early. but that doesn't mean I want that to be a heavily weighted ranking criterion" — slack component amended: earliness near-neutral/mildly positive, low weight either direction; exposed en-route wait is the penalized thing.
+- oz, 2026-12-26 18:01 cst, main chat, verbatim: "it would be useful if there could be an endpoint I could open up and it would just show me the list of travel plans for my next event." — next-event travel page slice added.
