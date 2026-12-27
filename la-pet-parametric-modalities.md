@@ -45,6 +45,14 @@ first parametric acts:
   or a point. miss chance is load-bearing.
 - `hide-peek(edge, peek-fraction)`: behind a window or
   room-platform edge, ears/eyes out.
+- `mirror(lag, axis-flip)`: copies cursor movement at
+  an offset; flipped axis is comedy, lagged is eerie.
+- `chase-tail(radius, speed, catch?)`: circles,
+  occasionally wins.
+- `bonk(target, strength)`: headbutt, bat's sibling.
+- `fall(bounces)`: gravity takes him, lands with
+  dignity optional. mostly gravity-mode, usable as a
+  performed bit outside it.
 - existing acts parameterized in place: `cat-zoomies`
   (speed, path shape straight/zigzag/arc, direction
   changes), `explode` (scatter radius, reassembly
@@ -179,7 +187,9 @@ tiers, in build order:
 4. room mode terrarium with gravity + platforms;
    gravity graduates to desktop after.
 5. z modality (couplings, limits), room first.
-6. pounce + hide-peek + parameterized zoomies/orbit.
+6. pounce + hide-peek + mirror + chase-tail + bonk +
+   fall + parameterized zoomies/orbit/explode/echo/
+   barrel-roll/morphs/follow.
 7. user insert; possess mode; open world stays named,
    unsliced.
 

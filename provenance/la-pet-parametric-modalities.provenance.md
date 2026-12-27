@@ -24,10 +24,9 @@
 - tacitus's parametric candidates (pounce, hide-peek,
   mirror, chase-tail, bonk, fall; parameterizing
   zoomies/explode/orbit/echo/barrel-roll/morphs/follow)
-  and chain examples were proposed in chat; oz did not
-  pick among them before the spec — pounce/hide-peek/
-  zoomies/orbit in slices are tacitus's short list,
-  unratified.
+  and chain examples were proposed in chat; oz
+  2026-12-27: "also i like all of your proposed
+  beaviors from earlier" — all ratified into the spec.
 - oz: any act could compose with wrap; wrap should not
   be just a behavior (explicit wraps away from screen
   edges can be), it should be a movement modality.
