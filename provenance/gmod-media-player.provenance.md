@@ -149,3 +149,15 @@ I'm looking not the scroll the scroll wheel is the thing it needs to
 capture and have it be what scrolls it not where I happen to be looking
 at. Also maybe allowing it to be the case you can left click to select
 it as well would be a good idea I think. I'ma try using E to select it."
+
+## 2026-12-26 23:08-23:10 cst — multi-pane, audio, two-click draw
+
+oz: ~7 drawn panes, only one playing, rest black. then: multiple
+panes each own audio source, funny desync possible. tacitus design,
+oz direction: default audio nearest pane only, `gmp_pane_audio
+nearest|all` keeps desync chaos opt-in.
+
+oz on draw interaction: click twice — first click top-left corner,
+second click bottom-right; drag-release makes unintended proportions;
+preview follows aim between clicks; right-click cancels pending
+corner; esc/tool switch cancels.

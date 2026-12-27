@@ -238,11 +238,20 @@ interface on the tv as typed, enter submits, results page draws on the
 tv and is interacted with by looking at it. escape releases capture.
 the derma panel is retired as the input surface.
 
-screen tool (built 2026-12-26): a toolgun-style tool draws the display surface — aim at
-one corner, drag, release at the opposite corner, and a pane of that
-size appears on the wall, video sized to it. projector setup on any
-wall, tv entity is just the preset. drawn panes link to the same queue/
-computer; aspect from the drawn rectangle, video letterboxed inside.
+screen tool (built 2026-12-26): a toolgun-style tool draws the display
+surface — click the top-left corner, click the bottom-right corner
+(two clicks; drag-release made unintended proportions), preview
+rectangle follows aim between clicks, right-click/esc/tool-switch
+cancels a pending corner. a pane of that size appears on the wall,
+video letterboxed centered inside it. projector setup on any wall, tv
+entity is just the preset. drawn panes link to the same queue/computer.
+
+multi-pane: every screen/pane mirrors the same queue/clock. default
+audio is nearest-pane only — one shared panel/video/audio source per
+client, its texture drawn on every quad, volume from the nearest
+pane, late-drawn panes join mid-video at the server-clock offset.
+`gmp_pane_audio all` restores per-pane panels (each pane its own
+audio source, desync chaos opt-in), capped at 8 panels.
 
 diegetic rule: any random person walking up can see what you are doing
 in the world, no private menus. the search surface replicates the
