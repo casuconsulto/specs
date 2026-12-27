@@ -105,8 +105,9 @@ travel computation happens in exactly one place; surfaces render.
    case — open it, read the plans. same payload as the api;
    the page is a renderer, not a second computation.
    surface shape: the dashboard is that page; travel for the
-   next event sits near the top. tapping/clicking the travel
-   block pops out a window/pane with full directions for the
+   next event sits near the top. tapping/clicking an event
+   entry/row itself (in the events list, including the side
+   list) pops out a window/pane with full directions for the
    chosen chain, and the other feasible chains are present in
    that pop-out, collapsed/hidden by default but viewable —
    alternatives one tap away, not cluttering the main surface
