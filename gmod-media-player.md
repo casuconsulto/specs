@@ -1,9 +1,14 @@
 # gmod media player — rip-and-play youtube + jellyfin, no provider player
 
 status: ratified, 2026-12-26. slice 0 gmod half measured 2026-12-26
-(results below); jellyfin probe still owed. slice 1 build not yet
-authorized. slice 0 results amend this spec before
-slice 1 is designed in detail.
+(results below); jellyfin probe still owed. slice 1 authorized by oz
+2026-12-26 21:27 cst and built same night: backend + addon + player,
+deployed preview at gmp.preview.casuconsulto.click (socket-activated,
+driver token verified live). open empirical blocker: youtube
+bot-checks both hosted-box ips (ec2, cloudzy) even with a po-token
+provider; resolve/fetch proven from a residential-shaped egress (vm)
+but not from the preview host. backend placement open call now has
+that datum. search works from the preview host.
 
 provenance: [provenance/gmod-media-player.provenance.md](provenance/gmod-media-player.provenance.md)
 
@@ -135,7 +140,8 @@ mbit/s per viewer, so a two-hour film for four viewers is on the order of
 ### backend api
 
 all endpoints require the shared secret (`Authorization: Bearer …`) except
-signed media urls. json in/out; field names are the contract and get
+signed media urls, `GET /health` (unauthenticated minimal, driver
+verification), and `GET /.deploy-token` (public deployment nonce). json in/out; field names are the contract and get
 contract tests.
 
 - `POST /resolve` `{source, url|item_id}` → metadata + a job id, or a
