@@ -104,6 +104,13 @@ travel computation happens in exactly one place; surfaces render.
    destination picking, no parameters required for the common
    case — open it, read the plans. same payload as the api;
    the page is a renderer, not a second computation.
+   surface shape: the dashboard is that page; travel for the
+   next event sits near the top. tapping/clicking the travel
+   block pops out a window/pane with full directions for the
+   chosen chain, and the other feasible chains are present in
+   that pop-out, collapsed/hidden by default but viewable —
+   alternatives one tap away, not cluttering the main surface
+   and not requiring a chat question to surface.
 6. feasible-route enumeration + ranking: bounded graph search,
    feasibility filters, Pareto reduction, exposed score
    components, weights as registry data. surfaces render the
