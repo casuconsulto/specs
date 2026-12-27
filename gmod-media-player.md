@@ -282,17 +282,19 @@ queued or played on the linked screen. browsing is walking the shelves.
 - `currentTime` reporting is unreliable after seek: reported position
   raced ahead of the server clock by seconds within a few samples
   (drift +2.2s growing to +8.7s, +9.4s) while pre-seek samples held a
-  near-constant offset. whether playback itself sped up or only the
-  reported clock races is not yet separated; either way the server clock
-  is truth and client position is approximate, as designed. slice 1
-  drift correction must not chase reported position naively.
+  near-constant offset. playback itself looked and sounded normal
+  throughout (oz, same run): the reported clock lies, the video does
+  not. server clock is truth, client position is approximate, and
+  slice 1 drift correction must not chase reported position naively —
+  correction anchors on seek/play events and server time, not on
+  `currentTime` samples.
 - dev loop that works: dev-fetch bootstrap addon pulling lua from github
   raw (`gmp_reload`), media/player on a preview https vhost with range
   support. per-iteration grants are dead.
 
 still owed from slice 0: jellyfin device-profile probe against a real
 server, ten-minute drift run, texture/fps cost at 720p, patched-cef
-behavior, and the sped-up-playback vs lying-clock separation.
+behavior.
 
 ## slices
 
