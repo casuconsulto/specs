@@ -114,6 +114,17 @@ modules. it owns mediation, never domain.
   continuous: provider loads, matches form; provider
   unloads, matches dissolve to absence; a better or
   nearer provider registering later can re-match.
+- **methods, not just names**: each capability
+  declaration carries its methods. a provider registers
+  the method(s) that *provide* the capability (typed
+  signature: inputs, output, sync/async, streaming if
+  it streams); a consumer registers the method that
+  *receives* it — handler invoked when the capability
+  is delivered, matched, changed, or withdrawn. the
+  broker routes calls through the registered methods;
+  neither side ever holds a reference to the other.
+  a capability with no method on either side is an
+  incomplete declaration and refuses registration.
 - **multiple providers**: when several modules provide
   one capability, the broker picks by declared
   preference, then provider priority, then first

@@ -50,3 +50,8 @@
   this spec; spec relay follows. build lanes belong to
   casu-deck chat; la.pet extraction touches la.pet chat
   seams (parametric slices).
+- oz 2026-12-27 ~14:04 cst: "for each capability it
+  provides or needs it can it also provides a method to
+  provide it or receive it or whatever" — capability
+  declarations carry provider methods and receiver
+  methods; broker routes through them.
