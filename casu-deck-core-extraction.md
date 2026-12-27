@@ -101,11 +101,30 @@ manifest, overlay registry), `Hub/Update*.cs`,
 one generic broker module mediating between any two
 modules. it owns mediation, never domain.
 
-- **service registry**: a module registers a named,
-  versioned service (interface + implementation) on
-  load, unregisters on unload. consumers resolve by
-  name + version range through the broker; no
-  compile-time module-to-module reference exists.
+- **capability matching**: a module registers with
+  the broker declaring capabilities it **provides**,
+  capabilities it **needs** (required; module degrades
+  or refuses load without a provider, per declaration),
+  and capabilities it **wants** (optional; feature
+  lights up when a provider appears, hides when it
+  leaves). each capability is named + versioned with a
+  declared interface. the broker matches needs/wants
+  to providers — a module never names the module it
+  depends on, only the capability. matching is
+  continuous: provider loads, matches form; provider
+  unloads, matches dissolve to absence; a better or
+  nearer provider registering later can re-match.
+- **multiple providers**: when several modules provide
+  one capability, the broker picks by declared
+  preference, then provider priority, then first
+  registered; the consumer can see and override the
+  match in the registry view. ambiguity is surfaced,
+  never silently bound.
+- **capability graph**: provides/needs/wants across
+  all modules is a visible graph in the deck — who
+  provides what, whose needs are unmet, whose wants
+  are dark. unmet needs are doctor findings, not
+  runtime surprises.
 - **events**: publish/subscribe topics with typed
   payloads declared by the publisher; subscribers
   tolerate publisher absence (hot-swap unload is

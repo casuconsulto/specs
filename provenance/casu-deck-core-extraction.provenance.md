@@ -33,7 +33,16 @@
   to be like a law broker module that can just act as
   a broker between any two generic modules." then:
   "la.broker lol" — name is oz's.
-- la.broker design (registry/events/absence/lifecycle/
+- oz 2026-12-27 ~14:04 cst, broker mechanism: "a
+  capabilities thing where a module can register with
+  the broker and say what capabilities it wants and
+  what capabilities it needs and then the broker can
+  match the module up with the necessary module that
+  provides those or the ones that need those."
+  provides/needs/wants split, continuous matching,
+  multiple-provider resolution, and capability graph
+  are tacitus's elaboration of oz's mechanism.
+- rest of la.broker design (events/absence/lifecycle/
   versioning/primitive packs/observability/grants),
   move method, and order are tacitus's structuring,
   unratified beyond oz's law and the broker concept.
