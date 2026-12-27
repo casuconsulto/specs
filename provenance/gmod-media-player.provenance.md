@@ -117,3 +117,11 @@ press e, then captures keystrokes until you hit enter) and while you
 are typing it puts the characters in the interface on the tv, then upon
 pressing enter it submits it and draws a results page that you interact
 with by looking at"
+
+## 2026-12-26 22:40 cst — selected-pane thumbnails
+
+oz unsure between thumbnails beside every row vs list + thumbnail of
+currently selected video in pane to the right; selected-pane design
+implemented per relay. same round: e at screen locked into typing
+(capture must be computer-only), wheel switched weapons instead of
+scrolling.

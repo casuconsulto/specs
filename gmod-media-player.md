@@ -222,6 +222,11 @@ menu. a fast path (chat command / menu) may exist as the shortcut, the
 same way search is the shortcut to walking the shelves; the computer is
 the default surface.
 
+results layout: list left, selected pane right — big thumbnail plus
+title/channel/length of the highlighted result, updating as the
+highlight moves. capture starts at the computer only; screen use
+queues the highlighted result or toggles play/pause, never typing.
+
 no menu at all: look at the computer, press use, and keystrokes are
 captured in-world until enter — characters appear in the search
 interface on the tv as typed, enter submits, results page draws on the
