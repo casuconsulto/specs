@@ -339,6 +339,18 @@ behavior.
    self-host docs, contribution back upstream where a fix belongs to the
    existing addons instead of this one.
 
+## distribution shape (settled 2026-12-26)
+
+one host runs the backend and hosts the gmod server (or a dedicated
+server points at their backend). joining players install nothing by
+hand: gmod sends the addon lua to clients automatically on join
+(workshop collection or fastdl), each client renders the screen locally
+in its own cef, and media streams from the host's backend to every
+client. the backend is the host's machine because it holds credentials,
+cache, and egress; clients hold nothing. a player who wants their own
+library runs their own backend for their own server — hosts are
+per-group, clients are everyone who joins.
+
 ## open calls
 
 - project name and repo name (`casuconsulto` org either way); license

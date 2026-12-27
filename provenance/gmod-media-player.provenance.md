@@ -71,3 +71,10 @@ level, no dependency on it.
 oz: "I think it would be hilarious if for the YouTube thing it would
 require you to actually go to a computer in game and then look at a
 keyboard and you have to type in what you want to watch and find it."
+
+## 2026-12-26 21:43 cst — distribution question
+
+oz asked whether everyone needs the same script installed to view, or
+one host has it and it translates to other players; and said ultimately
+there will have to be hosts and client ones. answer recorded in spec:
+host runs backend + server, clients auto-download addon lua on join.
