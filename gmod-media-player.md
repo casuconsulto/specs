@@ -233,6 +233,12 @@ interface on the tv as typed, enter submits, results page draws on the
 tv and is interacted with by looking at it. escape releases capture.
 the derma panel is retired as the input surface.
 
+screen tool: a toolgun-style tool draws the display surface — aim at
+one corner, drag, release at the opposite corner, and a pane of that
+size appears on the wall, video sized to it. projector setup on any
+wall, tv entity is just the preset. drawn panes link to the same queue/
+computer; aspect from the drawn rectangle, video letterboxed inside.
+
 diegetic rule: any random person walking up can see what you are doing
 in the world, no private menus. the search surface replicates the
 visuals of a video streaming website — query typed letter by letter,

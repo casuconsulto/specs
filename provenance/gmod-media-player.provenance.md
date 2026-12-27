@@ -125,3 +125,13 @@ currently selected video in pane to the right; selected-pane design
 implemented per relay. same round: e at screen locked into typing
 (capture must be computer-only), wheel switched weapons instead of
 scrolling.
+
+## 2026-12-26 22:43 cst — draw-a-screen tool
+
+oz: "Another thought I had is it'd be cool if there could be a tool
+that you could use to just draw the surface on which you want it to be
+like cast into and by draw I mean like you aim at one corner and then
+you drag and you let go at the other corner and it'll make a pane of
+that size and it'll size whatever you're going to play onto that so you
+can make like a projector type setup or whatever on a wall instead of
+just having just this TV."
