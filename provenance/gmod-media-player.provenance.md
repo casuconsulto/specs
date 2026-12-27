@@ -78,3 +78,7 @@ oz asked whether everyone needs the same script installed to view, or
 one host has it and it translates to other players; and said ultimately
 there will have to be hosts and client ones. answer recorded in spec:
 host runs backend + server, clients auto-download addon lua on join.
+
+## 2026-12-26 21:48 cst — backend on host computer
+
+oz: "backend on host computer (aka lenovo in this case)".
