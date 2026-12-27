@@ -135,3 +135,9 @@ you drag and you let go at the other corner and it'll make a pane of
 that size and it'll size whatever you're going to play onto that so you
 can make like a projector type setup or whatever on a wall instead of
 just having just this TV."
+
+## 2026-12-26 22:40-22:42 cst — search over playback, pip
+
+oz asked how searching works while something is playing. tacitus
+proposed picture-in-picture corner + queue-next (play-now only via
+skip), esc back to full video. oz: "your call is good"

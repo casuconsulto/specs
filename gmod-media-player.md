@@ -258,6 +258,17 @@ playback starts. the computer monitor mirrors or idles; the tv is the
 display. loading state is part of the screen at every stage — resolving,
 fetching, buffering — never a silent black rectangle.
 
+search over playback is a layer, not an input switch: searching while
+a video plays shrinks the playing video to a corner picture-in-picture
+(same video element, css resize only, source never reloads, server
+clock keeps running), now-playing title captioned in the corner.
+selecting a result queues it next — play-now only via skip — and the
+tv footer says so ("e queues next"). a queued item loading under
+current playback shows as a small indicator, never a full-screen
+takeover; full-screen loading is only for when nothing is playing.
+escape/tab leaves search and returns to the full video, query
+preserved hidden for resume at the computer.
+
 ### the library analog (jellyfin browsing as a place)
 
 the jellyfin library is presented as a physical library you walk into, not
