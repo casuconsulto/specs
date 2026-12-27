@@ -86,9 +86,12 @@ structural, after the brains move:
   contract assemblies pays only if select_components
   learns finer deps; decide after extraction, with
   churn data.
-- `Core/Player/*` (2,881) is shell domain until la.playa
-  extraction; out of scope here, named so it is not
-  mistaken for done.
+- `Core/Player/*` (2,881) + `wpf/Player/` + MainWindow
+  player partials: la.playa is its own module. player
+  domain moves into it like every other brain;
+  la.library/la.search already consume `LibraryCache`/
+  `Playlists` across the line — those become brokered
+  capabilities, not core references.
 
 stays in core: `Hub/Modules/*` (host, dependencies,
 manifest, overlay registry), `Hub/Update*.cs`,
@@ -222,8 +225,10 @@ shell↔module (contracts stay the shell seam).
    one shell-service seam each.
 7. shared primitive packs: Vim, Readline, keybinds.
 8. OptionsRegistry/Config row registration.
-9. contracts split decision, with post-extraction
-   churn data.
+9. la.playa module extraction (player domain out of
+   shell + core; library/search seams brokered).
+10. contracts split decision, with post-extraction
+    churn data.
 
 ## open questions
 
@@ -236,5 +241,3 @@ shell↔module (contracts stay the shell seam).
 - la.logia absent from `LaplayaWpf.csproj` references —
   channel-only or unbundled bug? independent of this
   spec, answer before its move.
-- does la.playa extraction join this program or stay
-  its own spec?

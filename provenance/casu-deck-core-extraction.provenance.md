@@ -60,3 +60,12 @@
   it" — method collections on either side; partial
   satisfaction declarable, broker composes or reports
   partially met.
+- oz 2026-12-27 ~14:06 cst: "la.playa should be it's
+  own module. the surfaces thing I was talking to you
+  about needs to be figured out. and so does the
+  supervisor thing whole we're at it" — la.playa
+  extraction joins this program (step 9); surfaces spec
+  does not exist yet (queue was la.logia gaps ->
+  surfaces -> supervisor); supervisor spec exists
+  (casu-deck-supervisor.md, 2026-12-26, not built,
+  sequencing oz's call).
