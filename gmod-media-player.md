@@ -2,7 +2,8 @@
 
 status: ratified 2026-12-26; slice 0 answered, slice 1 built and
 proven end-to-end on oz's lenovo 2026-12-26 (host backend, youtube
-rip, webm playback in stock cef). slice 2 not yet authorized.
+rip, webm playback in stock cef). slice 2 jellyfin library built 2026-12-26 (backend source,
+shelf/cases/room kit; dedicated .bsp later), oz test owed.
 deployed preview at gmp.preview.casuconsulto.click (socket-activated,
 driver token verified live). open empirical blocker: youtube
 bot-checks both hosted-box ips (ec2, cloudzy) even with a po-token

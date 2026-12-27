@@ -161,3 +161,7 @@ oz on draw interaction: click twice — first click top-left corner,
 second click bottom-right; drag-release makes unintended proportions;
 preview follows aim between clicks; right-click cancels pending
 corner; esc/tool switch cancels.
+
+## 2026-12-26 23:11 cst — slice 2 authorized
+
+oz: "and then we can start on the jellyfin thing"
