@@ -125,6 +125,16 @@ modules. it owns mediation, never domain.
   neither side ever holds a reference to the other.
   a capability with no method on either side is an
   incomplete declaration and refuses registration.
+  either side may register a *collection* of methods
+  instead of one: a provider's method set jointly
+  satisfies the capability (broker dispatches each
+  call to the method whose signature fits), and a
+  consumer's receiver set splits delivery by kind.
+  partial sets are declarable — a provider satisfying
+  some methods of a capability registers exactly those,
+  and the broker matches the remainder from another
+  provider or reports the capability partially met in
+  the graph, never pretending it is whole.
 - **multiple providers**: when several modules provide
   one capability, the broker picks by declared
   preference, then provider priority, then first

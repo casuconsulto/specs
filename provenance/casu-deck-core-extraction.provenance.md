@@ -55,3 +55,8 @@
   provide it or receive it or whatever" — capability
   declarations carry provider methods and receiver
   methods; broker routes through them.
+- oz 2026-12-27 ~14:04 cst: "or it could even provide
+  like an array or a collection of methods to satisfy
+  it" — method collections on either side; partial
+  satisfaction declarable, broker composes or reports
+  partially met.
