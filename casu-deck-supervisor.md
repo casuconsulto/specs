@@ -1,6 +1,8 @@
 # casu-deck supervisor + daemon modules
 
-status: spec, 2026-12-26. not built. discussion converged
+status: spec, 2026-12-26. slice 1 (lifecycle + tray
+core only, per evaluation) built 2026-12-27, default
+off, not cut over on device. discussion converged
 in the la.logia chat; oz approved capturing it in spec
 form. build sequencing is oz's call. evaluated
 2026-12-27 against casu-deck main `5e40d38` (la.logia
@@ -253,14 +255,35 @@ commands and settings rows, at the bootstrap layer.
 
 ## slices
 
-1. supervisor = holder generalized: desired-state
-   registry, reconciliation, shell + daemon lifecycle,
-   capture forwarding, tray core section. watchdog
-   role moves out of the daemon. acceptance: shell
-   kill self-heals with tray present throughout;
-   crash-loop caps and names degraded state; supervisor
-   restart readopts or cleanly restarts per orphan
-   policy.
+1. lifecycle + tray core only (evaluation cut slice 1
+   down; capture forwarding deferred, capture = death
+   facts only). built 2026-12-27: `casu-supervisor.exe`
+   (new small binary, go/cmd/supervisor) owns shell +
+   daemon spawn/restart, watchdog logic moved from the
+   daemon (stale heartbeat + armed + pid identity +
+   crash-loop cap 3/10min), wedged-holder kill, native
+   win32 tray core (status with degraded named, restart
+   shell/daemon, dynamic start/stop toggles, quit).
+   no leases/contributions/endpoints/stream capture.
+   default off behind `[hub] supervisor_enabled`;
+   shipping is not cutover. supervised shell gets
+   `CASU_SUPERVISOR=1` (own tray suppressed, daemon
+   autolaunch left to supervisor: never two tray
+   icons); supervised daemon gets
+   `LAPLAYA_SHELL_WATCHDOG=false` (supervision moves,
+   never doubles). desired state on disk
+   (`casu-supervisor-desired.json`); shell exit reason
+   (`quit`/`kill`/`handoff` in the heartbeat) is
+   translated by the supervisor: quit/kill persist
+   desired stopped, handoff keeps desired running and
+   a successor that never heartbeats or later dies is
+   relaunched. acceptance (device checks owed): shell
+   kill -9 self-heals tray present throughout; handoff
+   successor dying relaunches, tray-quit does not;
+   crash-loop cap names degraded in tray; wedged
+   daemon killable from tray with shell dead;
+   supervisor restart readopts/clean-restarts; never
+   two tray icons after cutover.
 2. dependency leases with scopes; shell host dependency
    supervision (contract v16) re-expressed as lease
    requests. acceptance: la.logos brain survives shell
@@ -277,15 +300,34 @@ commands and settings rows, at the bootstrap layer.
 
 ## open questions
 
-- supervisor binary identity: the holder is a mode of
-  casu-daemon.exe, not a binary, so the options are
-  that mode generalized, the bootstrapper casu-deck.exe
-  grown into it (it already parents the shell), or a
-  new small binary with holder retired into it.
-- tray rendering native win32 in the supervisor vs a
-  minimal ui helper process it supervises.
+slice 1 proceeded on lean defaults where oz had not
+yet ruled; each is a reversible choice, not a ruling:
+
+- binary identity: new small binary
+  `casu-supervisor.exe`, shipped in the shell
+  component. holder stays a daemon mode for now.
+- tray: native win32 in the supervisor, no helper.
+- quit semantics: tray quit stops shell + daemon,
+  persists desired stopped, supervisor exits; next
+  supervisor start shows tray start toggles and does
+  not resurrect. shell-only quit stays the shell's
+  own quit (desired shell stopped, daemon untouched).
+- desired-state writer: supervisor (tray + cli verbs)
+  plus supervisor translation of shell exit reasons.
+  the shell never writes desired state directly.
+
+still open:
+
 - adoption safety per current component (daemon,
   daemon brain, shell): which are readoptable, which
-  restart cleanly. the player lives in the daemon
-  brain, so player survival is daemon survival, not a
-  separate orphan policy.
+  restart cleanly. slice 1 adopts a fresh-heartbeat
+  shell and a probe-answering daemon, clean-restarts
+  only desired-stopped or self-spawned-wedged
+  components; an adopted wedged daemon is degraded in
+  the tray and killed only on tray restart (player
+  lives in the daemon brain). an adopted pre-supervisor
+  daemon still has its shell watchdog on until tray
+  restart replaces it.
+- autostart ownership at cutover (run key points at
+  casu-deck.exe today), and supervisor self-update
+  while it is the running tray/lifecycle owner.

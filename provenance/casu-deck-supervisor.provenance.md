@@ -58,3 +58,13 @@ already in-process tier 1 de facto, player lives in
 daemon brain. conflict verdicts, first-slice and
 sequencing recommendations delivered in the evaluation
 report, not spec law.
+
+## 2026-12-27 slice 1 build
+
+built on lean defaults named in the spec body (new
+binary, native tray, quit semantics, desired-state
+writer) because oz's decisions were not yet answered;
+tacitus choices, reversible, unratified. default off,
+no device cutover. pre-supervisor patches (dependency
+clean-exit restart, logia sink single-writer) had
+landed in snapshot 520 before the build.
