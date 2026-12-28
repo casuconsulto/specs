@@ -969,3 +969,17 @@ building beyond memorials, combat of any kind (ever, section 2.3),
 canonical flip, final game name, free-mode name. open questions in
 section 4 stay open unless this spec closes them by name; it closes
 none.
+
+### 8.10 oz eyeball of 2a, 2026-12-28
+
+oz flew 2a and called it a solid first pass. directives:
+
+- mouse locked, the bottom verb buttons are unclickable — every verb
+  needs a keyboard bind, discoverable in the hint text.
+- direct ship control is a deviation from noctis and he appreciates
+  it; keep it.
+- travel should replicate the look and feel of noctis itself
+  (drive sequence, streaks, ceremony), direct control notwithstanding.
+- the cabin has the right feel but is too polished — reads as a room
+  in a house, not a ship. de-polish toward a drifter cabin:
+  cramped, utilitarian, worn.
