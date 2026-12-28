@@ -126,3 +126,24 @@ extension version-mismatch failure mode, slice 5 placement,
 artifact-dump guard wording. the pattern, the library
 direction, the enumeration verb, and oz-origin mcp fetches
 are oz's; the names are drafting.
+
+## language + library shape (oz, 2026-12-28 16:53 cst)
+
+- language rule: nothing new in python unless oz explicitly
+  says so or python specifically benefits, justification
+  stated; go and javascript primary; build briefs name the
+  language. delegate-fetch's python stands, no rewrite —
+  the rule is forward-looking, and its python default was
+  the unspecified-slot failure the rule names.
+- tri-surface library: schema-first; js/bun and go libraries
+  primary; python only as a retrofit shim for existing
+  python services, not a first-class target. declaration in
+  code, manifest generated (oz tapped that option).
+- inventory `~/workspace/response-queue/tri-surface-inventory.md`
+  (read-only, 2026-12-28) informs the section: sensitivity
+  tiers, dry-run/apply declared, draft-forced writes,
+  token-scope notes, async job + subscribe, doctor/list
+  generated free; elicit/vault already tri-surface; go the
+  smallest complete retrofit (mcp module only missing);
+  stateful/other-people surfaces stay hand adapters;
+  2026-12-23 dismissals still bind.

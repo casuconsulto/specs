@@ -314,12 +314,39 @@ origin field from its caller.
 ### tri-surface library
 
 the three surfaces are generated from one declaration where
-possible. a service declares its operations once — name,
-description, input schema, result shape, scope — and a
-shared tri-surface library generates the api route, the casu
-cli subcommand, and the casu-mcp tool from that declaration.
-one declaration is the contract; the generated surfaces
-cannot drift from it or from each other.
+possible. the library is schema-first: a service declares
+its operations once, in code — name, description, input
+schema, result shape, scope — and a shared tri-surface
+library generates the api route, the casu cli subcommand,
+and the casu-mcp tool from that declaration. the manifest
+casu and casu-mcp read is generated from the declaration,
+never hand-maintained beside it. one declaration is the
+contract; the generated surfaces cannot drift from it or
+from each other. doctor/list enumeration is generated from
+the same declaration, free.
+
+the declaration carries the sensitivity shape, not just the
+io shape: a tier per operation (read, create, publish,
+send, destructive, oz-session-only), dry-run/apply as a
+declared property where mutation needs a gate, draft-forced
+writes where publishing is a separate decision, token-scope
+notes where a surface credential is narrower than the
+service, and async job + subscribe/poll where the result is
+not immediate. a surface that cannot honour an operation's
+tier does not expose the operation; tiers never widen per
+surface.
+
+language: go and javascript are primary. nothing new is
+built in python unless explicitly directed or python
+specifically benefits, with the justification stated in the
+brief; build briefs name the language. the tri-surface
+libraries are js/bun and go, first-class. python gets a
+retrofit shim only, for existing python services adopting
+the declaration — it is not a first-class target and no new
+service starts there to use it. delegate-fetch itself is
+python and stands as built; no rewrite rides on this rule,
+and its surfaces adopt through the shim or the generated
+manifest like any other existing python service.
 
 generation covers the declaration-shaped parts. what it
 cannot express — streaming, binary artifact transfer, async
@@ -332,6 +359,16 @@ per-service code. an extension that fails to load, or whose
 declared version the library does not understand, fails loud
 by name — the surface reports itself unavailable, it never
 silently falls back to a partial generated version.
+
+retrofit is conformance, not rewrites: services already
+tri-surface (elicit, vault) conform their declarations;
+api+mcp services missing a verb and api-only services gain
+generated surfaces where operations are uniform; stateful
+or other-people surfaces (player, discord, bouncer,
+local-agent) stay hand adapters over their cores. the
+inventory that grounds this ordering is
+`~/workspace/response-queue/tri-surface-inventory.md`
+(2026-12-28); dismissed services there stay dismissed.
 
 delegate-fetch's extension points are its async job
 lifecycle and artifact transfer; its operation declarations
