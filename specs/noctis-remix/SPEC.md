@@ -1020,3 +1020,9 @@ architecture note (oz, 2026-12-28): original uses loops instead of
 states under dos constraints we don't have. contract not mechanism:
 include explicit state, things retain state; loops still usable
 where they fit. elegance/power from state, not loop-emulation.
+
+### 8.13 ship os / terminal (oz, 2026-12-28)
+
+oz: "it would be cool if eventually we embedded a whole operating system in the game with a terminal you can interface with and control all the elements via a text based interface. that can be the system that can programmatically interface with the guide, allow you to build scripts and stuff on top of it, etc."
+
+direction captured, not slice-2 scope: goesnet terminal grows into a ship os — text interface controlling ship elements (navigation, devices, preferences), programmatic guide access (query/write entries, taxonomy, notebook), user scripts on top. diegetic computing as gameplay: the ship is a computer you live inside. design questions open: language (shell-like? forth-ish? js subset?), persistence of scripts (guide entries? shrine-encoded?), sharing scripts between pilots (dead drops), sandbox limits.
