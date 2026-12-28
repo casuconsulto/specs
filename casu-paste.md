@@ -61,11 +61,13 @@ caps enforced server-side, lazy tenant on the shared host.
 ## the service
 
 host: `paste.casuconsulto.click` (oz, 2026-12-28). dev tier first, promotion is oz's call, per
-estate convention. go backend (language named per oz's
-2026-12-28 rule: go/javascript primary, nothing new in python
-without stated justification; the casu verb is javascript like
-the rest of casu, the mcp module lives in existing casu-mcp),
-lazy-module tenant, sqlite wal,
+estate convention. bun/javascript backend (oz, 2026-12-28:
+a go daemon isn't required for a simple text service, no real
+gain over bun here; language named per his rule — go/javascript
+primary, nothing new in python without stated justification.
+the casu verb is javascript like the rest of casu, the mcp
+module lives in existing casu-mcp), lazy-module tenant,
+sqlite wal (bun:sqlite),
 registry + driver manifest + og identity at promotion, static
 fallback page.
 

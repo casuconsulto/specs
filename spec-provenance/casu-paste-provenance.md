@@ -40,3 +40,7 @@ surfaces concept as delegate-fetch applies to paste — any
 service producing an artifact gets a casu verb to trigger it
 and an mcp connector for programmatic triggering from inside
 a conversation. folded into spec surfaces + slice 4.
+
+oz, 2026-12-28 17:00 cst: go daemon not required for this,
+simple text service, no gain over bun — backend switched to
+bun/javascript in spec.
