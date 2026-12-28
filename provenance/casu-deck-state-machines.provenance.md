@@ -54,3 +54,17 @@
   retention/collapse/drop/never-reject behaviors
   named as the four conflicts machine kinds must
   be exempt from.
+- amendment 2026-12-28: time-delta envelope folded
+  in on relayed task (fold time delta envelope
+  into state machine event seed). framing —
+  mono_ms/dt_ms/mono_clock beside ts/ts_ingest,
+  durations from mono within a boot, wall age
+  approximate-and-labeled across boots, dt as
+  checksum/replay pace never summed by the fold,
+  fields under envelope v1 promoting at v2 — is
+  tacitus's, unratified; no oz quote in hand for
+  it. evidence checked against la-logia.md +
+  tree: envelope v1 carries ts/ts_ingest wall
+  strings only (go/internal/logia Entry, no mono
+  field), promotion rule (universal field joins
+  envelope at next v) is la-logia.md's own.

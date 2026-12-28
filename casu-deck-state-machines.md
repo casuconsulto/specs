@@ -133,7 +133,8 @@ machine.declared    machine id, owner, generation,
                     (static part; probes/actions
                     stay code, surfaces precedent)
 machine.observed    machine id, state id, source,
-                    observed-at, generation/boot fence
+                    generation/boot fence (time is
+                    envelope: ts + mono_ms, below)
 machine.fired       machine id, transition id,
                     from-state, correlation id
 machine.refused     guard/unknown/stuck refusal,
@@ -235,6 +236,127 @@ what fired before it" is a viewer filter, and the
 whole registry is testable by replaying a recorded
 stream into the fold.
 
+## time in the envelope: deltas, not just stamps
+
+the fold needs durations, not just order: dwell in
+a state, fired-to-observed latency, stuck budgets,
+observation age, stale labels. today the la.logia
+envelope carries two wall stamps — producer `ts`,
+sink `ts_ingest`, millisecond strings — and wall
+clocks are the wrong tool for every one of those:
+producers skew against each other, the wall jumps
+(ntp, manual set, resume), and a duration computed
+across a jump is fiction with a sign. `seq` already
+settled ordering; time needs the same treatment.
+
+envelope addition, machine kinds first:
+
+```
+mono_ms     producer monotonic milliseconds since
+            its boot_id started; never decreases
+            within a boot, resets only with boot_id
+dt_ms       mono_ms minus the previous entry's
+            mono_ms from the same source+boot,
+            producer-computed; absent on a boot's
+            first entry
+mono_clock  suspend-inclusive | suspend-exclusive,
+            declared once per source+boot (on
+            machine.declared / first entry), not
+            per entry
+```
+
+`ts` and `ts_ingest` stay. wall time is for humans
+(viewer rows, "observed 14:02") and for the one
+duration mono cannot give: age across a restart.
+everything else derives:
+
+- **durations from mono, never wall.** dwell,
+  latency, and stuck budgets compute from
+  `mono_ms` differences inside one boot. a wall
+  jump mid-transition changes no budget and no
+  verb; a negative or absurd wall delta is a
+  named clock finding in diagnostics, not a
+  state fact.
+- **age is labeled by its clock.** within the
+  observing boot, age is mono-exact. after a
+  restart, last-observed age falls back to wall
+  (`ts_ingest` to now) and renders approximate —
+  "observed ~3h ago, before restart" — until a
+  fresh observation replaces it. stale labels
+  never present wall-derived age as exact.
+- **ingest lag is derived, not stored.**
+  `ts_ingest - ts` at fold/viewer time; negative
+  lag means producer clock ahead of sink, named
+  as skew, clamped for display, never ordered on.
+  spool delay (sink down, late ingest) shows up
+  here and in `seq` position, which is where the
+  event-sourcing rules already put it.
+- **dt_ms is a checksum and a pace, not the
+  authority.** the fold reads `mono_ms` stamps
+  directly; it never sums `dt_ms`, because
+  non-machine entries may collapse or drop and a
+  summed delta would silently shrink. where
+  `dt_ms` and the mono difference disagree, the
+  gap names dropped/collapsed entries between
+  the two stamps. for replay, `dt_ms` is the
+  recorded pace: a recorded stream replays at
+  1x, scaled, or instant, and the fold result is
+  identical at every pace — pacing is a viewer
+  and test concern, derivation stays pure.
+- **boot boundary breaks mono, by name.** no
+  `dt_ms` across boot_ids, no mono duration
+  spanning a restart; cross-boot durations use
+  wall and carry the approximate label. the
+  generation fence already decides which facts
+  count; the boot fence decides which durations
+  are exact.
+- **sleep is a declared clock property, not a
+  surprise.** suspend-inclusive mono makes a
+  laptop asleep overnight look like a transition
+  stuck for eight hours; suspend-exclusive makes
+  it look instantaneous. neither is wrong, mixing
+  them unnamed is. producers declare which clock
+  they stamp; the fold treats a mono gap spanning
+  a known suspend as unknown-duration for stuck
+  purposes — budget pauses, state does not move,
+  finding names the suspend instead of the owner.
+- **bad time never kills a state fact.** mono
+  regression within a boot, negative `dt_ms`, or
+  missing stamps on a machine entry: entry still
+  ingests (never-reject stands), observation
+  still folds in `seq` order, durations derived
+  from that stamp mark untrusted and the defect
+  names itself in diagnostics. a broken clock
+  must not resurrect a wrong verb.
+- **snapshot carries both watermarks.**
+  `machine.snapshot` checkpoints `seq`, wall
+  time, and per-source mono high-water, so dwell
+  and stuck budgets survive compaction instead
+  of restarting at the checkpoint.
+
+where it lives: la.logia's promotion rule already
+answers this — a field everyone queries joins the
+envelope at the next `v`. machine producers stamp
+`mono_ms`/`dt_ms` in `fields` under envelope v1
+(fold requires them on machine kinds, refuses
+durations — not state — without them), and the
+pair promotes into the reserved envelope at v2
+for every kind, because replay pacing and gap
+detection are stream properties, not machine
+properties. `machine.observed` drops its own
+observed-at field in the process: envelope `ts`
+plus `mono_ms` is the observation time, stated
+once.
+
+verdict: fold it in. the seed was already spending
+durations it could not honestly compute — stuck
+budgets, stale-by-age, freshness — off wall stamps
+from skewed producers. mono + delta in the
+envelope makes each of those exact within a boot,
+approximate-and-labeled across one, and replay
+pace a property of the recording instead of the
+replayer.
+
 ## evaluation against what exists
 
 - **daemon toggle (built, worktree):** `LiveTitle`
@@ -316,12 +438,18 @@ for any lane adopting this seed:
    transition both name themselves in diagnostics;
    restart the shell and watch the same verbs
    return from replay, labeled by observation age
-   until fresh observations land.
+   until fresh observations land. stamp mono/dt on
+   every machine entry; move the wall clock
+   mid-transition and sleep the machine through a
+   budget — neither may move a verb, expire a
+   budget early, or label wall age exact.
 
 suggested order if built: registry + derivation +
 fold pure in core with tests (recorded-stream
-replay as the test fixture), machine entry kinds
-pinned in the sink, daemon machine first
+replay as the test fixture, dt pace scaled to
+instant), machine entry kinds pinned in the sink
+with mono/dt stamped in fields under envelope v1,
+daemon machine first
 (retires `LiveTitle`), supervisor desired-state
 second, dependencies third, snapshot compaction
 only when store growth says so. contract bump once,
@@ -348,3 +476,14 @@ surfaces precedent.
   shutdown); until it exists machine entries pin
   indefinitely, which is fine at toggle scale and
   wrong at dependency-flap scale — measure first.
+- mono clock default: suspend-inclusive or
+  exclusive per platform clock available to shell
+  (wpf), daemon/supervisor (go), and sidecars;
+  declaration makes mixing survivable, one
+  default makes it rare. pick with the first
+  producer, record in la-logia.md.
+- whether `dt_ms` scope is per source+boot across
+  all kinds (stream pace, gap detection) or
+  machine kinds only (smaller, loses both);
+  lean all-kinds at envelope v2, machine-only
+  fields under v1 either way.
