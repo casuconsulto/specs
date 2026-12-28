@@ -83,9 +83,15 @@ service:
 
 ### who can do what
 
-- creation is oz/tacitus-only. a public pastebin is an abuse and
-  takedown surface with no upside here; public creation is not
-  in v1 and needs its own ruling if ever wanted.
+- creation is oz/tacitus-only for now. the service is defined
+  as an api surface first (oz, 2026-12-28): public expansion is
+  a possible later move, and when/if it happens it is a thin
+  layer over the api service — public auth, rate limits, abuse
+  handling, and takedown live in that layer, never as surgery
+  on the core. so the core keeps creation behind scoped tokens
+  with per-token rate limits and disable/delete from day one;
+  a public layer is then just another token issuer with
+  stricter policy, not a rewrite.
 - oz by hand: per-host passkey (rp = `paste.casuconsulto.click`)
   + passcode fallback, estate auth shape, enrollment from
   session only.
@@ -179,9 +185,8 @@ its expiry vocabulary and delete-token idea if ever needed).
 ### lifecycle and limits
 
 - expiry options: 1h, 1d, 7d, 30d, 90d, never. default 90d for
-  hand-made pastes; tcpbot asks for 7d explicitly, preserving
-  today's dpaste behavior until oz says otherwise. expired =
-  body purged, 410.
+  hand-made pastes; tcpbot asks for 7d explicitly (oz,
+  2026-12-28). expired = body purged, 410.
 - burn-after-read: first read by anyone other than the creator
   session/token serves, then purges. raw counts as a read.
   creator preview does not burn. (open: v1 or later — it is
@@ -265,11 +270,9 @@ config validation, never silently falls through.
 
 ## open decisions for oz
 
-1. default expiry 90d hand-made / 7d tcpbot, or never-expire
-2. burn-after-read in v1 (recommended) or later.
-3. fallback labeling: fallback-only (recommended) vs always.
-4. syntax highlighting in v1, or plain + line numbers first.
-5. public creation: assumed no. say so if wrong.
+1. burn-after-read in v1 (recommended) or later.
+2. fallback labeling: fallback-only (recommended) vs always.
+3. syntax highlighting in v1, or plain + line numbers first.
 
 ## tests
 

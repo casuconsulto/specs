@@ -24,3 +24,10 @@ api standards exist to design around, clarifying he thinks it
 sensible to speak the same api language — dpaste dialect made
 native on that basis. host settled same day: "paste. is fine
 sub".
+
+oz, 2026-12-28, seq item 1: "90d/7d. at some point it may be
+expanded into a public service but for now i just want it to
+be defined as an api surface. if it gets expanded then itlll
+just be a matter of building a thin layetr over the api
+service" — expiry defaults settled; public creation deferred,
+core defined as api surface with public as a later thin layer.
