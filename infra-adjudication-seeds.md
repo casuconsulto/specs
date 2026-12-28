@@ -116,13 +116,13 @@ cost guess: composition is cheap once components exist; building it before seeds
 
 rule: five named anti-patterns — interface-scrolling, chrome crowding, delivered-below-promised, mobile-retrofit, affordance invisibility. a component design language followed first, distinct from hub visual language: which components, when to use each, how. component registry includable by SSR or client property; registry exposes a caps-like documentation service (name a need, registry matches component + usage). inventory: estate-wide census first, then harvest from infra.
 
-current state: visual-standards kb + mockup-wording + panel layout rules exist as prose; themes/pet shared code is the only real component sharing; each property hand-rolls panels/cards/tabs. retrospective in playbook workspace.
+current state: census complete 2026-12-28 (playbook workspace census/: holistic, infra-dashboard, properties, synthesis). registry exists for identity/chrome only (themes COMPONENTS.md slice 1, theme-selector + pet live); structural components hand-rolled per property and the five anti-patterns live in that structural layer. infra: catalogReader is the sole reusable component (~10 uses), COLLECTOR_VIEWERS the dispatch precedent, static PANEL_TABS (15 tabs) hand-wired, no theme selector; progress/limits/rules components nonexistent — build, not harvest. duplication: 3 list-detail mechanisms, 3+ filter mechanisms, autocomplete=off violations in sigsegv/toys/blog (enforcement hardchats only). no-js base accidental via native elements; dashboard is a blank shell without js. family presence across 74 dirs: search-filter 61, form 52, card 47, expandable 40, modal/sheet 40, theme-selector 32, tab/pane 15, kanban 3. dashboard clone (seed 9) = dashboard inventory on infra switching structure, not page-shape copy. registry candidates named in census synthesis. next per oz sequence: harvest from infra — catalogReader, dispatch precedent, status language first.
 
 shape sketch: census first (what components exist across the estate, where, how divergent), then registry entries declare component, purpose, when/how, anti-patterns it prevents, render contract for SSR and client inclusion, theme/palette hooks. documentation service over the registry (query by need). doctor/lint checks anti-patterns where checkable (seed 6 AST discussion applies to ui shape checks too).
 
 open: census method (code scan + screenshot inventory), component granularity, SSR/client dual-render contract (same renderer two outputs, static-fallback precedent), versioning of components across properties (module-update-not-release applies).
 
-cost guess: census is a sweep, one pass; registry + docs service two feature sets; adoption per property incremental convert-on-touch. census can start any time, independent of infra seeds.
+cost guess: census done; registry + docs service two feature sets; adoption per property incremental convert-on-touch. census can start any time, independent of infra seeds.
 
 ## sequencing evaluation (tacitus framing)
 
