@@ -66,4 +66,6 @@ js, casu itself: typescript compiler api adapter, two checks (empty-catch, switc
 
 ## open for oz
 
+all evaluation opens settled 2026-12-28: doctor-central, js pilot, tree-sitter eventual with unifying adapter, c# ci-ingestion until sitter, gate deadlines one business week preview/prod immediate, closed-set both + flag classes, pilot nag one business week. grace rationale oz: one business week is generous when a fix with tacitus is minutes, not hours. next: formalize pilot spec on oz go.
+
 (js-only pilot + tree-sitter-eventually-with-unifying-adapter confirmed oz 2026-12-28.)
