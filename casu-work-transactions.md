@@ -1,6 +1,6 @@
 # casu work transactions
 
-status: seed, 2026-12-28. discussion settling shape; no build until spec formalizes + oz go. provenance: `spec-provenance/casu-work-transactions-provenance.md`.
+status: slice 1 built 2026-12-28 (casu bc40c32): casu-shell repl, tx open/do/turn/close/abort/list/show, close modules git-commit/git-push/session-summary, lazy repo footprint, refusal modes, content-addressed outputs. tests 7/7, dogfood tx recorded+aborted (close-commit would sweep shared dirty tree). later slices: property modules, scope kinds beyond repo, bypass doctor flag, conventions at tx open. provenance: `spec-provenance/casu-work-transactions-provenance.md`.
 
 ## rule
 
