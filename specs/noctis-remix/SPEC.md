@@ -740,12 +740,14 @@ grafting.
 
 ## 8. slice 2: embodied rebuild from scratch (spec, 2026-12-28)
 
-oz, 2026-12-28: rebuilding from scratch was slightly joking — not
-ruled out, would not mind it being a thing we can do, not a settled
-decision. browser-native stands. this section specs the rebuild
-fully before any building, so the option is real and priced; the
-om-base variant (section 7) remains the alternative. direction
-undecided until oz picks. the modern-port bases evaluated
+oz, 2026-12-28: rebuilding from scratch started slightly joking,
+then decided for real later the same morning. deciding factor:
+having a touch layer is important, and the browser bases either
+lack one (om) or are unpublished (nice try). browser-native stands.
+the original noctis source is available and is used as a reference
+implementation — read for algorithms, generation shape, and
+behavior — while the engine itself is written from scratch. the
+om-base variant (section 7) is superseded. the modern-port bases evaluated
 in section 7 are reference material only; no fork, no inherited
 engine, no feltyrion galaxy. what carries over from slice 1 is the
 systems layer and its data shapes (naming, taxonomy, notebook,
