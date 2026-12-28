@@ -1,0 +1,46 @@
+# casu work transactions
+
+status: seed, 2026-12-28. discussion settling shape; no build until spec formalizes + oz go. provenance: `spec-provenance/casu-work-transactions-provenance.md`.
+
+## rule
+
+any and all work in the system has a pathway through casu; first step of work is running casu. work happens inside transactions: open, record, commit. conventions surfacing, audit, provenance, and close behavior attach to the transaction instead of depending on discipline.
+
+## capture streams
+
+- chat turns: each turn (oz message + tacitus response) summarized into the open transaction; summary is the intent layer, raw turn stays in chat history linked by chat/message id.
+- actions: executed through casu, `casu do --provenance "string" --command "command line"` (or `--provenance-file file.md`). casu runs it, records command + declared provenance + return value/exit + output summary, attached to transaction and spawning turn. provenance declared at execution time, exact, queryable ("every action under spec x" is a lookup).
+- casu commands inside a transaction recorded with args + return value.
+
+## nested transactions, close semantics per level
+
+- chat session transaction (outermost): closes by summarizing the session into the agentic wiki.
+- task transaction: spans chats when work relays; closes by committing changed files with a message provided at close.
+- feature set subtransaction: closes by pushing uncommitted changes.
+- abort at any level names its state without unwinding outer levels.
+
+## close modules
+
+close is a dispatch table of modules, not a fixed script. tasks may not involve a repo yet; casu detects what was done during the transaction (footprint: recorded actions, files changed, git state per touched repo, deploys, turn summaries) and autoruns modules whose scope + conditions match, in declared order, results recorded in the seal.
+
+module declaration: scope (repo / paths / chat session / estate / property / service), conditions (files changed in scope, git dirty, deploy happened, tests exist for touched code, decisions made), close action, flag class on failure (error/warning/informational).
+
+standing rules become modules: commit-per-feature-set, push-at-settle, specs-same-turn, discord-feed-evaluation-on-new-repo, readme-maintain-as-you-go, verify-live-after-deploy.
+
+## core vs property
+
+core defines base actions transactions can perform via its modules (commit, push, summarize, verify, notify, record) and the declaration grammar (scope, condition, action kinds). core concerned only with core things.
+
+per-property modules extend: custom actions (new operations in the property's ecosystem), custom conditions (trigger predicates core doesn't know), custom scopes (units core doesn't model), and translation of core operations into the property's ecosystem form (core "push" -> deck publish channel; core "summarize" -> wiki node format). contract fidelity, mechanism fluidity.
+
+doctor validates declarations against core grammar; unknown scope/condition/action kinds fail loud at declaration time.
+
+## already / partial / missing
+
+already: casu front gate/librarian nominal; per-verb audit append; lane briefs, queue ticketing, miss log are transaction-shaped fragments.
+partial: audit records verb + ok, not args/return/state-diff; no transaction id threading; work outside casu invisible except narration.
+missing: transaction lifecycle, `casu do` exec wrapper, turn-summary contract, footprint snapshot/diff, close module dispatch, declaration grammar + doctor validation.
+
+## open, sequenced
+
+capture-boundary enforcement (bypass visibility/refusal), `casu do` refusal modes (no provenance, dangling spec pointer), turn-summary contract (author, budget), footprint snapshot cost (lazy per-repo snapshot on first action), concurrency (parallel chats, interleaving, shared repos), return-value storage shape (hash + summary vs full, size limits), commit gate refusal semantics.
