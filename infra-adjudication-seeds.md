@@ -2,7 +2,7 @@
 
 status: seed, 2026-12-28. discussion/spec-seed stage; no builds until a seed formalizes into a spec and oz gives go. provenance: `spec-provenance/infra-adjudication-seeds-provenance.md`; full ruling record in code-standards playbook adjudications (2026-12-28).
 
-six related seeds from one adjudication batch, kept together because sequencing between them is the open question. each seed: rule, current state (verified 2026-12-28), shape sketch, open questions, cost guess. cost guesses are tacitus framing, unratified.
+ten related seeds (batch 1: seeds 1-6; batch 2, post-adjudication discussions same day: seeds 7-10) from one adjudication batch, kept together because sequencing between them is the open question. each seed: rule, current state (verified 2026-12-28), shape sketch, open questions, cost guess. cost guesses are tacitus framing, unratified.
 
 ## 1. infra side menu via dispatch table
 
@@ -76,10 +76,58 @@ open: which repos/languages first, baseline storage, false-positive budget (empt
 
 cost guess: evaluation doc first (discussion oz asked for), then one language pilot (js, casu itself) before generalizing.
 
+## 7. history/versioning as general casu practice
+
+rule: one current ruling per topic; superseded rulings exist only in versioned history, never inline competing with the current body. history discovery via an adapter that greps history for older rulings. purpose: prevent conflicting-ruling retrieval — three superseded entries retrieved as if coequal. private github repo for recoverability, apparatus for agents primarily, not publication. architecture: overarching repo + subrepo per information source; text-only corpus discounts repo-of-repos costs. current = body, goal = twin, provenance = own twin, separate views, interleave opt-in only.
+
+current state: provenance twins already enforce body-current/provenance-separate in casu kb (doctor-checked); memory and AGENTS.md still carry superseded-inline entries with dates; rag indexes kb bodies, twins excluded from default ranking. no history-grep adapter; git log/blame is the manual route.
+
+shape sketch: history adapter verb (casu history <topic>) grepping git history across the overarching repo + subrepos, returning superseded rulings labeled historical with superseded-by pointer where known. migration: each information source (kb, specs, playbook, memory topics) becomes a subrepo or a directory with its own history boundary; doctor flags inline superseded/competing entries in bodies (kb-provenance detector is the precedent, widen scope).
+
+open, design around: submodule pinning/bump friction (every subrepo commit needs a parent bump or the overarching repo lies about current state), cross-source history grep (adapter must search all subrepos, dedupe, order by date), multi-commit atomic changes (a ruling touching kb + playbook + AGENTS cannot be one commit across subrepos — needs a change-id convention linking commits), permissions (private repo, agent credentials, what is too private for github at all — recovery/health material never leaves the room, so source selection is a privacy gate, not just organization).
+
+cost guess: adapter verb small; repo restructuring is the expensive part and mostly migration discipline, not code. sequencing: adapter first against existing repos proves value before any restructuring.
+
+## 8. queue mechanism extraction (api + mcp)
+
+rule: the adjudication queue becomes a mechanism provided by api.casuconsulto.click with an MCP control surface. rule feedback in the infra rules view enters as an adjudication candidate; lighter weights exist — thumbs/note approve-disapprove notation surfaced at next briefing/discussion without full adjudication. daily standup chat exists (646f3d66), format/schedule ratified there, crons live; the queue feeds it.
+
+current state: queue mechanisms exist per system (agent queue ticketing, lane briefs, elicit sessions, conventions miss log); adjudication queue itself was a file in the playbook workspace. casu-mcp exists as shared MCP server with per-property endpoints.
+
+shape sketch: queue service records — id, kind (adjudication candidate / thumbs-note / task), source surface, payload, state (queued / surfaced / ruled / parked / done), weight, history. api endpoints + MCP tools over the same store (per-service sqlite). infra rules view feedback writes candidates; standup reads surfaced-next items; thumbs/notes attach to rule ids and surface in briefings. mechanism-not-number presentation: full queue visible upfront, worked one at a time.
+
+open: relationship to existing agent queue (extract/generalize vs new service beside it — second-consumer trigger says generalize), auth for MCP writes, who can enqueue (oz, tacitus, surfaces), park/hold classification by blocker mutability as queue state.
+
+cost guess: service + api + mcp two feature sets; rules-view and standup wiring incremental. depends on seed 1 registry for its infra section, not blocked.
+
+## 9. infra dashboard clone
+
+rule: dashboard-shaped tracking surface in infra, components geared to infra information, mirroring how the life dashboard tracks oz's day. ruled components: progress viewer + overarching section (seed 2), limits interface (seed 3), rules view (seed 8 feedback), central error viewer (seed 4), queue/thumbs (seed 8), dispatch sections (seed 1), standup feed (seed 8).
+
+current state: infra panel exists (doctor, problems, hosts, dns, auth sections, tab layout); life dashboard is a separate space with its own refresh. no infra today/standup-shaped view.
+
+shape sketch: not a new app — a dashboard tab/section composition inside infra built from the dispatch registry (seed 1), each component a registered section with summary + drill-down. standup feed renders the daily async-note state; current-vs-goal separate views per seed 7 rule.
+
+open: summary contract per component (one-line state + count + names, per standup format), refresh model (snapshot-delta pubsub vs request-time), mobile shape (units get panes).
+
+cost guess: composition is cheap once components exist; building it before seeds 1-4/8 means hand-wiring the exact thing seed 1 forbids. sequence last among infra seeds, as assembly.
+
+## 10. ux/ui standardization + component registry
+
+rule: five named anti-patterns — interface-scrolling, chrome crowding, delivered-below-promised, mobile-retrofit, affordance invisibility. a component design language followed first, distinct from hub visual language: which components, when to use each, how. component registry includable by SSR or client property; registry exposes a caps-like documentation service (name a need, registry matches component + usage). inventory: estate-wide census first, then harvest from infra.
+
+current state: visual-standards kb + mockup-wording + panel layout rules exist as prose; themes/pet shared code is the only real component sharing; each property hand-rolls panels/cards/tabs. retrospective in playbook workspace.
+
+shape sketch: census first (what components exist across the estate, where, how divergent), then registry entries declare component, purpose, when/how, anti-patterns it prevents, render contract for SSR and client inclusion, theme/palette hooks. documentation service over the registry (query by need). doctor/lint checks anti-patterns where checkable (seed 6 AST discussion applies to ui shape checks too).
+
+open: census method (code scan + screenshot inventory), component granularity, SSR/client dual-render contract (same renderer two outputs, static-fallback precedent), versioning of components across properties (module-update-not-release applies).
+
+cost guess: census is a sweep, one pass; registry + docs service two feature sets; adoption per property incremental convert-on-touch. census can start any time, independent of infra seeds.
+
 ## sequencing evaluation (tacitus framing)
 
 dependencies: seed 1 (dispatch registry) makes 2/3/4 sections drop-in instead of hand-wired; building sections before the registry repeats the violation oz named. seed 5 is independent of infra work and paced by adjudication. seed 6 evaluation is discussion-first by oz's own scheduling.
 
-suggested order when oz directs build: 1 panel registry -> 3 browse-only limits (inventory proves value, no edit risk) -> 2 progress viewer -> 4 error apparatus (auth/redaction design longest) -> 3 edit paths + breaker thresholds. 5 and 6 run parallel tracks (playbook repo creation is small; AST evaluation is a doc).
+suggested order when oz directs build: 1 panel registry -> 3 browse-only limits (inventory proves value, no edit risk) -> 2 progress viewer -> 4 error apparatus (auth/redaction design longest) -> 3 edit paths + breaker thresholds -> 9 dashboard assembly last (composition of the above, hand-wiring it earlier repeats seed 1's violation). parallel tracks: 5 playbook repo (adjudication-paced), 6 AST evaluation doc, 7 history adapter against existing repos before any restructuring, 8 queue service (standup already live and hungry for it; its infra section waits on seed 1, api/mcp do not), 10 component census sweep any time.
 
 nothing here is authorized build work yet; seeds formalize individually.
