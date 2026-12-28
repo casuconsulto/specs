@@ -1,6 +1,6 @@
 # casu work transactions
 
-status: slice 1 built 2026-12-28 (casu bc40c32): casu-shell repl, tx open/do/turn/close/abort/list/show, close modules git-commit/git-push/session-summary, lazy repo footprint, refusal modes, content-addressed outputs. tests 7/7, dogfood tx recorded+aborted (close-commit would sweep shared dirty tree). later slices: property modules, scope kinds beyond repo, bypass doctor flag, conventions at tx open. provenance: `spec-provenance/casu-work-transactions-provenance.md`.
+status: slice 1 built 2026-12-28 (casu bc40c32): casu-shell repl, tx open/do/turn/close/abort/list/show, close modules git-commit/git-push/session-summary, lazy repo footprint, refusal modes, content-addressed outputs. tests 7/7, dogfood tx recorded+aborted (close-commit would sweep shared dirty tree). later slices built 2026-12-28: property modules, conventions at tx open (path inference), directory scope snapshot/diff, bypass doctor informational flag, session-summary wiki write kb/session-summaries.md. remaining: shared-scope parent reconciliation, scope kinds service/registry/queue/calendar. provenance: `spec-provenance/casu-work-transactions-provenance.md`.
 
 ## rule
 
