@@ -4,7 +4,9 @@ status: spec seed, 2026-12-28. capture + evaluation
 only; no build authorized by this document.
 provenance: [provenance/casu-deck-state-machines.provenance.md](provenance/casu-deck-state-machines.provenance.md)
 
-related: [casu-deck-surfaces.md](casu-deck-surfaces.md)
+related: [la-logia.md](la-logia.md)
+(sink, entry stream, replay),
+[casu-deck-surfaces.md](casu-deck-surfaces.md)
 (declared surfaces, tray allocator),
 [casu-deck-supervisor.md](casu-deck-supervisor.md)
 (desired state, lifecycle),
@@ -110,6 +112,129 @@ rules:
   collapses to named dead, log line. never a
   silently wrong verb.
 
+## event sourcing: la.logia is the stream
+
+machine facts are la.logia entries, and current
+state is a projection folded from them — not a
+second store beside the log. la.logia already is
+the shape this needs: sink-assigned `seq` (total
+order, producer clocks never order anything),
+typed `kind` + freeform `fields`, correlation ids,
+and broker-with-replay subscribe (`since_seq` +
+filter, replay then tail, no gap). the machine
+registry is one more consumer of that stream,
+filtered to machine kinds.
+
+entry kinds, fields minimal and named:
+
+```
+machine.declared    machine id, owner, generation,
+                    states, transition ids/labels
+                    (static part; probes/actions
+                    stay code, surfaces precedent)
+machine.observed    machine id, state id, source,
+                    observed-at, generation/boot fence
+machine.fired       machine id, transition id,
+                    from-state, correlation id
+machine.refused     guard/unknown/stuck refusal,
+                    named reason, correlation id
+machine.withdrawn   machine id, owner, generation
+machine.snapshot    projection checkpoint: all
+                    declarations + current states +
+                    seq watermark (compaction, below)
+```
+
+rules:
+
+- **projection is a pure fold.** registry +
+  current states + last firing/refusal derive by
+  replaying machine entries in `seq` order.
+  restart replays instead of trusting a persisted
+  hint: last observed state returns labeled with
+  its age and source, first fresh observation
+  overwrites. diagnostics graph, doctor findings,
+  and surface derivation all read the same fold.
+- **firing is intent, observation is fact.**
+  `machine.fired` never advances current state in
+  the fold; only `machine.observed` does. replay
+  therefore cannot resurrect a state the owner
+  never confirmed, and a fired transition with no
+  following observation inside its budget folds
+  into the stuck finding mechanically.
+- **replay never acts.** the fold is derivation
+  only; dispatch happens live through the command
+  registry, once, at fire time. no entry kind in
+  this set is an instruction to a replayer.
+- **generation fences stale facts.** observations
+  and declarations carry owner generation +
+  boot id; the fold ignores (and counts) facts
+  from a superseded generation, so a drained
+  module's late spool cannot rewind its successor.
+- **observations on change, not on poll.** owners
+  emit `machine.observed` when state changes (and
+  once at registration); probes answer surfaces
+  without writing. same-state re-observation
+  collapses at the producer. volume stays at
+  human-toggle scale, not heartbeat scale.
+- **sink down is stale, not wrong.** owners spool
+  machine entries like any other; surfaces keep
+  rendering the last fold, labeled stale by
+  observation age, until replay catches up.
+  silence holds last non-empty state.
+
+### where la.logia is not yet an event store
+
+evaluated against la-logia.md as built, four
+existing behaviors break naive event sourcing,
+and machine kinds must be exempt from each:
+
+- **retention deletes history.** error/fatal pin
+  longer, the rest expires. machine kinds pin
+  until a `machine.snapshot` checkpoint covers
+  them; only pre-watermark entries prune. without
+  checkpoints the store grows at toggle scale —
+  acceptable first, compaction is the follow-up,
+  not a prerequisite.
+- **collapse and drop.** progress spam collapses
+  at ingest; debug/info is droppable under flood.
+  machine kinds never collapse and never drop —
+  warn-and-up treatment regardless of level, spool
+  to disk. a dropped observation is a wrong verb
+  on every surface.
+- **never-reject ingest.** the sink coerces and
+  truncates rather than refusing. fine at ingest;
+  the fold is the strict layer — a malformed
+  machine entry refuses by name in diagnostics
+  and does not move state. producer-side schema
+  is fixed by this spec, fields are small enough
+  that truncation never legitimately applies.
+- **late and emergency ingest.** fatal-path and
+  spool entries arrive after the fact, out of
+  producer order. `seq` orders ingest, generation
+  fences order truth; a late observation from a
+  dead generation is evidence in the viewer and
+  a no-op in the fold.
+
+boundary, same as the seed's: this event-sources
+the machine layer only — declarations,
+observations, firings. domain state (player queue,
+pet, irc buffers) is not rebuilt from the log;
+la.logia's own rule stands, objects are evidence,
+routinely queried data promotes to a typed table
+owned by its module. the fold answers "what state
+are we in and what may we offer", nothing more.
+
+verdict: fold it in. replay was already the
+subscription shape, the derivation was already
+pure, and persistence-across-restart (open below)
+stops being a design question. the cost is one
+pinned entry class in the sink and producer
+discipline on change-only observations. the win
+is that "who said we are in this state, when, and
+what fired before it" is a viewer filter, and the
+whole registry is testable by replaying a recorded
+stream into the fold.
+
 ## evaluation against what exists
 
 - **daemon toggle (built, worktree):** `LiveTitle`
@@ -180,16 +305,26 @@ for any lane adopting this seed:
 4. render through the calculated derivation on
    every surface that offers it; deleting the old
    hand-wired pair is part of the same feature set.
-5. acceptance: flip the underlying thing outside
+5. emit `machine.observed` on change and once at
+   registration, never per probe; the fold is the
+   only current-state store, no private cache that
+   can disagree with replay.
+6. acceptance: flip the underlying thing outside
    the deck (kill the daemon, drain the module)
    and watch every surface's offered verb follow
    without a restart; guard refusal and stuck
-   transition both name themselves in diagnostics.
+   transition both name themselves in diagnostics;
+   restart the shell and watch the same verbs
+   return from replay, labeled by observation age
+   until fresh observations land.
 
-suggested order if built: registry + derivation
-pure in core with tests, daemon machine first
+suggested order if built: registry + derivation +
+fold pure in core with tests (recorded-stream
+replay as the test fixture), machine entry kinds
+pinned in the sink, daemon machine first
 (retires `LiveTitle`), supervisor desired-state
-second, dependencies third. contract bump once,
+second, dependencies third, snapshot compaction
+only when store growth says so. contract bump once,
 manifest mirror for static part (id, states,
 transition ids/labels) so absent owners still name
 their machines, probes/actions code-only — the
@@ -208,6 +343,8 @@ surfaces precedent.
   machines or stay rows; bool settings are two-state
   machines wearing a checkbox, but folding them in
   may be scope creep — decide with data.
-- persistence: last observed state across restart
-  as a hint, never as truth; first observation
-  overwrites.
+- snapshot checkpoint cadence and who writes it
+  (sink on a size/age budget vs registry on
+  shutdown); until it exists machine entries pin
+  indefinitely, which is fine at toggle scale and
+  wrong at dependency-flap scale — measure first.

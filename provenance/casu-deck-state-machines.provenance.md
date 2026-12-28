@@ -42,3 +42,15 @@
   explicitly not a workflow/orchestration engine.
   build order and contract/manifest shape are
   proposals awaiting oz.
+- amendment 2026-12-28: event sourcing folded in
+  on relayed task (fold event sourcing la.logia
+  replay into state machine spec seed evaluate).
+  framing — machine facts as pinned la.logia entry
+  kinds, current state as replay fold, firing as
+  intent vs observation as fact — is tacitus's,
+  unratified; no oz quote in hand for it. evidence
+  checked against la-logia.md as built: seq
+  sink-assigned, since_seq replay subscribe,
+  retention/collapse/drop/never-reject behaviors
+  named as the four conflicts machine kinds must
+  be exempt from.
