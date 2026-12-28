@@ -25,7 +25,7 @@ verdict sketch: typescript compiler api for js/ts pilot — one dep, covers both
 - go/ast + go/parser: stdlib, exact, trivial empty-block/switch checks. cost: needs go toolchain where doctor runs (not on vm today) or a prebuilt checker binary shipped per platform. adapter = small go program emitting json findings, doctor shells to it.
 
 ### c#
-- roslyn analyzers: correct home is casu-deck build (analyzers run in ci/msbuild on lenovo), doctor-central cannot parse c# on vm without dotnet. shape: analyzer diagnostics exported as json from deck ci, doctor ingests as debt items. per-repo enforcement, central reporting — hybrid forced by toolchain location.
+- roslyn analyzers: correct home is casu-deck build (analyzers run in ci/msbuild on lenovo). doctor-central cannot parse c# on vm today: source is here (347 .cs files in deck checkout), parser toolchain is not (no dotnet/csc/mcs on vm). options: install dotnet sdk vm-side (~200mb+, quota pressure, laziness friction); tree-sitter-c-sharp wasm (no sdk, shape-level checks are all doctor needs, roslyn semantics overkill); ci ingestion until sitter lands. confirmed oz 2026-12-28: sitter when it lands, ci ingestion until then, dotnet install only if vm-side deck builds wanted for other reasons. "hybrid forced" only holds if roslyn assumed; sitter removes the assumption.
 
 ### python
 - ast module: stdlib, exact, vm has python3. adapter = small python script json findings, or bun shells python3. cheapest adapter of the set.
