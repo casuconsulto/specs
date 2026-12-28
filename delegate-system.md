@@ -3,7 +3,8 @@
 provenance: `spec-provenance/delegate-system-provenance.md`.
 
 status: ratified 2026-12-23, amended 2026-12-24 (thin core: relay +
-discovery; job lifecycle is a consumer pattern). slice 1 shipped;
+discovery; job lifecycle is a consumer pattern), amended
+2026-12-28 (scoped fetch delegation, § amendment). slice 1 shipped;
 slice 1.5 is the thin-core refactor this amendment specifies. later
 slices named below build when their prerequisites land; canonical
 flips, deploys, and touching the lenovo are oz's calls, never implied
@@ -360,6 +361,34 @@ the local-agent grant (§ local-agent composition) authorizes
 extension capabilities by name. builtin `echo` and `render-stub`
 are extensions in exactly this shape; `delegate_jobs` is a consumer
 pattern that extensions may speak or ignore.
+
+## amendment: scoped fetch delegation (delegate-fetch.md)
+
+`delegate-fetch.md` is the contract for one scoped consumer of
+this system: read-only public acquire (youtube-transcript,
+article-text, media) through registered kind adapters. three
+rules there supersede the general shapes above, for fetch jobs
+only:
+
+- **no per-job approval.** the kind adapter's payload schema and
+  caps are the scope, and scope is the control. installing a
+  capability or widening an adapter is the oz decision; jobs
+  inside an installed adapter never ask. publishing and other
+  side-effecting extensions keep the approval binding
+  (`delegate-extensions.md`).
+- **transitive delegation.** fetch instances delegate to each
+  other from the delegate list, envelope carrying the visited
+  chain: never the same job back to the delegating source (or
+  any visited instance), hop cap bounds the chain. routing
+  filters by capability + wall state, preference order
+  prioritizes.
+- **tailnet presence is the auth** for fetch instances:
+  enrollment is installing on a tailnet machine, no token
+  ceremony or first-use approval. the three-layer auth below
+  still governs general delegate compute.
+
+everything else above stands: relay + discovery core, oz-only
+availability, resource caps, breaker dialect, artifact rules.
 
 ## consumer pattern layer: delegate_jobs (reference pattern)
 
