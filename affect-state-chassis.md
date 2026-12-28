@@ -2,7 +2,19 @@
 
 provenance: `spec-provenance/affect-state-chassis-provenance.md`.
 
-status: spec v0.5, 2026-12-22. track-1 chassis BUILT
+status: spec v0.6, 2026-12-28. background capture fixed (oz
+2026-12-28 15:09 cst: should have been capturing in background
+for shadow testing): producers existed but nothing ran them,
+events stopped 2026-12-22, staleness 94%. `casu affect capture`
+hourly in casu maintenance step 6 before publish — audit deploy
+outcomes, publish-doctor verification, baseline daily aggregates
+(correction/unexamined/pushback; oz friction/echo/servant never
+feed state), dash load counts; deduped, watermarks, first run
+backfilled mechanism truth from 2026-12-22 marked
+imported+provenance with gap named (147 events, log 4 -> 151,
+staleness 0%). saturation at census volume (uncertainty/
+momentum/agreement 100%) is shadow data for post-baseline
+weight review; no mid-window tuning. track-1 chassis BUILT
 shadow-only (oz go 2026-12-21 19:37 cst): casu `src/affect.js`,
 `casu affect` verb family, data in casu `affect/`, tests
 `tests/affect.test.js`. readout publish automation (oz
