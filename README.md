@@ -56,6 +56,7 @@ each spec usually glosses its own project in its first lines.
 - [elicit.md](elicit.md) — elicit — structured elicitation from oz over arbitrary data (formerly ratify)
 - [divergence-baseline.md](divergence-baseline.md) — divergence baseline — diff-only alerting for delegate ingest
 - [gmod-media-player.md](gmod-media-player.md) — gmod media player — rip-and-play youtube + jellyfin, no provider player
+- [go.md](go.md) — go — casuconsulto.click link minifier
 - [hot-swap.md](hot-swap.md) — casu-deck update-in-place / hot-swap roadmap
 - [interface-patterns.md](interface-patterns.md) — interface patterns — all interfaces
 - [irc-predicate-search.md](irc-predicate-search.md) — structured predicate search over irc logs
