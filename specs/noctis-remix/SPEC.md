@@ -1003,3 +1003,15 @@ oz flew 2a and called it a solid first pass. directives:
 standing rule (oz, 2026-12-28): when in doubt, check the original
 source and see how it handles it; that is the baseline. deviations
 are deliberate and named, not accidental.
+
+### 8.12 interiors, transparency, diegetic settings, source study (oz 2026-12-28)
+
+- cabin styles as shipped are reskins; oz wants actual different
+  interior types (layout/furniture/stations differ), not palette swaps.
+- transparent walls: an option, as it may be in noctis itself —
+  deliberate toggle, not culling accident. walls solid by default.
+- settings and everything in noctis are diegetic in-universe
+  interactions; direction: move settings into the ship (terminal/
+  stations), hud settings panel is scaffolding.
+- source study: full pass over original source, findings document
+  in docs/ as reference for design alignment going forward.
