@@ -124,7 +124,7 @@ open: census method (code scan + screenshot inventory), component granularity, S
 
 cost guess: census done; registry + docs service two feature sets; adoption per property incremental convert-on-touch. census can start any time, independent of infra seeds.
 
-## sequencing evaluation (tacitus framing)
+## sequencing (confirmed by oz 2026-12-28, first weekly meeting)
 
 dependencies: seed 1 (dispatch registry) makes 2/3/4 sections drop-in instead of hand-wired; building sections before the registry repeats the violation oz named. seed 5 is independent of infra work and paced by adjudication. seed 6 evaluation is discussion-first by oz's own scheduling.
 
