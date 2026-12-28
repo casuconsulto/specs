@@ -7,9 +7,8 @@ side chat: shared universe, cosmonaut mode, no name registry, naming
 and taxonomy as player-built layers, structure decay, social looting,
 and free mode built first.
 
-status: design capture only. no implementation was authorized or started.
-oz wants to build this someday; today the design gets written down before
-it evaporates. attributions matter throughout: oz's decisions are marked
+status: slice 1 build authorized by oz 2026-12-28 (section 6). the
+design capture below is from 2026-12-14; attributions still matter. attributions matter throughout: oz's decisions are marked
 as his, tacitus's proposals and glosses are marked as such and are not
 promoted to decisions, and open questions stay open until oz closes them.
 where tacitus proposed and oz moved on without adopting, that is said
@@ -639,3 +638,47 @@ cst: "capture it as a spec."
 
 related: the euthymia spec (`~/workspace/euthymia/SPEC.md`), whose
 notebook and field-guide publishing this design's guide is modeled on.
+
+## 6. slice 1 (build authorized 2026-12-28)
+
+oz, 2026-12-28 08:44 cst, main chat: "start slice 1 -in side chat."
+build authorized. the slice definition below is tacitus's, drawn from
+section 2 decisions; it does not ratify section 3 proposals or close
+section 4 questions.
+
+smallest playable end-to-end, free mode first (section 2.4):
+
+- a deterministic procedural galaxy: stars, systems, planets, and
+  surface flora/fauna generated from hidden trait soup that drives
+  visual representation (sections 2.1, 2.9). traits are never exposed
+  as a stat sheet; observation gives describable cues.
+- wandering: travel between systems, land, walk a surface where
+  critters move, graze, and flee. no objectives, no win state.
+- naming: assign a name to literally any entity — star, planet,
+  critter, plant, pilot, memorial. names are the player's layer,
+  stored in their notebook. guide names never resolve automatically;
+  assigning one is the player's identification act (section 2.9).
+- taxonomy: define classes with observed-feature descriptions and
+  tags, assign specimens to them by hand.
+- notebook and guide: personal notebook first; publishing a guide
+  entry is a deliberate act, public under the author's broadcast name
+  (section 2.7). entries persist server-side.
+- shared universe traces: pilot presence in a system or on a planet is
+  visible to others who are there; encounters are possible, never
+  scheduled (section 2.2). a pilot broadcasts a self-chosen name;
+  what you call them is yours to assign.
+- sub-etha: broadcast transmission with propagation delay, no
+  guarantee of receipt or response (section 2.5). direct channels are
+  a later slice.
+- memorials: free pilots build passive memorial structures that
+  persist for other travelers (sections 2.4, 2.8 shape).
+
+explicitly not slice 1: cosmonaut mode, hunger, crafting, food,
+flares, death and bodies, shrines proper, repeaters, direct sub-etha
+channels, rides. identity, persistence, naming, and the guide are
+built so cosmonaut mode is a layer later, not a retrofit.
+
+tech shape for slice 1 (tacitus choice under build authorization, not
+a design ruling): web, one go standard-library service serving the
+game and a small json api, file-backed store, deterministic client
+generation from seed. preview deploy first.
