@@ -1,6 +1,6 @@
 # go — casuconsulto.click link minifier
 
-status: spec. build lands on preview; canonical flip is oz's call.
+status: live. canonical flipped by oz 2026-12-28; preview stays a separate instance.
 provenance: `spec-provenance/go-provenance.md`.
 
 a url shortener for oz: long links become
@@ -11,19 +11,19 @@ open redirector — creation is the whole trust boundary.
 ## host and tier
 
 - property label: `go`. canonical host
-  `go.casuconsulto.click/<code>` — reserved, no dns yet.
-- preview host `go.preview.casuconsulto.click`. preview is a
-  deliberate opt-in for this property (public-facing redirect
-  surface), named here and in the registry; prod-direct is the
-  estate default and does not apply until oz flips canonical.
+  `go.casuconsulto.click/<code>` — live, service instance on
+  ec2 :8154, own db/passkeys/agent token/secret.
+- preview host `go.preview.casuconsulto.click` — separate
+  instance on ec2 :8153, own db/passkeys/agent token/secret.
+  preview was a deliberate opt-in at birth (public-facing
+  redirect surface), named here and in the registry.
 - rejected hosts: apex codes (the hub catch-all owns the apex
   path space), `s.` / `l.` (one char, no estate precedent,
   illegible as a verb), `minify.` (long enough to defeat the
   purpose). `go` reads as the verb the link performs.
-- the first real link is created only after oz's prod flip.
-  preview proof uses `example.com` targets only, and preview
-  data is disposable — nothing created on preview migrates to
-  canonical.
+- real links live on canonical only. preview proof uses
+  `example.com` targets only, and preview data is disposable
+  — nothing created on preview migrates to canonical.
 
 ## codes: generated id + custom slug
 
@@ -57,12 +57,13 @@ every link has both forms available; either resolves:
   (kb/auth), enrollment from an authenticated session only.
 - tacitus: an agent token scoped create-only — create a link,
   get its codes back, nothing else. no list, edit, disable, or
-  delete. the token is self-minted by the service (not
-  oz-supplied, so no vault round-trip), written to
-  `~/.config/go/agent-token` mode 600, wired to the service
-  through the registry `env_files` mechanism (mode-600 env file on
-  the box, constant-time compare, elicit precedent),
-  revocable by rotation.
+  delete. the token is self-minted (not oz-supplied, so no
+  vault round-trip), written to `~/.config/go/agent-token`
+  mode 600 for canonical (`agent-token-preview` for preview,
+  distinct values, never shared across instances), wired to
+  the service through the registry `env_files` mechanism
+  (mode-600 env file on the box, constant-time compare,
+  elicit precedent), revocable by rotation.
 - no public creation, no anonymous api, no exceptions in v1.
 
 ## target validation
@@ -103,15 +104,30 @@ every link has both forms available; either resolves:
 ## routes
 
 - `GET /<code>` — resolve (id or slug), `302` as above.
+  resolve lives on the go host only.
 - `GET /` — landing when logged out, the manage ui when
   logged in. no public listing of links anywhere.
-- `POST /api/links` — `{target, slug?, expiry?}` →
-  `201 {id, slug?, url, slug_url?, expires_at}`. session or
-  agent token (create-only scope).
-- `GET /api/links`, `PATCH`/`DELETE /api/links/<id>` — owner
-  manage: list, retarget, disable, expire, delete. session
-  only; the agent token gets `403` here.
+- `POST /api/links` — `{url, slug?, expires_at?}` → `201` link
+  view with both `id_url` and `slug_url`. session or agent
+  token (create-only scope).
+- `GET /api/links`, `GET`/`PATCH`/`DELETE
+  /api/links/<code>` — owner manage: list, inspect, retarget,
+  disable/enable, expire, delete. session only; the agent
+  token is refused here.
 - `GET /healthz` — minimal unauthenticated ok.
+- api surface (oz 2026-12-28): the same management handlers
+  under the estate api prefix — `api.casuconsulto.click/go/…`
+  canonical, `/go-preview/…` preview, caddy handle with no
+  prefix strip (tasks/budget precedent), instance serves only
+  its own prefix (`GO_API_PREFIX`). `POST /go/links`,
+  `GET /go/links`, `GET`/`PATCH`/`DELETE /go/links/<code>`,
+  `GET /go/healthz`, `GET /go/api/auth`; auth per route
+  identical to the go-host twins, agent token create-only by
+  route on this surface too. returned link urls always point
+  at the go host (`GO_PUBLIC_BASE`), never the api host. no
+  resolve on the api host — never an open redirector there.
+  `casu go create` rides this surface with the agent token;
+  `CASU_GO_URL` points at it.
 
 ## backend
 
@@ -150,7 +166,10 @@ every link has both forms available; either resolves:
 - static fallback: landing page + a stamped snapshot of the
   link table (codes and targets), same renderer, generated,
   verified, not deployed. it is the disaster copy of where
-  every code points, not a second serving path.
+  every code points, not a second serving path. snapshot
+  refresh against prod data needs a private/redacted route
+  first — regenerating into `static/` in git would publish
+  targets.
 - casu stub module from birth: `go` verb namespace (create,
   list, disable as declared debt until wired) so the property
   is born visible in casu, plus an infra viewer entry. debt
@@ -167,10 +186,9 @@ every link has both forms available; either resolves:
 3. estate wiring: registry preview opt-in, driver manifest,
    static fallback generation, casu stub module + infra viewer
    entry.
-4. promotion (oz's call): dns for `go.casuconsulto.click`,
-   passkey re-enroll on the canonical rp, first real link
-   created after the flip, live proof = that link resolving
-   byte-exact, fragment included.
+4. promotion: done 2026-12-28 on oz's call — canonical dns,
+   service instance, first real link created after the flip.
+   oz passkey enrollment on the canonical rp still owed.
 
 ## tests
 

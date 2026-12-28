@@ -22,5 +22,25 @@ collision rules, auth shape, agent token custody, validation
 set, byte-exact redirect semantics, backend choices, slices —
 is tacitus framing recorded at spec time, unratified except
 where estate convention already binds it. canonical flip and
-the first real link remain oz's call; preview proof is
+the first real link were oz's call; preview proof was
 `example.com` only until then.
+
+oz, 2026-12-28 15:57 cst, minifier side chat, tapping the
+flip option:
+
+> flip go to prod, then create the muse link
+
+slug `muse` for the first real link was oz's pick from
+offered options the same afternoon. instance separation at
+flip (own db/passkeys/token/secret/origins per channel) is
+tacitus framing under the standing per-host rp rule.
+
+oz, 2026-12-28 16:00 cst, same chat:
+
+> there should also be an api.casuconsulto.click api surface
+> for it etc
+
+api prefix shape follows estate precedent (tasks/budget
+caddy handles, no strip; player-preview for the preview
+prefix). resolve staying off the api host is tacitus
+framing under api-related-things-only on that host.
