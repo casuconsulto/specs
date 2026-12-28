@@ -316,3 +316,16 @@ token scopes (create-only cannot list/delete), caps, raw
 headers, secret-scan warnings, auth refusals. tcpbot: fake
 adapters for fallthrough order, labeling, url host validation,
 timeout, config validation failing loud on unknown provider.
+
+
+## module shape (oz, 2026-12-28)
+
+paste is born as a module in the one-process bun estate
+(one-process-bun-estate.md): modules/paste/manifest.js declares
+hosts/paths, operations, isolation in-process, env/secret
+needs; handler (req, ctx), own sqlite via ctx, token auth
+unchanged. paste.casuconsulto.click routing, per-host passkey
+rp, and tcpbot create-only token all stand as specced. if the
+estate build lags, the same module runs standalone under bun
+with a thin host shim — module first either way, no separate
+service shape to fold in later.

@@ -89,7 +89,7 @@ canonical units untouched until their tenant slice proves.
 
 ## open
 
-- paste service is born as a module in this shape or standalone
-  bun service first (paste spec currently standalone).
+- paste service is born as a module in this shape (oz,
+  2026-12-28: "why not a module").
 - go/minifier stays go or joins later — separate call.
 - worker vs process default for aohell.
