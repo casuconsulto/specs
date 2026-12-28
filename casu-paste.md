@@ -60,9 +60,7 @@ caps enforced server-side, lazy tenant on the shared host.
 
 ## the service
 
-host: `paste.casuconsulto.click` (open: shorter host? paste is
-the honest name; bin/txt are shorter but txt collides with up's
-modality word). dev tier first, promotion is oz's call, per
+host: `paste.casuconsulto.click` (oz, 2026-12-28). dev tier first, promotion is oz's call, per
 estate convention. go backend, lazy-module tenant, sqlite wal,
 registry + driver manifest + og identity at promotion, static
 fallback page.
@@ -267,13 +265,11 @@ config validation, never silently falls through.
 
 ## open decisions for oz
 
-1. host name: `paste.` (recommended) vs something shorter.
-2. default expiry 90d hand-made / 7d tcpbot, or never-expire
-   casu pastes by default.
-3. burn-after-read in v1 (recommended) or later.
-4. fallback labeling: fallback-only (recommended) vs always.
-5. syntax highlighting in v1, or plain + line numbers first.
-6. public creation: assumed no. say so if wrong.
+1. default expiry 90d hand-made / 7d tcpbot, or never-expire
+2. burn-after-read in v1 (recommended) or later.
+3. fallback labeling: fallback-only (recommended) vs always.
+4. syntax highlighting in v1, or plain + line numbers first.
+5. public creation: assumed no. say so if wrong.
 
 ## tests
 

@@ -18,3 +18,9 @@ shared by reference, not merged into one service.
 everything else in the spec — sibling-not-up, oz-only creation,
 expiry defaults, burn, labeling, slices — is tacitus framing,
 unratified, awaiting oz's go on the open decisions.
+
+oz, 2026-12-28, same chat: asked whether existing pastebin
+api standards exist to design around, clarifying he thinks it
+sensible to speak the same api language — dpaste dialect made
+native on that basis. host settled same day: "paste. is fine
+sub".
