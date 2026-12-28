@@ -17,3 +17,12 @@ oz: "now things just need to be labeled in such a way that it can
 ## slice: external-reference enrichment + wide template family (oz dec 23 2026)
 ## slice: collection tier by default (oz phone eyeball, 2026-12-23)
 the gitignored `collection/` deploy tier, hosted on dev (oz dec 22:
+
+## wave 2 verbatim-quote move (2026-12-28)
+
+oz ratified the slice-3 sample dec 22: "somewhat questionable" —
+
+## wave 2 verbatim-quote move (2026-12-28)
+
+oz: "now things just need to be labeled in such a way that it can
+easily be pulled out contextually for the thing." descriptions are

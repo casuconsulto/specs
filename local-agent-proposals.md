@@ -39,10 +39,7 @@ primary signing surface.
 
 ## native deck yes/no (oz 2026-12-17 01:30 cst)
 
-supersedes deep-link-only above. oz verbatim: "it sent it
-to my laptop but the thing was just a link to the approve
-entry. i was thinking i should be able to approve it
-directly from the deck"; clarification: native approval
+supersedes deep-link-only above (quote in provenance twin); clarification: native approval
 card yes/no in deck like any other, passkey auth triggered
 inside deck, select passkey, feed back, no separate
 browser.

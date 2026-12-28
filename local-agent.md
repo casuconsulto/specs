@@ -1366,7 +1366,7 @@ current rule:
   proposal behind a running cooldown (expires_at is the
   cooldown expiry).
 - ssh concurrency cap is a persistent configured setting,
-  default 3 live grants (oz dec 24: "cap permanently 3",
+  default 3 live grants (oz dec 24: cap permanently 3,
   configurable in the infra panel — centralized settings:
   cap, ssh ttl default/max, proposal expiry, queue max,
   queued ttl; passkey-session-gated writes, agent applies +

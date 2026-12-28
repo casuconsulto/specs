@@ -13,10 +13,8 @@ status: building 2026-12-22. repo: casuconsulto/player
   "yung innane (144 tracks)", "soundcloud mine (893 tracks)") beside
   huge play/download/copy link buttons, delete below, a "tracks (n)"
   expander.
-- pager, widened verbatim: "Probably the same thing for the playlist
-  viewer too and any other thing where it's like lists of lists and
-  lists like huge lists of things. Um at least for the mobile
-  interface."
+- pager, widened (quote in provenance twin): same thing for the playlist
+  viewer too, and any lists-of-lists/huge-list surface, at least mobile.
 - earlier same thread: when browsing all songs/artists/sections,
   instead of putting all on screen, a pager; search still works and
   brings up the page containing what he's looking for; once results go

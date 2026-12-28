@@ -20,3 +20,19 @@ oz: mu "can just speak as a live participant", with "some sort of
 ## 15. fidelity pass 2026-12-28 (oz)
 oz: mu should support all of the irc triggers and reproduce them
   most recent message. 2s/channel regice cooldown (oz 2026-12-28; was 10s).
+
+## wave 2 verbatim-quote move (2026-12-28)
+
+> "i want mu to have an ai feature wired into it where it can just
+> speak as a live participant. but i want it to have some sort of
+> cheap method to decide whether or not to speak. and it has to be
+> enabled in a room to be a conversational participant."
+
+## wave 2 verbatim-quote move (2026-12-28)
+
+oz: mu "can just speak as a live participant", with "some sort of
+cheap method to decide whether or not to speak", and "it has to be
+enabled in a room to be a conversational participant". persona
+amendment: "somewhat more absurd than the tacitus voice. maybe like
+it's from a different reality where language works slightly
+differently."

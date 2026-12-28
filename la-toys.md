@@ -44,11 +44,10 @@ four surfaces, all of them, with roles:
    palette-style input: type/pick an emoji, mode words complete
    inline (`🍕 mosaic family depth 2`), live mural preview under
    the input, enter copies the text mural, a chord saves the png.
-   oz: "3 is awesome." this is the front door.
+   oz: 3 is awesome. this is the front door.
 4. **ambient strip** — a small living mural tile in the hub bar,
    regenerating as settings change; click expands into whichever
-   container mode was last used. oz: "4 is something that should
-   be done as well."
+   container mode was last used. oz: 4 also done.
 
 always-on-top: per-window toggle, default topmost (oz ruling
 2026-12-16 for deck windows generally; applies here). both that

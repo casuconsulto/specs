@@ -5,11 +5,9 @@ provenance: `spec-provenance/module-feed-provenance.md`.
 status: built dec 19 2026 (manifest v2 in ci, hash-diff
 plan + selective apply in shell, module.update approval
 class in daemon). module channels built dec 20 2026
-(oz: "updating a module shouldn't regenerate a whole
-snapshot"): module-only publishes move only the
+(oz rule, quote in provenance twin): module-only publishes move only the
 module's own channel, snapshot untouched (below). per-artifact versioning added dec 19
-2026 (oz 15:27 cst: "la.pet is totally not on build 272.
-each artifact should have its own build history"): every
+2026 (oz 15:27 cst, quote in provenance twin): every
 component owns its version + build counter + history
 pointer; the global build is only the feed snapshot id. the module extraction lane landed the
 same day (hot-swap tier 2 core, oz go dec 19): la.pet

@@ -13,13 +13,6 @@ chat/discord logs anyway; no logger/explorer (out of scope). output is
 never intended to be speaking as anyone; it may mock; misuse is on the
 person construing it that way.
 
-oz, dec 14 2026 ~13:58 cst:
-
-> "i want mu to have an ai feature wired into it where it can just
-> speak as a live participant. but i want it to have some sort of
-> cheap method to decide whether or not to speak. and it has to be
-> enabled in a room to be a conversational participant."
-
 oz, dec 14 2026 ~13:59 cst (persona amendment): mu's ai participant
 "should also be somewhat more absurd than the tacitus voice. maybe
 like it's from a different reality where language works slightly
@@ -788,12 +781,7 @@ only): drops `tcpbot-seed` rows from markov/arith/flavor — the
 
 ## 10. mu ai participant (phase 4)
 
-oz: mu "can just speak as a live participant", with "some sort of
-cheap method to decide whether or not to speak", and "it has to be
-enabled in a room to be a conversational participant". persona
-amendment: "somewhat more absurd than the tacitus voice. maybe like
-it's from a different reality where language works slightly
-differently."
+mu speaks as live participant, cheap speak-decision, room-enabled only (quotes in provenance twin). persona: more absurd than tacitus voice, slightly-off-reality language.
 
 ### 10.1 room enablement
 

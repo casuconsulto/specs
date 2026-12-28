@@ -168,7 +168,7 @@ surfaces the lowest-confidence 60.
 
 ## slice 4: archetype families + correction capture (dec 22 2026)
 
-oz ratified the slice-3 sample dec 22: "somewhat questionable" —
+oz ratified the slice-3 sample dec 22: somewhat questionable —
 a wisdom/chaos comic labeled template/"diagram quadrant", a green
 classic-cartoon face labeled "matrix code eyes", a headset gamer
 labeled "gamer eating headset" when the salient feature is the dent
@@ -330,8 +330,7 @@ resolved.
 
 ## slice 6: contextual retrieval labels + embeddings (oz dec 23 2026)
 
-oz: "now things just need to be labeled in such a way that it can
-easily be pulled out contextually for the thing." descriptions are
+descriptions are
 the rich source; v1 montage labels were partly wrong, so retrieval
 labels derive from description text only (`tools/retrieve label`,
 batch, resumable per image, provenance): function (the 18-move
