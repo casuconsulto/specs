@@ -39,7 +39,10 @@ first parametric acts:
 - `bat-toy(strength, angle)`: paw bat against the toy.
   strength scales both the impulse into toy physics and
   the windup pose; a barely-touch and a full send do
-  not animate the same. angle aims the rally.
+  not animate the same. angle aims the rally. batting
+  is physical contact: the impulse lands when the paw
+  actually collides with the toy, never on a timer —
+  whiffing is possible and reads as whiffing.
   `cat-knock-toy` is the unparameterized ancestor and
   is subsumed.
 - `pounce(target, arc, miss-chance)`: stalk, crouch,

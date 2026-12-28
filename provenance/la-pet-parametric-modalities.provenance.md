@@ -61,3 +61,10 @@
   multi-monitor, room persistence, insert controls,
   z limits) were asked in chat and not yet answered;
   spec does not decide them.
+- oz 2026-12-28 ~14:27 cst: "batting eg the toy
+  should be a physical contact thing; like, the impulse
+  to move the toy should occur after a collision
+  occurs" — impulse on paw-toy collision, whiffs
+  possible. same day: "i almost never see the cat
+  batting anything lol" — slice 1 tuning insufficient
+  in practice, retune folded into slice 2.
