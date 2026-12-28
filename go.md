@@ -60,7 +60,8 @@ every link has both forms available; either resolves:
   delete. the token is self-minted by the service (not
   oz-supplied, so no vault round-trip), written to
   `~/.config/go/agent-token` mode 600, wired to the service
-  through the registry `env_files` mechanism, hashed at rest,
+  through the registry `env_files` mechanism (mode-600 env file on
+  the box, constant-time compare, elicit precedent),
   revocable by rotation.
 - no public creation, no anonymous api, no exceptions in v1.
 
