@@ -163,6 +163,11 @@ prevent immediate repeats, nothing more.
 - acts compose: zoomies toward viewer, pounce in z,
   bat toy away shrinking into distance, loaf at max
   near scale.
+- the toy tracks z too: same depth couplings (scale,
+  speed, y-horizon, glyph density), bat impulse has a
+  z component, contact batting tests paw and toy in
+  the same depth plane (a paw nearer than the toy
+  whiffs past it), rally intercept solves in 3d.
 
 ## gravity modality
 

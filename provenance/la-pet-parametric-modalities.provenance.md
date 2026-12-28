@@ -80,3 +80,8 @@
   gate sampling entry only; chain steps and dispatch
   bypass individual act cooldowns, chain cooldown
   applies after completion.
+- oz 2026-12-28 ~15:41 cst: "also for the depth
+  thing, it occurs to me that the pet toy should
+  probably track z-index too" — toy z with same
+  couplings; contact depth-plane rule and 3d intercept
+  are tacitus elaboration.
