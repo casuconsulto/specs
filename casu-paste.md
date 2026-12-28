@@ -189,8 +189,9 @@ its expiry vocabulary and delete-token idea if ever needed).
   2026-12-28). expired = body purged, 410.
 - burn-after-read: first read by anyone other than the creator
   session/token serves, then purges. raw counts as a read.
-  creator preview does not burn. (open: v1 or later — it is
-  cheap in this shape, recommended v1.)
+  creator preview does not burn. in v1 (oz, 2026-12-28),
+  plain — no click-through interstitial guard against link
+  preview crawlers; revisit if a burn paste ever dies to one.
 - caps: content 2mb, title 200 chars, language from a fixed
   allowlist (unknown language degrades to plain text, never an
   error). rate limits per token and per ip on create; no raw ip
@@ -270,9 +271,8 @@ config validation, never silently falls through.
 
 ## open decisions for oz
 
-1. burn-after-read in v1 (recommended) or later.
-2. fallback labeling: fallback-only (recommended) vs always.
-3. syntax highlighting in v1, or plain + line numbers first.
+1. fallback labeling: fallback-only (recommended) vs always.
+2. syntax highlighting in v1, or plain + line numbers first.
 
 ## tests
 

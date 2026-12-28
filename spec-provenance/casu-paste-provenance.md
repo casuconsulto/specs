@@ -31,3 +31,6 @@ be defined as an api surface. if it gets expanded then itlll
 just be a matter of building a thin layetr over the api
 service" — expiry defaults settled; public creation deferred,
 core defined as api surface with public as a later thin layer.
+
+seq item 2, burn-after-read v1 plain vs guarded vs later:
+oz said "yes" to the v1 hypothesis (2026-12-28).
