@@ -94,3 +94,10 @@
   how the cat might choose to sit on" — soft gravity,
   resting surfaces at z depths, window outlines as
   landing surfaces.
+- oz 2026-12-28 ~16:37 cst: "now what would also be
+  interesting would be the cat and toy scrolling up
+  with page surfaces if they move. eg: perched on a
+  message, you send a message and the perch moves up
+  so the cat etc does with it" — surface anchoring
+  section; content-level tracking honesty/degradation
+  is tacitus elaboration.

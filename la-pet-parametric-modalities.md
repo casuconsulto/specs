@@ -194,6 +194,24 @@ prevent immediate repeats, nothing more.
   it comes to rest somewhere with a surface under it,
   at that surface's depth.
 
+## surface anchoring
+
+perches and resting places are surfaces, and surfaces
+move. when the cat perches on something — a window
+edge, a message, a content outline — he anchors to
+that surface: if it scrolls, shifts, or is dragged, he
+rides it, delta for delta. the toy at rest on an
+outline anchors the same way. anchoring is to the
+surface, not the screen coordinates where the surface
+happened to be. if the surface vanishes (message
+deleted, window closed, scrolled out of existence),
+the anchor breaks and he falls/drops to the next
+surface or the floor — gravity rules decide how.
+window-level anchoring is the floor of the feature;
+content-level (individual messages/elements) rides
+whatever surface-tracking the host can honestly
+provide, and degrades to window-level where it can't.
+
 ## room mode, insert, possess, open world
 
 tiers, in build order:
