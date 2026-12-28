@@ -2,7 +2,7 @@
 
 status: evaluation, 2026-12-28. discussion-first, no build. direction confirmed oz 2026-12-28: js-only pilot fine; tree-sitter eventually, with an adapter layer unifying the different sitter grammars into one grammar the system speaks. commissioned from daily standup batch 1 item 5 (oz decision). parent: `infra-adjudication-seeds.md` seed 6. provenance: `spec-provenance/doctor-ast-evaluation-provenance.md`.
 
-rules being enforced: empty-catch and switch-over-kind block in new code, legacy named debt convert-on-touch; readme/docs lint uniform block; doctor walks syntax trees where possible, regex lint not maintainable. oz leaning doctor-central with adapters, not settled.
+rules being enforced: empty-catch and switch-over-kind block in new code, legacy named debt convert-on-touch; readme/docs lint uniform block; doctor walks syntax trees where possible, regex lint not maintainable. doctor-central with adapters settled oz 2026-12-28 ("doctor central i thought we agreed upon as the shape"; earlier recorded leaning, now confirmed).
 
 ## current state (verified 2026-12-28)
 
@@ -39,7 +39,7 @@ doctor-central (oz leaning): one check definition, estate-wide coverage reportin
 per-repo: ci-time blocking independent of casu, native tooling per repo. cost: check definitions drift per repo, baselines scattered, coverage invisible centrally — the exact failure census found for components.
 hybrid forced where toolchain lives elsewhere (c#): enforcement per-repo, findings ingested centrally, baseline + debt naming central.
 
-sketch verdict: doctor-central adapters, c# hybrid exception named. per-repo only where a repo needs ci blocking casu cannot provide.
+verdict: doctor-central adapters (settled oz 2026-12-28), c# ci-ingestion until tree-sitter. per-repo only where a repo needs ci blocking casu cannot provide.
 
 ## block-new baseline
 
@@ -66,4 +66,4 @@ js, casu itself: typescript compiler api adapter, two checks (empty-catch, switc
 
 ## open for oz
 
-doctor-central confirm; gate deadlines preview vs prod; closed-set annotation shape; pilot nag duration before block. (js-only pilot + tree-sitter-eventually-with-unifying-adapter confirmed oz 2026-12-28.)
+gate deadlines preview vs prod; closed-set annotation shape; pilot nag duration before block. (js-only pilot + tree-sitter-eventually-with-unifying-adapter confirmed oz 2026-12-28.)

@@ -3,3 +3,5 @@
 oz item 24: "block-new. but i want to discuss this further as far as how the doctor implements this because if this sort of thing is just regular expressions, that's not maintainable and we should be using something that walks syntax trees, etc, if possible." item 23: "uniform block i think. i want documentation to be treated as first class citizens". doctor-central leaning oz 2026-12-28 "not sure. i like the idea of doctor-central with adapters" — leaning, not settled. commissioned via daily standup batch 1 item 5, oz decision 2026-12-28, evaluation only. parser verdicts, baseline shape, budgets, pilot: tacitus framing.
 
 oz 2026-12-28: "yeah. js only pilot is fine. tree sitter eventually, with an adapter layer on top that unifies the grammar across different sitter grammars into one that our system can speak"
+
+oz 2026-12-28: "doctor central i thought we agreed upon as the shape" — doctor-central settled.
