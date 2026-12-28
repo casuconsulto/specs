@@ -1,8 +1,17 @@
 # casu-deck supervisor + daemon modules
 
 status: spec, 2026-12-26. slice 1 (lifecycle + tray
-core only, per evaluation) built 2026-12-27, default
-off, not cut over on device. discussion converged
+core only, per evaluation) built 2026-12-27; cutover
+flipped on device 2026-12-28. tray rule amended same
+day after the flip ate the declared tray: the shell
+keeps its tray always (declared items, badge, styling,
+icon); the supervisor tray is rescue-only, visible
+while the shell is not running or does not report
+`tray_present` in its heartbeat, hidden while the
+shell runs with its tray. supervisor menu owner-drawn
+to the shell tray palette; icon extracted from
+casu-deck-shell.exe (casu-deck.exe is the icon-less
+bootstrapper). discussion converged
 in the la.logia chat; oz approved capturing it in spec
 form. build sequencing is oz's call. evaluated
 2026-12-27 against casu-deck main `5e40d38` (la.logia
@@ -267,9 +276,11 @@ commands and settings rows, at the bootstrap layer.
    no leases/contributions/endpoints/stream capture.
    default off behind `[hub] supervisor_enabled`;
    shipping is not cutover. supervised shell gets
-   `CASU_SUPERVISOR=1` (own tray suppressed, daemon
-   autolaunch left to supervisor: never two tray
-   icons); supervised daemon gets
+   `CASU_SUPERVISOR=1` (daemon autolaunch left to
+   supervisor; shell tray stays, supervisor rescue
+   tray hides while shell heartbeat reports
+   `tray_present`: never two tray icons); supervised
+   daemon gets
    `LAPLAYA_SHELL_WATCHDOG=false` (supervision moves,
    never doubles). desired state on disk
    (`casu-supervisor-desired.json`); shell exit reason
