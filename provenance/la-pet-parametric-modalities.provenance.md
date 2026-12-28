@@ -74,3 +74,9 @@
   section; audit at the time: top cooldowns 100-240s
   (sleep-curl 240, nap/loaf 180, stare 160, zoomies
   150) at weights 0.7-1.0 in a ~40-act idle pool.
+- oz 2026-12-28 ~14:28 cst: "plus if bat-toy is
+  something that could chain, how could it trigger
+  again if it has a cooldown of 100s+?" — cooldowns
+  gate sampling entry only; chain steps and dispatch
+  bypass individual act cooldowns, chain cooldown
+  applies after completion.

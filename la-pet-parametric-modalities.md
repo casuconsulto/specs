@@ -76,6 +76,12 @@ first parametric acts:
   toy-at-intercept, cursor-near, timer, landed.
 - chains are sampled like acts (weight, cooldown,
   battery affinity) and can also be dispatched.
+  cooldowns gate *sampling entry*, never chain steps:
+  a chain that bats, intercepts, and bats again is one
+  sampled unit — step acts inside it do not check or
+  consume their individual cooldowns. the chain's own
+  cooldown applies after it completes. same for
+  explicit dispatch/preview.
 - user wins: grabbing the toy, poking, or dragging the
   pet cancels a chain cleanly at the next step boundary
   (immediately for toy grabs).
