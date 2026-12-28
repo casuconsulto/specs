@@ -1,6 +1,6 @@
 # one-process bun estate — everything web-facing in javascript
 
-status: draft, awaiting oz's go. not a build order.
+status: oz go 2026-12-28, slice 1 building (bun router, no flip).
 provenance: spec-provenance/one-process-bun-estate-provenance.md
 
 ## scope
