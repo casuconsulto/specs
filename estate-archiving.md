@@ -21,4 +21,4 @@ anything untouched for a long time can be archived by shipping it to external st
 
 ## open
 
-window lengths per kind, veto-lapse duration, provider final choice, signal sets per kind, pinned review chat creation (pinned set grows to five, oz call).
+tacitus defaults proposed 2026-12-28, oz ratifies: windows projects 90d, services 60d, data 180d, queue 30d (ratified); veto lapse one business week; provider r2; signals commit/deploy/access/doctor-movement per kind; pinned review chat creation grows pinned set to five, oz call.
