@@ -1015,3 +1015,8 @@ are deliberate and named, not accidental.
   stations), hud settings panel is scaffolding.
 - source study: full pass over original source, findings document
   in docs/ as reference for design alignment going forward.
+
+architecture note (oz, 2026-12-28): original uses loops instead of
+states under dos constraints we don't have. contract not mechanism:
+include explicit state, things retain state; loops still usable
+where they fit. elegance/power from state, not loop-emulation.
