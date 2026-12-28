@@ -161,6 +161,22 @@ three layers, same as research.md, with layer 3 as roadmap:
      than records forever.
    - insertion: clipboard paste with clipboard save/restore, key-injection fallback per app.
      insertion failure must be loud and recoverable (text stays available), never silent loss.
+   - editable-focus gate (`[logos] focus_gate`, default `known`): an insert pipeline does
+     not fire when focus confidently cannot take text. the module probes the focused element
+     via ui automation (control type, value pattern + read-only, text pattern, enabled,
+     class name) plus the win32 caret, under a 200ms budget inside the pre-roll window;
+     a probe timeout/failure is uncertain, never a wedged press. verdicts: editable
+     (writable value pattern, edit control, editor window class, live caret), not editable
+     (read-only value, disabled, known non-text control types — button/list/checkbox/menu/
+     tab/static text and kin), uncertain (pane/window/custom/document/combobox without a
+     value pattern, probe failure — uia cannot see into the app). modes: `known` blocks
+     only not-editable and uncertain fires (pre-gate behavior is the fallback); `strict`
+     also blocks uncertain; `off` never gates. the gate runs at take start (blocked press
+     resets gesture state like a failed start, toast names the reason) and again at insert
+     (focus moves during a take; a blocked insert keeps the text in the take record, and a
+     blocked streaming final-replace leaves the streamed text in place). overlay-sink
+     pipelines never gate. classifier is pure (`Logos.Core/FocusGate.cs`, unit-tested);
+     the probe is module-side (`FocusProbe.cs`).
    - settings are declared rows in the deck options surface; status rides the
      bar chip + toasts. no tray icon, no settings window of its own.
    - brain dependency declared in code + module manifest (contract 16,
