@@ -1,0 +1,2 @@
+# playbook repo provenance
+oz 2026-12-28: repo home chosen for versioning ("i like the repo idea because it brings abut versioning"); one current ruling, superseded in history, history-grep adapter; private github repo recoverability, agent apparatus; overarching repo + subrepo per source, text-only; entry format/surfacing items 25-28 adjudications; inferred rules visible, feedback adjudication candidate + thumbs/note. full record ~/workspace/code-standards-playbook/adjudications.md.
