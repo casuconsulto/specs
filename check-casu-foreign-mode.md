@@ -1,5 +1,7 @@
 # check casu — foreign agent mode drop
 
+provenance: `spec-provenance/check-casu-foreign-mode-provenance.md`.
+
 status: building
 provenance twin: provenance/check-casu-foreign-mode.provenance.md
 

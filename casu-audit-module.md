@@ -1,5 +1,7 @@
 # casu audit module
 
+provenance: `spec-provenance/casu-audit-module-provenance.md`.
+
 status: spec, 2026-12-22. not yet built, no build authorization implied by this document alone. entity shapes, vocabulary, seams, and migration order are unratified inference until oz or a build slice ratifies them at point of use.
 
 provenance: [provenance/casu-audit-module.provenance.md](provenance/casu-audit-module.provenance.md)

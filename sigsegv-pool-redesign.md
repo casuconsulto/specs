@@ -1,5 +1,7 @@
 # sigsegv pool redesign — triangle rack, opponent balls, trigger taxonomy
 
+provenance: `spec-provenance/sigsegv-pool-redesign-provenance.md`.
+
 status: spec formalized 2026-12-22 from oz direction in mockup-wording tally chat; build not started.
 provenance: oz asked to check how Ultrapool plays, then ruled: round continues until shots out or all balls pocketed; opponent types become buyable ball types with their own effects, not randomly placed, reusing assets/concepts translated into new logic; opponent balls live in **your triangle**; borrow Ultrapool ball-effect and snack-passive shapes, especially rarer ones.
 reference: Ultrapool (Icedrop Games) loop/effects as catalogued by ultrapool.wiki, ultrapoolguide.wiki, pocketgamer hands-on, pinkfuzzybunnies review (checked 2026-12-22). borrow shapes, not names/text/assets.

@@ -1,5 +1,7 @@
 # themes v2 — directory bundles, manifest, negotiated loading
 
+provenance: `spec-provenance/themes-v2-provenance.md`.
+
 status: spec, oz-approved shape dec 15 2026 (~15:16–15:21 cst,
 dashboard chat). build slice 1 started same day. contract v1
 (`CONTRACT.md`) stays in force until a property migrates; v2 is

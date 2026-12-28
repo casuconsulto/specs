@@ -1,5 +1,7 @@
 # two-variant devlog: #devlog + #git-log (+ #git-projects)
 
+provenance: `spec-provenance/devlog-gitlog-provenance.md`.
+
 oz, dec 14 2026 ~02:17 cst: "the semantic one batches development tasks into
 groups once they are a sensible group and publishes summaries. the
 programmatic one would be literally just a webhook style thing with github

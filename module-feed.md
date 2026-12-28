@@ -1,5 +1,7 @@
 # casu-deck per-module shipping feed + hash-diff update apply
 
+provenance: `spec-provenance/module-feed-provenance.md`.
+
 status: built dec 19 2026 (manifest v2 in ci, hash-diff
 plan + selective apply in shell, module.update approval
 class in daemon). module channels built dec 20 2026

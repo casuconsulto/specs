@@ -1,5 +1,7 @@
 # card bus — api routes, surfaces answer
 
+provenance: `spec-provenance/card-bus-provenance.md`.
+
 status: spec only, no build. oz go to spec dec 16 2026
 18:13 cst. supersedes the transport shape in
 `docs/phone-approvals.md` (build 91) when built; that

@@ -1,5 +1,7 @@
 # trackist note columns, track groups, selection, instrument inspector
 
+provenance: `spec-provenance/trackist-note-columns-track-groups-provenance.md`.
+
 status: ratified 2026-12-23 night cst, build authorized (jobs 2+3).
 preview-first; canonical flip is oz's call. backend/mcp changes ride
 the flip (no preview channel for either) and are named in the flip

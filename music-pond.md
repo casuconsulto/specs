@@ -1,5 +1,7 @@
 # :music.pond — retention pond commands in tcpbot
 
+provenance: `spec-provenance/music-pond-provenance.md`.
+
 provenance: oz, dec 17 2026 00:01 cst, exact: "it might be
 beneficial to add a retention pond command to it for people with
 high enough acl", then "command is :music.pond". "might be

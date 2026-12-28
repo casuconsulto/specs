@@ -1,5 +1,7 @@
 # delegate extensions
 
+provenance: `spec-provenance/delegate-extensions-provenance.md`.
+
 status: slice 1 building 2026-12-24. extends `delegate-system.md`
 (thin core: relay + discovery). canonical flips, deploys, lenovo
 installs, and first real publishes are oz's calls, never implied.

@@ -1,5 +1,7 @@
 # casu-deck supervisor + daemon modules
 
+provenance: `spec-provenance/casu-deck-supervisor-provenance.md`.
+
 status: spec, 2026-12-26. slice 1 (lifecycle + tray
 core only, per evaluation) built 2026-12-27; cutover
 flipped on device 2026-12-28. tray rule amended same

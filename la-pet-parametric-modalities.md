@@ -1,5 +1,7 @@
 # la.pet — parametric acts, chains, movement modalities, room mode
 
+provenance: `spec-provenance/la-pet-parametric-modalities-provenance.md`.
+
 status: spec, 2026-12-27. not built. extends
 [la-pet.md](la-pet.md); the behavior registry
 (`themes/pet-registry.json`, vendored into the module)

@@ -1,5 +1,7 @@
 # vault secret store + blocking human-request primitive
 
+provenance: `spec-provenance/vault-secret-store-provenance.md`.
+
 status: ratified 2026-12-23 (oz, 12:14 cst). build authorized: minimal vault slice first (fill + ciphertext store + pull + doctor), porkbun pair as first real secret; request/wake core extraction second, proven by second tenant.
 
 provenance: [provenance/vault-secret-store.provenance.md](provenance/vault-secret-store.provenance.md)

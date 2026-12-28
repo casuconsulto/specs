@@ -1,5 +1,7 @@
 # one box: dev/preview/prod as routing, not duplicate systems
 
+provenance: `spec-provenance/one-box-consolidation-provenance.md`.
+
 status: proposed, 2026-12-23; amended 2026-12-23 for the 1gb-fit ruling (no ram upgrade; fit 1gb by redesign, less memory, not everything running). discussion formalized; nothing built, no build authorization implied by this document alone. design beyond the originating direction and the 1gb-fit ruling is unratified inference until ratified at point of use.
 
 provenance: [provenance/one-box-consolidation.provenance.md](provenance/one-box-consolidation.provenance.md)

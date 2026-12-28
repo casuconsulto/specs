@@ -1,5 +1,7 @@
 # prompt dispatch → 343-harness: agent-onboarding test surface
 
+provenance: `spec-provenance/prompt-harness-provenance.md`.
+
 status: built deck-side + api route live 2026-12-16 (oz go
 16:28 cst). oz approved spec 2026-12-16. amendment same day
 records the resolved decisions below; sequencing steps 1-3

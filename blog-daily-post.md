@@ -1,5 +1,7 @@
 # blog + daily post — spec draft
 
+provenance: `spec-provenance/blog-daily-post-provenance.md`.
+
 status: building, dec 13, 2026 ~20:42 cst. oz ruled: draft gate +
 ~05:00 waking-day generation. amended ~20:43 cst (below). claims
 labelled oz / tacitus / open.

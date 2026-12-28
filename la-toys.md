@@ -1,5 +1,7 @@
 # la.toys — little toys in casu-deck
 
+provenance: `spec-provenance/la-toys-provenance.md`.
+
 status: spec, 2026-12-16. oz ruled the ui shape (below) and chose
 spec + relay to the casu-deck chat before any build. no
 implementation until oz says go after that discussion. this file

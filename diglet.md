@@ -1,5 +1,7 @@
 # diglet — file forensics applet, layer 0
 
+provenance: `spec-provenance/diglet-provenance.md`.
+
 status: layer 0 live at diglet.casuconsulto.click
 provenance twin: provenance/diglet.provenance.md
 

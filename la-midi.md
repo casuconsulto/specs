@@ -1,5 +1,7 @@
 # la.midi
 
+provenance: `spec-provenance/la-midi-provenance.md`.
+
 oz dec 21 2026 02:16-02:17 cst: typing keyboard as a
 submodule, not standalone. interpretation: a deck module in
 the la.* namespace (`modules/la.midi`), own artifact/channel/

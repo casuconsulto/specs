@@ -1,5 +1,7 @@
 # divergence baseline — diff-only alerting for delegate ingest
 
+provenance: `spec-provenance/divergence-baseline-provenance.md`.
+
 status: spec formalized 2026-12-26; build order 1 of 5 in the
 friction-systems set. implementation lane: infrastructure + ci.
 

@@ -1,5 +1,7 @@
 # affect-state chassis — instrumentation first, motivation fork second
 
+provenance: `spec-provenance/affect-state-chassis-provenance.md`.
+
 status: spec v0.5, 2026-12-22. track-1 chassis BUILT
 shadow-only (oz go 2026-12-21 19:37 cst): casu `src/affect.js`,
 `casu affect` verb family, data in casu `affect/`, tests

@@ -1,5 +1,7 @@
 # approval card identity — dedupe, consequence, one card per question
 
+provenance: `spec-provenance/approval-card-identity-provenance.md`.
+
 status: spec formalized 2026-12-26; build order 3 of 5 in the
 friction-systems set (proposed order item 2, partly blocked on
 surfaces outside this estate). implementation lanes: casu-deck +

@@ -1,5 +1,7 @@
 # casu convention surfacing
 
+provenance: `spec-provenance/casu-convention-surfacing-provenance.md`.
+
 status: spec, 2026-12-22. oz approved 2026-12-22 01:13 cst ("why not?" to both aggressive AGENTS.md trim and this spec). provenance: oz 2026-12-22 ~01:12 cst — provenance recorded in casu, working files lean, surfacing system brings conventions where relevant; 92kb AGENTS.md likely falls out of agent context over time.
 
 ## problem

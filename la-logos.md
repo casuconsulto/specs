@@ -1,5 +1,7 @@
 # la.logos — spec v0.1
 
+provenance: `spec-provenance/la-logos-provenance.md`.
+
 name: la.logos (oz, 2026-12-17 16:19 CST, from his list: la.voce, la.mund, la.spreek,
 la.prat, la.steno, la.logia, la.logos).
 

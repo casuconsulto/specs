@@ -1,5 +1,7 @@
 # triage service — box info api + mcp
 
+provenance: `spec-provenance/triage-service-provenance.md`.
+
 status: proposed, 2026-12-23. first slice built same night (casu verb +
 mcp tools over existing surfaces); service generalization unratified
 until ratified at point of use.

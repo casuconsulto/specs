@@ -1,5 +1,7 @@
 # memory retrieval ranking — answers, not volume
 
+provenance: `spec-provenance/memory-retrieval-ranking-provenance.md`.
+
 status: spec formalized 2026-12-26; build order 5 of 5 in the
 friction-systems set (proposed order item 5). implementation
 lane: casu (rag/kb) for estate-owned retrieval; muse memory

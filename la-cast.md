@@ -1,5 +1,7 @@
 # la.cast — casu-deck sends media to the tv, and drives it
 
+provenance: `spec-provenance/la-cast-provenance.md`.
+
 status: spec, 2026-12-18. oz asked whether casu-deck could cast
 to his tv, clarified the center of it — direct mode, send a url
 for one of the songs — then added: la.cast should also be able

@@ -1,5 +1,7 @@
 # la.trackist
 
+provenance: `spec-provenance/la-trackist-provenance.md`.
+
 oz dec 21 2026 01:04 cst embed ask, 02:57 cst palette search
 "trackist" matched only pet-preview/themes. embed
 https://trackist.casuconsulto.click/ in a slide-out window.

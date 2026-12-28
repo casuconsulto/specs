@@ -1,5 +1,7 @@
 # pet × battery — behaviour from oz's current state
 
+provenance: `spec-provenance/pet-battery-provenance.md`.
+
 status: spec v1 + slice 1 built 2026-12-18. source of truth for
 the mapping; `pet.js` implements it, `tests/test_pet.mjs` pins it.
 

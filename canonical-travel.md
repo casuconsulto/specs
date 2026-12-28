@@ -1,5 +1,7 @@
 # canonical travel — one computed answer, every surface renders it
 
+provenance: `spec-provenance/canonical-travel-provenance.md`.
+
 status: spec formalized 2026-12-26; build order 2 of 5 in the
 friction-systems set (proposed order item 3). implementation
 lane: infrastructure + ci (dashboard property routes there).

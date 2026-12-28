@@ -1,5 +1,7 @@
 # local-agent proposal surfacing in casu-deck
 
+provenance: `spec-provenance/local-agent-proposals-provenance.md`.
+
 oz, dec 16 2026 23:22-23:23 cst. api fan-out: phone + deck.
 not agent -> deck direct.
 

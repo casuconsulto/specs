@@ -1,5 +1,7 @@
 # the hub: laplaya becomes the casuconsulto.click mcp harness
 
+provenance: `spec-provenance/casu-hub-provenance.md`.
+
 oz, dec 14 2026 ~14:48 cst: "so the player is becoming more
 than just a player, it's the general casuconsulto.click mcp
 harness hub as well. the player ui is just one thing it

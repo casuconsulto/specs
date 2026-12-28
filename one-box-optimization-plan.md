@@ -1,5 +1,7 @@
 # one-box optimization plan: consolidate into ec2 1gb
 
+provenance: `spec-provenance/one-box-optimization-plan-provenance.md`.
+
 status: ratified, 2026-12-23. execution plan for [one-box-consolidation.md](one-box-consolidation.md); nothing built by this document alone, no wave starts without its entry criteria and, where marked, oz authority. numbers are from the 2026-12-23 live inventory; targets are inference until measured at each gate.
 
 provenance: [provenance/one-box-optimization-plan.provenance.md](provenance/one-box-optimization-plan.provenance.md)

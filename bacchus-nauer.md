@@ -1,5 +1,7 @@
 # bacchus-nauer — a language kit for making dsls
 
+provenance: `spec-provenance/bacchus-nauer-provenance.md`.
+
 status: spec v0 + slice-1 build record (§14), 2026-12-15. commissioned by oz ("spec the kit — registry
 + editor services first") after a same-day audit of gigglebitch, kinesys,
 and poop-structures. this document is the formalized spec: slice 1 is

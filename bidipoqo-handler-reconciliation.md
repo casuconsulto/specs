@@ -1,5 +1,7 @@
 # handler reconciliation — standing handler chats, formalized
 
+provenance: `spec-provenance/bidipoqo-handler-reconciliation-provenance.md`.
+
 status: spec draft, 2026-12-14. oz's requirement, verbatim in substance:
 "on startup, check to see if bidipoqo chat has a process running; if not,
 start it." this doc turns that sentence into a mechanism that does not

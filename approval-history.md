@@ -1,5 +1,7 @@
 # approval history — api ledger + deck lookback
 
+provenance: `spec-provenance/approval-history-provenance.md`.
+
 oz, dec 17 2026 01:01 cst: "i want all approvals etc to
 also be delivered to the deck but i also want it to keep a
 record of approval history. the api can do that and the

@@ -1,5 +1,7 @@
 # la.logia — log sink, object stream, viewer
 
+provenance: `spec-provenance/la-logia-provenance.md`.
+
 status: slice 1 built and device-verified 2026-12-26
 (founding toast-to-cursor test, dispatch handled
 entries, snapshot 475). slice 2 built 2026-12-26

@@ -1,5 +1,7 @@
 # la.lay — generalized overlay layer
 
+provenance: `spec-provenance/la-lay-provenance.md`.
+
 status: spec, 2026-12-25. slice 1 shipped (snapshot
 456), slice 2 (pinning + dim layer) shipped
 2026-12-26; slice 3 (canvas) not yet built.

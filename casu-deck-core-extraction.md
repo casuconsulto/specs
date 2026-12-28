@@ -1,5 +1,7 @@
 # casu-deck — core extraction and la.broker
 
+provenance: `spec-provenance/casu-deck-core-extraction-provenance.md`.
+
 status: spec, 2026-12-27. not built. audit at casu-deck
 main `5e40d38`.
 

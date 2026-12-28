@@ -1,5 +1,7 @@
 # harness model selector + infra reporting extension + ledger explorer
 
+provenance: `spec-provenance/harness-model-selector-infra-ledger-provenance.md`.
+
 provenance: oz, 2026-12-22 15:59 cst, verbatim: "harness ui should have a model selector somewhere segregated by provider. Gemini sgojod just show one section and then round robin between them as necessary. also I want 343 to have an extension that can interface with infra for reporting purposes and a ledger Explorer for it in infra"
 
 "sgojod" is dictation garble; read as "should" (tacitus inference, unratified): gemini appears as one provider section in the selector, and round-robin across the gemini keys/accounts happens behind it, instead of listing gemini, gemini-2 … gemini-9 as separate entries. open point for oz: confirm that reading.

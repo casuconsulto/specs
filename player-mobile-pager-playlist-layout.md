@@ -1,5 +1,7 @@
 # la.playa mobile pager + playlist layout
 
+provenance: `spec-provenance/player-mobile-pager-playlist-layout-provenance.md`.
+
 status: building 2026-12-22. repo: casuconsulto/player
 (`~/workspace/taskitus/player`). preview only until oz flips canonical.
 

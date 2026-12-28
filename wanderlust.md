@@ -1,5 +1,7 @@
 # wanderlust — walking telemetry, template instance 1
 
+provenance: `spec-provenance/wanderlust-provenance.md`.
+
 status: ratified, 2026-12-26. slice 1 preview deploy only. slice 2 authorized 2026-12-26: authenticated private real-data instance, apple health ingest cadence, timeline ingest path, journey-threshold tuning when real segments exist. no public canonical flip, no public signup, no billing, no managed free-tier decision.
 
 provenance: [provenance/wanderlust.provenance.md](provenance/wanderlust.provenance.md)

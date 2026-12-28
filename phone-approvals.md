@@ -1,5 +1,7 @@
 # phone approvals — every casu-deck card, both surfaces
 
+provenance: `spec-provenance/phone-approvals-provenance.md`.
+
 oz, dec 16 2026 17:25 cst: anything sent to the laptop to
 approve should also be approvable from the phone; both
 surfaces are pushed to, and the answer comes from wherever

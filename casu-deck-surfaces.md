@@ -1,5 +1,7 @@
 # casu-deck — module surfaces and embedding
 
+provenance: `spec-provenance/casu-deck-surfaces-provenance.md`.
+
 status: spec, 2026-12-27; slices 1–2 built (contract
 v20–v23, snapshots 520/534). tray customization
 amended 2026-12-28, allocator slice built same day.

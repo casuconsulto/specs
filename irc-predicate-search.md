@@ -1,5 +1,7 @@
 # structured predicate search (oz, 2026-12-16 20:04 cst)
 
+provenance: `spec-provenance/irc-predicate-search-provenance.md`.
+
 ## problem
 
 search took a substring `q` and filtered nothing else daemon-side.

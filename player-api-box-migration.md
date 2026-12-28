@@ -1,5 +1,7 @@
 # la.playa api on the api box — spec + migration
 
+provenance: `spec-provenance/player-api-box-migration-provenance.md`.
+
 oz, dec 13 2026 ~16:27 cst: "it should have an api. the files are all
 stored in the cloud anyway. so the api should be on the api box. and
 that should be the api for finding files, performing operations on

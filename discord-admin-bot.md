@@ -1,5 +1,7 @@
 # discord admin bot + casu-mcp discord module — spec v0
 
+provenance: `spec-provenance/discord-admin-bot-provenance.md`.
+
 oz, dec 14 2026 ~01:37 cst: "build the admin bot and mcp tools for it. i am
 going to create a discord server for gigglebitch."
 

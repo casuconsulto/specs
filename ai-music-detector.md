@@ -1,5 +1,7 @@
 # ai-music detector — upload, assessment, confidence
 
+provenance: `spec-provenance/ai-music-detector-provenance.md`.
+
 status: draft spec, 2026-12-24. no build authorized yet. the detector
 operationalizes a human listener's ai-music recognition intuition as
 measurable features; the intuition is the hypothesis source, the

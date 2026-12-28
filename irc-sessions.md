@@ -1,5 +1,7 @@
 # sessions + holder/brain — uniform accounts, reload without disconnect
 
+provenance: `spec-provenance/irc-sessions-provenance.md`.
+
 status: spec. clients and api contract unchanged except where
 noted. companion: STATE-STORE.md (separate feature).
 

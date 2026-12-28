@@ -1,5 +1,7 @@
 # tcpbot mirror — discord split spec v0
 
+provenance: `spec-provenance/tcpbot-mirror-discord-provenance.md`.
+
 oz, dec 14 2026 ~13:47 cst: tacitus mirrors the tcpbot/[0] operator
 spirit; mu mirrors the fun/silly side (markov chainsaw, excuse/success
 db + a reason to use it, arithmetic encoder, etc).

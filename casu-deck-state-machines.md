@@ -1,5 +1,7 @@
 # casu-deck — declared state machines
 
+provenance: `spec-provenance/casu-deck-state-machines-provenance.md`.
+
 status: spec seed, 2026-12-28. capture + evaluation
 only; no build authorized by this document.
 provenance: [provenance/casu-deck-state-machines.provenance.md](provenance/casu-deck-state-machines.provenance.md)

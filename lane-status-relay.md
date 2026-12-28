@@ -1,5 +1,7 @@
 # lane status + relay queue — shared state for side chats
 
+provenance: `spec-provenance/lane-status-relay-provenance.md`.
+
 status: spec formalized 2026-12-26; build order 4 of 5 in the
 friction-systems set (proposed order item 4, biggest leverage).
 implementation lane: casu (registry/front gate) with main chat as

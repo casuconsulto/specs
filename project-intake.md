@@ -1,5 +1,7 @@
 # project intake interview
 
+provenance: `spec-provenance/project-intake-provenance.md`.
+
 status: proposed, 2026-12-23. first slice built same day (`casu intake` in casu); design beyond the originating direction is unratified inference until ratified at point of use.
 
 provenance: [provenance/project-intake.provenance.md](provenance/project-intake.provenance.md)

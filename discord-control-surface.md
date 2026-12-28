@@ -1,5 +1,7 @@
 # tacitus discord bot — control/configuration surface spec v0
 
+provenance: `spec-provenance/discord-control-surface-provenance.md`.
+
 oz, dec 14 2026 ~11:24–11:26 cst:
 
 > "i think for your bot it should expose a control/configuration surface

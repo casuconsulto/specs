@@ -1,5 +1,7 @@
 # la.pet — desktop tacitus pet
 
+provenance: `spec-provenance/la-pet-provenance.md`.
+
 status: slices 1-2 built 2026-12-19 (slice 2 oz
 2026-12-19 13:57 cst "also slice 2", plus same-hour
 addenda: toy chase + larger toy, idle liveliness,

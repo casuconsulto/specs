@@ -1,5 +1,7 @@
 # gmod media player — rip-and-play youtube + jellyfin, no provider player
 
+provenance: `spec-provenance/gmod-media-player-provenance.md`.
+
 status: ratified 2026-12-26; slice 0 answered, slice 1 built and
 proven end-to-end on oz's lenovo 2026-12-26 (host backend, youtube
 rip, webm playback in stock cef). slice 2 jellyfin library built 2026-12-26 (backend source,

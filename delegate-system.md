@@ -1,5 +1,7 @@
 # delegate system
 
+provenance: `spec-provenance/delegate-system-provenance.md`.
+
 status: ratified 2026-12-23, amended 2026-12-24 (thin core: relay +
 discovery; job lifecycle is a consumer pattern). slice 1 shipped;
 slice 1.5 is the thin-core refactor this amendment specifies. later

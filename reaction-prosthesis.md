@@ -1,5 +1,7 @@
 # reaction-prosthesis — spec v1
 
+provenance: `spec-provenance/reaction-prosthesis-provenance.md`.
+
 provenance: oz, dec 11 2026 — a collection of major meme archetypes
 in his Google Photos turned into a tool that pastes an appropriate
 meme at any time, filling content in place: "a reactive reaction

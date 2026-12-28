@@ -1,5 +1,7 @@
 # imap connector
 
+provenance: `spec-provenance/imap-connector-provenance.md`.
+
 status: spec, 2026-12-22. formalized at oz's request; credential seam probed 2026-12-24 (see credential seam), connector not yet built, credential capture awaiting oz's ruling on the mail-password credential.
 
 provenance: oz, 2026-12-22 22:56 cst, verbatim: "I think we need to build an IMAP thing an IMAP connector so you can access like my other email accounts that aren't Gmail accounts and are IMAP only."

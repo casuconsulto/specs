@@ -1,5 +1,7 @@
 # la.playa automatic audio cache
 
+provenance: `spec-provenance/player-audio-cache-provenance.md`.
+
 oz, 2026-12-22 22:30 CST: "~65mb/hour still seems egregious. for audio
 streaming we should probably add a notion of caching tracks so they can
 be played offline maybe? we already support downloading for offline

@@ -1,5 +1,7 @@
 # elicit — structured elicitation from oz over arbitrary data
 
+provenance: `spec-provenance/elicit-provenance.md`.
+
 status: built (dev), 2026-12-22. ratification sessions, api, ui, and mcp interface built; prod promotion authorized 2026-12-22 but blocked (see prod promotion). sections marked proposed are unratified discussion, not build scope; their mechanics are unratified inference until a spec amendment / oz go.
 
 provenance: [provenance/elicit.provenance.md](provenance/elicit.provenance.md)

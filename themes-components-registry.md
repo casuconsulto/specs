@@ -1,5 +1,7 @@
 # global component registry
 
+provenance: `spec-provenance/themes-components-registry-provenance.md`.
+
 status: slice 1 built 2026-12-18. oz (2026-12-18 13:49 cst):
 "the zoom-chase thing should be something you can enable in the
 theme settings. i think since we have the global theme component,

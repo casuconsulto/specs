@@ -1,5 +1,7 @@
 # mcp dialogues + approvals queue
 
+provenance: `spec-provenance/mcp-dialogues-provenance.md`.
+
 oz, dec 14 2026 ~14:01 cst: a local display/readout of mcp
 requests coming into the player, a live log of what they are
 doing, and the ability to approve/veto from his machine.

@@ -1,5 +1,7 @@
 # trackist feature inventory + adapter mapping matrix
 
+provenance: `spec-provenance/trackist-feature-inventory-adapter-matrix-provenance.md`.
+
 reference for writing format adapters. companion to
 `native-core-adapters.md` (ontology, adapter contract §9,
 degradation ladder §10) and `tck-format.md` (container spec,

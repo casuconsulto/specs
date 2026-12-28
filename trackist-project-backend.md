@@ -1,5 +1,7 @@
 # trackist project backend
 
+provenance: `spec-provenance/trackist-project-backend-provenance.md`.
+
 status: ratified, 2026-12-23. build authorized; preview-first, canonical flip is oz's call. amended 2026-12-23 (oz ruling): trackist-projects is part of trackist, not its own canonical subdomain.
 
 provenance: [provenance/trackist-project-backend.provenance.md](provenance/trackist-project-backend.provenance.md)

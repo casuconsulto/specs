@@ -1,5 +1,7 @@
 # trackist project instruments
 
+provenance: `spec-provenance/trackist-project-instruments-provenance.md`.
+
 status: ratified 2026-12-23 ~22:46 cst, oz: build phase 1 through 1d. phase 2 (sample uploads) spec'd, builds when oz calls it. preview-first, canonical flips are oz's call. open-call proposed defaults stand as ratified defaults; second seed template and editor save-back remain oz picks/slices.
 
 provenance: [provenance/trackist-project-instruments.provenance.md](provenance/trackist-project-instruments.provenance.md)

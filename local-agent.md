@@ -1,5 +1,7 @@
 # local-agent — gated local harness for oz's machines
 
+provenance: `spec-provenance/local-agent-provenance.md`.
+
 status: spec v0, Dec 14, 2026. oz's call same day: option 2 (local MCP
 agent) over raw ssh, because the actions can be gated. "only expose C_UD
 when those needs to be exposed, but default to R." ssh stays as phase 0

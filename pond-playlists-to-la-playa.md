@@ -1,5 +1,7 @@
 # downloaded playlists become la.playa playlists
 
+provenance: `spec-provenance/pond-playlists-to-la-playa-provenance.md`.
+
 oz, 2026-12-22 15:50–15:52 cst: submit the two youtube playlists
 tacitus made (mexican starter 48, thrown + sanguisugabogg 22) to
 retention pond, and make them playlists in la.playa. architecture

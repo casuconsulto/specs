@@ -1,5 +1,7 @@
 # bacalima — gibberish dictation / phoneme engine
 
+provenance: `spec-provenance/bacalima-provenance.md`.
+
 status: spec + first slice, 2026-12-16. oz directive: spec it and start
 working on it. name from the founding incident: 30s of dictated gibberish,
 ios returned "bacalima. 5. ciao."

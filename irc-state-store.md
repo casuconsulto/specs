@@ -1,5 +1,7 @@
 # irc state store — central layout/prefs for la.irc + hardchats
 
+provenance: `spec-provenance/irc-state-store-provenance.md`.
+
 status: spec, not built. clients: la.irc (casu-deck) and
 hardchats web. store owner: bownser daemon.
 

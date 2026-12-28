@@ -1,5 +1,7 @@
 # tcpbot-on-bownser (f35)
 
+provenance: `spec-provenance/tcpbot-on-bownser-provenance.md`.
+
 oz, dec 16 2026 21:16 cst: bouncer as source of truth for
 messages, tcpbot concerned with bot work only; tcpbot should
 never go offline; deploys use hot reload, not restart.

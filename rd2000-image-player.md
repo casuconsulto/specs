@@ -1,5 +1,7 @@
 # rd2000-image-player — spec
 
+provenance: `spec-provenance/rd2000-image-player-provenance.md`.
+
 asked for by oz, 2026-12-21 ~02:12 cst: a roland rd-2000 expansion
 image reader and player/simulator.
 

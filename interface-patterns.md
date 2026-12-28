@@ -1,5 +1,7 @@
 # interface patterns — all interfaces
 
+provenance: `spec-provenance/interface-patterns-provenance.md`.
+
 oz, dec 18 2026 15:13 cst: pattern all interfaces — settings
 more than 2-3 items go in an expandable area, heading click
 expands. first application: approve interface card bus
