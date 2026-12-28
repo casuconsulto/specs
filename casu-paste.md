@@ -15,7 +15,13 @@ hardcoded chain: casu first, dpaste and ix.io as fallbacks.
   `POST /api/` with `content`, `title`, `expiry_days=7`, then
   ix.io over plain http (`f:1`). title is also prepended into the
   body. no timeouts set, no url host validation, returns url or
-  nil, failures only `puts`.
+  nil, failures only `puts`. note the parameter mismatch:
+  `title`/`expiry_days` are dpaste.com api v2 fields; dpaste.org
+  documents `content`, `lexer`, `expires`, `format`, `filename`
+  (docs.dpaste.org/api, checked 2026-12-28). the 7-day expiry
+  tcpbot thinks it requests is not in dpaste.org's documented
+  parameter set — its documented default is 30 days. the adapter
+  rewrite fixes this to `expires=604800`.
 - callers of `paste(...)`: `PluginBase#reply_or_paste` (the
   overflow path every plugin inherits), Ollama (long ai answers,
   thinking traces, token ledgers, quotas), Artism (2), CodeView,
@@ -114,6 +120,45 @@ service:
   owner manage: list, retitle, disable, delete. disable serves
   410 and keeps the tombstone; delete purges the body.
 - `GET /healthz` — minimal unauthenticated ok.
+
+### compatibility dialects
+
+there is no pastebin standard — no rfc, no shared schema — but
+there are de facto dialects with real client ecosystems, and
+speaking them costs little because they are all thin shapes over
+the same create/read core. canonical api stays the json one
+above; these are shims, same auth (bearer token or session —
+compat shape never means compat openness), same caps and
+lifecycle underneath:
+
+- dpaste dialect: `POST /api/` form-encoded `content`
+  (required), `lexer`, `filename`, `expires`
+  (`onetime`|`never`|seconds from the allowed set), `format`
+  (`url` plain, `json`, default quoted url). mirrors
+  docs.dpaste.org/api so existing dpaste clients work by host
+  swap. `onetime` maps to burn-after-read. also accept the
+  dpaste.com v2 spelling at `POST /api/v2/` (`content`, `title`,
+  `syntax`, `expiry_days`) since that is the dialect tcpbot
+  already speaks.
+- hastebin dialect: `POST /documents` raw text body →
+  `{"key": "<id>"}`; `GET /documents/<id>` → `{"data", "key"}`;
+  `GET /raw/<id>` plain text (alias of `/<id>/raw`). the
+  haste-server shape; a large pile of editor plugins and shell
+  functions already speak it. no title/expiry in this dialect —
+  defaults apply.
+- ix dialect: `POST /` multipart `f:1` → plain-text url;
+  `read:1=1` maps to burn-after-read. the curl one-liner shape:
+  `curl -F 'f:1=<-' https://paste.casuconsulto.click` with an
+  auth header. root `GET /` stays the ui; only `POST /` is the
+  shim.
+
+deliberately not spoken: pastebin.com's `api_post.php`
+(`api_dev_key`/`api_paste_code`/`api_paste_expire_date` form
+soup — biggest client base, worst shape; a shim is possible
+later if a client we care about needs it, mapping private→
+unlisted only) and PrivateBin (end-to-end encrypted, key in the
+url fragment — a different product, not a dialect; borrow only
+its expiry vocabulary and delete-token idea if ever needed).
 
 ### lifecycle and limits
 
@@ -215,6 +260,8 @@ config validation, never silently falls through.
 ## tests
 
 service: id/slug collision and reserved words, expiry purge,
+compat dialect round-trips (dpaste/hastebin/ix shapes, auth
+still enforced on each),
 burn semantics (creator vs stranger, raw counts), disable 410,
 token scopes (create-only cannot list/delete), caps, raw
 headers, secret-scan warnings, auth refusals. tcpbot: fake
