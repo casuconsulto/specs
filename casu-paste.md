@@ -1,0 +1,222 @@
+# casu paste — pastebin service + tcpbot paste providers
+
+status: draft, awaiting oz's go. not a build order yet.
+provenance: `spec-provenance/casu-paste-provenance.md`.
+
+a pastebin under casuconsulto.click that tcpbot (and tacitus, and oz
+by hand) posts long output to instead of dpaste, plus a provider
+layer in tcpbot so the paste destination is a dispatch table, not a
+hardcoded chain: casu first, dpaste and ix.io as fallbacks.
+
+## verified current state (2026-12-28)
+
+- tcpbot paste path is one method: `Util::PasteMaker#paste` in
+  `classes/Util.rb` (tcpbot-merge @ 3a1fc1c). dpaste.org
+  `POST /api/` with `content`, `title`, `expiry_days=7`, then
+  ix.io over plain http (`f:1`). title is also prepended into the
+  body. no timeouts set, no url host validation, returns url or
+  nil, failures only `puts`.
+- callers of `paste(...)`: `PluginBase#reply_or_paste` (the
+  overflow path every plugin inherits), Ollama (long ai answers,
+  thinking traces, token ledgers, quotas), Artism (2), CodeView,
+  Regices, URLThief, Unixfun (2). ai.models long listings ride
+  `reply_or_paste`.
+- two stray paste mechanisms beside it: `plugins/Pastebin.rb`
+  (`:paste <plugname>`) shells out to a `pastebin` cli instead of
+  using PasteMaker, and `Util` builds a `Pastebinrb` client with a
+  hardcoded api key in source that nothing calls. gems `pastebin`
+  and `pastebinrb` are both in the Gemfile. docs claim a
+  dpaste → ix.io → sprunge.us chain; sprunge is not in the code
+  and sprunge.us answered 404 on 2026-12-28. docs and code
+  disagree; code wins.
+- no paste property exists: deploy-budget registry (96 projects)
+  has no paste/minifier entry, casu kb has no paste topic, and
+  `paste.casuconsulto.click` does not serve (curl 000).
+- up-service is live (`up.casuconsulto.click/health` 200) and its
+  `/txt/<id>` modality stores text/json up to 5mb under 16-hex
+  ids, cache 1y, nosniff, public sidecar json at `/<id>.json`,
+  uploads gated by short-lived hmac tokens minted by the bouncer
+  api. it is a file store: no title, language, expiry, delete,
+  burn, rendering, or session auth.
+
+## reuse vs sibling: sibling
+
+paste is its own service, not an up modality. the shapes fight:
+up urls are immutable and cached for a year, paste needs expiry,
+disable, and burn to actually revoke; up ids are content-store
+handles with a public metadata sidecar, paste metadata (title,
+creator, view count) stays private; up creation auth is a
+bouncer-minted upload token, paste needs a session for oz and
+scoped api tokens for tcpbot/tacitus. bolting lifecycle onto up
+would compromise both. reuse the patterns instead: clean urls,
+nosniff, inline disposition with a real filename on raw/download,
+caps enforced server-side, lazy tenant on the shared host.
+
+## the service
+
+host: `paste.casuconsulto.click` (open: shorter host? paste is
+the honest name; bin/txt are shorter but txt collides with up's
+modality word). dev tier first, promotion is oz's call, per
+estate convention. go backend, lazy-module tenant, sqlite wal,
+registry + driver manifest + og identity at promotion, static
+fallback page.
+
+### ids and slugs
+
+shared convention with the minifier, separate namespace and
+service:
+
+- every paste gets an 8-char base62 id, crypto-random. not
+  la.playa's deterministic hash: a track id is public, paste
+  content is not, and a content-derived id is guessable by
+  anyone holding the content. collision = regenerate.
+- optional custom slug alias, same namespace, both resolve, id
+  is canonical. slug: lowercase `[a-z0-9][a-z0-9-]{2,63}`,
+  reserved words refused (`raw`, `api`, `login`, `healthz`,
+  `robots.txt`, …). a slug never shadows an id and vice versa.
+- ids and slugs are never reused after delete/disable; tombstone
+  rows keep the namespace honest.
+
+### who can do what
+
+- creation is oz/tacitus-only. a public pastebin is an abuse and
+  takedown surface with no upside here; public creation is not
+  in v1 and needs its own ruling if ever wanted.
+- oz by hand: per-host passkey (rp = `paste.casuconsulto.click`)
+  + passcode fallback, estate auth shape, enrollment from
+  session only.
+- machines: scoped api tokens, hashed at rest, named, revocable,
+  optional expiry, issued through casu vault conventions.
+  tcpbot's token is create-only — no list, read-back, or delete.
+  tacitus's token can create and manage. a leaked tcpbot token
+  can spam pastes (rate-limited, disable-able) and nothing else.
+- read is public by link: unguessable id is the capability, same
+  as dpaste today. no listing, no search, no index page of
+  pastes for anyone but the logged-in owner.
+
+### routes
+
+- `GET /` — create form when logged in, login when not. nothing
+  else public lives here.
+- `POST /api/pastes` — `{content, title?, language?, slug?,
+  expiry?, burn?}` → `201 {id, url, raw_url, slug?, expires_at,
+  warnings[]}`. session or bearer token.
+- `GET /<id-or-slug>` — rendered view: title, language, created
+  and expiry, line numbers, copy button, raw link. content
+  escaped always; highlighting client-side from a self-hosted
+  bundle, no cdn, no external fonts. csp locked down,
+  `x-robots-tag: noindex`, `referrer-policy: no-referrer`, og
+  tags carry no title or content (a paste link pasted into a
+  chat must not unfurl its contents).
+- `GET /<id-or-slug>/raw` — `text/plain; charset=utf-8`,
+  nosniff, inline disposition with filename from slug/title.
+- `GET /api/pastes` + `PATCH`/`DELETE /api/pastes/<id>` —
+  owner manage: list, retitle, disable, delete. disable serves
+  410 and keeps the tombstone; delete purges the body.
+- `GET /healthz` — minimal unauthenticated ok.
+
+### lifecycle and limits
+
+- expiry options: 1h, 1d, 7d, 30d, 90d, never. default 90d for
+  hand-made pastes; tcpbot asks for 7d explicitly, preserving
+  today's dpaste behavior until oz says otherwise. expired =
+  body purged, 410.
+- burn-after-read: first read by anyone other than the creator
+  session/token serves, then purges. raw counts as a read.
+  creator preview does not burn. (open: v1 or later — it is
+  cheap in this shape, recommended v1.)
+- caps: content 2mb, title 200 chars, language from a fixed
+  allowlist (unknown language degrades to plain text, never an
+  error). rate limits per token and per ip on create; no raw ip
+  stored — view count + last-viewed only, like the minifier's
+  click count.
+- secret scanning on create: known shapes (private key blocks,
+  aws/github-style tokens, bearer headers) produce a warning —
+  in the ui before save, in `warnings[]` for api callers, and a
+  flag in the manage list. never blocks, never logs content.
+  tcpbot cannot act on a warning mid-channel; the flag is how
+  oz finds it later.
+
+### storage
+
+one sqlite db, wal: `pastes(id, slug, title, language, body,
+created_at, expires_at, burn, disabled_at, deleted_at,
+creator, view_count, last_viewed_at, secret_flag)`,
+`api_tokens(name, hash, scopes, created_at, expires_at,
+revoked_at)`. body in the db is fine at a 2mb cap; no fts, no
+search surface to feed.
+
+## tcpbot provider layer
+
+core sees one interface; provider shapes stay in adapters.
+dispatch table, open set, unknown provider name fails loud in
+config validation, never silently falls through.
+
+- new `classes/PasteProviders.rb`: registry populated by
+  declaration — `casu`, `dpaste`, `ix` at launch. each adapter:
+  `create(content, title:, language:, expiry_days:) ->
+  Result(url, provider)` or raises `PasteError` with a reason.
+  timeouts on every adapter (5s), https only (ix.io moves off
+  plain http; verify its https endpoint at build time), returned
+  url validated against the provider's host allowlist and
+  stripped of whitespace/crlf before it can reach irc.
+- `PasteMaker#paste` keeps its signature so no caller changes;
+  it walks the configured order, first success wins, and returns
+  url + provider. `reply_or_paste` and direct callers label
+  honestly: fallback-served links say so — `for the rest, pls
+  refer to: <url> (via dpaste)` — casu-served links stay bare.
+  (open: label always vs fallback-only; fallback-only
+  recommended, the url host already names casu.) every attempt
+  logged with provider and outcome, no content.
+- config: order + default from tcpbot config
+  (`paste_providers = casu,dpaste,ix`), casu token from env,
+  never source. title stops being prepended into the body for
+  providers that take a title field; body-prepend stays only
+  where the provider has nowhere else to put it (ix).
+- language mapping lives in adapters (ruby → casu `ruby`,
+  dpaste lexer name, ix ignores).
+- retire the strays in the same slice: `Pastebin.rb` `:paste`
+  goes through the provider layer with language ruby instead of
+  shelling out; the unused `Pastebinrb` client and its hardcoded
+  key come out of `Util`, both paste gems leave the Gemfile, and
+  that key gets revoked/rotated — it is in git history, removal
+  alone does not unpublish it. docs' sprunge claim corrected to
+  match code.
+- candidate extra providers, evaluated not assumed: paste.rs
+  answered 200 on 2026-12-28 and takes raw posts; 0x0.st is a
+  file host with size-based retention, not a pastebin, and
+  answered 500 to a head request. neither ships in v1; adding
+  one later is one adapter + one config word, which is the
+  point of the table.
+
+## slices
+
+1. service core: db, ids/slugs, create/read/raw, expiry, burn,
+   disable/delete, token auth, tests. dev tier.
+2. ui: create form, rendered view, manage list, passkey +
+   passcode, mobile-first, lowercase, no mockup wording.
+3. tcpbot provider layer with casu adapter, shipped with order
+   still `dpaste,ix` until paste is promoted — no live behavior
+   change rides along unproven.
+4. promotion (oz's call): dns, registry, driver manifest, og,
+   token issued to tcpbot, order flips to `casu,dpaste,ix`,
+   live proof = a long tcpbot reply landing on paste.
+
+## open decisions for oz
+
+1. host name: `paste.` (recommended) vs something shorter.
+2. default expiry 90d hand-made / 7d tcpbot, or never-expire
+   casu pastes by default.
+3. burn-after-read in v1 (recommended) or later.
+4. fallback labeling: fallback-only (recommended) vs always.
+5. syntax highlighting in v1, or plain + line numbers first.
+6. public creation: assumed no. say so if wrong.
+
+## tests
+
+service: id/slug collision and reserved words, expiry purge,
+burn semantics (creator vs stranger, raw counts), disable 410,
+token scopes (create-only cannot list/delete), caps, raw
+headers, secret-scan warnings, auth refusals. tcpbot: fake
+adapters for fallthrough order, labeling, url host validation,
+timeout, config validation failing loud on unknown provider.

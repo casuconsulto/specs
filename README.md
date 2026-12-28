@@ -49,6 +49,7 @@ each spec usually glosses its own project in its first lines.
 - [canonical-travel.md](canonical-travel.md) — canonical travel — one computed answer, every surface renders it
 - [casu-deck-supervisor.md](casu-deck-supervisor.md) — casu-deck supervisor + daemon modules
 - [casu-hub.md](casu-hub.md) — the hub: laplaya becomes the casuconsulto.click mcp harness
+- [casu-paste.md](casu-paste.md) — casu paste — pastebin service + tcpbot paste providers (draft)
 - [devlog-gitlog.md](devlog-gitlog.md) — two-variant devlog: #devlog + #git-log (+ #git-projects)
 - [discord-admin-bot.md](discord-admin-bot.md) — discord admin bot + casu-mcp discord module — spec v0
 - [discord-control-surface.md](discord-control-surface.md) — tacitus discord bot — control/configuration surface spec v0
