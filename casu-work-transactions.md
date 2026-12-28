@@ -43,4 +43,4 @@ missing: transaction lifecycle, `casu do` exec wrapper, turn-summary contract, f
 
 ## open, sequenced
 
-capture-boundary enforcement (bypass visibility/refusal), `casu do` refusal modes (no provenance, dangling spec pointer), turn-summary contract (author, budget), footprint snapshot cost (lazy per-repo snapshot on first action), concurrency (parallel chats, interleaving, shared repos), return-value storage shape (hash + summary vs full, size limits), commit gate refusal semantics.
+capture-boundary enforcement settled oz 2026-12-28: bypass refused where casu can refuse (casu-mediated surfaces require open transaction + provenance), flagged elsewhere (doctor compares estate state vs transaction records, unrecorded commits/deploys/changes flag by class). `casu do` refusal modes (no provenance, dangling spec pointer), turn-summary contract (author, budget), footprint snapshot cost (lazy per-repo snapshot on first action), concurrency (parallel chats, interleaving, shared repos), return-value storage shape (hash + summary vs full, size limits), commit gate refusal semantics.
