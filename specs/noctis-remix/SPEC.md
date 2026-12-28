@@ -79,6 +79,12 @@ decided shape:
   food on your ship.
 - starvation kills the pilot. death starts a new run at a random spot
   somewhere in the galaxy.
+- oz, 2026-12-28: "no death for dinner." the pilot species is
+  vegetarian. harvesting food never requires killing a critter; the
+  food loop is gather and process what grows. critters are fellow
+  travelers to observe and name, never prey. (edge cases tacitus
+  flagged, not yet ruled: fungi/algae/lichen and shed products,
+  scavenging what is already dead.)
 
 oz, 12:42, on the second crafting product: "harvesting resources to
 build things like flares to indicate to other players where you are at on
@@ -682,3 +688,22 @@ tech shape for slice 1 (tacitus choice under build authorization, not
 a design ruling): web, one go standard-library service serving the
 game and a small json api, file-backed store, deterministic client
 generation from seed. preview deploy first.
+
+## 7. direction after slice 1 (oz, 2026-12-28)
+
+oz played slice 1: "it feels like a menu." the systems exist but are
+operated from panels instead of inhabited. oz's direction: build a
+variant that uses noctis core engine features — embodiment and galaxy
+— with his additions on top (sections 2.2–2.9), rather than deepening
+the menu version. slice 1 stands as the systems prototype.
+
+base evaluation (tacitus, 2026-12-28) is recorded in the side chat;
+the shape under consideration is an existing modern noctis engine
+with oz's layer as overlay + api. license posture: noctis iv source
+is public under the WTOF Public License (redistribute free, changes
+reserved to copyright-holder authorization); community ports operate
+on credit-and-welcome practice, ce and nice try obtained ghignola's
+blessing by asking. oz, on the license: "lol license" — facts kept,
+not treated as a blocker; practical rules are no charging, credit,
+no violence (section 2.3, no death for dinner), stay inside the
+ideology.
