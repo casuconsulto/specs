@@ -98,3 +98,31 @@ the ratified decisions the spec formalizes:
 - article-text result shape (markdown + stated metadata) and
   youtube-transcript result shape: drafted from response-queue
   acquire needs, not separately ratified.
+
+## surfaces (oz, 2026-12-28)
+
+- artifact-service surfaces pattern generalizes: any service
+  producing an artifact (paste, go/minifier, delegate-fetch
+  as reference implementation) gets a service api core, a
+  casu verb to trigger it, and a casu-mcp module to trigger
+  it programmatically from inside a conversation. paste's
+  surfaces section landed the same day citing this concept.
+- tri-surface library direction: declare operations once,
+  generate api/cli/mcp surfaces where possible; specialized
+  services vendor an adapter/extension for what generation
+  cannot express; casu modules/submodules carry the
+  extensions casu reads.
+- `casu delegate list` enumeration verb: delegates +
+  capabilities. fetch triggerable from casu and from mcp;
+  mcp fetches are oz-origin.
+- state at writing: v0.1.0 released, vm instance live on
+  loopback (all three kinds), owed transcripts fetched and
+  filed; flyusa-32 unreachable (local-agent 502), cloud/ec2
+  instances not installed. status line in the body corrected
+  from "nothing built" accordingly.
+
+tacitus shape, unratified: tool names (`fetch_submit` etc.),
+extension version-mismatch failure mode, slice 5 placement,
+artifact-dump guard wording. the pattern, the library
+direction, the enumeration verb, and oz-origin mcp fetches
+are oz's; the names are drafting.

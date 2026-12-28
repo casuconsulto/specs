@@ -2,9 +2,11 @@
 
 provenance: `spec-provenance/delegate-fetch-provenance.md`.
 
-status: ratified 2026-12-28. nothing built; slices below build in
-order, installs on each machine are named steps in the slice that
-reaches that machine. amends `delegate-system.md` (scoped fetch
+status: ratified 2026-12-28. built and released v0.1.0
+(`casuconsulto/delegate-fetch`); vm instance live on loopback
+with youtube-transcript, article-text, and media kinds.
+flyusa-32, cloud, and ec2 instances are owed installs, named
+in the registry entry. amends `delegate-system.md` (scoped fetch
 delegation: no per-job approval, transitive delegation,
 tailnet-presence auth) — the amendment section there is the
 summary, this spec is the contract.
@@ -261,13 +263,97 @@ not retried in a hot loop.
 ## casu
 
 born visible: registry entry `delegate-fetch` in the
-deploy-budget registry (always-on reason recorded there), casu
-verb `fetch` (`list|doctor`), doctor debt by name until
-instances are installed and reporting. doctor flags, once
+deploy-budget registry (always-on reason recorded there,
+installed instances recorded there as they land), casu verb
+`fetch` (`list|doctor`, growing the trigger subcommands in
+§ surfaces), `casu delegate list` for fleet enumeration,
+doctor debt by name for instances not yet installed and
+reporting. doctor flags, once
 instances exist: instance offline past threshold, version skew
 across the fleet, breaker open per instance/source, result
 store over quota. casu maintains the delegate list; instances
 and consumers read it.
+
+## surfaces
+
+delegate-fetch is the reference implementation of the house
+pattern for artifact-output services: a service that produces
+an artifact gets three trigger surfaces over one api core,
+never a second implementation per surface. paste and the
+go/minifier service follow the same pattern; any future
+artifact service is born with all three or names why not.
+
+1. **service api core** — the implementation. operations,
+   schemas, caps, and result shapes live here; every other
+   surface is an adapter over it. for delegate-fetch the api
+   is the instance api (submit, status, result, cancel,
+   capabilities); it binds tailnet/loopback only (§ auth),
+   so its api surface is private where paste's and go's are
+   public — the pattern is the layering, not the exposure.
+2. **casu verb** — the operator trigger. `casu fetch` grows
+   past its `list|doctor` stub: submit a fetch by kind with
+   the kind's payload fields, poll status, fetch the result
+   artifact to a file, cancel. the verb talks to an instance
+   api; it holds no fetch logic of its own.
+3. **casu-mcp module** — the conversation trigger. a `fetch`
+   module in casu-mcp with tools carrying real descriptions
+   and input schemas (`fetch_submit`, `fetch_status`,
+   `fetch_result`, `fetch_capabilities`), so a fetch can be
+   triggered programmatically from inside a conversation.
+   results return as artifact reference + hash + result
+   data; small text inlines under the declared cap (§
+   envelope), large or binary artifacts never dump into the
+   conversation.
+
+origin is stamped by the surface, never supplied by the
+caller: casu-verb and casu-mcp fetches are `oz` origin.
+`public-consumer` is stamped only by a public consumer
+(/dl) on its own submissions (§ auth); no surface accepts an
+origin field from its caller.
+
+### tri-surface library
+
+the three surfaces are generated from one declaration where
+possible. a service declares its operations once — name,
+description, input schema, result shape, scope — and a
+shared tri-surface library generates the api route, the casu
+cli subcommand, and the casu-mcp tool from that declaration.
+one declaration is the contract; the generated surfaces
+cannot drift from it or from each other.
+
+generation covers the declaration-shaped parts. what it
+cannot express — streaming, binary artifact transfer, async
+subscribe/poll lifecycles, an auth dialect, a public web
+face — is a vendored extension: the specialized service
+ships an adapter/extension module beside its declaration,
+and casu reads it. casu modules and submodules carry these
+extensions; casu core holds the library and the loader, not
+per-service code. an extension that fails to load, or whose
+declared version the library does not understand, fails loud
+by name — the surface reports itself unavailable, it never
+silently falls back to a partial generated version.
+
+delegate-fetch's extension points are its async job
+lifecycle and artifact transfer; its operation declarations
+(submit/status/result/cancel/capabilities, kind payload
+schemas) are the generated part. kind adapters stay the
+scope (§ kind adapters): a new kind appears on all three
+surfaces by declaration, and widening scope remains the
+decision it already is.
+
+### delegate enumeration
+
+`casu delegate list` enumerates the delegates and their
+capabilities: every delegate in the delegate list casu
+maintains, with identity, version, advertised capabilities
+(for fetch instances: kinds + adapter versions), wall /
+breaker state per source, accepted origins, preference
+order, and last-seen health. fetch instances are delegates
+carrying the fetch capability; other delegate capabilities
+list in the same shape, so one verb answers "who can do
+what, from where" for the whole fleet. the same enumeration
+is reachable from the casu-mcp surface (`fetch_capabilities`
+covers the fetch slice) under the tri-surface rule.
 
 ## consumers
 
@@ -289,6 +375,11 @@ and consumers read it.
    completed from residential egress).
 4. self-update fleet convergence; doctor flags for skew and
    breakers; macbook joins when it joins.
+5. surfaces: tri-surface declaration for the fetch
+   operations, `casu fetch` trigger subcommands, casu-mcp
+   `fetch` module, `casu delegate list` enumeration. the
+   library generalizes to paste and go as they adopt it;
+   delegate-fetch is the reference, not a fork.
 
 ## open calls
 
