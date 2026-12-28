@@ -47,7 +47,7 @@ verdict: doctor-central adapters (settled oz 2026-12-28), c# ci-ingestion until 
 - new instance = finding with no baseline match -> block. legacy = baseline match -> named debt count, convert-on-touch: touching the file in a feature set re-checks, baseline entries in touched files must shrink or be re-justified.
 - hash normalization: whitespace/comments stripped, identifiers kept (renaming a variable in legacy catch re-flags — acceptable, touch means review).
 - baseline growth is itself a doctor flag: adding baseline entries requires adjudication note, never silent. baseline only shrinks by default.
-- gate surface: doctor exit nonzero on new instances; deploy driver consults doctor for preview/prod deadlines like embed gate (preview nag with deadline, prod block). readme/docs uniform block same gate: readme lint kinds block at prod, nag at preview, missing readme blocks both for new projects.
+- gate surface (settled oz 2026-12-28): preview nag 14 days then block, prod blocks immediately; missing readme on new project blocks both. doctor exit nonzero on new instances past deadline; deploy driver consults doctor like embed gate. readme/docs uniform block same deadlines.
 
 ## false-positive budget
 
@@ -66,4 +66,4 @@ js, casu itself: typescript compiler api adapter, two checks (empty-catch, switc
 
 ## open for oz
 
-gate deadlines preview vs prod; closed-set annotation shape; pilot nag duration before block. (js-only pilot + tree-sitter-eventually-with-unifying-adapter confirmed oz 2026-12-28.)
+closed-set annotation shape; pilot nag duration before block. (js-only pilot + tree-sitter-eventually-with-unifying-adapter confirmed oz 2026-12-28.)
