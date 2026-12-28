@@ -1,6 +1,6 @@
 # casu paste — pastebin service + tcpbot paste providers
 
-status: draft, awaiting oz's go. not a build order yet.
+status: seq complete 2026-12-28, building as estate module.
 provenance: `spec-provenance/casu-paste-provenance.md`.
 
 a pastebin under casuconsulto.click that tcpbot (and tacitus, and oz
@@ -333,3 +333,8 @@ service shape to fold in later.
 fallback labeling (oz, 2026-12-28): label only when a fallback
 provider served the paste — `(via dpaste)` / `(via ix)` suffix;
 casu-served links bare. provider is obvious from the url anyway.
+
+syntax highlighting (oz, 2026-12-28): in v1. no users yet, no
+hurry — self-hosted bundle, no cdn, language allowlist, unknown
+lexer falls back plain. seq complete 2026-12-28: host, expiry,
+public-deferred, burn, fallback labeling, highlighting settled.
