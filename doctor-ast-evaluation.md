@@ -1,6 +1,6 @@
 # doctor ast evaluation
 
-status: evaluation, 2026-12-28. discussion-first, no build. commissioned from daily standup batch 1 item 5 (oz decision). parent: `infra-adjudication-seeds.md` seed 6. provenance: `spec-provenance/doctor-ast-evaluation-provenance.md`.
+status: evaluation, 2026-12-28. discussion-first, no build. direction confirmed oz 2026-12-28: js-only pilot fine; tree-sitter eventually, with an adapter layer unifying the different sitter grammars into one grammar the system speaks. commissioned from daily standup batch 1 item 5 (oz decision). parent: `infra-adjudication-seeds.md` seed 6. provenance: `spec-provenance/doctor-ast-evaluation-provenance.md`.
 
 rules being enforced: empty-catch and switch-over-kind block in new code, legacy named debt convert-on-touch; readme/docs lint uniform block; doctor walks syntax trees where possible, regex lint not maintainable. oz leaning doctor-central with adapters, not settled.
 
@@ -19,7 +19,7 @@ rules being enforced: empty-catch and switch-over-kind block in new code, legacy
 - tree-sitter (wasm grammars): one mechanism all languages, queries declarative. cost: grammar wasm per language vendored, query language to learn, node names differ per grammar (adapter still per-language, just thinner).
 - acorn/meriyah: small, fast, js-only (ts needs plugin), estree standard. estate is mostly js; ts properties would need second parser.
 
-verdict sketch: typescript compiler api for js/ts pilot — one dep, covers both, no wasm vendoring. revisit tree-sitter if multi-language adapter count grows.
+verdict sketch: typescript compiler api for js/ts pilot — one dep, covers both, no wasm vendoring. confirmed oz 2026-12-28. tree-sitter is the eventual multi-language mechanism, with an adapter layer on top unifying per-grammar node shapes into one system grammar (checks written once against the unified shape, adapters translate each sitter grammar into it) — that adapter layer is the design work, scheduled when language count justifies it, not pilot scope.
 
 ### go
 - go/ast + go/parser: stdlib, exact, trivial empty-block/switch checks. cost: needs go toolchain where doctor runs (not on vm today) or a prebuilt checker binary shipped per platform. adapter = small go program emitting json findings, doctor shells to it.
@@ -66,4 +66,4 @@ js, casu itself: typescript compiler api adapter, two checks (empty-catch, switc
 
 ## open for oz
 
-doctor-central confirm; typescript dep weight acceptable in casu; gate deadlines preview vs prod; closed-set annotation shape; pilot nag duration before block.
+doctor-central confirm; gate deadlines preview vs prod; closed-set annotation shape; pilot nag duration before block. (js-only pilot + tree-sitter-eventually-with-unifying-adapter confirmed oz 2026-12-28.)
