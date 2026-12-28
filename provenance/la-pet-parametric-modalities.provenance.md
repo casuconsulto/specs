@@ -101,3 +101,6 @@
   so the cat etc does with it" — surface anchoring
   section; content-level tracking honesty/degradation
   is tacitus elaboration.
+- oz 2026-12-28 ~16:38 cst, on slice 3 defaults:
+  "y can be clamped I suppose" — horizontal-only wrap
+  ratified, vertical wrap question closed.

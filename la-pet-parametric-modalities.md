@@ -255,8 +255,6 @@ core, device check named before calling it done.
 
 - does the toy wrap too (rally through the wall), or
   is wrap cat-only?
-- wrap axis: horizontal only, or vertical too (through
-  the taskbar, in from the top)?
 - multi-monitor: wrap within one work area or across
   the virtual screen?
 - room mode persistence: does the room keep state
