@@ -91,6 +91,17 @@ first parametric acts:
   sleep-curl → ear-twitch, battery picks entry point),
   morph-spell (glyph morphs spelling a short word).
 
+## visibility budget
+
+behaviors exist to be seen. rarity comes from relative
+weight in the pool, not from huge cooldowns stacking
+on top of low weight and gated sampling — that
+multiplies into invisibility. every act's expected
+sightings per hour at defaults is computable and
+reported when tuning changes; an act nobody sees in a
+normal session is mistuned, not special. cooldowns
+prevent immediate repeats, nothing more.
+
 ## bat-cursor frequency
 
 - `cat-bat-cursor` happens more often: fatter idle

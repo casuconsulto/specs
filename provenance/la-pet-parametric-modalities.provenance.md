@@ -68,3 +68,9 @@
   possible. same day: "i almost never see the cat
   batting anything lol" — slice 1 tuning insufficient
   in practice, retune folded into slice 2.
+- oz 2026-12-28 ~14:27 cst: "keeping behaviors so
+  rare and with such huge cooldowns makes it hard to
+  see any of them i would think" — visibility budget
+  section; audit at the time: top cooldowns 100-240s
+  (sleep-curl 240, nap/loaf 180, stare 160, zoomies
+  150) at weights 0.7-1.0 in a ~40-act idle pool.
