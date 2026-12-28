@@ -329,3 +329,7 @@ rp, and tcpbot create-only token all stand as specced. if the
 estate build lags, the same module runs standalone under bun
 with a thin host shim — module first either way, no separate
 service shape to fold in later.
+
+fallback labeling (oz, 2026-12-28): label only when a fallback
+provider served the paste — `(via dpaste)` / `(via ix)` suffix;
+casu-served links bare. provider is obvious from the url anyway.
