@@ -43,3 +43,8 @@ lesson same day, where it binds: every-turn → AGENTS.md core (rare, oz-visible
 3. rag supplement with score floor + miss log.
 4. hooks for deploy/git/readme triggers; doctor size flag.
 5. core-only AGENTS.md flip. oz direction 2026-12-28: consolidate AGENTS.md contents into casu-revealed conventions; agents check casu to figure out what to do; AGENTS.md keeps only extraordinarily important binding requirements, terse minimal form, free of provenance. trust-window gate superseded by oz call same day; core membership criteria + migration checklist before flip, zero unexplained rule loss.
+
+
+## minimal forms (oz, 2026-12-28, discussion)
+
+kb entries gain a minimal form beside the full version: rule + mechanism + exception, no provenance/incident/gloss, for context-scarce surfacing. pain is thinness, not omission count (oz): one-liner short-forms surface the letter without mechanism, agent follows it wrong. hypothesis: minimal tier for gate-strength entries first, authored not generated, doctor checks presence + length, full kb form stays source of truth, minimal carries pointer. surfacing modes: brief = short-form, session/tx start = minimal, deep = kb full.
