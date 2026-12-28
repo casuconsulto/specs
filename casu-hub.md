@@ -523,7 +523,7 @@ module player
 
 ### built: manifest proof surface (oz dec 15 2026 ~17:07 cst)
 
-oz tapped "manifest renderer + hot reload". the prompt
+oz tapped manifest renderer + hot reload. the prompt
 window is the proof surface -- smallest real one, already
 named as the manifest model's smallest surface. built:
 
@@ -613,9 +613,7 @@ irc/bouncer against that api-host endpoint, never vercel
 kv. discussion/spec first: no build until oz says go
 and the api contract doc lands.
 
-built dec 16 2026 ~14:04 cst (oz: "start building a
-slide out interface for irc... i would like it if we had
-that bownser interface working now"; contract doc landed
+built dec 16 2026 ~14:04 cst (oz go, quote in provenance twin; contract doc landed
 in bownser go/API.md "casu-deck contract"): **la.irc**
 slide-out, right-edge panel by default with pop-out
 toggle, `ctrl+alt+win+i` / palette `hub.irc` / tray item.

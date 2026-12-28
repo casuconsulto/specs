@@ -9,3 +9,7 @@ oz 2026-12-28: "doctor central i thought we agreed upon as the shape" — doctor
 oz 2026-12-28: "both. doctor recognizes,and still flags. just, we need to have differentclasses of flags. some flags can be errors/warnings, some can be informational, etc."
 
 oz 2026-12-28: "replace 14 with \"one business week\" system wide. so, a day counts if it is monday through friday, not incrementing on weekends. so it could be anywhere between 5-7 actual days. minimum of 5, average 7"
+
+## wave 2 verbatim-quote move (2026-12-28)
+
+ ("doctor central i thought we agreed upon as the shape"; earlier recorded leaning, now confirmed)

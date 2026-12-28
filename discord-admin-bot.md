@@ -111,7 +111,7 @@ ids validated as snowflakes before they reach a url path.
 ## permissions: administrator, per oz
 
 oz overruled the scoped-permissions design dec 14 2026 ~01:41 cst,
-verbatim: "i mean i want it to has administrator privileges tho. lol."
+(quote in provenance twin)
 invite integer: **8** (administrator). settled, not relitigated.
 
 the risk, stated once plainly: an administrator bot token is full

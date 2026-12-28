@@ -2,7 +2,7 @@
 
 status: evaluation, 2026-12-28. discussion-first, no build. direction confirmed oz 2026-12-28: js-only pilot fine; tree-sitter eventually, with an adapter layer unifying the different sitter grammars into one grammar the system speaks. commissioned from daily standup batch 1 item 5 (oz decision). parent: `infra-adjudication-seeds.md` seed 6. provenance: `spec-provenance/doctor-ast-evaluation-provenance.md`.
 
-rules being enforced: empty-catch and switch-over-kind block in new code, legacy named debt convert-on-touch; readme/docs lint uniform block; doctor walks syntax trees where possible, regex lint not maintainable. doctor-central with adapters settled oz 2026-12-28 ("doctor central i thought we agreed upon as the shape"; earlier recorded leaning, now confirmed).
+rules being enforced: empty-catch and switch-over-kind block in new code, legacy named debt convert-on-touch; readme/docs lint uniform block; doctor walks syntax trees where possible, regex lint not maintainable. doctor-central with adapters settled oz 2026-12-28 (earlier recorded leaning, now confirmed; quote in provenance twin).
 
 ## current state (verified 2026-12-28)
 

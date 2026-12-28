@@ -1641,7 +1641,7 @@ incident, like every security corpus.
 
 ## 14. build record: consolidation + slice 1 (2026-12-15)
 
-oz commissioned "do the consolidation fixes then build slice one"
+oz commissioned (quote in provenance twin)
 2026-12-15 ~15:54 cst. phase order held: §12.1 first, then slice 1.
 
 ### 14.1 consolidation (§12.1) — done, with named remainders
@@ -2184,7 +2184,7 @@ strings/comments. batch closed; remaining vscode publish
 
 ## 16. slice 2: clauses as first-class slots + definition-binding per shape (2026-12-15)
 
-oz said "next" 2026-12-15 ~21:02 cst after the prod batch closed
+oz said next 2026-12-15 ~21:02 cst after the prod batch closed
 (§15.4). this section is the design, written before the build;
 §16.8 is the build record, filled in as it lands.
 

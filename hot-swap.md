@@ -14,7 +14,7 @@ file swap + brain generation swap + shell handoff,
 restart fallback) built dec 17 2026 -- see "slice 4".
 holder split enabled + reload-proven on device dec 17;
 slice 4 device proof owed. tier 2 core built dec 19
-2026 on oz go ("tier2 straight"): contracts + module
+2026 on oz go: contracts + module
 host + la.pet as first loadable module, see "tier 2
 built slice" below. per-component shipping feed +
 hash-diff apply built dec 19 2026 -- see

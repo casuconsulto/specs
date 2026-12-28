@@ -2,22 +2,6 @@
 
 provenance: `spec-provenance/discord-control-surface-provenance.md`.
 
-oz, dec 14 2026 ~11:24–11:26 cst:
-
-> "i think for your bot it should expose a control/configuration surface
-> via slash commands and also be able to invoke a conversational
-> configuration surface in a private thread with users who are at the
-> same or higher role than it"
->
-> "by conversational i mean that it should be keyword based. not an
-> llm. just to be clear. but it can be a private thread where all the
-> work can be done, or slash commands wherever else"
->
-> "we can also include a bidipoqo thing for accessing you but it by
-> its very nature will be slow. and then later on i want to include an
-> llm aspect to the configuration dialogue etc. having a reactive
-> admin bot would be kinda cool"
-
 status: phase 1 live dec 14 2026 (oz exercised `/tacitus status`);
 phase 2 live dec 14 2026 (ask lane, see phase 2 outcome below);
 phase 3 live dec 14 2026 (dialogue layer, see phase 3 outcome below);
@@ -94,7 +78,7 @@ for human confirmation.
 
 ## role gate
 
-oz's words: "users who are at the same or higher role than it."
+oz's boundary: same or higher role (quote in provenance twin).
 
 - literal reading: invoker's highest role position >= tacitus's
   highest role position (currently 2, administrator), or guild

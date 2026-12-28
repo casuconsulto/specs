@@ -22,3 +22,13 @@ parity pass dec 16 2026 ~14:37 cst (oz screenshot:
 la.irc panel keybinds (oz dec 16 15:33 cst): panel-local
 in that same displayed order incl. dms (oz dec 16 22:15
 untouched. slash popup fix (oz dec 16 15:34 cst): real
+
+## wave 2 verbatim-quote move (2026-12-28)
+
+oz tapped "manifest renderer + hot reload". the prompt
+
+## wave 2 verbatim-quote move (2026-12-28)
+
+(oz: "start building a
+slide out interface for irc... i would like it if we had
+that bownser interface working now"; contract doc landed

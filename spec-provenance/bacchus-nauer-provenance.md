@@ -22,3 +22,7 @@ vscode extension publish 0.1.2 + 0.2.1 (oz, non-blocking),
 oz said "next" 2026-12-15 ~21:02 cst after the prod batch closed
 - `scalar`: one slot-typed value, reusing §4.3 fields verbatim
   template.** its surface (oz, 2026-12-15 evening: drums first —
+
+## wave 2 verbatim-quote move (2026-12-28)
+
+oz commissioned "do the consolidation fixes then build slice one"
