@@ -999,3 +999,7 @@ oz flew 2a and called it a solid first pass. directives:
   an opt-in style, not the default.
 - further styles: clean, video-game-y/arcade, more later. themes are
   data (palette, furniture variant, hud vars, render tints).
+
+standing rule (oz, 2026-12-28): when in doubt, check the original
+source and see how it handles it; that is the baseline. deviations
+are deliberate and named, not accidental.
