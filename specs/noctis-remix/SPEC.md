@@ -707,3 +707,33 @@ blessing by asking. oz, on the license: "lol license" — facts kept,
 not treated as a blocker; practical rules are no charging, credit,
 no violence (section 2.3, no death for dinner), stay inside the
 ideology.
+
+oz, same day: browser-native is the right lane; the variant is a
+browser-native thing ultimately. base evaluation (tacitus, three
+lanes, 2026-12-28):
+
+- noctis iv om (c++20 → wasm): only viable browser base today.
+  complete embodiment loop, deterministic feltyrion galaxy, modular
+  seams, static wasm hosting beside the slice-1 go api. oz's layer
+  grafts as js/dom overlay + api; naming stays in the overlay store
+  keyed by body id, never written into the canonical starmap.
+  caveats: no touch layer (mobile work owed), critter identity and
+  in-world memorials need engine-side exposure, 320×200 indexed
+  framebuffer aesthetic is inherited as-is.
+- nice try (typescript ce reimplementation): ideal graft surface,
+  source unpublished. one email to its author asking about source
+  release is the highest-leverage parallel move.
+- system reset (godot): real embodiment, desktop-first
+  (double-precision forward+); web export is a research spike.
+  ruled out by browser-native direction.
+- noctis-iv-lr (c++/raylib): feltyrion-compatible, emscripten path
+  exists but web is not maintainer's goal and surface embodiment is
+  the unfinished part. om already builds on this lineage.
+- noctis iv plus / drifter: reference only / experiment, not bases.
+
+recommended shape (tacitus, unratified until oz picks): om engine +
+overlay/api layer, slice 2 = embodiment with presence, naming,
+notebook/guide, sub-etha carried over; taxonomy critter identity and
+touch layer as named work inside the slice. email to nice try's
+author in parallel; if source releases, re-evaluate before deep
+grafting.
