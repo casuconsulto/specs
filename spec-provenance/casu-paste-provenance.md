@@ -34,3 +34,9 @@ core defined as api surface with public as a later thin layer.
 
 seq item 2, burn-after-read v1 plain vs guarded vs later:
 oz said "yes" to the v1 hypothesis (2026-12-28).
+
+oz, 2026-12-28 16:47 cst, via response-queue chat: same
+surfaces concept as delegate-fetch applies to paste — any
+service producing an artifact gets a casu verb to trigger it
+and an mcp connector for programmatic triggering from inside
+a conversation. folded into spec surfaces + slice 4.

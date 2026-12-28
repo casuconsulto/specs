@@ -256,6 +256,30 @@ config validation, never silently falls through.
   one later is one adapter + one config word, which is the
   point of the table.
 
+## surfaces
+
+paste produces an artifact, so it gets the full surfaces
+treatment (oz, 2026-12-28, same concept as delegate-fetch):
+every way of triggering it is an adapter over the one api
+core, never a second implementation.
+
+- the service api itself at `paste.casuconsulto.click`
+  (dpaste dialect native, above), plus
+  `api.casuconsulto.click/paste/...` json routing over the
+  same handlers, following the minifier's `api.../go` pattern.
+- `casu paste` verb: `create` (file or stdin, `--title`,
+  `--lexer`, `--slug`, `--expires`, `--burn`), `list`,
+  `disable`, `delete`, `doctor` (host reachable, token valid,
+  expiry/burn counts, secret-flagged pastes named). talks to
+  the api with tacitus's scoped token; no direct db access.
+- casu-mcp module `paste`: tools with real descriptions and
+  input schemas — `paste_create`, `paste_list`,
+  `paste_disable`, `paste_delete` — so a conversation, mine
+  or a foreign agent's, can trigger it programmatically.
+  scoped like the other modules: create is the write, manage
+  tools gated to the operator tier, content never echoed back
+  in tool results beyond the url and metadata.
+
 ## slices
 
 1. service core: db, ids/slugs, create/read/raw, expiry, burn,
@@ -265,7 +289,9 @@ config validation, never silently falls through.
 3. tcpbot provider layer with casu adapter, shipped with order
    still `dpaste,ix` until paste is promoted — no live behavior
    change rides along unproven.
-4. promotion (oz's call): dns, registry, driver manifest, og,
+4. surfaces: `casu paste` verb + casu-mcp `paste` module over
+   the api, doctor checks wired.
+5. promotion (oz's call): dns, registry, driver manifest, og,
    token issued to tcpbot, order flips to `casu,dpaste,ix`,
    live proof = a long tcpbot reply landing on paste.
 
