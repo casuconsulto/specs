@@ -42,4 +42,4 @@ lesson same day, where it binds: every-turn → AGENTS.md core (rare, oz-visible
 2. `casu conventions` verb + task-type map + tests.
 3. rag supplement with score floor + miss log.
 4. hooks for deploy/git/readme triggers; doctor size flag.
-5. core-only AGENTS.md flip after two-week trust window, oz call.
+5. core-only AGENTS.md flip. oz direction 2026-12-28: consolidate AGENTS.md contents into casu-revealed conventions; agents check casu to figure out what to do; AGENTS.md keeps only extraordinarily important binding requirements, terse minimal form, free of provenance. trust-window gate superseded by oz call same day; core membership criteria + migration checklist before flip, zero unexplained rule loss.
