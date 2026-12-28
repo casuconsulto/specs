@@ -2,7 +2,8 @@
 
 provenance: `spec-provenance/affect-state-chassis-provenance.md`.
 
-status: spec v0.6, 2026-12-28. background capture fixed (oz
+status: spec v0.6, 2026-12-28 (capture fix + backfill lane).
+background capture fixed (oz
 2026-12-28 15:09 cst: should have been capturing in background
 for shadow testing): producers existed but nothing ran them,
 events stopped 2026-12-22, staleness 94%. `casu affect capture`
@@ -200,6 +201,24 @@ required, dedupe by id); gaps where signals were not recorded
 are named in provenance, never silently filled. imported
 history informs replay/tuning only — the fresh baseline is not
 backfilled.
+
+parallel backfill lane (oz 2026-12-28 15:10 cst, built same day):
+`casu affect backfill --from --to [--simulate] [--step day|hour]
+[--write-report]` derives simulated events from existing records
+(baseline census rows, sycophancy tally daily counts, casu git
+commits/day as labeled momentum proxy, live events copied marked;
+live baseline-count aggregates skipped to avoid double-counting the
+census) into separate `affect/backfill-events.jsonl`, every event
+`simulated/derived` with provenance, live `events.jsonl` never
+mutated (hash-pinned by test). simulator steps the window applying
+policy thresholds and reports trajectory, rule firings, steps
+active, and counterfactual weight sets (raw, census-normalized
+x0.1/x0.25); gaps named in the report. first run dec 22-28:
+`affect/backfill-report.md`. finding: census-scale counts saturate
+the sparse-mechanism scales at raw weights (uncertainty/friction/
+momentum pinned 100% most days); x0.1 normalization yields a
+legible trajectory. weight/scale tuning is a treatment-flip
+decision, not changed mid-baseline.
 
 ### update and decay rules
 
