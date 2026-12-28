@@ -104,9 +104,8 @@ service:
 
 - `GET /` — create form when logged in, login when not. nothing
   else public lives here.
-- `POST /api/pastes` — `{content, title?, language?, slug?,
-  expiry?, burn?}` → `201 {id, url, raw_url, slug?, expires_at,
-  warnings[]}`. session or bearer token.
+- `POST /api/` — the native create endpoint, speaking the
+  dpaste dialect (see below). session or bearer token.
 - `GET /<id-or-slug>` — rendered view: title, language, created
   and expiry, line numbers, copy button, raw link. content
   escaped always; highlighting client-side from a self-hosted
@@ -121,36 +120,55 @@ service:
   410 and keeps the tombstone; delete purges the body.
 - `GET /healthz` — minimal unauthenticated ok.
 
-### compatibility dialects
+### api language: dpaste dialect, native
 
 there is no pastebin standard — no rfc, no shared schema — but
-there are de facto dialects with real client ecosystems, and
-speaking them costs little because they are all thin shapes over
-the same create/read core. canonical api stays the json one
-above; these are shims, same auth (bearer token or session —
-compat shape never means compat openness), same caps and
-lifecycle underneath:
+there are de facto dialects with real client ecosystems. casu
+paste does not invent a new one: its native api language is the
+dpaste dialect, the one tcpbot already speaks, extended with
+optional fields. a client written for dpaste works against casu
+by host swap plus an auth header; a client written for casu
+degrades gracefully against dpaste by dropping the extensions.
 
-- dpaste dialect: `POST /api/` form-encoded `content`
-  (required), `lexer`, `filename`, `expires`
-  (`onetime`|`never`|seconds from the allowed set), `format`
-  (`url` plain, `json`, default quoted url). mirrors
-  docs.dpaste.org/api so existing dpaste clients work by host
-  swap. `onetime` maps to burn-after-read. also accept the
-  dpaste.com v2 spelling at `POST /api/v2/` (`content`, `title`,
-  `syntax`, `expiry_days`) since that is the dialect tcpbot
-  already speaks.
-- hastebin dialect: `POST /documents` raw text body →
-  `{"key": "<id>"}`; `GET /documents/<id>` → `{"data", "key"}`;
-  `GET /raw/<id>` plain text (alias of `/<id>/raw`). the
-  haste-server shape; a large pile of editor plugins and shell
-  functions already speak it. no title/expiry in this dialect —
-  defaults apply.
-- ix dialect: `POST /` multipart `f:1` → plain-text url;
-  `read:1=1` maps to burn-after-read. the curl one-liner shape:
-  `curl -F 'f:1=<-' https://paste.casuconsulto.click` with an
-  auth header. root `GET /` stays the ui; only `POST /` is the
+`POST /api/`, form-encoded (multipart accepted too, so
+`curl -F 'content=<-'` works):
+
+- `content` (required) — utf-8 text.
+- `lexer` — highlighting key; `syntax` accepted as its alias
+  (dpaste.com v2 spelling), `filename` infers lexer when neither
+  is set. unknown lexer degrades to plain text.
+- `expires` — `onetime` | `never` | seconds from the allowed
+  set (3600, 86400, 604800, 2592000, 7776000). `expiry_days`
+  accepted as alias (v2 spelling). invalid value → 400 listing
+  valid values, dpaste-style.
+- `format` — response shape: `url` (plain url + newline, the
+  default here; dpaste.org defaults to a quoted url, a deviation
+  named on purpose — plain is what shell pipelines want),
+  `json` (`{id, url, raw_url, slug, lexer, title, expires_at,
+  warnings[]}`), `default` (quoted url, dpaste-compatible).
+- casu extensions, all optional, ignored-or-absent elsewhere:
+  `title`, `slug`, `burn=1` (same as `expires=onetime`, kept
+  separate so a burn paste can also carry an expiry ceiling).
+
+errors are plain text with a meaningful message and a 4xx,
+dpaste-style; `format=json` gets `{"error": "..."}` instead.
+auth is bearer token or session on every dialect — speaking the
+language never means speaking its openness.
+
+secondary dialects, thin shims over the same core, same auth:
+
+- hastebin: `POST /documents` raw text body → `{"key": "<id>"}`;
+  `GET /documents/<id>` → `{"data", "key"}`; `GET /raw/<id>`
+  plain text (alias of `/<id>/raw`). no title/expiry in the
+  shape; defaults apply. editor plugins already speak this.
+- ix: `POST /` multipart `f:1` → plain-text url; `read:1=1`
+  maps to burn. root `GET /` stays the ui; only `POST /` is the
   shim.
+
+manage operations (list, retitle, disable, delete) have no
+dialect to borrow — no pastebin api standardizes them — so they
+stay small json rest under `/api/pastes`, owner-only. creation
+and reading, the parts other software touches, speak dpaste.
 
 deliberately not spoken: pastebin.com's `api_post.php`
 (`api_dev_key`/`api_paste_code`/`api_paste_expire_date` form
