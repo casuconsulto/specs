@@ -986,3 +986,16 @@ oz flew 2a and called it a solid first pass. directives:
 - the cabin has the right feel but is too polished — reads as a room
   in a house, not a ship. de-polish toward a drifter cabin:
   cramped, utilitarian, worn.
+
+### 8.11 cabin styles / visual themes, oz 2026-12-28
+
+- cabin is redecoratable: selectable styles, persisted. changing
+  style changes the cabin and the game's overall visual language
+  (hud, sky/render tints), presentation only — generation unchanged.
+- default: recreation of the original drifter ship style. the
+  original was not cramped; spacious, warm, utilitarian, low-res
+  pixelated feel kept where possible.
+- house room (the polished domestic cabin from first 2a) survives as
+  an opt-in style, not the default.
+- further styles: clean, video-game-y/arcade, more later. themes are
+  data (palette, furniture variant, hud vars, render tints).
