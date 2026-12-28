@@ -96,6 +96,8 @@ current state: queue mechanisms exist per system (agent queue ticketing, lane br
 
 shape sketch: queue service records — id, kind (adjudication candidate / thumbs-note / task), source surface, payload, state (queued / surfaced / ruled / parked / done), weight, history. api endpoints + MCP tools over the same store (per-service sqlite). infra rules view feedback writes candidates; standup reads surfaced-next items; thumbs/notes attach to rule ids and surface in briefings. mechanism-not-number presentation: full queue visible upfront, worked one at a time.
 
+widened 2026-12-28 (first weekly meeting): the tracker is for infrastructure items generally, not only adjudication — the infra twin of the daily-todo tracking that already exists. any item that waits, blocks, or needs a decision/eyeball/flip/audit gets a record with a state; anything that happens on it appends an update event and can flip state; attachments ride on the item; the system handles the consequences — routing output to the relevant side chat, surfacing waiting items in the standup/weekly queue batch, aging repeats, closing on verified completion. motivating failure, same meeting: a queue item presented from stale chat/memory state (supervisor cutover already approved and stuck mid-adoption) because item state lived in conversation, not in a tracker anything could query.
+
 open: relationship to existing agent queue (extract/generalize vs new service beside it — second-consumer trigger says generalize), auth for MCP writes, who can enqueue (oz, tacitus, surfaces), park/hold classification by blocker mutability as queue state.
 
 cost guess: service + api + mcp two feature sets; rules-view and standup wiring incremental. depends on seed 1 registry for its infra section, not blocked.
