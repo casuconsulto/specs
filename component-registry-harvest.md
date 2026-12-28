@@ -24,6 +24,10 @@ panel imports from the module and re-exports names (compatibility; call sites un
 
 checks slice 1: registry integrity test (every entry has docs fields, render dispatch covers entries, unknown id throws), markup contract tests per component, anti-pattern checks where mechanical (status never color-alone: glyph+text asserted; counts in open: label carries count).
 
+## slice 2: builders per presentation layer (built 2026-12-28)
+
+registry is not ideas/forms only: every component declares builders per presentation layer, same props contract across layers. `ssr` props -> markup string; `client` props -> live element (or attrs for search-filter) in a client property; `enhance` wires behavior onto markup already in the page, so no-js base + progressive enrichment is a component property, not per-surface hand-wiring. dispatch: `buildComponent(id, layer, arg)`, unknown component/layer fails loud. `clientRuntimeSource()` gives includable js (`window.CasuComponentsEnhance`) for properties without a module system. panel keeps its routing-specific catalog wiring (hash kinds, tab activation) via the enhance onOpen hook shape; generic open/back + tab switching live in the component.
+
 ## later slices
 
 progress-viewer, limits-table, rules list/detail, queue-candidate: build-not-harvest, after dispatch registry (seed sequencing). hosted structural registry (themes v1 manifest extension) when a second property consumes. estate adoption convert-on-touch; autocomplete=off violations (sigsegv/toys/blog) are enforcement debt, separate fix.
