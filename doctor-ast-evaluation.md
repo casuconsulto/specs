@@ -52,7 +52,7 @@ verdict: doctor-central adapters (settled oz 2026-12-28), c# ci-ingestion until 
 ## false-positive budget
 
 - empty catch with explanatory comment: still flagged, exception path below (comment is not handling; but some are deliberate best-effort — vault.js instances likely). budget: pilot measures flag precision on casu itself; target zero false blocks after exception adjudication, nag-tier can tolerate noise.
-- switch-over-kind detection is the fuzzy one: discriminant is `.kind`/`.type` property or kind-named variable, cases are string literals. legitimate closed-set switches (lifecycle phases) are the false positives — exception list per site with rationale, or annotation comment doctor recognizes (`// closed-set: <reason>`), adjudicated once.
+- switch-over-kind detection is the fuzzy one: discriminant is `.kind`/`.type` property or kind-named variable, cases are string literals. legitimate closed-set switches (lifecycle phases) are the false positives. settled oz 2026-12-28: both mechanisms — inline annotation `// closed-set: <reason>` proposes, baseline entry records adjudication; doctor recognizes the annotation and still flags, at informational class. flag classes general: error (blocks per gate deadlines), warning (nag, deadline to error), informational (visible, never blocks, reviewable). annotated+adjudicated sites flag informational; annotated-unadjudicated flag warning until baseline records the call.
 - budget rule: a check that blocks wrongly twice gets demoted to nag until fixed; blocking trust is the scarce resource.
 
 ## exception adjudication
@@ -66,4 +66,4 @@ js, casu itself: typescript compiler api adapter, two checks (empty-catch, switc
 
 ## open for oz
 
-closed-set annotation shape; pilot nag duration before block. (js-only pilot + tree-sitter-eventually-with-unifying-adapter confirmed oz 2026-12-28.)
+pilot nag duration before block. (js-only pilot + tree-sitter-eventually-with-unifying-adapter confirmed oz 2026-12-28.)

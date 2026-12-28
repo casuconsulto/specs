@@ -5,3 +5,5 @@ oz item 24: "block-new. but i want to discuss this further as far as how the doc
 oz 2026-12-28: "yeah. js only pilot is fine. tree sitter eventually, with an adapter layer on top that unifies the grammar across different sitter grammars into one that our system can speak"
 
 oz 2026-12-28: "doctor central i thought we agreed upon as the shape" — doctor-central settled.
+
+oz 2026-12-28: "both. doctor recognizes,and still flags. just, we need to have differentclasses of flags. some flags can be errors/warnings, some can be informational, etc."
