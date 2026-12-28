@@ -44,3 +44,13 @@ api prefix shape follows estate precedent (tasks/budget
 caddy handles, no strip; player-preview for the preview
 prefix). resolve staying off the api host is tacitus
 framing under api-related-things-only on that host.
+
+oz, 2026-12-28 16:47 cst, relayed from the response-queue
+chat: artifact-producing services (fetch, paste, go/minifier)
+get a casu verb to trigger them and a casu-mcp connector so
+they can be triggered programmatically from inside a
+conversation; delegate-fetch is the reference implementation.
+the list-redacted agent scope, full-grant-only mcp tier, and
+disable/delete staying oz-session are tacitus framing under
+the relayed hard limit that no new surface exposes a link
+target to agent/mcp callers.

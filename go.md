@@ -55,9 +55,13 @@ every link has both forms available; either resolves:
   `go.casuconsulto.click` after the flip; re-enroll once per
   surface) + passcode bootstrap/fallback, estate auth shape
   (kb/auth), enrollment from an authenticated session only.
-- tacitus: an agent token scoped create-only — create a link,
-  get its codes back, nothing else. no list, edit, disable, or
-  delete. the token is self-minted (not oz-supplied, so no
+- tacitus: an agent token scoped create + list-redacted —
+  create a link (redacted response), list redacted rows
+  (codes, both urls, state incl. tombstone, clicks, expiry;
+  never a target, not even its host; search matches code/slug
+  only, never targets). no inspect, edit, disable, or delete.
+  redaction is enforced server-side by a view type with no
+  target field; clients drop url/target again defensively. the token is self-minted (not oz-supplied, so no
   vault round-trip), written to `~/.config/go/agent-token`
   mode 600 for canonical (`agent-token-preview` for preview,
   distinct values, never shared across instances), wired to
@@ -108,12 +112,12 @@ every link has both forms available; either resolves:
 - `GET /` — landing when logged out, the manage ui when
   logged in. no public listing of links anywhere.
 - `POST /api/links` — `{url, slug?, expires_at?}` → `201` link
-  view with both `id_url` and `slug_url`. session or agent
-  token (create-only scope).
-- `GET /api/links`, `GET`/`PATCH`/`DELETE
-  /api/links/<code>` — owner manage: list, inspect, retarget,
-  disable/enable, expire, delete. session only; the agent
-  token is refused here.
+  view with both `id_url` and `slug_url`. session (full view)
+  or agent token (redacted view, no target read back).
+- `GET /api/links` — session full rows; agent token redacted
+  rows only. `GET`/`PATCH`/`DELETE /api/links/<code>` —
+  inspect, retarget, disable/enable, expire, delete: session
+  only; the agent token is refused here.
 - `GET /healthz` — minimal unauthenticated ok.
 - api surface (oz 2026-12-28): the same management handlers
   under the estate api prefix — `api.casuconsulto.click/go/…`
@@ -122,12 +126,12 @@ every link has both forms available; either resolves:
   its own prefix (`GO_API_PREFIX`). `POST /go/links`,
   `GET /go/links`, `GET`/`PATCH`/`DELETE /go/links/<code>`,
   `GET /go/healthz`, `GET /go/api/auth`; auth per route
-  identical to the go-host twins, agent token create-only by
-  route on this surface too. returned link urls always point
+  identical to the go-host twins, agent token create +
+  list-redacted by route on this surface too. returned link urls always point
   at the go host (`GO_PUBLIC_BASE`), never the api host. no
   resolve on the api host — never an open redirector there.
-  `casu go create` rides this surface with the agent token;
-  `CASU_GO_URL` points at it.
+  `casu go create|list` rides this surface with the agent
+  token; `CASU_GO_URL` points at it.
 
 ## backend
 
@@ -170,10 +174,16 @@ every link has both forms available; either resolves:
   refresh against prod data needs a private/redacted route
   first — regenerating into `static/` in git would publish
   targets.
-- casu stub module from birth: `go` verb namespace (create,
-  list, disable as declared debt until wired) so the property
-  is born visible in casu, plus an infra viewer entry. debt
-  named, not stranded.
+- surfaces (oz 2026-12-28, artifact-service ruling,
+  delegate-fetch reference): `casu go create|list|doctor`
+  verb + casu-mcp `go` module (`go_create`, `go_list`,
+  `go_doctor`, real descriptions/schemas, full grant only —
+  minting public redirects is send-as-oz adjacent, not
+  operator tier) as adapters over the one api core, never a
+  second implementation. connector client + exact-name
+  allowlist in custom.casu-mcp. disable/delete deliberately
+  not verbs/tools: oz-session only. born-visible casu stub +
+  infra viewer entry from birth; debt named, not stranded.
 
 ## slices
 
@@ -200,6 +210,8 @@ every link has both forms available; either resolves:
 - redirect: byte-exact `Location` including query + fragment
   payload, `302` not `301`, headers present, `404`/`410`
   shapes, click count + last-clicked update, no ip stored.
-- auth: agent token creates and nothing else (`403` on manage
-  routes), passcode fallback, unauthenticated create refused.
+- auth: agent token creates + lists redacted and nothing
+  else (target never serialized to it on create or list,
+  search q matches code/slug only, inspect/edit/delete
+  refused), passcode fallback, unauthenticated refused.
 - lifecycle: expiry and disable kill both names at once.
