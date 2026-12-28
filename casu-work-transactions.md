@@ -41,6 +41,12 @@ already: casu front gate/librarian nominal; per-verb audit append; lane briefs, 
 partial: audit records verb + ok, not args/return/state-diff; no transaction id threading; work outside casu invisible except narration.
 missing: transaction lifecycle, `casu do` exec wrapper, turn-summary contract, footprint snapshot/diff, close module dispatch, declaration grammar + doctor validation.
 
+## casu-shell
+
+capture mechanism: casu-shell, a casu module the shell drops into when entering a task, for tracking work. shell session is inside the transaction; every command captured automatically (command, cwd, exit, output summary, timestamp). capture boundary physical: inside = recorded, outside = bypass flagged. environment carries transaction id so casu commands/git hooks/driver attach themselves. subtransactions as shell nesting: exit feature set = push semantics, exit task = commit, exit session = summarize.
+
+user is tacitus, not oz (oz 2026-12-28: muscle memory doesn't matter) — own repl designed for agent use, not a wrapped human shell: structured command input, structured returns, provenance native per action, conventions surfaced in-band at task entry, no interactive-program compatibility burden.
+
 ## open, sequenced
 
 capture-boundary enforcement settled oz 2026-12-28: bypass refused where casu can refuse (casu-mediated surfaces require open transaction + provenance), flagged elsewhere (doctor compares estate state vs transaction records, unrecorded commits/deploys/changes flag by class). `casu do` refusal modes (no provenance, dangling spec pointer), turn-summary contract (author, budget), footprint snapshot cost (lazy per-repo snapshot on first action), concurrency (parallel chats, interleaving, shared repos), return-value storage shape (hash + summary vs full, size limits), commit gate refusal semantics.
