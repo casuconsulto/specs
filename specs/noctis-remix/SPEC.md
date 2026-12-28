@@ -980,6 +980,9 @@ oz flew 2a and called it a solid first pass. directives:
   it; keep it.
 - travel should replicate the look and feel of noctis itself
   (drive sequence, streaks, ceremony), direct control notwithstanding.
+- drive timing is the vastness: wind-up, travel, wind-down, duration
+  scaled by distance (oz, same day) — crossing a galaxy should feel
+  like crossing a galaxy even with a drive that zooms.
 - the cabin has the right feel but is too polished — reads as a room
   in a house, not a ship. de-polish toward a drifter cabin:
   cramped, utilitarian, worn.
