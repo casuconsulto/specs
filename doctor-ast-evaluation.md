@@ -47,7 +47,7 @@ verdict: doctor-central adapters (settled oz 2026-12-28), c# ci-ingestion until 
 - new instance = finding with no baseline match -> block. legacy = baseline match -> named debt count, convert-on-touch: touching the file in a feature set re-checks, baseline entries in touched files must shrink or be re-justified.
 - hash normalization: whitespace/comments stripped, identifiers kept (renaming a variable in legacy catch re-flags — acceptable, touch means review).
 - baseline growth is itself a doctor flag: adding baseline entries requires adjudication note, never silent. baseline only shrinks by default.
-- gate surface (settled oz 2026-12-28): preview nag 14 days then block, prod blocks immediately; missing readme on new project blocks both. doctor exit nonzero on new instances past deadline; deploy driver consults doctor like embed gate. readme/docs uniform block same deadlines.
+- gate surface (settled oz 2026-12-28): preview nag one business week then block, prod blocks immediately; missing readme on new project blocks both. doctor exit nonzero on new instances past deadline; deploy driver consults doctor like embed gate. readme/docs uniform block same deadlines.
 
 ## false-positive budget
 
@@ -62,8 +62,8 @@ verdict: doctor-central adapters (settled oz 2026-12-28), c# ci-ingestion until 
 
 ## pilot
 
-js, casu itself: typescript compiler api adapter, two checks (empty-catch, switch-over-kind), baseline seeded with current 10 empty catches + kind-switch census, doctor integration nag-tier first, block-new after one week clean. success: zero false blocks, baseline shrinks on touch, run time acceptable. then python adapter (cheapest), go adapter, c# ingestion.
+js, casu itself: typescript compiler api adapter, two checks (empty-catch, switch-over-kind), baseline seeded with current 10 empty catches + kind-switch census, doctor integration nag-tier first, block-new after one business week clean (settled oz 2026-12-28, replacing 14-day proposals system-wide: one business week = 5 business days counted monday-friday, weekends don't increment, 5-7 calendar days, minimum 5 average 7). success: zero false blocks, baseline shrinks on touch, run time acceptable. then python adapter (cheapest), go adapter, c# ingestion.
 
 ## open for oz
 
-pilot nag duration before block. (js-only pilot + tree-sitter-eventually-with-unifying-adapter confirmed oz 2026-12-28.)
+(js-only pilot + tree-sitter-eventually-with-unifying-adapter confirmed oz 2026-12-28.)
