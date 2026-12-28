@@ -737,3 +737,229 @@ notebook/guide, sub-etha carried over; taxonomy critter identity and
 touch layer as named work inside the slice. email to nice try's
 author in parallel; if source releases, re-evaluate before deep
 grafting.
+
+## 8. slice 2: embodied rebuild from scratch (spec, 2026-12-28)
+
+oz decision, 2026-12-28: rebuild from scratch, browser-native, and
+spec slice 2 fully before building. the modern-port bases evaluated
+in section 7 are reference material only; no fork, no inherited
+engine, no feltyrion galaxy. what carries over from slice 1 is the
+systems layer and its data shapes (naming, taxonomy, notebook,
+guide, sub-etha, presence, memorials) and the go api. what is new is
+embodiment: the player is somewhere, in a ship, then in a capsule,
+then standing on terrain, and every system is reached from inside
+that. this section is tacitus's spec draft under oz's direction;
+choices marked "ratify" need oz's word before build, everything else
+is buildable as written once oz says go.
+
+### 8.1 the loop, minute to minute
+
+1. wake in the ship. first-person, small cabin: a window, a
+   terminal, a chart. you can look around and walk the few steps the
+   cabin allows. the terminal is where notebook, guide, and sub-etha
+   live — diegetic, walked up to, not a tab bar.
+2. chart: the galaxy as a place, not a list. stars around you in
+   three dimensions, your position marked, nearby systems reachable.
+   selecting a star is pointing at it, in the chart or through the
+   window. travel is a drive sequence: alignment, the long bright
+   tunnel, arrival. seconds, not minutes — the emptiness is in the
+   distances between decisions, not in waiting bars.
+3. in-system: fly the ship. planets are bodies you approach, orbit,
+   and read from outside — color, weather bands, rings, moons.
+   landing is choosing a spot on the surface you can see, then the
+   capsule ride down through the sky.
+4. surface: first-person walking on generated terrain. flora,
+   critters moving and grazing and fleeing, weather, day cycle,
+   other pilots if any are there, memorials standing where someone
+   built them. observe by looking: center a critter, hold focus,
+   cues accumulate. name it from the notebook. build a memorial
+   where you stand.
+5. return: capsule up, ship, chart, onward. the guide entry you
+   publish about the place is written at the terminal, after.
+
+no objectives, no quest markers, no minimap with icons. the chart
+shows stars; the notebook shows what you have named; the guide shows
+what others chose to publish. nothing resolves automatically
+(section 2.9), including navigation: a guide entry naming a star
+does not put a marker on it unless you put one there.
+
+### 8.2 galaxy and generation
+
+- deterministic from seed, generated on demand, identical for every
+  pilot. no server-side galaxy state; the server holds only what
+  players made (guide, memorials, transmissions, presence).
+- sector grid: space divided into cubic sectors; each sector's stars
+  derive from a hash of seed + sector coordinates. the galaxy is
+  effectively unbounded in extent but sparse — most sectors empty,
+  star density falling off from a galactic plane and core so there
+  is a shape to be lost in. (ratify: unbounded sectors vs slice 1's
+  fixed 260-star disc. tacitus recommendation: sectors, with a
+  shared start region so early encounters are possible, section
+  3.3.)
+- every entity has a stable deterministic identity: star id from
+  sector + index, planet id from star + index, critter specimen id
+  from planet + species signature + spawn index, flora likewise.
+  identity is what naming keys on; it survives regeneration, reload,
+  and another pilot arriving years later.
+- systems: 1–9 planets, kinds spanning rocky, verdant, ocean,
+  desert, frozen, giant, plus moons and rings as decoration with
+  identity (nameable, not landable in slice 2).
+- planets: radius, gravity, day length, atmosphere, temperature
+  band, weather pattern, palette, terrain seed, flora/fauna trait
+  soup (section 2.9). traits drive visuals and behavior; the player
+  sees cues, never trait fields.
+- surface: heightfield terrain generated in chunks around the
+  landing point, deterministic per planet + coordinates, so two
+  pilots landing at the same spot stand on the same ground and a
+  memorial's coordinates mean the same place for everyone.
+  landing anywhere is allowed; terrain difficulty is the only gate.
+
+### 8.3 rendering and feel
+
+- webgl, one canvas, full-window. low-poly flat-shaded geometry,
+  vertex color, fog, a big sky. noctis's look is the reference, not
+  the spec: our own palette, our own silhouettes.
+- render at reduced internal resolution and upscale with nearest
+  neighbor, adjustable. (ratify: default internal height. tacitus
+  recommendation: 270p default, settings for 180/360/native. the
+  chunk is the aesthetic; it also buys mobile performance.)
+- no texture assets. everything procedural: terrain, flora shapes,
+  critter bodies from trait soup (legs, covering pattern drawn as
+  stripes/spots/bands/crests — pattern, never color alone, per
+  oz's colorblindness), ship interior, memorials, sky, weather
+  particles.
+- critters are low-poly bodies with procedural gait: leg count and
+  body plan from traits, hop/walk/slither cycles, graze/wander/flee
+  /approach by temperament. birds or fliers where the soup says so.
+- audio: ship hum, wind by planet, capsule and drive sounds,
+  generated or synthesized, no audio files. generative planet
+  ambience from seed is a later slice; slice 2 ships hum + wind +
+  interface ticks, mutable, off until first interaction.
+- performance budget: 60fps desktop, 30fps floor on a mid phone at
+  390px, terrain chunk generation off the main thread or amortized
+  so landing never hitches visibly. if a device cannot hold it, the
+  internal resolution drops before anything else does.
+
+### 8.4 controls
+
+- desktop: mouse look (pointer lock in ship and on surface), wasd
+  move, shift hurry, e interact/observe-focus, tab or n notebook,
+  m chart, esc releases pointer. flight: mouse steers, w/s thrust,
+  approach prompts are diegetic (terminal readouts), landing is
+  initiated at the terminal or by descending into atmosphere.
+- mobile: drag to look, virtual stick to move, tap to interact,
+  on-screen buttons for notebook/chart/land/return. touch is a
+  first-class input path in the spec, not a port: every verb in
+  8.1 must be reachable one-handed at 390px.
+- gamepad: nice-to-have, only if it falls out of the input layer
+  cheaply. not a slice-2 gate.
+
+### 8.5 systems graft (from slice 1, inhabited)
+
+- naming: observe-focus on any entity — critter, plant, planet,
+  star through the window, memorial, pilot — opens its notebook
+  card: cues observed so far, your name for it if any, class
+  assertions, note field. assign/edit inline. names render in-world
+  only for entities you have named, as small labels at close range;
+  unnamed things stay unnamed. no floating labels over everything.
+- taxonomy: classes defined in the notebook from observed features,
+  as slice 1. asserting a specimen is per-specimen, by hand, every
+  time (section 2.9). guide taxonomies are read at the terminal;
+  identifying a wild critter against one is the player's act, with
+  cues and the guide text side by side, no match percentage, no
+  verdict from the game.
+- notebook/guide: terminal screens in the cabin; notebook also
+  reachable on surface (a carried thing, section 2.7). publishing
+  is deliberate, public under broadcast name, persists server-side.
+  slice-1 guide entries and local notebooks migrate: same api, same
+  localstorage keys where shapes match, importer where they do not.
+- presence: heartbeat carries mode (ship/system/surface), star id,
+  planet id, surface coordinates, heading. other pilots render as
+  ships in space and suited figures on surface, broadcast name
+  shown only if you have named them or they are broadcasting it —
+  what you call them is yours (section 2.9). encounters possible,
+  never scheduled. polling first (existing api shape); websocket
+  only if polling visibly fails the encounter feel.
+- sub-etha: transmit and receive at the terminal. 45s propagation
+  floor from slice 1, receipt never guaranteed (section 2.5).
+  received transmissions arrive as terminal mail, timestamped,
+  no push notification outside the game.
+- memorials: built where you stand on surface, inscription chosen
+  at build, rendered as a standing structure (shape variants),
+  persisted server-side with planet + coordinates. visible to every
+  later traveler at that spot. slice 2 memorials are passive
+  structures (section 2.4); shrine mechanics are later.
+- identity: pilot id + broadcast name as slice 1. identifier
+  visibility questions (section 4) stay open; slice 2 does not
+  expose a stable codename in-world.
+
+### 8.6 cosmonaut seams (built in, not built)
+
+free mode first stands (section 2.4). slice 2 does not ship hunger,
+crafting, food, flares, death, bodies, or shrines. it must not make
+them a retrofit:
+
+- flora trait soup includes edibility-relevant traits from day one
+  (fruiting, toxicity cues, processing needs), unexposed, so the
+  vegetarian food loop (section 2.3, no death for dinner) reads
+  existing generation instead of regenerating the galaxy.
+- entity identity and coordinates are stable enough for bodies,
+  shrines, repeaters, and gardens to persist at places.
+- metabolism, inventory, and crafting state have a reserved shape
+  in the save/notebook store, empty in free mode.
+- free-pilot boundary (section 2.4) is representable in presence
+  and api payloads: mode is a field now, even with one value.
+
+### 8.7 tech shape
+
+- client: plain javascript modules, webgl2, no build step, no
+  framework. (ratify: three.js vs hand-rolled. tacitus
+  recommendation: hand-rolled thin renderer — the scene is
+  low-poly flat-shaded procedural geometry, three.js buys little
+  and costs a dependency that outlives the aesthetic; revisit if
+  the spike says otherwise.)
+- generation in a shared module, unit-tested in node like slice 1's
+  gen.js: determinism, identity stability, cue non-leakage.
+- server: existing go service and api, extended presence payload,
+  memorial coordinates. same preview host, same deploy driver,
+  socket-activated. slice 1 stays reachable until slice 2 replaces
+  it on preview; replacement is a deploy, canonical flip remains
+  oz's call.
+- offline: api unreachable degrades to solo wandering with local
+  notebook, as slice 1. the galaxy never depends on the server.
+
+### 8.8 sub-slices and proof
+
+built in order, each preview-deployed and eyeballed before the next
+starts; a sub-slice that does not feel right stops the line.
+
+- 2a engine spike: cabin, window, chart, drive travel, in-system
+  flight, planet approach. proof: fly from start region to a chosen
+  star and orbit a planet, desktop + 390px, screenshots, fps noted.
+  this is where flight feel lives or dies.
+- 2b surface: landing anywhere, terrain chunks, flora, critters
+  with gait and temperament, weather, day cycle, return capsule.
+  proof: land on three planet kinds, walk, critters flee/graze,
+  same coordinates = same ground across reloads and pilots.
+- 2c systems graft: observe/naming/taxonomy, terminal notebook/
+  guide/sub-etha, presence figures, memorials in-world. proof: two
+  pilots (two browsers) meet on a surface, name each other
+  differently, one builds a memorial the other finds; guide entry
+  published and read; sub-etha arrives after delay.
+- 2d touch + polish: full one-handed mobile pass, audio, settings
+  (resolution, mute, look sensitivity), slice-1 data migration,
+  readme/spec updates. proof: whole loop on phone form factor,
+  no horizontal overflow, no dead verbs.
+
+tests throughout: generation determinism and identity stability in
+node, api tests in go, headless screenshot checks where the browser
+route allows, manual eyeball named as owed where it does not.
+
+### 8.9 explicitly not slice 2
+
+cosmonaut mode and everything metabolic, crafting, flares, death
+and bodies, shrines and repeaters, direct sub-etha channels, rides,
+building beyond memorials, combat of any kind (ever, section 2.3),
+canonical flip, final game name, free-mode name. open questions in
+section 4 stay open unless this spec closes them by name; it closes
+none.
