@@ -184,6 +184,15 @@ prevent immediate repeats, nothing more.
   juggling, loaf on a window top.
 - flipping gravity on mid-air drops him from wherever
   he is. that is a feature.
+- gravity off is not zero-g for the toy: it floats,
+  but with a tendency to settle downward — soft
+  gravity, slow drift to a resting place. the bottom
+  is not one plane: resting surfaces exist at different
+  depths in z, and the toy can land on outlines —
+  window edges and perch surfaces, the same places the
+  cat chooses to sit. batted, it travels; left alone,
+  it comes to rest somewhere with a surface under it,
+  at that surface's depth.
 
 ## room mode, insert, possess, open world
 

@@ -85,3 +85,12 @@
   probably track z-index too" — toy z with same
   couplings; contact depth-plane rule and 3d intercept
   are tacitus elaboration.
+- oz 2026-12-28 ~15:43 cst: cat goes freely, toy
+  always under gravity — "just a thought". then
+  ~15:52: "when gravity is off, the toy can float, but
+  it has a tendency to come to the bottom. the bottom
+  just may be at a different space out in z land? or,
+  maybe, the toy can land on ouotlines and stuff like
+  how the cat might choose to sit on" — soft gravity,
+  resting surfaces at z depths, window outlines as
+  landing surfaces.
