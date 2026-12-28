@@ -23,7 +23,7 @@ any and all work in the system has a pathway through casu; first step of work is
 
 close is a dispatch table of modules, not a fixed script. tasks may not involve a repo yet; casu detects what was done during the transaction (footprint: recorded actions, files changed, git state per touched repo, deploys, turn summaries) and autoruns modules whose scope + conditions match, in declared order, results recorded in the seal.
 
-module declaration: scope (repo / paths / chat session / estate / property / service), conditions (files changed in scope, git dirty, deploy happened, tests exist for touched code, decisions made), close action, flag class on failure (error/warning/informational).
+module declaration: scope (repo / paths / chat session / estate / property / service), conditions (predicates over footprint + action record + turn fields; working with a repo is one condition kind that can trigger an action type, alongside deployed -> verify-live, wrote-spec -> provenance check, new-repo -> discord-feed evaluation, decisions -> wiki summary), close action, flag class on failure (error/warning/informational). action types can declare prerequisites: commit/push actions require repo presence/modification; prerequisite unmet = action inapplicable, not failed.
 
 standing rules become modules: commit-per-feature-set, push-at-settle, specs-same-turn, discord-feed-evaluation-on-new-repo, readme-maintain-as-you-go, verify-live-after-deploy.
 

@@ -8,3 +8,5 @@ oz: "core defines the base actions that transactions can perform via its modules
 tacitus framing: capture streams shape, footprint detection, module declaration fields, already/partial/missing, open list.
 
 oz 2026-12-28: "we need to make casu-shell, a module for casu that the shell can drop into whenever you enter a task, for tracking work in"; "muscle memory doesn't matter, you'll be the one using it."
+
+oz 2026-12-28: "it may not always involve working with a repo tho"; "working with a repo can be one condition that can trigger an action typ[e]"; "certain action types can have repo presence or modification as prerequisites"
