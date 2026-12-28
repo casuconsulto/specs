@@ -68,3 +68,19 @@
 - build lanes belong to casu-deck chat; la.playa
   extraction touches la.library/la.search seams and
   the broker program. relay follows this spec.
+
+## tray customization amendment, 2026-12-28
+
+- oz, casu-deck chat 2026-12-28 ~07:52 cst, after
+  the supervisor cutover tray showed only lifecycle
+  items in a different-looking menu: "i thik the
+  trray menu should be customizable too. just like
+  every item on the app bar can be customized based
+  off of wat the different modules expose, so too
+  should the tray be customizable."
+- order/hide/pin shape, unhideable classes,
+  separator resolution, one-model-two-renderers,
+  and the la.options editor are tacitus structuring
+  under that ruling, unratified in detail. hide
+  winning over pin and badge-claim unhideability
+  are tacitus calls, named here.

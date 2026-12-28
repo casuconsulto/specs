@@ -1,7 +1,9 @@
 # casu-deck — module surfaces and embedding
 
-status: spec, 2026-12-27. not built. audit at casu-deck
-main `5e40d38`, contract v18.
+status: spec, 2026-12-27; slices 1–2 built (contract
+v20–v23, snapshots 520/534). tray customization
+amended 2026-12-28, allocator slice built same day.
+audit at casu-deck main `5e40d38`, contract v18.
 
 provenance: [provenance/casu-deck-surfaces.provenance.md](provenance/casu-deck-surfaces.provenance.md)
 
@@ -37,6 +39,12 @@ step 9), [la-lay.md](la-lay.md) (overlay hosting),
   declare through the same allocator as module
   segments, under the `shell.` prefix, so ordering,
   collapse, and theming have one mechanism, not two.
+- the tray menu is customizable exactly like the
+  appbar. every tray item a module, the shell, or
+  the supervisor exposes can be reordered, hidden,
+  and pinned by the user; declared priority is only
+  the default order. one menu, one persisted pref
+  set, however many renderers draw it.
 
 ## what exists today
 
@@ -357,6 +365,75 @@ allocation is explicit:
   strip exactly — the queue slideout's current
   behavior, generalized.
 
+## tray customization
+
+the tray menu is an allocator host like the bar,
+with three user controls over every declared
+tray-item, whoever declared it:
+
+- **order.** `[tray] item_order`, csv of surface
+  ids. user order beats declared priority; an item
+  the user never moved keeps its declared place
+  relative to moved neighbors — the bar rule, one
+  zone. absent ids keep their slots, so a returning
+  module's item re-enters where the user left it.
+- **hide.** `[tray] hidden_items`, csv of surface
+  ids, withdrawn from the menu. hiding is
+  rendering only: the surface, its command, its
+  keybind, and its badge claim are untouched, and
+  the item returns when unhidden or when the prefs
+  clear. three classes ignore the hidden list,
+  because the menu must always offer a way out and
+  approval visibility never depends on a pref:
+  quit items (`shell.quit`, `shell.kill`),
+  supervisor lifecycle items (`supervisor.*`), and
+  the item holding the badge claim. the unhideable
+  set is a dispatch table in the allocator, joined
+  by declaration, never a switch.
+- **pin.** `[tray] pinned_items`, csv of surface
+  ids, rendered as a block at the top of the menu
+  with a separator below it. order inside the block
+  and inside the rest follows the same
+  user-over-declared rule. pinning a hidden item
+  does not unhide it; hide wins.
+
+separators resolve after arrangement, never before:
+no separator leads the menu, the pinned/rest
+boundary always carries one, declared
+`SeparatorBefore` survives elsewhere. hiding or
+pinning an item never leaves a doubled or orphaned
+separator behind.
+
+one menu, two renderers. the shell tray and the
+supervisor tray draw the same arranged model from
+the same declared items and the same `[tray]`
+prefs; customizing the menu customizes both, and
+neither renderer keeps a private item list. the
+supervisor's lifecycle entries are tray-items under
+the `supervisor.` prefix in the same arrangement —
+present while the supervisor owns the tray, absent
+(with prefs retained) when it does not. module
+items reach the supervisor renderer through the
+shell's published tray model; when the shell is
+down the supervisor renders lifecycle plus the
+last published model with module items named dead
+on dispatch, matching palette behavior, rather
+than silently dropping to a lifecycle-only menu.
+the tray icon, menu styling, and badge rendering
+are the same in both renderers: a renderer swap is
+invisible except for who owns the process.
+
+the editing surface is la.options, beside bar
+buttons: one list of every declared tray item —
+label, surface id, owning module — drag to
+reorder, toggle to hide, toggle to pin, writing
+the three csvs live. csv rows in options search
+are the floor, not the editor. items whose module
+is absent stay listed from the manifest mirror,
+marked absent, prefs editable; a pref for an id
+nothing declares is kept and named in diagnostics,
+never silently pruned.
+
 ## lifecycle
 
 surfaces follow the generation lifecycle that
@@ -590,6 +667,15 @@ whoever supervises the processes.
    panels become shell-hosted segments temporarily —
    same content, allocated instead of hardcoded — so
    the allocator is proven before the player moves.
+2b. **tray customization.** allocator (order /
+   hide / pin over declared tray-items, unhideable
+   table, separator resolution), `[tray]` prefs,
+   shell renderer wired; then supervisor renderer
+   consuming the same model with `supervisor.*`
+   lifecycle items; then the la.options editor
+   beside bar buttons. allocator + prefs + shell
+   wiring built 2026-12-28; supervisor consumption
+   rides the tray-restore lane; editor owed.
 3. **settings pages.** settings-page kind, custom
    page content; pet settings page moves out of the
    themes window; rides core-extraction step 8 so
@@ -636,6 +722,16 @@ still snapshots for a module-only change is not done.
   segments through their steps into overflow, nothing
   clipped, at every width; download bars appear and
   collapse without disturbing now-playing layout.
+- slice 2b: reordering, hiding, and pinning tray
+  items by surface id changes the next menu open,
+  persists across restart and module swap, and
+  survives module absence; quit, supervisor
+  lifecycle, and the badge item refuse hiding;
+  no orphaned separators at any pref combination;
+  supervisor-owned tray shows the same arranged
+  menu with the same icon and styling as the shell
+  tray, lifecycle items included in the
+  arrangement.
 - slice 3: pet settings reachable from la.options
   rail as a real page; search finds pet rows;
   themes window no longer hosts pet settings; no
