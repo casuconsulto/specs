@@ -71,11 +71,11 @@ a binding's effective class is the more expensive of its conditions and its acti
 
 bindings, conditions, and actions start local: instance or property layer, property namespace. promotion to global — core namespace, estate-wide layer — passes a gate, in order:
 
-1. evidence: recorded firings across more than one transaction, with outcomes, in the seal record. no firing history, no promotion.
+1. evidence: at least 10 recorded firings across at least 3 transactions, or across at least 2 properties, with outcomes, in the seal record. no firing history, no promotion. the threshold is the point at which doctor proposes a local entry for global; it is evidence for a proposal, not promotion itself.
 2. extraction: freeform predicates extracted to named condition adapters; property-specific context generalized or declared as optional context fields.
 3. tests: adapter tests published in the owning repo; a condition adapter ships with verdict fixtures, an action adapter with failure-class fixtures.
 4. doctor: declaration validates against core grammar; namespace, cost class, and failure class declared; loosening behavior stated.
-5. ratification: promotion to global is a named decision, recorded with the entry. doctor proposes candidates from firing history and fallback-predicate debt; it does not promote on its own.
+5. ratification: promotion to global is a named decision, recorded with the entry. doctor proposes candidates once the evidence threshold is met, and from fallback-predicate debt; ratification decides. doctor does not promote on its own.
 
 demotion is symmetric: a global entry with no firings across a review window, or repeated budget violations, is proposed for demotion to property layer or removal, through the same recorded-decision path.
 
@@ -101,12 +101,11 @@ this weak spot is not solved by the design; it is instrumented by it. if the met
 - action context carries hook and condition optionally; actions are well-defined without them.
 - overlay instance > property > global; loosening visible in record, seal, and doctor, or refused. non-loosenable, marked by ratification: doctor-red refusal, orient receipt, destructive verify-first.
 - shell-cheap may refuse; daemon-async may not. cost class is declared per entry and checked at declaration time. shell-cheap budget provisionally 50ms per hook firing, revised from dogfooded typical durations; violations recorded, doctor proposes demotion, never automatic.
-- local-to-global promotion passes evidence, extraction, tests, doctor, ratification. no silent promotion, no silent demotion.
+- local-to-global promotion passes evidence, extraction, tests, doctor, ratification. doctor proposes at 10 firings across 3 transactions or 2 properties; ratification decides. no silent promotion, no silent demotion.
 - token spend at hook points is recorded per firing and reviewable against outcomes.
 
 ## open calls
 
 - hook inventory: core set now open, turn, exec.pre, exec.post, action-before, action-after, scope-touched, close-requested, seal, abort, stale, condition-transition; remaining question is whether property lifecycle points belong in core or register namespaced with promotion on second consumer.
-- promotion evidence threshold: how many firings, across how many transactions or properties, before doctor proposes a local entry for global?
 - token budget: is there a per-transaction surfacing budget that bindings draw against, with lowest-value surfacing suppressed first, or is recording spend enough?
 - daemon-async failure repair: which async failures may auto-repair (rerun, queue fix work) versus only flag, and does auto-repair need its own binding kind or is it an action like any other?
