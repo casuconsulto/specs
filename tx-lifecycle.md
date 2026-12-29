@@ -18,7 +18,9 @@ all three are dispatch tables. entries are adapters, declared in namespaces, res
 
 a hook entry declares: namespaced id (`core.tx.open`, `core.tx.close`, `deck.module.publish`), the lifecycle point it marks, the context shape available at that point, whether firing is synchronous-capable (see cost classes), and ordering constraints relative to other hooks at the same point.
 
-core hooks include at minimum: open, turn-recorded, action-before, action-after, scope-touched, close-requested, seal, abort. close-requested and seal are distinct: bindings on close-requested may refuse the seal; seal is the record that the transaction ended, written after close-requested bindings pass. abort is a hook, not an exception path: abort bindings name state and record flags, they do not unwind.
+core hooks include at minimum: open, turn, exec.pre, exec.post, action-before, action-after, scope-touched, close-requested, seal, abort, stale, condition-transition. close-requested and seal are distinct: bindings on close-requested may refuse the seal; seal is the record that the transaction ended, written after close-requested bindings pass. abort is a hook, not an exception path: abort bindings name state and record flags, they do not unwind.
+
+turn and exec hooks follow the shell-hook analogy (bash preexec/precmd, DEBUG trap): tx.turn marks one cli/agent turn boundary inside a transaction, the unit at which orientation, surfacing budgets, and turn-scoped conditions reset or evaluate. exec.pre fires before a command executes, shell-cheap only, and may refuse — it is the binding point for transition-table validation, conventions surfacing, and orient-receipt checks. exec.post fires after execution with exit code, duration, and output hash in context; it records, enriches, and queues daemon-async work, and cannot refuse what already ran. every command inside a transaction passes exec.pre/exec.post; commands outside any transaction still fire them against the implicit session context, so bypass is a recorded firing with no transaction, not silence.
 
 properties register their own hooks in their namespace when their lifecycle has points core does not model. a property hook is not a core hook with a flag; it is its own entry with its own context shape.
 
@@ -104,7 +106,7 @@ this weak spot is not solved by the design; it is instrumented by it. if the met
 
 ## open calls
 
-- hook inventory: is the core set (open, turn-recorded, action-before, action-after, scope-touched, close-requested, seal, abort) complete, or are there lifecycle points properties already need that belong in core?
+- hook inventory: core set now open, turn, exec.pre, exec.post, action-before, action-after, scope-touched, close-requested, seal, abort, stale, condition-transition; remaining question is whether property lifecycle points belong in core or register namespaced with promotion on second consumer.
 - fallback predicate language: expression subset over context fields only, or full javascript predicate functions with declared reads? the first is safer and costable; the second is what authors will reach for.
 - non-loosenable set: which global bindings, if any, are non-loosenable at instance layer, and who marks them?
 - shell-cheap latency budget per hook: what bound keeps casu-shell responsive, and is demotion on violation automatic or proposed?
