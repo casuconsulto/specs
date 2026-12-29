@@ -437,3 +437,129 @@ public and dashboard-feed-authed (scoped producer-feed on the
 existing dashboard api, bearer credential ref). general registry —
 more sources, real ceremonies, per-tenant consent flows — is the
 next slice, designed against this shape.
+
+## visual style: theme layer (built 2026-12-29)
+
+style is part of the grammar contract, not a skin bolted on after
+content parity. the promoted canonical dashboard first replicated
+oz's content in a generic style; that was a defect, named by oz
+2026-12-29 ("style is important"). a dashboard's look is declared
+in its grammar doc at `shell.theme`, travels with export/import,
+and is edited through the same transports as the rest of the doc.
+
+`shell.theme` is either a built-in name (`default`, `hub`) or an
+inline versioned theme definition:
+
+```json
+{
+  "version": 1,
+  "name": "joe-look",
+  "title": "joe look",
+  "structure": "default",
+  "tokens": {
+    "paper": { "type": "color", "value": "#101418" },
+    "joe:accent": { "type": "color", "value": "#ff8800" },
+    "joe:glow": { "type": "joe:soft-shadow", "value": "0 0 12px #ff8800" }
+  },
+  "tokenTypes": {
+    "joe:soft-shadow": {
+      "valueType": "shadow",
+      "default": "none",
+      "fallback": "none",
+      "description": "glow under cards"
+    }
+  },
+  "typography": {},
+  "components": {},
+  "layout": { "railUnits": [], "wideUnits": [] },
+  "chrome": { "pet": false, "selector": false }
+}
+```
+
+rules:
+
+- base tokens (paper/card/ink/muted/ok/warn/blue/bad, radii,
+  border width, shadow, fonts, spacing) are defaults, not a cage.
+  a definition may override any of them and add its own.
+- custom tokens and custom token types are tenant-namespaced
+  (`joe:accent`, `joe:soft-shadow`). a bare unknown name fails
+  loud and teaches the namespaced form. no tenant is locked into
+  another tenant's token economy: Patch/Joe define their own
+  tokens and types without touching oz's.
+- a custom token type declares `valueType` (one of the primitive
+  validators: color, length, font-stack, enum, number, shadow,
+  string, duration), optional enum `values`, number/length
+  `min`/`max`, `default`, `fallback`, `description`.
+- token entries carry `value` or `ref` to another token, optional
+  `fallback` and `description`. ref cycles fail loud.
+- component bindings (`components.<slot>.<property>`) reference a
+  token by name, `{token, fallback}`, or a literal `{value}`
+  validated against the property's primitive. slots are a fixed
+  whitelist (unit, unitTitle, banner, pill, searchInput, tab,
+  row, heroValue, readoutCell, chip, dispatchCard, ...); each
+  property has a declared primitive type.
+- unknown token or type fails loud, unless the entry declares a
+  fallback — then the fallback is used and a warning is returned
+  (api response, preview, html comment in the fragment). fallback
+  is never silent.
+- no arbitrary css/js injection from tenant definitions: every
+  value is validated per type; `url()`, braces, semicolons,
+  markup, and script/style breakouts are rejected. tested.
+- `structure` (`default` | `hub`) picks layout chrome; a custom
+  derivative of hub keeps hub structure with its own tokens.
+  `layout.railUnits` / `layout.wideUnits` place units in the rail
+  and wide bands; overlap fails. `chrome.pet` / `chrome.selector`
+  toggle the pet and the casu catalogue selector; `chrome.subtitle`
+  and `chrome.timezone` are validated strings.
+- hub is a built-in definition instance of this format, not a
+  special case in code: hub tokens, gohu font stack, halftone
+  ground, 1240 wrap with 270 rail, pet + selector chrome. the
+  catalogue token blocks, font faces/stacks, material layer, and
+  pre-paint boot snippet are extracted verbatim from the
+  pre-grammar canonical dashboard into `src/theme-catalogue.css` /
+  `src/theme-boot.html` (generated; regenerate with
+  `bun scripts/extract-theme-catalogue.js`). the pet is vendored
+  byte-identical from the themes repo (`src/pet.js`, served at
+  `/pet.js`; `/assets/*` belongs to the old stack).
+- when `chrome.selector` is on, catalogue picks reskin the page
+  (css vars alias the catalogue vars, definition values as
+  fallback) and the pet morphs with `data-theme`. consequence,
+  stated in the editor: token edits do not govern colours while
+  the selector is on; turn it off to make tokens govern. editor
+  preview forces the selector off so edits are visible.
+- selector mounts on the authed dashboard only. the public view
+  carries the pet but no selector (no button, sheet, mount, or
+  script) and stays on the tenant's declared theme. login stays
+  default. templates and demo stay default; no tenant inherits
+  oz's styling by default.
+- status is never colour alone: glyph + text on banner pills,
+  filter pills, readout labels, dispatch states (protanomaly).
+
+the builder carries a visual theme editor: start from current /
+default / hub, token controls generated from the definition
+(including custom tokens, colour picker synced for hex colours),
+add/remove custom tokens, declare/edit/remove custom token types,
+typography controls, component bindings, chrome/layout fields,
+live preview against the dashboard fragment (debounced, last good
+preview stays on refusal), save/apply, export/import of the
+definition json. wiring api: `GET /api/theme`,
+`PUT /api/theme`, `POST /api/theme/preview` (wiring token class;
+cross-tenant and unauthenticated refused by the existing guard).
+
+mcp theme tools are specced here and deferred until the visual
+editor is competent in use: `get_theme`, `set_theme`,
+`list_theme_tokens`, `define_token_type`, `set_token`,
+`set_component_binding`, `export_theme`, `import_theme`,
+`preview_theme` — wiring class, same validation, same warnings.
+until then Patch designs via export/import and the wiring api.
+
+known visual deltas after the parity pass, named plainly:
+dispatch is an inline card section, not the original modal sheet;
+public view has no readonly selector (original had one);
+catalogue themes other than hub get token/material/font/pet
+reskin, not hand-ported per-theme identity extras; banner carries
+the filter pills (original had a separate filter row); grouped
+units nest subcards inside the unit card; multi-axis chart line
+colours cycle tokens approximately (glyph/label/dash remain the
+non-colour encoding); the builder is hub-styled with the editor
+as a section, not the original customize sheet.
