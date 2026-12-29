@@ -242,6 +242,19 @@ tiers, in build order:
    windows/folders as terrain. someday tier, named so
    it does not haunt smaller slices.
 
+## web terrarium
+
+the room also lives on the web as a living game: the
+web version is the game-oriented one — room, gravity,
+z, toy, chains, insert/possess prototyping — and the
+easier place to prototype new modalities before they
+graduate to desktop. desktop stays the ambient
+companion; web is where he has a place and things
+happen. registry is shared, so acts/chains/params
+authored once run in both; web-only game systems
+(score, progression, visitors) stay web-side and never
+leak into the desktop pet's autonomy.
+
 ## slices
 
 1. parametric act schema + bat-toy(strength, angle) +

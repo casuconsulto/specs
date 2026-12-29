@@ -112,3 +112,8 @@
 - oz 2026-12-29 ~01:05 cst: "and the capacity to
   interpolate between them and the other directions
   where possible" — gait blending by direction vector.
+- oz 2026-12-29 ~01:10 cst: terrarium/window thing
+  "should also be a web project/a living web game of
+  some sort. the web version can be the more game
+  oriented one... web seems an easier place to
+  prototype" — web terrarium section.
