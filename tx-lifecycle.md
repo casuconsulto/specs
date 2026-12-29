@@ -65,7 +65,7 @@ every condition and action entry declares a cost class. two classes exist:
 - shell-cheap: synchronous, bounded, local. evaluated inline at the hook point, including inside casu-shell before a command runs. a shell-cheap binding may refuse: refusal is a valid outcome only from this class, because only this class is present at the action point in time to refuse.
 - daemon-async: queued to the casu daemon, evaluated after the hook point. a daemon-async binding cannot refuse; it records, flags, notifies, or repairs. a daemon-async failure surfaces through the errors queue and the next orient/doctor pass, never as a retroactive veto.
 
-a binding's effective class is the more expensive of its conditions and its action. declaring a binding shell-cheap whose parts are not is a declaration-time error. latency budgets per hook are declared in the hooks registry; a shell-cheap evaluation that exceeds its hook budget is recorded as a budget violation and demoted for subsequent firings until reviewed.
+a binding's effective class is the more expensive of its conditions and its action. declaring a binding shell-cheap whose parts are not is a declaration-time error. the shell-cheap latency budget is provisionally 50ms per hook firing, declared in the hooks registry and overridable per hook. the provisional value exists to make violations recordable, not because it is known right: typical firing durations are observed through dogfooding before the budget is treated as settled, and the observed distribution (typical, tail, per-hook) is the evidence for revising it. a shell-cheap evaluation that exceeds its hook budget is recorded as a budget violation with its duration; repeated violations make the binding a demotion candidate that doctor proposes — demotion to daemon-async or property layer is a recorded decision through the promotion-gate path, never automatic, since a binding demoted silently stops refusing without anyone deciding that.
 
 ## promotion gate: local to global
 
@@ -100,14 +100,13 @@ this weak spot is not solved by the design; it is instrumented by it. if the met
 - specific condition adapters preferred; freeform predicate fallback is full javascript with declared reads, sandboxed (no mutation, no undeclared external reads), declared as data, hashed in the seal, flagged as promotion debt on reuse.
 - action context carries hook and condition optionally; actions are well-defined without them.
 - overlay instance > property > global; loosening visible in record, seal, and doctor, or refused. non-loosenable, marked by ratification: doctor-red refusal, orient receipt, destructive verify-first.
-- shell-cheap may refuse; daemon-async may not. cost class is declared per entry and checked at declaration time.
+- shell-cheap may refuse; daemon-async may not. cost class is declared per entry and checked at declaration time. shell-cheap budget provisionally 50ms per hook firing, revised from dogfooded typical durations; violations recorded, doctor proposes demotion, never automatic.
 - local-to-global promotion passes evidence, extraction, tests, doctor, ratification. no silent promotion, no silent demotion.
 - token spend at hook points is recorded per firing and reviewable against outcomes.
 
 ## open calls
 
 - hook inventory: core set now open, turn, exec.pre, exec.post, action-before, action-after, scope-touched, close-requested, seal, abort, stale, condition-transition; remaining question is whether property lifecycle points belong in core or register namespaced with promotion on second consumer.
-- shell-cheap latency budget per hook: what bound keeps casu-shell responsive, and is demotion on violation automatic or proposed?
 - promotion evidence threshold: how many firings, across how many transactions or properties, before doctor proposes a local entry for global?
 - token budget: is there a per-transaction surfacing budget that bindings draw against, with lowest-value surfacing suppressed first, or is recording spend enough?
 - daemon-async failure repair: which async failures may auto-repair (rerun, queue fix work) versus only flag, and does auto-repair need its own binding kind or is it an action like any other?
