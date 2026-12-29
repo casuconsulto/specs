@@ -64,7 +64,14 @@ enrichers targeting points that do not exist.
   module declaration controls which tables exposed and
   read-only vs writable per table. auth oz-session tier,
   every mutation audited. specialized admin needs live in the
-  vendored extension, never in core.
+  vendored extension, never in core. every property exposes
+  an admin surface this way, accessed in-property at /admin —
+  and the same declaration wires into infra: admin sidebar
+  menu enumerates properties from manifests, select one and
+  its admin interface opens inside infra (same rendered
+  surface, infra chrome around it, /admin/store included).
+  one declaration, two mount points: property-local and
+  infra-aggregated.
 
 ## open
 
