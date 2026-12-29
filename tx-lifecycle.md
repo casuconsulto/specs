@@ -160,6 +160,9 @@ constraints on action surfacing, because it costs tokens from the same budget th
 - hooks and conditions surface no text by default; actions may surface, declared in the action entry. verbose mode announces hook firings and condition verdicts, opt-in, never default. token spend is recorded for actions only.
 - auto-repair is an ordinary action with a declared repair flag, verified-defect failures only, recorded, never destructive, never external.
 
+- dynamic condition applicability: conditions are evaluated fresh at every hook firing, never bound or snapshotted at tx open; bindings consume the hook x condition cross product at firing time. a condition may declare applicability over context (git.* applicable only when a repo exists in context); inapplicable records applicable:false with verdict false, distinct from applicable-and-unmet. state created mid-session activates matching conditions/bindings automatically with no rebinding: git init inside a tx path makes git.* applicable and feature close bindings (git.auto-commit) operative at the next firing.
+- git auto-add/commit: feature tx tracks touched files from exec.post file events; tx.close-requested binding feature.close-auto-commit runs action git.auto-commit, which adds tracked plus pending files in repo scope (tx.path subtree; files dirty at open excluded unless touched, shared-tree lanes not swept) and commits with tx title as subject and summary body, before close modules so git-push pushes the new commit. feature.close-clean then evaluates git.clean after. push discharge (feature.push-discharges) remains an optional exec.post binding.
+
 ## open calls
 
 - hook inventory: core set now open, turn, exec.pre, exec.post, action-before, action-after, scope-touched, close-requested, seal, abort, stale, condition-transition; remaining question is whether property lifecycle points belong in core or register namespaced with promotion on second consumer.
