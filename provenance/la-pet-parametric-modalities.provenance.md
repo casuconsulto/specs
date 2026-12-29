@@ -104,3 +104,8 @@
 - oz 2026-12-28 ~16:38 cst, on slice 3 defaults:
   "y can be clamped I suppose" — horizontal-only wrap
   ratified, vertical wrap question closed.
+- oz 2026-12-29 ~01:05 cst: "the cat needs a separate
+  set of animations for moving in + and - z" — distinct
+  approaching/receding gaits; pitch/paw/glyph-flow
+  details are tacitus elaboration. likely explains why
+  slice 5 z read as barely happening.

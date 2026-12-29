@@ -160,6 +160,12 @@ prevent immediate repeats, nothing more.
 - min/max scale limits: readability floor, screen-
   eating ceiling. hit ellipse and click pass-through
   follow scale.
+- moving in z has its own animation sets: approaching
+  (+z) and receding (-z) gaits are distinct from
+  lateral movement and from each other — body pitch,
+  paw reach toward/away, glyph flow direction. scale
+  change with a sideways walk cycle reads as growing,
+  not approaching; the animation is what sells depth.
 - acts compose: zoomies toward viewer, pounce in z,
   bat toy away shrinking into distance, loaf at max
   near scale.
