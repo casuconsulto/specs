@@ -71,7 +71,11 @@ enrichers targeting points that do not exist.
   its admin interface opens inside infra (same rendered
   surface, infra chrome around it, /admin/store included).
   one declaration, two mount points: property-local and
-  infra-aggregated.
+  infra-aggregated. the datastore admin is additionally its
+  own infra sidebar item: sql browser on a per-property basis,
+  select property, same /admin/store surface mounted inside
+  infra — not a second implementation, the same view at its
+  second mount point.
 
 ## open
 
