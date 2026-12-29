@@ -1,0 +1,113 @@
+# tx lifecycle
+
+status: proposed, 2026-12-29. discussion formalized; nothing built, no build authorization implied by this document alone. design beyond the originating direction is unratified inference until ratified at point of use.
+
+provenance: [provenance/tx-lifecycle.provenance.md](provenance/tx-lifecycle.provenance.md)
+
+language: javascript on bun for registry, evaluation, and daemon surfaces. no new python. the shell-side synchronous check is a thin client of the same javascript core; it adds no second implementation of lifecycle rules.
+
+## idea in one paragraph
+
+transaction lifecycle behavior is not a fixed script with a special close path. it is three registries — hooks, conditions, actions — plus bindings that connect them. a hook is a lifecycle point, a condition is a predicate over transaction context, an action is an effect. close is one hook among others, with no privileged machinery: sealing, committing, pushing, summarizing, and verifying are bindings on the close hook, evaluated the same way bindings on open, turn, action, or abort hooks are. standing rules become bindings; property behavior becomes namespaced adapters; nothing lifecycle-shaped lives as ad-hoc code in a caller.
+
+## the three registries
+
+all three are dispatch tables. entries are adapters, declared in namespaces, resolved by exact namespaced id. unknown ids fail loud at declaration time, never at fire time. no hardcoded switches over hook, condition, or action kinds anywhere a registry entry can exist instead.
+
+### hooks registry
+
+a hook entry declares: namespaced id (`core.tx.open`, `core.tx.close`, `deck.module.publish`), the lifecycle point it marks, the context shape available at that point, whether firing is synchronous-capable (see cost classes), and ordering constraints relative to other hooks at the same point.
+
+core hooks include at minimum: open, turn-recorded, action-before, action-after, scope-touched, close-requested, seal, abort. close-requested and seal are distinct: bindings on close-requested may refuse the seal; seal is the record that the transaction ended, written after close-requested bindings pass. abort is a hook, not an exception path: abort bindings name state and record flags, they do not unwind.
+
+properties register their own hooks in their namespace when their lifecycle has points core does not model. a property hook is not a core hook with a flag; it is its own entry with its own context shape.
+
+### conditions registry
+
+a condition entry declares: namespaced id, the context fields it reads, its cost class, and its adapter. specific namespaced condition adapters are the preferred form: `core.cond.repo-dirty`, `core.cond.deployed`, `core.cond.spec-written`, `deck.cond.module-channel-changed`. a specific adapter is testable, costable, and reusable across bindings and tx types.
+
+freeform predicate fallback: a binding may carry an inline predicate expression over the same context when no specific adapter exists yet. fallback predicates are declared as data, evaluated by the same engine, and recorded in the seal with their source text hash. a fallback predicate used by a second binding, or surviving past its originating transaction type, is promotion debt: doctor flags it for extraction into a named condition adapter. fallback is a pressure valve, not the normal form.
+
+condition evaluation is pure with respect to the transaction: a condition reads context and footprint, it does not mutate either. a condition that needs fresh external state declares that read in its entry, and the read is costed in its cost class.
+
+### actions registry
+
+an action entry declares: namespaced id, its adapter, its cost class, its failure class (error / warning / informational), and the context it requires. core actions include commit, push, summarize, verify-live, record-flag, notify, refuse. property actions translate core intent into property form or add operations core does not know, in the property namespace.
+
+action context: an action receives the transaction context, and optionally the hook and condition that fired it. hook and condition are context, not identity: the same action bound at two hooks, or fired by two conditions, is one registry entry receiving different context. an action invoked directly, outside any binding, receives neither and must still be well-defined. actions that genuinely depend on which hook fired them declare that dependency; undeclared dependence on firing context is a defect doctor can flag from recorded invocations.
+
+prerequisites are conditions, not action internals: an action whose prerequisite condition is unmet is inapplicable, not failed, and the binding records inapplicable with the condition id.
+
+## bindings
+
+a binding connects one hook, zero or more conditions, and one action, with an order within its hook and a failure class override only where the action entry permits one. a binding with no conditions fires unconditionally at its hook. conditions on one binding are conjunctive; disjunction is two bindings.
+
+every firing records: binding id, hook id, condition ids with their verdicts, action id, cost class, outcome (ran / inapplicable / refused / failed / queued), and duration. the seal is the list of firings, not a narrative about them.
+
+## tx types
+
+a tx type is a bundle, not a fourth registry. it declares: a set of bindings, and default conditions that apply to bindings in the bundle that do not name their own. session, task, feature-set, and prototype are tx types in this sense: session bundles summarize-on-close, task bundles commit-on-close, feature-set bundles push-on-close, and each bundle is inspectable as data.
+
+tx types compose by union of bindings with explicit order; a type that needs behavior no binding expresses is missing a hook, condition, or action entry, and the fix is a registry entry, not type-level code. there is no tx-type registry with its own adapter kind: types are named bundles in the same declaration surface as bindings, validated by the same doctor pass.
+
+## overlay and loosening
+
+declarations resolve through three layers, highest precedence first: instance (this transaction, declared at open or amended in flight), property (the property the transaction touches), global (estate-wide core declarations).
+
+tightening at a higher layer — adding a binding, adding a condition, raising a failure class — is silent and normal. loosening at a higher layer — removing a global or property binding, dropping a condition, lowering a failure class, widening a fallback predicate — is permitted only when visible: the loosening is recorded in the transaction at declaration time, named in the seal, and surfaced by doctor as an informational flag with the layer that loosened and the entry loosened. a loosening that cannot be recorded cannot be applied. global bindings marked non-loosenable refuse loosening at any lower layer, with the marking entry's documentation surfaced.
+
+## cost classes
+
+every condition and action entry declares a cost class. two classes exist:
+
+- shell-cheap: synchronous, bounded, local. evaluated inline at the hook point, including inside casu-shell before a command runs. a shell-cheap binding may refuse: refusal is a valid outcome only from this class, because only this class is present at the action point in time to refuse.
+- daemon-async: queued to the casu daemon, evaluated after the hook point. a daemon-async binding cannot refuse; it records, flags, notifies, or repairs. a daemon-async failure surfaces through the errors queue and the next orient/doctor pass, never as a retroactive veto.
+
+a binding's effective class is the more expensive of its conditions and its action. declaring a binding shell-cheap whose parts are not is a declaration-time error. latency budgets per hook are declared in the hooks registry; a shell-cheap evaluation that exceeds its hook budget is recorded as a budget violation and demoted for subsequent firings until reviewed.
+
+## promotion gate: local to global
+
+bindings, conditions, and actions start local: instance or property layer, property namespace. promotion to global — core namespace, estate-wide layer — passes a gate, in order:
+
+1. evidence: recorded firings across more than one transaction, with outcomes, in the seal record. no firing history, no promotion.
+2. extraction: freeform predicates extracted to named condition adapters; property-specific context generalized or declared as optional context fields.
+3. tests: adapter tests published in the owning repo; a condition adapter ships with verdict fixtures, an action adapter with failure-class fixtures.
+4. doctor: declaration validates against core grammar; namespace, cost class, and failure class declared; loosening behavior stated.
+5. ratification: promotion to global is a named decision, recorded with the entry. doctor proposes candidates from firing history and fallback-predicate debt; it does not promote on its own.
+
+demotion is symmetric: a global entry with no firings across a review window, or repeated budget violations, is proposed for demotion to property layer or removal, through the same recorded-decision path.
+
+## token cost: the named weak spot
+
+surfacing is the point of the lifecycle, and surfacing costs tokens. every binding that injects conventions, documentation, or state into an agent's context at a hook point spends from the same budget the work itself needs. the failure mode is a lifecycle that is correct and unusable: gates that re-surface the same text at every action, seals nobody reads, refusal messages longer than the fix.
+
+constraints this design accepts because of that:
+
+- surfacing is once per binding per transaction unless state changed since last surfacing; repeat firings record silently.
+- surfaced text is the minimal form (rule + mechanism + exception), with a pointer to full documentation, never the full text inline by default.
+- refusal surfaces the specific entry's documentation pointer and the one-line reason; elaboration is a follow-up lookup, not part of the refusal.
+- the seal is structured data with hashes; rendering it for a reader is a separate, budgeted step.
+- token spend per hook is a recorded metric alongside duration, so a binding that costs more context than the errors it prevents is visible in the same record as its firings, and is a demotion candidate on that evidence.
+
+this weak spot is not solved by the design; it is instrumented by it. if the metrics show surfacing cost dominating, the fix is fewer, sharper bindings, not quieter machinery.
+
+## contract
+
+- close is a hook. no lifecycle point has machinery another point cannot use.
+- three registries, all adapters, all namespaced; bindings connect them; tx types bundle bindings and default conditions. no fourth registry.
+- specific condition adapters preferred; freeform predicate fallback declared as data, hashed in the seal, flagged as promotion debt on reuse.
+- action context carries hook and condition optionally; actions are well-defined without them.
+- overlay instance > property > global; loosening visible in record, seal, and doctor, or refused.
+- shell-cheap may refuse; daemon-async may not. cost class is declared per entry and checked at declaration time.
+- local-to-global promotion passes evidence, extraction, tests, doctor, ratification. no silent promotion, no silent demotion.
+- token spend at hook points is recorded per firing and reviewable against outcomes.
+
+## open calls
+
+- hook inventory: is the core set (open, turn-recorded, action-before, action-after, scope-touched, close-requested, seal, abort) complete, or are there lifecycle points properties already need that belong in core?
+- fallback predicate language: expression subset over context fields only, or full javascript predicate functions with declared reads? the first is safer and costable; the second is what authors will reach for.
+- non-loosenable set: which global bindings, if any, are non-loosenable at instance layer, and who marks them?
+- shell-cheap latency budget per hook: what bound keeps casu-shell responsive, and is demotion on violation automatic or proposed?
+- promotion evidence threshold: how many firings, across how many transactions or properties, before doctor proposes a local entry for global?
+- token budget: is there a per-transaction surfacing budget that bindings draw against, with lowest-value surfacing suppressed first, or is recording spend enough?
+- daemon-async failure repair: which async failures may auto-repair (rerun, queue fix work) versus only flag, and does auto-repair need its own binding kind or is it an action like any other?

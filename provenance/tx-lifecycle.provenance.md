@@ -1,0 +1,7 @@
+# tx-lifecycle provenance
+
+- direction, attribution, quotes, dictation readings, and incident narrative for `tx-lifecycle.md` live here, not in the spec body.
+- status of the design (proposed/ratified, what is inference) is stated in the spec status line; evidence for it accumulates here.
+- origin: 2026-12-29 design direction formalized at parent request, following casu work-transactions and casu-shell specs. the originating direction specified: tripartite registries (hooks / conditions / actions), all adapters, all namespaced; close as just a hook; specific namespaced condition adapters with freeform predicate fallback; action context carrying hook and condition optionally; tx types as bundles of bindings plus default conditions, explicitly no fourth registry; overlay precedence instance > property > global with loosening visible; cost classes shell-cheap (may refuse) versus daemon-async; a promotion gate from local to global; token cost named as the weak spot; javascript/bun as the implementation language.
+- inference beyond that direction, unratified until point of use: the specific core hook inventory and the close-requested/seal split; binding record fields and conjunctive-conditions rule; fallback-predicate promotion-debt flagging on reuse; non-loosenable global bindings; per-hook latency budgets and demotion on violation; the five-step promotion gate ordering; surfacing-once and token-spend recording constraints; the open-calls list.
+- no implementation authorized by this spec alone; slug `tx-lifecycle`.
