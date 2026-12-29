@@ -84,6 +84,7 @@ each spec usually glosses its own project in its first lines.
 - [prompt-harness.md](prompt-harness.md) — prompt dispatch → 343-harness: agent-onboarding test surface
 - [rd2000-image-player.md](rd2000-image-player.md) — rd2000-image-player — spec
 - [reaction-prosthesis.md](reaction-prosthesis.md) — reaction-prosthesis — spec v1
+- [relay-envelope-ledger.md](relay-envelope-ledger.md) — relay envelope ledger — running total + routed metadata endpoint, bodies delete-on-ack
 - [relay-watcher.md](relay-watcher.md) — relay watcher — delivery in the watcher, wake pointer only
 - [tcpbot-mirror-discord.md](tcpbot-mirror-discord.md) — tcpbot mirror — discord split spec v0
 - [tcpbot-on-bownser.md](tcpbot-on-bownser.md) — tcpbot-on-bownser (f35)
