@@ -1,6 +1,6 @@
 # infra central error apparatus
 
-status: slice 1 built 2026-12-28. seed 4 formalized.
+status: slices 1-2 built 2026-12-28. http intake POST /casu/errors/report per-surface bearer (CASU_ERRORS_TOKENS json / CASU_ERRORS_TOKEN), closed unset, 60/min/surface; acknowledge verb writes known-kinds; retention prune 90d/1000 fingerprints dry-run default.
 
 provenance: `spec-provenance/infra-central-errors-provenance.md`.
 

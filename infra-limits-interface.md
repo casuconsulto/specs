@@ -1,6 +1,6 @@
 # infra limits interface
 
-status: formalized 2026-12-28 from infra seed 3. browse slice built same day; edit paths later slices. provenance: `spec-provenance/infra-limits-interface-provenance.md`.
+status: formalized 2026-12-28 from infra seed 3. browse slice built same day; breaker thresholds/state + edit-route naming built 2026-12-28 (delegate-fetch 3/1800s/14400s, errors retention/rate, queue aging; every changeRoute edit-route: prefixed; breakerState probe-or-unreadable). provenance: `spec-provenance/infra-limits-interface-provenance.md`.
 
 ## rule
 

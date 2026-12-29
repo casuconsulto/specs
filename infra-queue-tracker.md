@@ -1,6 +1,6 @@
 # infra queue tracker (seed 8 slice 1)
 
-status: slice 1 built 2026-12-28. provenance: `spec-provenance/infra-queue-tracker-provenance.md`.
+status: slices 1-2 built 2026-12-28. api GET /casu/queue.json + aging.json, POST add/event/state, bearer CASU_QUEUE_TOKEN closed unset; mcp tri-surface declaration QUEUE_EXTENSION/queueMcpTools/handlers; aging verb stale idle >=14d. provenance: `spec-provenance/infra-queue-tracker-provenance.md`.
 
 general infra item tracker, twin to daily-todo tracking: every waiting/blocking/decision item is a record with state; updates append as events.
 
