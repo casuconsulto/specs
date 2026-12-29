@@ -40,6 +40,8 @@ action context: an action receives the transaction context, and optionally the h
 
 prerequisites are conditions, not action internals: an action whose prerequisite condition is unmet is inapplicable, not failed, and the binding records inapplicable with the condition id.
 
+auto-repair is an ordinary action with a declared repair flag, not its own binding kind. a repair-flagged action may run daemon-async only for verified-defect failures: the defect and its fix are identified before the action runs, the firing and outcome are recorded in the transaction record and seal, and repair actions are never destructive and never external (no sends, no spending, no canonical flips). anything outside verified-defect class flags through the errors queue instead of repairing.
+
 ## bindings
 
 a binding connects one hook, zero or more conditions, and one action, with an order within its hook and a failure class override only where the action entry permits one. a binding with no conditions fires unconditionally at its hook. conditions on one binding are conjunctive; disjunction is two bindings.
@@ -105,8 +107,9 @@ constraints on action surfacing, because it costs tokens from the same budget th
 - shell-cheap may refuse; daemon-async may not. cost class is declared per entry and checked at declaration time. shell-cheap budget provisionally 50ms per hook firing, revised from dogfooded typical durations; violations recorded, doctor proposes demotion, never automatic.
 - local-to-global promotion passes evidence, extraction, tests, doctor, ratification. doctor proposes at 10 firings across 3 transactions or 2 properties; ratification decides. no silent promotion, no silent demotion.
 - hooks and conditions surface no text by default; actions may surface, declared in the action entry. verbose mode announces hook firings and condition verdicts, opt-in, never default. token spend is recorded for actions only.
+- auto-repair is an ordinary action with a declared repair flag, verified-defect failures only, recorded, never destructive, never external.
 
 ## open calls
 
 - hook inventory: core set now open, turn, exec.pre, exec.post, action-before, action-after, scope-touched, close-requested, seal, abort, stale, condition-transition; remaining question is whether property lifecycle points belong in core or register namespaced with promotion on second consumer.
-- daemon-async failure repair: which async failures may auto-repair (rerun, queue fix work) versus only flag, and does auto-repair need its own binding kind or is it an action like any other?
+
