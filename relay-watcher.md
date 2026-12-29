@@ -6,7 +6,7 @@ status: ratified 2026-12-29. this spec is standalone: an instance
 implementing its own watcher from this file alone, with no other
 context, produces a conforming watcher. reference implementation:
 `watcher/` in casuconsulto/relay-mcp (javascript, node >= 18, zero
-dependencies), being built in parallel with this spec; where the
+dependencies), reconciled to this spec 2026-12-29; where the
 reference and this spec disagree, this spec wins until amended.
 conformance is behavioral, not linguistic — any runtime that passes
 section 15 conforms — but javascript/node is the reference shape.
@@ -409,7 +409,10 @@ of `hash_mismatch`, `size_mismatch`, `bad_envelope`,
 `undecryptable`, `oversize`, `bad_metadata`, `id_conflict`.
 `detail` is a short human string with no plaintext and no secret
 material. `body_b64` is the raw envelope bytes as fetched
-(standard base64), or null for `oversize`-from-metadata. mode
+(standard base64), or null when the item was quarantined from
+metadata without fetching (`oversize`, or `bad_metadata` for an
+id that fails validation — such an id is never fetched, because
+it is never a path or a route). mode
 0600. recovery: fix the cause (usually the key file), then run
 `--retry-quarantine`; a successful retry delivers normally,
 acks, wakes as `relay_item`, and removes the quarantine file.
@@ -418,17 +421,29 @@ until then the item stays unacked at the relay, subject to ttl.
 ledger: `inbox_dir/.relay-ledger.jsonl`, append-only, one json
 object per line, fsynced on every append:
 `{"id", "sha256", "state", "at", "reason"?}` with state one of
-`delivered`, `acked`, `woken`, `quarantined`, `gone`. replayed
-at startup into an id -> latest-state map (a torn final line
-from a crash mid-append is ignored on replay; the item it
-concerned is simply reprocessed idempotently). semantics:
+`delivered`, `acked`, `woken`, `quarantined`, `gone`.
+`delivered`/`quarantined`/`gone` records also carry `from`,
+`size`, and `received_at`, and `woken` records carry `kind`
+(`relay_item` or `relay_quarantine`): the wake pointer must be
+reconstructible from the ledger alone after a restart, even if
+the agent already consumed the inbox file, and a quarantine
+wake must not count as the delivery wake for the same id+sha256
+after a successful `--retry-quarantine`. replayed at startup
+(a torn final line from a crash mid-append is ignored on
+replay; the item it concerned is simply reprocessed
+idempotently). semantics:
 
 - dedupe key is id + sha256 together. same id, different sha256
   is a conflict (section 8), never a silent overwrite.
 - `delivered` without `acked`: reconcile acks, no re-fetch, no
-  re-wake until ack lands, then wake if not `woken`.
-- `delivered` + `acked` without `woken`: reconcile/startup
-  retries wake.
+  re-wake until ack lands, then wake if not `woken`. this
+  includes delivered-unacked ids absent from the list (crash
+  after ack but before ledgering it, or acked elsewhere):
+  reconcile attempts the ack anyway and `gone` settles it.
+- `delivered` + `acked` without `woken` (`kind: relay_item`):
+  reconcile/startup retries wake. `quarantined` without
+  `woken` (`kind: relay_quarantine`) likewise retries the
+  quarantine wake.
 - `quarantined`: reconcile skips; only `--retry-quarantine`
   reprocesses.
 - ledger grows by a few lines per item forever; compaction is
@@ -508,9 +523,13 @@ directories exist and are writable and not under temp, heartbeat
 exists, parses, and is fresh by the thresholds above, lock holder
 pid is alive, quarantine count reported. exit 0 healthy, 1
 stale/degraded (heartbeat old, disconnected too long, auth_error,
-quarantine nonempty), 2 broken (config/secret/directory errors,
-no heartbeat). output is one line per check, human-readable, no
-secrets. doctor is how a human, a cron, or another agent answers
+quarantine nonempty, missing/dead lock holder, `--online` list
+call failing), 2 broken (config/secret/directory errors,
+no heartbeat). disconnected duration is judged from
+`last_event_at` (falling back to `started_at`), since the
+heartbeat shape carries no state-since field. output is one
+line per check, human-readable, no secrets. doctor is how a
+human, a cron, or another agent answers
 "is delivery actually alive" without trusting the watcher process
 to self-report.
 
