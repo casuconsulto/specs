@@ -20,7 +20,7 @@ a hook entry declares: namespaced id (`core.tx.open`, `core.tx.close`, `deck.mod
 
 core hooks include at minimum: open, turn, exec.pre, exec.post, action-before, action-after, scope-touched, close-requested, seal, abort, stale, condition-transition. close-requested and seal are distinct: bindings on close-requested may refuse the seal; seal is the record that the transaction ended, written after close-requested bindings pass. abort is a hook, not an exception path: abort bindings name state and record flags, they do not unwind.
 
-turn and exec hooks follow the shell-hook analogy (bash preexec/precmd, DEBUG trap): tx.turn marks one cli/agent turn boundary inside a transaction, the unit at which orientation, surfacing budgets, and turn-scoped conditions reset or evaluate. exec.pre fires before a command executes, shell-cheap only, and may refuse — it is the binding point for transition-table validation, conventions surfacing, and orient-receipt checks. exec.post fires after execution with exit code, duration, and output hash in context; it records, enriches, and queues daemon-async work, and cannot refuse what already ran. every command inside a transaction passes exec.pre/exec.post; commands outside any transaction still fire them against the implicit session context, so bypass is a recorded firing with no transaction, not silence.
+turn and exec hooks follow the shell-hook analogy (bash preexec/precmd, DEBUG trap): tx.turn marks one cli/agent turn boundary inside a transaction, the unit at which orientation and turn-scoped conditions reset or evaluate. exec.pre fires before a command executes, shell-cheap only, and may refuse — it is the binding point for transition-table validation and orient-receipt checks; any text surfaced there comes from a bound action (refusal, conventions), not from the hook or its conditions. exec.post fires after execution with exit code, duration, and output hash in context; it records, enriches, and queues daemon-async work, and cannot refuse what already ran. every command inside a transaction passes exec.pre/exec.post; commands outside any transaction still fire them against the implicit session context, so bypass is a recorded firing with no transaction, not silence.
 
 properties register their own hooks in their namespace when their lifecycle has points core does not model. a property hook is not a core hook with a flag; it is its own entry with its own context shape.
 
@@ -79,19 +79,21 @@ bindings, conditions, and actions start local: instance or property layer, prope
 
 demotion is symmetric: a global entry with no firings across a review window, or repeated budget violations, is proposed for demotion to property layer or removal, through the same recorded-decision path.
 
-## token cost: the named weak spot
+## surfacing and token cost
 
-surfacing is the point of the lifecycle, and surfacing costs tokens. every binding that injects conventions, documentation, or state into an agent's context at a hook point spends from the same budget the work itself needs. the failure mode is a lifecycle that is correct and unusable: gates that re-surface the same text at every action, seals nobody reads, refusal messages longer than the fix.
+hooks and conditions surface no text by default. a hook is a point where interaction can occur; a condition is a predicate. neither is an announcement. hook firings and condition verdicts are recorded in the transaction record and the seal, silently.
 
-constraints this design accepts because of that:
+actions may surface text, because actions do something: a refusal names its reason, a verification reports its result, a summary is the product. surfacing is an action property, declared in the action entry, not a side effect of a hook firing or a condition evaluating.
 
-- surfacing is once per binding per transaction unless state changed since last surfacing; repeat firings record silently.
+verbose mode announces hook firings and condition verdicts as they occur, for debugging lifecycle behavior. verbose is opt-in per session or transaction, never the default, and verbose output is not recorded as action surfacing.
+
+constraints on action surfacing, because it costs tokens from the same budget the work itself needs:
+
+- surfacing is once per action binding per transaction unless state changed since last surfacing; repeat firings record silently.
 - surfaced text is the minimal form (rule + mechanism + exception), with a pointer to full documentation, never the full text inline by default.
 - refusal surfaces the specific entry's documentation pointer and the one-line reason; elaboration is a follow-up lookup, not part of the refusal.
 - the seal is structured data with hashes; rendering it for a reader is a separate, budgeted step.
-- token spend per hook is a recorded metric alongside duration, so a binding that costs more context than the errors it prevents is visible in the same record as its firings, and is a demotion candidate on that evidence.
-
-this weak spot is not solved by the design; it is instrumented by it. if the metrics show surfacing cost dominating, the fix is fewer, sharper bindings, not quieter machinery.
+- token spend is recorded for actions only, alongside duration, so an action that costs more context than the errors it prevents is visible in the same record as its firings, and is a demotion candidate on that evidence. hooks and conditions spend no tokens by default and carry no token metric outside verbose mode.
 
 ## contract
 
@@ -102,10 +104,9 @@ this weak spot is not solved by the design; it is instrumented by it. if the met
 - overlay instance > property > global; loosening visible in record, seal, and doctor, or refused. non-loosenable, marked by ratification: doctor-red refusal, orient receipt, destructive verify-first.
 - shell-cheap may refuse; daemon-async may not. cost class is declared per entry and checked at declaration time. shell-cheap budget provisionally 50ms per hook firing, revised from dogfooded typical durations; violations recorded, doctor proposes demotion, never automatic.
 - local-to-global promotion passes evidence, extraction, tests, doctor, ratification. doctor proposes at 10 firings across 3 transactions or 2 properties; ratification decides. no silent promotion, no silent demotion.
-- token spend at hook points is recorded per firing and reviewable against outcomes.
+- hooks and conditions surface no text by default; actions may surface, declared in the action entry. verbose mode announces hook firings and condition verdicts, opt-in, never default. token spend is recorded for actions only.
 
 ## open calls
 
 - hook inventory: core set now open, turn, exec.pre, exec.post, action-before, action-after, scope-touched, close-requested, seal, abort, stale, condition-transition; remaining question is whether property lifecycle points belong in core or register namespaced with promotion on second consumer.
-- token budget: is there a per-transaction surfacing budget that bindings draw against, with lowest-value surfacing suppressed first, or is recording spend enough?
 - daemon-async failure repair: which async failures may auto-repair (rerun, queue fix work) versus only flag, and does auto-repair need its own binding kind or is it an action like any other?
