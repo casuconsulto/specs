@@ -28,7 +28,7 @@ properties register their own hooks in their namespace when their lifecycle has 
 
 a condition entry declares: namespaced id, the context fields it reads, its cost class, and its adapter. specific namespaced condition adapters are the preferred form: `core.cond.repo-dirty`, `core.cond.deployed`, `core.cond.spec-written`, `deck.cond.module-channel-changed`. a specific adapter is testable, costable, and reusable across bindings and tx types.
 
-freeform predicate fallback: a binding may carry an inline predicate expression over the same context when no specific adapter exists yet. fallback predicates are declared as data, evaluated by the same engine, and recorded in the seal with their source text hash. a fallback predicate used by a second binding, or surviving past its originating transaction type, is promotion debt: doctor flags it for extraction into a named condition adapter. fallback is a pressure valve, not the normal form.
+freeform predicate fallback: a binding may carry an inline predicate when no specific adapter exists yet. the fallback language is an expression subset over declared context reads only: field access, comparison, boolean composition, membership, and count/length over declared collections. no arbitrary javascript, no function calls, no external reads, no mutation. declared reads are part of the binding, so evaluation cost and audit surface are known at declaration time. fallback predicates are declared as data, evaluated by the same engine, and recorded in the seal with their source text hash. anything the expression subset cannot state is a named condition adapter, not a richer fallback. a fallback predicate used by a second binding, or surviving past its originating transaction type, is promotion debt: doctor flags it for extraction into a named condition adapter. fallback is a pressure valve, not the normal form.
 
 condition evaluation is pure with respect to the transaction: a condition reads context and footprint, it does not mutate either. a condition that needs fresh external state declares that read in its entry, and the read is costed in its cost class.
 
@@ -97,7 +97,7 @@ this weak spot is not solved by the design; it is instrumented by it. if the met
 
 - close is a hook. no lifecycle point has machinery another point cannot use.
 - three registries, all adapters, all namespaced; bindings connect them; tx types bundle bindings and default conditions. no fourth registry.
-- specific condition adapters preferred; freeform predicate fallback declared as data, hashed in the seal, flagged as promotion debt on reuse.
+- specific condition adapters preferred; freeform predicate fallback is an expression subset over declared context reads, no arbitrary javascript, declared as data, hashed in the seal, flagged as promotion debt on reuse.
 - action context carries hook and condition optionally; actions are well-defined without them.
 - overlay instance > property > global; loosening visible in record, seal, and doctor, or refused.
 - shell-cheap may refuse; daemon-async may not. cost class is declared per entry and checked at declaration time.
@@ -107,7 +107,6 @@ this weak spot is not solved by the design; it is instrumented by it. if the met
 ## open calls
 
 - hook inventory: core set now open, turn, exec.pre, exec.post, action-before, action-after, scope-touched, close-requested, seal, abort, stale, condition-transition; remaining question is whether property lifecycle points belong in core or register namespaced with promotion on second consumer.
-- fallback predicate language: expression subset over context fields only, or full javascript predicate functions with declared reads? the first is safer and costable; the second is what authors will reach for.
 - non-loosenable set: which global bindings, if any, are non-loosenable at instance layer, and who marks them?
 - shell-cheap latency budget per hook: what bound keeps casu-shell responsive, and is demotion on violation automatic or proposed?
 - promotion evidence threshold: how many firings, across how many transactions or properties, before doctor proposes a local entry for global?
