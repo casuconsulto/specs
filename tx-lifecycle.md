@@ -32,6 +32,24 @@ freeform predicate fallback: a binding may carry an inline predicate when no spe
 
 condition evaluation is pure with respect to the transaction: a condition reads context and footprint, it does not mutate either. a condition that needs fresh external state declares that read in its entry, and the read is costed in its cost class.
 
+condition namespaces are where the power of the system concentrates: hooks are few and structural (pre/post command, open, turn, close, login/logout-shaped points), predicates are many and specific. core condition namespaces:
+
+- `file.*` — `file.created`, `file.modified`, `file.deleted` (event predicates over the firing event), `file.contains` (substring), `file.matches` (regex over content, or over path when declared), `file.exists`. file conditions take a path or glob parameter.
+- `git.*` — `git.clean`, `git.pushed`, `git.branch` (name or pattern), `git.dirty-count` (comparison against a declared bound).
+- `test.*` — `tests.green` (declared test command or recorded green run); namespace reserved for finer test predicates.
+- `endpoint.*` — `endpoint.token` (live body contains declared token); daemon-async by cost.
+- `time.*` — `time.after`, `time.before` against a declared instant; evaluation instant is context, injectable for tests.
+- `oz.*` — `oz.eyeball` (recorded eyeball/decision); human predicates live here, never inferred.
+- `doctor.*` — `doctor.ok`; estate health as predicate.
+- `tx.*` — `tx.age`, `tx.actions-count` (comparisons against declared bounds); transaction self-state as predicate.
+- `orient.receipt` — orientation receipt present.
+
+a condition reference in a binding is data: `{id, params, negate}` or a bare id string. params are declared at binding time, validated against the adapter's declared parameter shape, and recorded with the verdict. comparison conditions (`git.dirty-count`, `tx.age`, `tx.actions-count`) take `{op, value}` or `{min, max}` bounds; no bound declared is a declaration-time error, not a default.
+
+composition: binding conditions compose as a predicate tree, not only conjunction. a condition node is a reference, `{all: [...]}`, `{any: [...]}`, or `{not: node}`; a bare array is `all`. verdicts record the tree with per-node verdicts, so a seal shows which branch decided. disjunction no longer requires duplicate bindings. composition does not change cost class: a tree's class is the most expensive leaf.
+
+context handles: conditions and actions receive handles, not bare strings, where the subject has identity. a file handle is `{kind: "file", path, exists, size, mtime, sha256, read()}` — metadata eager, content lazy through `read()`, hash over content when present. an event handle is `{kind, file, actor, at, command, exit}`: what happened, to what, by whom. the transaction context carries `event` when the hook is event-shaped (exec.post with file effects, scope-touched); `file.created` and siblings are predicates over `event.kind` plus optional path glob, and are false — not errors — when no event is in context. actor is declared context (`agent`, `oz`, `daemon`, property name), never guessed from environment. handles are read-only views; an action that needs to change a file does so through its own declared effect, not by mutating the handle.
+
 ### actions registry
 
 an action entry declares: namespaced id, its adapter, its cost class, its failure class (error / warning / informational), and the context it requires. core actions include commit, push, summarize, verify-live, record-flag, notify, refuse. property actions translate core intent into property form or add operations core does not know, in the property namespace.
@@ -40,11 +58,29 @@ action context: an action receives the transaction context, and optionally the h
 
 prerequisites are conditions, not action internals: an action whose prerequisite condition is unmet is inapplicable, not failed, and the binding records inapplicable with the condition id.
 
+core action catalog: `record` (silent), `surface` / `surface-conventions` (declared text), `refuse` (shell-cheap only in effect), `seal` / `seal-summary`, `reindex` / `rag-reindex`, `notify` (recorded notification, surfaces), `repair` (declared repair flag, see below), plus post-seal `kb-gap`, `friction-review`, `propose-abort`. aliases name the same adapter; the catalog is data in the registry, inspectable the same way conditions are.
+
+arbitrary action fallback: `action.javascript` mirrors the condition fallback. a binding may carry an inline javascript action when no specific adapter exists yet, declared as data: `{id: "action.javascript", source, reads, effects}`. `reads` declares exactly the context fields the source may see (same sandbox as condition predicates: no ambient globals, no i/o, no mutation of context). `effects` declares what the action may do, from a closed effect vocabulary — `record`, `surface`, `notify`, `enqueue`, `repair` — and the action's return value is validated against the declaration: an undeclared effect in the result is a recorded evaluation failure and the effect does not run. destructive and external effects are not in the vocabulary; an inline action cannot declare its way into them, those require a named adapter through promotion. declared effects and reads are part of the binding, so audit surface and cost are known at declaration time. the source is hashed in the seal. reuse by a second binding, or survival past its originating transaction type, is promotion debt exactly as with condition fallback: doctor flags it for extraction into a named action adapter. fallback is a pressure valve, not the normal form, on both sides of the binding.
+
 auto-repair is an ordinary action with a declared repair flag, not its own binding kind. a repair-flagged action may run daemon-async only for verified-defect failures: the defect and its fix are identified before the action runs, the firing and outcome are recorded in the transaction record and seal, and repair actions are never destructive and never external (no sends, no spending, no canonical flips). anything outside verified-defect class flags through the errors queue instead of repairing.
 
 ## bindings
 
-a binding connects one hook, zero or more conditions, and one action, with an order within its hook and a failure class override only where the action entry permits one. a binding with no conditions fires unconditionally at its hook. conditions on one binding are conjunctive; disjunction is two bindings.
+canonical example — orient injection and conventions surfacing are bindings, not shell special-casing:
+
+```
+{ id: "global.orient-inject", hook: "exec.pre",
+  conditions: ["orient.not-received"], action: "inject-stdout",
+  when: non-trivial command }
+{ id: "global.conventions-surface", hook: "exec.pre",
+  conditions: [], action: "surface-conventions",
+  when: state-changing class }
+```
+
+the shell mechanism (buffer first non-trivial stdout, prepend; envelope field for structured output) is the `inject-stdout` action adapter. the predicate (no orient receipt today) is the condition. the hook is the point. nothing about orient lives in the shell beyond executing the bound action, and conventions surfacing follows the identical shape with a different action. any future "nag before command" behavior is a new binding in this form, never new shell code.
+
+
+a binding connects one hook, zero or more conditions, and one action, with an order within its hook and a failure class override only where the action entry permits one. a binding with no conditions fires unconditionally at its hook. conditions on one binding compose as a predicate tree (`all`/`any`/`not`, bare array is `all`); verdicts record the tree.
 
 every firing records: binding id, hook id, condition ids with their verdicts, action id, cost class, outcome (ran / inapplicable / refused / failed / queued), and duration. the seal is the list of firings, not a narrative about them.
 
@@ -101,7 +137,9 @@ constraints on action surfacing, because it costs tokens from the same budget th
 
 - close is a hook. no lifecycle point has machinery another point cannot use.
 - three registries, all adapters, all namespaced; bindings connect them; tx types bundle bindings and default conditions. no fourth registry.
+- condition namespaces `file.* git.* test.* endpoint.* time.* oz.* doctor.* tx.*` with declared params; composition `all`/`any`/`not` recorded as verdict tree; context handles (file/event/actor) read-only, content lazy.
 - specific condition adapters preferred; freeform predicate fallback is full javascript with declared reads, sandboxed (no mutation, no undeclared external reads), declared as data, hashed in the seal, flagged as promotion debt on reuse.
+- arbitrary action fallback `action.javascript`: declared reads + closed-vocabulary declared effects, result validated against declaration, hashed in seal, promotion debt on reuse; destructive/external effects require named adapter.
 - action context carries hook and condition optionally; actions are well-defined without them.
 - overlay instance > property > global; loosening visible in record, seal, and doctor, or refused. non-loosenable, marked by ratification: doctor-red refusal, orient receipt, destructive verify-first.
 - shell-cheap may refuse; daemon-async may not. cost class is declared per entry and checked at declaration time. shell-cheap budget provisionally 50ms per hook firing, revised from dogfooded typical durations; violations recorded, doctor proposes demotion, never automatic.
