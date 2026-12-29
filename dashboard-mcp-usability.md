@@ -1,6 +1,6 @@
 # dashboard mcp usability
 
-status: spec, implementation-ready for next phase. oz sequence
+status: implemented 2026-12-29 (toolset 1.1.0, dashboard-grammar) except Patch trial + Joe provisioning, which remain the gate. original status: spec, implementation-ready for next phase. oz sequence
 2026-12-29: spec mcp usability first, then build mcp builder/theme
 tools + Patch trial on demo tenant. this spec does not start that
 build or trial.
@@ -220,16 +220,16 @@ success criteria:
 
 ## ready-to-build checklist
 
-- [ ] describe + initialize instructions/versions
-- [ ] structured errors + catalog codes wired to support store
-- [ ] dryRun + diff + preview on mutating wiring tools
-- [ ] revisions + rollback + retention
-- [ ] theme tools (10) wiring class
-- [ ] describe_provider + provider-state binding errors
-- [ ] catalogue enrichment (components/templates/units)
-- [ ] list_audit + audit args-summary discipline
-- [ ] support store mcp/theme sections + changelog
-- [ ] tests: class filtering, dry-run no-apply, rollback hash,
+- [x] describe + initialize instructions/versions
+- [x] structured errors + catalog codes wired to support store
+- [x] dryRun + diff + preview on mutating wiring tools
+- [x] revisions + rollback + retention
+- [x] theme tools (10) wiring class
+- [x] describe_provider + provider-state binding errors
+- [x] catalogue enrichment (components/templates/units)
+- [x] list_audit + audit args-summary discipline
+- [x] support store mcp/theme sections + changelog
+- [x] tests: class filtering, dry-run no-apply, rollback hash,
       error shape, theme validation parity with editor,
       encryption boundary, cross-tenant refusal
 - [ ] Patch trial protocol run on demo, friction dispositioned
