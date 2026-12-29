@@ -75,7 +75,12 @@ enrichers targeting points that do not exist.
   own infra sidebar item: sql browser on a per-property basis,
   select property, same /admin/store surface mounted inside
   infra — not a second implementation, the same view at its
-  second mount point.
+  second mount point. /admin and /admin/store are each their
+  own module (oz, 2026-12-28), not one handling both: admin
+  module renders generic admin from vendored extensions,
+  store module renders the sqlite explorer from declared
+  tables; separate manifests, separate caps/isolation,
+  independently evictable, shared chrome/auth/audit from core.
 
 ## open
 
