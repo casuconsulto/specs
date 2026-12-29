@@ -56,7 +56,7 @@ tx types compose by union of bindings with explicit order; a type that needs beh
 
 declarations resolve through three layers, highest precedence first: instance (this transaction, declared at open or amended in flight), property (the property the transaction touches), global (estate-wide core declarations).
 
-tightening at a higher layer — adding a binding, adding a condition, raising a failure class — is silent and normal. loosening at a higher layer — removing a global or property binding, dropping a condition, lowering a failure class, widening a fallback predicate — is permitted only when visible: the loosening is recorded in the transaction at declaration time, named in the seal, and surfaced by doctor as an informational flag with the layer that loosened and the entry loosened. a loosening that cannot be recorded cannot be applied. global bindings marked non-loosenable refuse loosening at any lower layer, with the marking entry's documentation surfaced.
+tightening at a higher layer — adding a binding, adding a condition, raising a failure class — is silent and normal. loosening at a higher layer — removing a global or property binding, dropping a condition, lowering a failure class, widening a fallback predicate — is permitted only when visible: the loosening is recorded in the transaction at declaration time, named in the seal, and surfaced by doctor as an informational flag with the layer that loosened and the entry loosened. a loosening that cannot be recorded cannot be applied. global bindings marked non-loosenable refuse loosening at any lower layer, with the marking entry's documentation surfaced. the non-loosenable set is: doctor-red refusal for state-changing classes, orient receipt before state-changing transitions, and destructive verify-first. everything else is loosenable visibly. marking an entry non-loosenable is a ratification decision recorded with the entry; no layer marks its own bindings non-loosenable unilaterally, and unmarking passes the same ratification path.
 
 ## cost classes
 
@@ -99,7 +99,7 @@ this weak spot is not solved by the design; it is instrumented by it. if the met
 - three registries, all adapters, all namespaced; bindings connect them; tx types bundle bindings and default conditions. no fourth registry.
 - specific condition adapters preferred; freeform predicate fallback is full javascript with declared reads, sandboxed (no mutation, no undeclared external reads), declared as data, hashed in the seal, flagged as promotion debt on reuse.
 - action context carries hook and condition optionally; actions are well-defined without them.
-- overlay instance > property > global; loosening visible in record, seal, and doctor, or refused.
+- overlay instance > property > global; loosening visible in record, seal, and doctor, or refused. non-loosenable, marked by ratification: doctor-red refusal, orient receipt, destructive verify-first.
 - shell-cheap may refuse; daemon-async may not. cost class is declared per entry and checked at declaration time.
 - local-to-global promotion passes evidence, extraction, tests, doctor, ratification. no silent promotion, no silent demotion.
 - token spend at hook points is recorded per firing and reviewable against outcomes.
@@ -107,7 +107,6 @@ this weak spot is not solved by the design; it is instrumented by it. if the met
 ## open calls
 
 - hook inventory: core set now open, turn, exec.pre, exec.post, action-before, action-after, scope-touched, close-requested, seal, abort, stale, condition-transition; remaining question is whether property lifecycle points belong in core or register namespaced with promotion on second consumer.
-- non-loosenable set: which global bindings, if any, are non-loosenable at instance layer, and who marks them?
 - shell-cheap latency budget per hook: what bound keeps casu-shell responsive, and is demotion on violation automatic or proposed?
 - promotion evidence threshold: how many firings, across how many transactions or properties, before doctor proposes a local entry for global?
 - token budget: is there a per-transaction surfacing budget that bindings draw against, with lowest-value surfacing suppressed first, or is recording spend enough?
