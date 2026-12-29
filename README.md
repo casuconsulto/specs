@@ -50,6 +50,8 @@ each spec usually glosses its own project in its first lines.
 - [casu-deck-supervisor.md](casu-deck-supervisor.md) — casu-deck supervisor + daemon modules
 - [casu-hub.md](casu-hub.md) — the hub: laplaya becomes the casuconsulto.click mcp harness
 - [casu-paste.md](casu-paste.md) — casu paste — pastebin service + tcpbot paste providers (draft)
+- [dashboard-grammar.md](dashboard-grammar.md) — dashboard grammar — multi-tenant dashboard units, builder, mcp, split-field encryption
+- [dashboard-mcp-usability.md](dashboard-mcp-usability.md) — dashboard mcp usability — discoverability, dry-run/rollback, teaching errors, Patch trial gate
 - [devlog-gitlog.md](devlog-gitlog.md) — two-variant devlog: #devlog + #git-log (+ #git-projects)
 - [discord-admin-bot.md](discord-admin-bot.md) — discord admin bot + casu-mcp discord module — spec v0
 - [discord-control-surface.md](discord-control-surface.md) — tacitus discord bot — control/configuration surface spec v0
