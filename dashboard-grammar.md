@@ -397,16 +397,43 @@ roundtrip, diagnostics own-instance, doc restored.
 
 gaps, named plainly:
 
-- live data producers for the parity bindings are binding
-  declarations (`PARITY_BINDINGS`), not wired feeds; the server
-  producer resolves bindings against task rows until producers land.
+- live data producers landed 2026-12-29 as the minimal provider
+  layer (below); parity bindings resolve live on canonical.
 - oz's phone passkey enrollment is owed; synthetic-authenticator
   tests prove the ceremony, not that device.
 - a passkey session does not unwrap the instance key (no prf yet):
   encrypted content stays `keyLocked` until passcode login.
-- canonical flip/promotion is oz's call and has not happened; the
-  public preview is synthetic-demo-only, no oz tenant on it.
+- canonical flip done 2026-12-29; the public preview stays
+  synthetic-demo-only, no oz tenant on it, Joe not provisioned.
+  oz device login (existing passcode via bridge / bootstrap /
+  passkey enroll on canonical rp) is the owed device check.
 - feed wiring, client-side key derivation in the browser, and
   passcode reset are not in v1 as built; encryption as built is
   server-memory unwrap during a session (store alone cannot
   decrypt — see repo README honest limits).
+
+## provider registry (minimal built 2026-12-29, general next slice)
+
+a unit binds to a content type; a provider produces content types;
+a tenant holds per-provider instance state. content types are
+versioned schemas with a scope (public | authed | tenant-private).
+provider entries: `{id, produces, paramsSchema, authClass, scope,
+ttlMs, failure stale-marked|empty-words|fail-loud, provenance}`.
+instance state: `{state unconfigured→needs-credentials→ready→
+degraded|revoked, credentialRef {kind, ref} only, config
+(non-secret), consentScope, health, cacheWatermark}`. never
+usernames, passwords, or raw secrets in doc, registry, or state;
+setup is session-only credential-ref ingestion (server-env ready
+when the env ref is present; oauth/vault/passkey ceremonies stubbed
+honestly as needs-credentials). binding validation fails loud
+naming provider + state when not ready; degraded renders
+stale-marked. resolution is async with per-binding ttl cache +
+last-good, never silent empty. public rendering resolves
+public-scope providers only — authed providers are not fetched —
+with allowlist mapping + scrub as second layer.
+
+built providers: local-tasks (tenant-private), dashboard-feed-
+public and dashboard-feed-authed (scoped producer-feed on the
+existing dashboard api, bearer credential ref). general registry —
+more sources, real ceremonies, per-tenant consent flows — is the
+next slice, designed against this shape.
