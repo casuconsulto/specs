@@ -166,6 +166,11 @@ prevent immediate repeats, nothing more.
   paw reach toward/away, glyph flow direction. scale
   change with a sideways walk cycle reads as growing,
   not approaching; the animation is what sells depth.
+  gaits interpolate: movement direction is a vector,
+  animation blends between lateral, +z, and -z sets by
+  direction weights where the sets allow — diagonal
+  approach reads as diagonal, not a hard cut between
+  cycles.
 - acts compose: zoomies toward viewer, pounce in z,
   bat toy away shrinking into distance, loaf at max
   near scale.

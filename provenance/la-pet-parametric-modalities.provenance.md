@@ -109,3 +109,6 @@
   approaching/receding gaits; pitch/paw/glyph-flow
   details are tacitus elaboration. likely explains why
   slice 5 z read as barely happening.
+- oz 2026-12-29 ~01:05 cst: "and the capacity to
+  interpolate between them and the other directions
+  where possible" — gait blending by direction vector.
