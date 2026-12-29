@@ -1,6 +1,8 @@
 # enricher modules — content injection into existing routes
 
-status: draft, discussion 2026-12-28. not a build order.
+status: built + live 2026-12-28 (oz gogogo). contract in
+deploy-budget router/modules.mjs, admin + store modules,
+paste first tenant, themes catalogue enricher, infra mounts.
 provenance: spec-provenance/enricher-modules-provenance.md
 
 ## idea
@@ -84,10 +86,25 @@ enrichers targeting points that do not exist.
 
 ## open
 
-- injection point registry: core-owned list vs route owners
-  declaring points in their manifests (lean: route owners,
-  core owns sidebar/infra/og).
 - content versioning/cache invalidation when injected files
   change under a resident module.
-- whether enricher is a manifest flag on normal modules or a
-  distinct project scaffold type (lean: flag + scaffold).
+- scaffold type for new enrichers (flag exists; scaffold owed).
+- more tenants: store/admin declarations beyond paste,
+  og/sidebar/help enrichers.
+
+## as built (2026-12-28)
+
+- core injection points: catalogue, sidebar, infra, og, help,
+  static-overlay, headers, admin, admin/store; route owners
+  declare more via injection_points[]. enriches[] precedence
+  later-wins; host enrich() fallback: broken enricher logged
+  + skipped, route serves unenriched.
+- doctor estate-enricher: nonexistent point, precedence
+  conflict, required point unfilled.
+- admin module /admin + store module /admin/store, separate
+  manifests/caps, oz-session auth, audit jsonl, hidden columns
+  never displayed. mounts: property-local (paste host) and
+  aggregated api face /host-router/admin?property= (infra host
+  is panel-direct via caddy, not router — iframe target is
+  the api face). infra sidebar admin + datastore sections
+  enumerate properties from declarations.
