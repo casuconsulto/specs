@@ -93,3 +93,16 @@ canonical units untouched until their tenant slice proves.
   2026-12-28: "why not a module").
 - go/minifier stays go or joins later — separate call.
 - worker vs process default for aohell.
+
+## pin/lease + content injection (oz, 2026-12-28)
+
+"do not drop this module" is a lease, not an isolation tier:
+ctx.pin(reason, {ttl_s}) -> {release, renew}; eviction only
+idle-expired + refcount 0 + no active leases; lease expiry
+(default 900s) is the crash guard; pins accounting-visible;
+pinned = not-idle for watchdog. player in-process under it
+(radio listener pins, heartbeat renew, release on last
+disconnect). themes in-process by content injection:
+catalogue root declared per env, injected via ctx.contentDir,
+absolute paths, no chdir. all 21 modules in-process/worker
+(aohell) — none proxied for lifetime/cwd reasons anymore.
