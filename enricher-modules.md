@@ -51,19 +51,20 @@ enrichers targeting points that do not exist.
   packs to pet surfaces desktop+web.
 - static overlay: files shadowing/extending a route's static
   tree (favicon sets, well-known files, robots).
-- /admin injection point (oz, 2026-12-28): injectable backend
-  admin for modules with a database, phpmyadmin-shaped —
-  explore tables visually, run operations derived from the
-  module's own code. module populates admin options via
-  declaration/annotation: which tables/models exposed, which
-  declared operations appear as admin actions (with tiers),
-  custom views/queries. core renders one admin surface per
-  property from the declaration; module never hand-builds
-  admin ui. auth oz-session tier, every mutation audited,
-  read-only by default per table unless declared writable.
-  derived-from-code is the point: schema introspected from
-  the module's sqlite, operations from its manifest, so admin
-  cannot drift from the module it administers.
+- /admin injection point (oz, 2026-12-28, refined same night):
+  /admin is a generic admin interface core renders per
+  property, populated with data from the property itself via
+  a vendored extension — the module vendors an admin extension
+  declaring its sections, views, and actions (same vendored-
+  extension seam as tri-surface specialized tiers); core
+  supplies chrome, auth, audit. one standard view ships with
+  core: /admin/store, an sqlite explorer in line with
+  phpmyadmin — browse tables/rows/schema for modules with a
+  database, schema introspected live so it cannot drift.
+  module declaration controls which tables exposed and
+  read-only vs writable per table. auth oz-session tier,
+  every mutation audited. specialized admin needs live in the
+  vendored extension, never in core.
 
 ## open
 
