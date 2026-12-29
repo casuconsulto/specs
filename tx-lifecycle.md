@@ -84,6 +84,18 @@ a binding connects one hook, zero or more conditions, and one action, with an or
 
 every firing records: binding id, hook id, condition ids with their verdicts, action id, cost class, outcome (ran / inapplicable / refused / failed / queued), and duration. the seal is the list of firings, not a narrative about them.
 
+## exec.pre veto
+
+exec.pre is a veto point, not only a surfacing point. on command submission, shell-cheap bindings at exec.pre evaluate in declaration order; each bound action returns allow (the default for any action that does not deny) or deny with a reason. deny shapes normalize: `{decision: "deny"}`, `{allow: false}`, `{refused: true}` are the same verdict. first deny wins: later bindings at the hook do not fire, the command never executes — no process spawned, no redirect target created or truncated — and the shell exits 126.
+
+the deny reason is information back to the caller, delivered where the caller actually reads: a structured envelope on stdout, `{hook: "exec.pre", decision: "deny", allow: false, exit: 126, command, class, binding, reason, remedy, doc, doctor, tx}`. stdout because agent harnesses return stdout as the command result and stderr is scenery (measured: launch banner on stdout mentioned-not-followed, injection into command output followed). a concise refusal line may also go to stderr for humans; the envelope is the contract. remedy names the next action that unblocks (`run casu orient, then retry`), doc points at the governing kb entry. in a pipeline the envelope is the stage value, so downstream structured consumers receive it as data.
+
+allow is silent: no envelope, no surfacing, command output untouched. reads are never vetoed by the global bindings. the firing records binding, condition verdicts, decision, reason, and remedy; a denied command records verdict refused with exit 126, same record shape as an invalid transition.
+
+global veto bindings, non-loosenable, in order: `global.orient-receipt` (state-changing class + `orient.receipt` unmet → refuse, remedy run casu orient), `global.doctor-ok` (state-changing + doctor red → refuse), `global.destructive-verify` (`rm` + doctor not ok → refuse), then the transition table itself as a binding (enumerated valid transitions; anything else deny with the class doc). orient injection (`global.orient-inject`) remains the read-path binding: reads surface the prompt, state-changing commands without a receipt are denied with the remedy in the envelope.
+
+the shell evaluates these bindings locally (go adapter mirroring the casu registry) because a casu cli round-trip exceeds the shell-cheap budget; `casu lifecycle exec-pre` exposes the identical decision protocol — same bindings, same envelope, exit 126 on deny — for external callers. one protocol, two evaluators, registry is the source.
+
 ## tx types
 
 a tx type is a bundle, not a fourth registry. it declares: a set of bindings, and default conditions that apply to bindings in the bundle that do not name their own. session, task, feature-set, and prototype are tx types in this sense: session bundles summarize-on-close, task bundles commit-on-close, feature-set bundles push-on-close, and each bundle is inspectable as data.
@@ -143,6 +155,7 @@ constraints on action surfacing, because it costs tokens from the same budget th
 - action context carries hook and condition optionally; actions are well-defined without them.
 - overlay instance > property > global; loosening visible in record, seal, and doctor, or refused. non-loosenable, marked by ratification: doctor-red refusal, orient receipt, destructive verify-first.
 - shell-cheap may refuse; daemon-async may not. cost class is declared per entry and checked at declaration time. shell-cheap budget provisionally 50ms per hook firing, revised from dogfooded typical durations; violations recorded, doctor proposes demotion, never automatic.
+- exec.pre veto: bound action returns allow or deny+reason+remedy; first deny wins, later bindings do not fire, command never executes (redirect targets untouched), structured envelope on stdout, exit 126, firing recorded. allow is silent. global veto bindings in order: orient-receipt, doctor-ok, destructive-verify, transition table.
 - local-to-global promotion passes evidence, extraction, tests, doctor, ratification. doctor proposes at 10 firings across 3 transactions or 2 properties; ratification decides. no silent promotion, no silent demotion.
 - hooks and conditions surface no text by default; actions may surface, declared in the action entry. verbose mode announces hook firings and condition verdicts, opt-in, never default. token spend is recorded for actions only.
 - auto-repair is an ordinary action with a declared repair flag, verified-defect failures only, recorded, never destructive, never external.
