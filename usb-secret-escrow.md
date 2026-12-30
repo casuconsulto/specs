@@ -2,8 +2,9 @@
 
 status: current rules only. provenance: shaped with oz 2026-12-30,
 spec + build authorized same day; v2 entry model, monthly
-bitwarden backup, and semi-automated export ritual ruled by oz
-2026-12-30 in the s.krow chat. deniability explicitly not a goal.
+bitwarden backup, semi-automated export ritual, and private-key
+convenience door ruled by oz 2026-12-30 in the s.krow chat.
+deniability explicitly not a goal.
 
 ## purpose
 
@@ -21,8 +22,10 @@ source for services or agents.
   on any machine.
 - partition 2 `ESCROW2`, remainder, fat32: `escrow.age`
   (encrypted bundle), `wrap-passphrase.age`,
-  `wrap-recovery.age`, `config.json` (non-secret metadata),
-  `escrow.marker`. nothing readable without authn.
+  `wrap-recovery.age`, optional `wrap-ssh-<fp>.age` key-door
+  wraps + `keys.json` (plaintext key fingerprints/dates),
+  `config.json` (non-secret metadata), `escrow.marker`.
+  nothing secret readable without authn.
 - partitioning is a script oz runs himself: dry-run by default,
   refuses non-removable or >16gb targets, prints exact layout,
   requires typed confirmation. never run by tacitus against a
@@ -35,11 +38,32 @@ source for services or agents.
   `MANIFEST.sha256`, age-encrypted to the identity's
   recipient.
 - wrapped config plaintext (json): master identity + totp
-  secret. encrypted twice with age scrypt recipients:
-  once under oz's passphrase, once under the recovery phrase.
+  secret. parallel doors wrap it: age scrypt under oz's
+  passphrase, age scrypt under the recovery phrase, and one
+  `wrap-ssh-<fp>.age` per enrolled ssh ed25519 key (wrapped
+  config age-encrypted to the public key via
+  `filippo.io/age/agessh`). `<fp>` = first 16 chars of the
+  openssh SHA256 fingerprint, filesystem-safe form.
 - totp (rfc 6238, sha1, 30s, 6 digits, ±1 step) is the authn
-  layer gating the interface; passphrase-derived key does the
-  unwrapping. both required for normal unlock.
+  layer on the passphrase door; passphrase-derived key does
+  the unwrapping. both required for passphrase unlock.
+- private-key door: dedicated escrow keypair (never oz's main
+  ssh key), private half on a trusted machine
+  (`%LOCALAPPDATA%\escrow\escrow-key` windows,
+  `~/.local/share/escrow/escrow-key` linux/mac). possession is
+  the factor: key unlock asks no passphrase and no totp, so
+  drive + that machine together open escrow prompt-free
+  (watcher `list` included); either alone opens nothing.
+  passphrase-protected key files prompt hidden. wrong key / no
+  matching wrap: same generic refusal as wrong passphrase.
+- minting/revoking doors (`add-key`/`remove-key`) requires
+  passphrase+totp unlock, never key unlock: a stolen key
+  cannot mint or revoke doors. revocation deletes the wrap.
+  `keys.json` plaintext index leaks door count + fingerprints
+  + added dates, nothing else; `list-keys` is no-authn.
+- recovery rewrap drops all ssh wraps (indexed and stray) and
+  reports the count: recovery implies loss/compromise, doors
+  are re-minted deliberately.
 - recovery phrase: 12 words from a 128-word list (84 bits,
   scrypt-stretched). shown once at enrollment in a mode-600
   output file for oz to store in bitwarden, then delete.
@@ -49,8 +73,8 @@ source for services or agents.
   pull emits exactly the requested value. no temp plaintext,
   except the bitwarden export temp file during
   `backup-bitwarden`, deleted on every exit path.
-- wrong passphrase or wrong totp: refuse, no partial output,
-  no distinction in error text between the two.
+- wrong passphrase, wrong totp, or wrong key: refuse, no
+  partial output, no distinction in error text between doors.
 
 ## interface (go, single binary per os, no admin, no driver)
 
@@ -59,12 +83,17 @@ commands: `enroll`, `status`, `list [provider|provider/name]
 [--status s]`, `pull provider/name[@vN] [--to file|--stdout|
 --clip]`, `rollback provider/name <vN>`, `set-status
 provider/name <active|retired|compromised> [--note text]`,
+`add-key --generate [--out path]` / `add-key --pub <file>`,
+`remove-key <fingerprint-or-prefix>`, `list-keys`,
 `backup-bitwarden`, `verify`, `recover`.
 drive location: `--p2 <path>` flag, else auto-detect by
 `escrow.marker` in sibling/standard mount locations.
-passphrase via no-echo prompt; totp via prompt. env overrides
-(`ESCROW_PASSPHRASE`, `ESCROW_TOTP`) exist for automation and
-tests, documented as weaker.
+unlock door: `--key <path>` explicit, else default key
+location if a key sits there, else passphrase + totp;
+`--passphrase` forces the passphrase door. passphrase via
+no-echo prompt; totp via prompt. env overrides
+(`ESCROW_PASSPHRASE`, `ESCROW_TOTP`, `ESCROW_KEY`) exist for
+automation and tests, documented as weaker.
 
 initial contents: `~/workspace/secret-escrow/` bundle, seeded
 as v1 entries (first path component = provider, remainder =
@@ -135,7 +164,9 @@ name, single-component files under provider `general`).
 go binary `escrow-watch`: polls mounts for `ESCROW1` marker,
 on appearance launches the interface. linux: systemd user
 unit (vm, macbook). windows: scheduled task at logon
-(lenovo). no watcher = manual launch from partition 1,
+(lenovo), gui-subsystem binary, no console window. with a
+default-location key door enrolled, the launched `list` opens
+prompt-free. no watcher = manual launch from partition 1,
 identical flow.
 
 ## non-goals
