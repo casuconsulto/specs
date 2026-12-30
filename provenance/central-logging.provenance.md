@@ -1,0 +1,7 @@
+# central structured logging — provenance
+
+- 2026-12-19: casu problems/logs/advisory service direction — all properties maintain logs at different levels, casu explores them at will, advisory prompts autonomous fixes. problems/advisory verbs built; log apparatus under them not.
+- 2026-12-26: la.logia built as the local aspect (casu-deck daemon sink/store, viewer, supervisor capture, diagnostics cursor, slices 1-4; device legs owed). spec la-logia.md.
+- 2026-12-28, code-standards adjudication item 31a, oz: "settled awaiting write up. with maybe a central error logging apparatus; la.logia is the prototype of it, but we could have a central error reporting apparatus with casuconsulto.click that all surfaces report to. la.logia is the local aspect of it, but casuconsulto.click needs its own log apparatus as well"
+- 2026-12-29: oz brought a substack post (theaiengineer, "how to debug from logs with a coding agent") and named the missing half: a regular logging and log-consult practice in general. filed research-queue 2026-12-29-debug-from-logs (PROVED/GUESS cause marks, fix economics, unchanged-version control, open every cited line).
+- 2026-12-29 ~19:26-19:29 cst, discussion in casu hub chat, oz calls in sequence: la.logia forwards errors + warnings up; retention errors/warnings 180d, info 30d "with log rotation as they age out"; per-property bearer tokens; both consult verb and problems aggregate; "write + build".
