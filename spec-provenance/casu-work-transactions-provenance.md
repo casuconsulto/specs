@@ -13,3 +13,6 @@ oz 2026-12-28: "it may not always involve working with a repo tho"; "working wit
 
 oz 2026-12-30: "when i say update, i almost never want 'still running' as a response, i want an actual update. it's like the task handler thing we were designing for the router on casuconsulto and what not, the idea is that tasks should be trackable, with progress meters where possible, and an apparatus to query for current state, if possible."; "it should be the same thing with delegates and what not as well"; "we should be able to have a way to let subagents update a progress surface using casu tx or something like that. running things in the background, periodically polling the status, and updating casu status, either when something new happens or on demand"; approved slice 1 (progress events + status query + delegate brief convention, witness poller slice 2) with "yeah".
 tacitus framing: progress event shape, status rendering, 30-minute default staleness flag, witness poller as slice 2.
+
+oz 2026-12-30 17:47 cst, on slice 2 (witness poller): "go on slice 2".
+tacitus framing: surface kinds (dir/file/log/json/proc/cmd), spec grammar, baseline event on first poll, meter-reaches-total = done, probe error = blocked, process-gone = done, foreground run loop with caller-side backgrounding.
