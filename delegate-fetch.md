@@ -143,6 +143,46 @@ holding instance; queued jobs drop, running fetches kill their
 process tree, disposition replies named. deadline expiry fails
 the job named (`deadline_exceeded`), never silently.
 
+## delivery modes: store and stream
+
+a job declares `delivery: store|stream` (default store).
+both modes store always: the fetching instance writes the
+artifact to its result store as it completes, hashed, before
+any forwarding. the modes differ only in the store's
+destination. store-and-forward: the artifact waits in the
+store for the consumer/delegator to pull it. stream: the
+store destination is an uplink — the delegator/consumer pulls
+the bytes as a chunked stream (http range requests against
+the stored artifact) into its own sink as soon as the job is
+done, e.g. casu transcribe streaming media into a transient
+temp file for whisper.
+
+streaming is resumable: the artifact endpoint honours
+`Range: bytes=<offset>-` (206 + content-range), so a dropped
+connection resumes from the byte offset already received,
+never from zero. the receiver verifies sha256 over the
+assembled bytes before acknowledging.
+
+removal is uniform: an artifact is removed from the fetching
+instance's store after successful forward, in both modes.
+successful forward = receiver holds the full bytes, sha256
+verified, and acks (`POST /jobs/<id>/artifacts/<name>/ack`
+with the verified sha256 + byte count). ack with a mismatched
+hash refuses and keeps the artifact. after ack the artifact
+endpoint answers 410; the job record keeps the metadata
+(name, bytes, sha256, delivered_at) as the provenance trace.
+an artifact never acked stays until the retention sweep —
+removal is earned by verified receipt, never assumed from a
+completed http response, because a response can die after
+the sender thinks it landed.
+
+transitive delegation composes: a delegator pulling from a
+peer streams with resume, stores at its own instance (store
+always, every hop), then acks the peer, whose copy is
+removed; its own consumer acks it in turn. at any moment the
+bytes live in exactly the stores that have not yet been
+acked, and nowhere after the final ack.
+
 ## routing and transitive delegation
 
 on receiving a job an instance decides, in order:
