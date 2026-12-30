@@ -14,11 +14,11 @@ outbound fetches by agents and tools route through one deny-default proxy surfac
 
 one json store (atomic write, mode 600), path var `CASU_EGRESS_STORE`, default beside the casu instance data. shape:
 
-- `grants[]` — `{id, pattern, created_at, expires_at, created_by: "oz-web", source_pending_id?, note?}`. pattern grammar: `[scheme://]host-pattern[:port][/path-prefix]`, host-pattern exact (`api.example.com`) or suffix wildcard (`*.example.com`, matches subdomains at any depth, never the bare domain). a bare `*` host is refused at grant time. expiry is mandatory: every grant carries `expires_at`; the web form defaults to 30 days and offers shorter windows. expired grants match nothing and are listed as expired until revoked or pruned.
+- `grants[]` — `{id, pattern, created_at, expires_at, created_by: "oz-web", source_pending_id?, note?}`. pattern grammar: `[scheme://]host-pattern[:port][/path-prefix]`, host-pattern exact (`api.example.com`) or suffix wildcard (`*.example.com`, matches subdomains at any depth, never the bare domain). a bare `*` host is refused at grant time. expiry defaults to forever: `expires_at: null` means the grant never expires — always allowed means forever. the web form defaults to forever everywhere (per-entry approve, batch approve, whitelist) and offers finite windows (1/7/30/90 days) as opt-in. expired finite grants match nothing and are listed as expired until revoked or pruned.
 - `pending[]` — `{id, url, host, method, context: {actor, task, reason}, count, first_seen, last_seen, state: pending|approved|denied}`. repeat requests for the same host+method coalesce: count and last_seen advance, context keeps the latest non-empty fields. denied entries stay visible so a re-request after denial is recognisable; a new request against a denied host reopens it as pending with count continuing.
 - `audit[]` — append-only decisions: grant created/revoked/expired-pruned, pending approved/denied/reopened, each with timestamp and actor (`oz-web` for taps). capped tail, oldest dropped first, cap named in code.
 
-unknown pattern shapes, missing expiry, and wildcard-only hosts fail loud at write time; nothing is silently coerced.
+unknown pattern shapes, unparseable expiry, and wildcard-only hosts fail loud at write time; nothing is silently coerced. missing expiry is forever, not an error.
 
 ## proxy surface
 
