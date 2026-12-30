@@ -1,6 +1,6 @@
 # casu transcribe
 
-status: built 2026-12-30 slice 1.
+status: built 2026-12-30 slice 1; fetch-wrapper refactor same day.
 
 provenance: [provenance/casu-transcribe.provenance.md](provenance/casu-transcribe.provenance.md)
 
@@ -12,22 +12,35 @@ subprocesses, never vendored.
 
 `casu transcribe <url|id> [--lang l] [--out dir] [--adapter a]`
 returns a transcript plus a sidecar manifest carrying provenance.
-adapter dispatch table, unknown adapter fails loud:
+the verb is a wrapper around the casu fetch module and decides
+the route default itself:
 
-1. `youtube-transcript` (default first): caption tracks from the
-   watch page player response, timedtext json3. manual track
-   preferred over asr in the requested language; language
-   fallback is named in the manifest, never silent.
-2. `yt-dlp-whisper` (fallback when no caption track, or forced
-   with `--adapter yt-dlp-whisper`): local yt-dlp downloads
-   audio, local whisper transcribes. binaries resolved from
-   `CASU_YTDLP` / `CASU_WHISPER` or PATH; missing binary fails
-   loud naming what is missing and where it looked. no silent
-   degradation, no empty transcript passed off as success.
+1. `fetch-youtube-transcript`: delegate-fetch kind
+   `youtube-transcript` artifact via src/fetch.js submit/wait/result.
+2. `youtube-transcript`: local innertube ios caption tracks,
+   timedtext json3; manual preferred over asr; language fallback
+   named in manifest, never silent.
+3. `fetch-media-whisper`: delegate-fetch kind `media` audio
+   artifact, local whisper post-process.
+4. `yt-dlp-whisper`: local yt-dlp audio, local whisper.
 
-delegate-fetch's youtube-transcript kind remains the delegated
-route when an instance is reachable; this verb is the local
-route and does not depend on it.
+`--adapter <name>` forces one route; unknown fails loud. every
+route failure is named in manifest.warnings / the final error.
+
+fetched media is transient: temp dir deleted on success AND
+failure. transcript + sidecar are retained (`--out`). a local
+file input is transcribed in place (`local-whisper`) and never
+deleted.
+
+fallback defaults are existing estate tools, env overrides win:
+yt-dlp `~/workspace/tools/yt-dlp` (`CASU_YTDLP`), whisper venv
+python `~/workspace/suno/whisper-venv/bin/python`
+(`CASU_WHISPER_PYTHON`) running `src/transcribe_chunks.py`
+(`CASU_TRANSCRIBE_CHUNKS`, ecosystem-forced python, stdlib wav
+decode around the faster-whisper/av incompatibility), model
+`~/workspace/models/whisper-base` (`CASU_WHISPER_MODEL`).
+`CASU_TRANSCRIBE_NO_DEFAULTS=1` disables defaults (tests).
+missing tool fails loud naming what is missing.
 
 ## output
 
