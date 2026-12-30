@@ -1,6 +1,6 @@
 # central structured logging
 
-status: ratified shape 2026-12-29, slice 1 built same day. design beyond the ratified calls is inference until ratified at point of use.
+status: ratified shape 2026-12-29, slices 1-2 built same day. design beyond the ratified calls is inference until ratified at point of use.
 
 provenance: [provenance/central-logging.provenance.md](provenance/central-logging.provenance.md)
 
@@ -67,5 +67,5 @@ kb: `kb/log-consult-practice.md` in casu. short form: open every cited line befo
 ## slices
 
 1. event schema, sqlite store, ingest endpoint + per-property auth, consult verb + problems aggregate, rotation, spec + practice kb. (built 2026-12-29)
-2. la.logia forwarder (deck lane), property producer helpers, problems/advisory wiring to aggregates.
-3. panel section, doctor new-kind flags from central kinds, expiry/retention surfacing.
+2. property producer helper (`src/log-producer.js`, dependency-free, debug local, buffered never-throw), top-property token enrollment (`casu logs enroll`), errors/queue/problems/advisory consuming the aggregate, panel logs section, doctor new-kind flags. (built 2026-12-29; la.logia forwarder remains deck lane)
+3. la.logia forwarder (deck lane), expiry/retention surfacing, producer wiring inside individual properties.
