@@ -68,4 +68,4 @@ kb: `kb/log-consult-practice.md` in casu. short form: open every cited line befo
 
 1. event schema, sqlite store, ingest endpoint + per-property auth, consult verb + problems aggregate, rotation, spec + practice kb. (built 2026-12-29)
 2. property producer helper (`src/log-producer.js`, dependency-free, debug local, buffered never-throw), top-property token enrollment (`casu logs enroll`), errors/queue/problems/advisory consuming the aggregate, panel logs section, doctor new-kind flags. (built 2026-12-29; la.logia forwarder remains deck lane)
-3. la.logia forwarder (deck lane), expiry/retention surfacing, producer wiring inside individual properties.
+3. producer wiring inside the bun estate (built 2026-12-29: vendored helper in host-router, ModuleHost forwards host failure events + ctx.log per tenant under enrolled property tokens, token map file on box mode 600); la.logia forwarder contract stub + deck relay note (kb/la-logia-forwarder-relay.md, build deck lane); expiry/retention surfacing remains.
