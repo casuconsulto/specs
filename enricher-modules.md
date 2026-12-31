@@ -65,8 +65,15 @@ enrichers targeting points that do not exist.
   database, schema discovered live (sqlite_master + pragma
   table_info) so it cannot drift and declaration never gates
   which tables are exposed (oz, 2026-12-30); declaration is
-  only the safety overlay: read-only vs writable per table,
-  hide_columns never displayed. auth oz-session tier,
+  only the writable opt-in overlay: read-only vs writable
+  per table, nothing hidden — authenticated admin sees all
+  tables, all columns, all rows as stored, hashes/ciphertext
+  as stored values, no decrypt machinery (oz, 2026-12-30).
+  auth oz-session tier today; direction (oz, 2026-12-30,
+  separate design discussion, not built): standard session
+  token from a unified ec2 auth system, login once
+  everywhere, multi-user-ready acl/permissions/scopes,
+  oz = admin/everything.
   every mutation audited. specialized admin needs live in the
   vendored extension, never in core. every property exposes
   an admin surface this way, accessed in-property at /admin —
@@ -85,8 +92,9 @@ enrichers targeting points that do not exist.
   store module renders the sqlite explorer from schema
   discovered live (sqlite_master + pragma table_info;
   phpmyadmin prior art, oz 2026-12-30) — declared
-  store.tables is only the writable/hide_columns safety
-  overlay, never the source of tables; separate manifests,
+  store.tables is only the writable opt-in overlay, never
+  the source of tables and never hides rows/columns from an
+  authenticated admin; separate manifests,
   separate caps/isolation,
   independently evictable, shared chrome/auth/audit from core.
 
@@ -108,8 +116,9 @@ enrichers targeting points that do not exist.
 - doctor estate-enricher: nonexistent point, precedence
   conflict, required point unfilled.
 - admin module /admin + store module /admin/store, separate
-  manifests/caps, oz-session auth, audit jsonl, hidden columns
-  never displayed. mounts: property-local (paste host) and
+  manifests/caps, oz-session auth, audit jsonl; store
+  discovers schema live, all rows/columns visible to authed
+  admin as stored (2026-12-30). mounts: property-local (paste host) and
   aggregated api face /host-router/admin?property= (infra host
   is panel-direct via caddy, not router — iframe target is
   the api face). infra sidebar admin + datastore sections
