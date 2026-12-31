@@ -27,3 +27,11 @@ an explicit-call tier; synthesis with provenance pointers is
 curation, bulk raw import is banned
 (wiki:exclusion/bulk-chat-scrape, 2026-12-20). cron jobs are
 not rewired in slice 1.
+
+prompt v2 + dedupe addendum (2026-12-31): slice-1 smoke
+indicted calibration (all promote, single-unit volume,
+duplicate clusters, canon restated as new). owner authorized
+prompt v2 + already-canon dedupe before cron rewiring; the
+promoted manual gold set became the dedupe proof on rerun.
+thresholds/weights are inference constants calibrated on the
+smoke artifact, labeled in code, kb, and spec.
