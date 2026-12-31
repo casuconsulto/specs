@@ -91,6 +91,13 @@ relay directly.
   local workers are its local delegate entry, reached through the
   same relay, and "run it here" is just addressing the local
   delegate.
+- **master vs delegate (oz, 2026-12-31)**: convention/role, not
+  instance kind. a delegate instance is one delegated *to*; the
+  master is the one that delegated. the same instance can be master
+  in one relationship and delegate in another; nothing in the
+  instance itself makes it either. the canonical OG master is the
+  ec2 instance (deployed 2026-12-31, tailnet-only); other masters
+  are roles taken relative to it, not rival kinds.
 
 ## language choices
 
