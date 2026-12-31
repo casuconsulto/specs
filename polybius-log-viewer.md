@@ -237,6 +237,16 @@ stable under new arrivals (keyset on id, not offset).
    log-reading scope is never declared by the property being
    read. a property does not declare who sees its logs;
    scope comes from unified auth + mount config only.
+6. **mcp** — oz, 2026-12-31: "There's also probably going
+   to be an MCP mount I don't know I figured it might be
+   useful to have. That way you could use the MCP thing to
+   grip through logs directly." a casu-mcp endpoint
+   (`mcp.casuconsulto.click/logs`) exposing the server
+   component's query api as tools, so an agent greps
+   central logs through mcp instead of shelling to the cli
+   or scraping the viewer. same server component, same
+   filter object, same state envelope — no second read
+   path, same rule as every mount. detail below.
 
 ## auth + scope
 
@@ -252,6 +262,131 @@ stable under new arrivals (keyset on id, not offset).
   as events under the viewer's own property once it is
   enrolled as a producer (dogfood: logs property emits
   `viewer.scope_clamped`, `viewer.central_unavailable`).
+  mcp log reads fall under the same fork 4 decision — if
+  reads get audited, mcp reads are audited with principal
+  identity, not exempted as machine traffic.
+
+## mcp mount — grep central through casu-mcp
+
+verified casu-mcp shape (2026-12-31, live + repo):
+streamable-http, one endpoint per property at
+mcp.casuconsulto.click/<property>, 23 endpoints today, no
+logs endpoint. oauth2 dynamic client registration, oz
+consents; scope tiers — full (`mcp`, all endpoints),
+operator (`mcp:operator`, allowlisted subset excluding
+send-as-oz / laptop / secrets / recovery surfaces), narrow
+(`mcp:<property>` parts name endpoints directly).
+endpoint enforcement and the casu proxy allowlist share
+`oauth.scope_endpoints`; unknown scope reaches nothing,
+fail closed. tool naming is `<property>_<verb>` snake_case
+(tasks_list, bouncer_search, paste_create), modules in
+casu-mcp/casu_mcp/modules/<property>.py, per-tool gating
+inside a module exists (paste manage tools). static bearer
+is box-loopback tooling only; muse registration is oauth.
+
+### tool surface
+
+endpoint `/logs`, tools (naming per convention):
+
+- `logs_search` — stream search. arguments are the filter
+  object (property/level/kind/since/until/fingerprint/
+  trace/fields/text/limit/cursor), passed through to the
+  server component unchanged in meaning. returns stream
+  page + facet counts + state envelope.
+- `logs_problems` — aggregate mode: fingerprint rows
+  (property/kind/fingerprint/count/first/last/levels/
+  sample) + envelope. pivot is logs_search with
+  fingerprint set, same as viewer.
+- `logs_kinds` — kind inventory with counts/properties/
+  levels/last, same data as `casu logs kinds`, for
+  vocabulary discovery before searching.
+- `logs_event` — one event by id, full structured object,
+  for drill-down citation. id outside caller's scope
+  returns not-found-in-scope, indistinguishable from
+  nonexistent (no existence leak across scope).
+
+no other tools in slice 1 of this mount. in particular no
+rotate/acknowledge/enroll over mcp — administration stays
+cli/oz-session; the mount is a read face.
+
+### scope enforcement
+
+two layers, both server-side, intersected:
+
+- endpoint layer (casu-mcp oauth): which grants reach
+  /logs at all. proposed tier placement (inference, oz
+  ratifies): operator-reachable, because log reading is
+  the consult practice agents already do via cli, and
+  operator tier is defined by excluding send-as-oz /
+  laptop / secrets / recovery — logs is none of those.
+  but logs can contain sensitive material producers
+  emitted (redacted at producer, still estate-wide
+  visibility), so the alternative — full-grant only, like
+  go/substack — is a real option, not a strawman. this
+  placement rides fork 4's audit question: operator +
+  audited reads vs full-only + unaudited. not decided
+  here.
+- mount layer (server component): the mcp principal's
+  allowed property set, same intersection/clamp/report
+  rule as every mount. a narrow `mcp:logs` grant sees the
+  endpoint; property narrowing inside it comes from mount
+  config + principal scopes, never from tool arguments.
+  widening via filter is clamped and the clamp is in the
+  envelope the agent receives — an agent must be able to
+  see it was clamped, or it will report "no errors in
+  paste" about a scope that never included paste.
+
+### result bounds for agent context
+
+agent context is the scarce resource this mount spends;
+bounds are part of the contract, not client politeness:
+
+- default limit small (propose 50), hard cap server-side
+  (propose 200); cursor pagination, keyset, same opaque
+  cursor as viewer/cli. total matched vs returned always
+  in envelope so truncation is visible, never implied
+  completeness.
+- event rows return full structured object by default —
+  grep-through-logs is the point — but fields payloads
+  are size-capped per event with truncation labeled
+  (`fields_truncated: true` + original size), and
+  logs_event is the untruncated drill-down. a truncated
+  field presented as whole is the empty-lie at field
+  scale.
+- facet counts included in logs_search results (filtered
+  and unfiltered-in-scope), so an agent can narrow
+  intelligently in one round trip instead of paging blind.
+- text search is the filter object's `text` key; unknown
+  filter keys fail loud named, same as viewer — an agent
+  typo must error, not silently match everything.
+
+### states in tool results
+
+the state envelope rides every tool result verbatim:
+source, scope applied, fetched_at, state
+(ok|empty|unavailable|partial), reason, total vs
+returned. empty is a successful result with counts proving
+emptiness; unavailable is a successful tool result with
+state=unavailable + reason, not a tool error and never an
+empty list — an agent reading `[]` concludes "nothing
+happened", which is exactly the false conclusion this
+spec exists to prevent. tool errors are reserved for
+malformed arguments and auth/scope refusal. partial names
+what did not answer.
+
+### read-only vs emit
+
+read-only in this mount's first slice. a `logs_emit` tool
+is the obvious sibling — agent emits through mcp where it
+already holds a credential — but emit attribution depends
+on fork 3 (agent credential: per-agent token vs
+unified-auth logs:emit principal vs casu-shell session),
+and an mcp principal is a fourth candidate shape for that
+fork, not a decision smuggled in through this mount.
+until fork 3 decides, no emit tool; if fork 3 lands on an
+mcp-held credential, logs_emit joins this endpoint with
+identity stamped from the oauth principal, never from
+tool arguments, same rule as cli emit.
 
 ## agent emit — casu logs emit
 
@@ -616,7 +751,10 @@ healthy (N is inference, propose 14).
    logs.casuconsulto.click shell; unified-auth logs:read.
    acceptance below.
 2. infra embed replacing panel section; casu logs cli stream
-   + facet flags on same api; phone eyeball.
+   + facet flags on same api; phone eyeball. mcp mount
+   (/logs endpoint, logs_search/problems/kinds/event) can
+   ride this slice or follow it — it is a thin face over
+   the slice-1 api; tier placement decided with fork 4.
 3. casu logs emit + agent vocabulary + attribution (fork 3
    decided first); tx/progress viewer mounts with preset
    join filter; line→tx/progress links.
@@ -658,6 +796,14 @@ healthy (N is inference, propose 14).
   token in argv is not findable in the stored line;
   ingest down does not fail or materially delay a command,
   and dropped lines are counted, not silent.
+- mcp mount proof: logs_search with a filter object
+  returns identical event ids + envelope state as cli/
+  viewer for the same filter; narrow grant clamped with
+  clamp visible in envelope; central unavailable returns
+  state=unavailable result, not empty list, not tool
+  error; limit cap + truncation labeling demonstrated;
+  logs_event out-of-scope id indistinguishable from
+  nonexistent.
 - phone eyeball of logs property + infra embed by oz;
   eyeball owed is named, not blocking other slices.
 - output everywhere exposes source, scope applied,
@@ -700,7 +846,9 @@ healthy (N is inference, propose 14).
    principal with logs:emit scope vs casu-shell session
    identity. emit does not ship before this is decided.
 4. viewer read auditing: none in slice 1 (proposed) vs
-   audit reads under logs property.
+   audit reads under logs property. carries mcp mount
+   tier placement: operator-reachable + audited mcp reads
+   vs full-grant-only /logs endpoint.
 5. progress↔log coupling: terminal progress optionally emits
    agent.proof/agent.failed (proposed optional) vs fully
    separate; agent.note retention 30d standard vs shorter.

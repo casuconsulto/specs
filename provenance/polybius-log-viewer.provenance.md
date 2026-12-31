@@ -68,3 +68,14 @@
   fingerprints, registry logs/auth 404, infra behind unified
   auth oidc redirect, LOG_PROPERTY 23 modules, auth+secrets
   modules unmapped, tasks silent since enrollment probe.
+- 2026-12-31 ~04:18 cst, oz: "There's also probably going
+  to be an MCP mount I don't know I figured it might be
+  useful to have. That way you could use the MCP thing to
+  grip through logs directly." amended same night: /logs
+  casu-mcp endpoint, logs_search/problems/kinds/event over
+  the identical server-component api, read-only first
+  slice, emit tool held behind fork 3, tier placement
+  (operator vs full-only) folded into fork 4. verified
+  casu-mcp live: 23 endpoints, no logs endpoint, oauth
+  scope tiers full/operator/narrow via scope_endpoints,
+  <property>_<verb> tool naming.
