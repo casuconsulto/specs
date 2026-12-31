@@ -2,8 +2,10 @@
 
 status: current rules only. provenance: shaped with oz 2026-12-30,
 spec + build authorized same day; v2 entry model, monthly
-bitwarden backup, semi-automated export ritual, and private-key
-convenience door ruled by oz 2026-12-30 in the s.krow chat.
+bitwarden backup, semi-automated export ritual, private-key
+convenience door, and portable bitwarden (two-artifact backup:
+official password-protected export + local database read
+inside escrow) ruled by oz 2026-12-30 in the s.krow chat.
 deniability explicitly not a goal.
 
 ## purpose
@@ -85,7 +87,9 @@ commands: `enroll`, `status`, `list [provider|provider/name]
 provider/name <active|retired|compromised> [--note text]`,
 `add-key --generate [--out path]` / `add-key --pub <file>`,
 `remove-key <fingerprint-or-prefix>`, `list-keys`,
-`backup-bitwarden`, `verify`, `recover`.
+`backup-bitwarden`, `bw list [search]`, `bw get <search>
+[--field password|username|totp|notes|uri] [--stdout]`,
+`verify`, `recover`.
 drive location: `--p2 <path>` flag, else auto-detect by
 `escrow.marker` in sibling/standard mount locations.
 unlock door: `--key <path>` explicit, else default key
@@ -129,11 +133,20 @@ name, single-component files under provider `general`).
 - status stays no-authn metadata only; nothing from inside
   the encrypted bundle (entry count, backup age) is exposed.
 
-## monthly bitwarden backup
+## monthly bitwarden backup + portable bitwarden
 
-- `bitwarden/vault-export` entry holds password-protected
-  encrypted-json exports (portable; account-restricted exports
-  are not acceptable backups). each backup is a new version.
+- two artifacts per backup, same ritual run, both-or-neither:
+  (1) `bitwarden/vault-export` — password-protected
+  encrypted-json export, importable into any bitwarden
+  account, opaque to escrow (never decrypted on read);
+  (2) `bitwarden/local-db` — local database normalized from
+  a plain json export taken in the same run, stored inside
+  the age-encrypted bundle, versioned like every entry.
+  both exports must succeed and parse before anything is
+  pushed; any failure leaves the bundle unchanged, so the
+  two artifacts never describe different vault states.
+  plain-export temp file is plaintext vault contents in a
+  mode-700 temp dir, deleted on every path.
 - cadence monthly. on any successful unlock, a missing or
   >30-day-old backup prints one plain line to stderr; never
   blocks the command.
@@ -141,23 +154,54 @@ name, single-component files under provider `general`).
   himself: escrow unlock, master password prompt, export
   password prompt (confirmed), `bw unlock` (master password
   via env to child only, session via `BW_SESSION`), `bw sync`,
-  `bw export --format encrypted_json` to a temp file in a
-  mode-700 temp dir, push + save, delete temp, `bw lock`.
-  failure before push leaves the bundle unchanged; temp
-  deletion and lock happen regardless. missing `bw` is a
-  named error with an install hint.
+  both exports to temp files in a mode-700 temp dir, push
+  both + save once, delete temps, `bw lock`. failure before
+  the pushes leaves the bundle unchanged; temp deletion and
+  lock happen regardless. missing `bw` is a named error with
+  an install hint. the plain export omits `--password`
+  (that flag forces encrypted output in the bitwarden cli);
+  the encrypted export's envelope is checked
+  password-protected before it may occupy the official slot.
 - known exposure: `bw export` takes the export password only
   as `--password` argv, briefly visible in the process list.
   master password and session never touch argv.
 - fully unattended export is rejected: it would require the
   master password stored machine-readable, a standing
   exfiltration path for the whole vault.
-- export password is distinct from the escrow passphrase;
-  recovery phrase in bitwarden plus bitwarden backup in
-  escrow is a circle broken by the passphrase, which opens
-  escrow with no bitwarden involvement.
+- export password is distinct from the escrow passphrase and
+  guards only the official backup file. recovery phrase in
+  bitwarden plus bitwarden backup in escrow is a circle
+  broken by the passphrase, which opens escrow with no
+  bitwarden involvement.
 - encrypted-json exports exclude attachments (zip export
   only); accepted gap unless oz rules otherwise.
+
+### portable bitwarden (read-only)
+
+- `bw list [search]` / `bw get <search> [--field
+  password|username|totp|notes|uri] [--stdout]` read the
+  local database: drive + binary, no phone, no account
+  login, no network, no `bw` cli on the machine.
+- escrow unlock (any door) is the only gate; no
+  export-password prompt on the read path — oz's explicit
+  convenience trade. the vault joins escrow's posture:
+  drive + enrolled-key machine opens passwords/totp codes
+  prompt-free. the official backup remains
+  password-protected for import.
+- snapshot honesty: every `bw` command prints the local-db
+  age (`bitwarden backup is N days old`, stderr). read-only,
+  no edit/sync back; changes land at the next backup.
+- list shows name/type/username, never passwords; search is
+  case-insensitive substring over name+username+uri. get
+  defaults to password + clipboard (stdin to clip tool,
+  never argv/printed); `--stdout` warns on stderr. totp
+  computes the current code from the stored seed (bare
+  base32 or otpauth uri, digits/period/algorithm honored;
+  steam seeds named-unsupported). exact name wins;
+  ambiguous lists matches, exits nonzero, copies nothing.
+- missing local-db with official backup present (pre-feature
+  backup): named error, re-run `backup-bitwarden`. missing
+  both: run-backup-first error.
 
 ## watcher
 
