@@ -62,9 +62,11 @@ enrichers targeting points that do not exist.
   supplies chrome, auth, audit. one standard view ships with
   core: /admin/store, an sqlite explorer in line with
   phpmyadmin — browse tables/rows/schema for modules with a
-  database, schema introspected live so it cannot drift.
-  module declaration controls which tables exposed and
-  read-only vs writable per table. auth oz-session tier,
+  database, schema discovered live (sqlite_master + pragma
+  table_info) so it cannot drift and declaration never gates
+  which tables are exposed (oz, 2026-12-30); declaration is
+  only the safety overlay: read-only vs writable per table,
+  hide_columns never displayed. auth oz-session tier,
   every mutation audited. specialized admin needs live in the
   vendored extension, never in core. every property exposes
   an admin surface this way, accessed in-property at /admin —
@@ -80,8 +82,12 @@ enrichers targeting points that do not exist.
   second mount point. /admin and /admin/store are each their
   own module (oz, 2026-12-28), not one handling both: admin
   module renders generic admin from vendored extensions,
-  store module renders the sqlite explorer from declared
-  tables; separate manifests, separate caps/isolation,
+  store module renders the sqlite explorer from schema
+  discovered live (sqlite_master + pragma table_info;
+  phpmyadmin prior art, oz 2026-12-30) — declared
+  store.tables is only the writable/hide_columns safety
+  overlay, never the source of tables; separate manifests,
+  separate caps/isolation,
   independently evictable, shared chrome/auth/audit from core.
 
 ## open
