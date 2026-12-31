@@ -329,6 +329,199 @@ matters is attribution, not spelling.
   vs "never had lines" only if first-seen metadata exists;
   slice 1 labels it unknown rather than guessing.
 
+## casu-shell automatic logging — hooks + log-write action
+
+oz, 2026-12-31: "we can have automatic logging occurring
+with actions in Casu Shell... almost everything we built
+can be integrated within Casu Shell because of the hooks
+the conditions and the actions. a logging thing would just
+be like we could have a pre exec and a post exec log thing
+and then we could have an action that just writes to the
+log and it writes whatever you want it to... there's
+probably going to be a bunch of system level actions that
+get inherited by default in any Casu Shell instance. And
+they can probably be opt no they probably shouldn't be
+opted outable. But... it shouldn't necessarily log like
+every single line that goes in. But there should be some
+degree of automated logging of things that's going on and
+the facility for the sub agent to also log things as it
+goes along."
+
+verified mechanism state (2026-12-31, casu repo): hooks
+exist — tx-lifecycle HOOKS registry includes `exec.pre`
+(sync, 50ms budget, refuse-capable) and `exec.post`
+(async), plus tx.open/turn/action/close-requested/sealed/
+abort/stale, time.tick. conditions and an ACTIONS registry
+exist in the same module; bindings are hook × conditions →
+action, with command classes (read/write/git-push/ssh/
+deploy/dns/rm) already classified. exec.post already fires
+from casu-shell with {tx, cwd, command, exit, class}
+(transactions.js). producer helper src/log-producer.js
+exists, redacts msg/fields, never throws at the log site.
+so this section is a binding + an action over existing
+machinery, not new machinery. (inference: the "system
+level actions inherited by default" are core-namespace
+bindings shipped with casu-shell itself, present in every
+instance without per-instance declaration.)
+
+### what auto-logs, what does not
+
+auto-logged (system bindings, inherited by default):
+
+- `shell.exec` at exec.post for state-changing command
+  classes (write, git-push, ssh, deploy, dns, rm) and any
+  command that exits nonzero regardless of class. fields:
+  command class, exit code, duration_ms, cwd (repo-relative
+  where possible), fields.tx when a tx is open, fields.chat
+  / fields.agent from session identity (fork 3). level:
+  info on success, warning on nonzero exit, error only for
+  destructive-class failure (inference; vocabulary ratified
+  at build).
+- `shell.refused` at exec.pre when a binding refuses a
+  command: class, refusing binding id, reason summary.
+  warning. a refusal that leaves no trace is the
+  silent-empty failure in another costume.
+- tx lifecycle transitions already hooked (tx.open,
+  tx.sealed, tx.abort) as `shell.tx` info with fields.tx —
+  the join then substantiates the tx viewer even when the
+  agent never emits manually.
+
+not auto-logged:
+
+- read-class commands that succeed (ls/cat/grep/status
+  noise). "not every single line that goes in" is oz's
+  bound; read noise is where volume would explode.
+- interactive input, stdin content, command output. output
+  is never captured into the log by default — it is
+  unbounded, secret-bearing, and already in the transcript.
+  fields carry exit + duration, not stdout/stderr bodies.
+  (a bounded stderr tail on failure is a fork, not a
+  default; see fork 9.)
+- pre-exec start lines for ordinary commands: one post-exec
+  line per command carries start implicitly via duration.
+  pre-exec logging exists only for refusals (above) and
+  for long-running classes if build proves post-only loses
+  crash evidence (unknown, labeled).
+
+### log-write action
+
+an ACTIONS-registry action `log.write` (core namespace)
+that writes whatever the binding wants: kind, level, msg,
+fields template from hook context. any hook × condition
+binding can then log without new code — this is oz's
+"action that just writes to the log". the system bindings
+above are `log.write` instances; user/agent bindings may
+add more. `log.write` goes through the producer helper
+(redaction, never-throws) and the same attribution path as
+`casu logs emit` — one emit path, two callers (automatic
+bindings and deliberate agent emit). subagent facility is
+`casu logs emit` (previous section); automatic shell lines
+and deliberate agent lines land in one stream, joined by
+fields.tx/chat/agent, distinguishable by kind namespace.
+
+### kind vocabulary boundary
+
+`shell.*` = automatic, machine-generated, no judgment
+claimed (exec, refused, tx). `agent.*` = deliberate,
+agent-authored, judgment claimed (note/decision/blocked/
+failed/proof). the boundary matters for trust: a shell.exec
+line proves a command ran with that exit; an agent.proof
+line claims verification happened. viewer facets and
+problems aggregate treat them differently by filter, never
+by special case. property attribution follows fork 2
+resolution for agent entries; shell entries take the same
+answer, not a second one.
+
+### redaction — argv is secret-bearing
+
+commands carry tokens, passwords in urls, paths, env
+assignments. producer redaction is mandatory and argv
+scrubbing is stricter than msg redaction:
+
+- command string passes redactText plus argv rules: values
+  after known secret flags (--token, --password, -p,
+  Authorization headers), url userinfo, env-assignment
+  values for names matching *KEY/*TOKEN/*SECRET/*PASSWORD*,
+  and bearer-shaped strings are replaced with [redacted]
+  before emit. the scrubbed command is what is stored;
+  there is no unredacted copy anywhere in the pipeline.
+- cwd is stored repo-relative or home-relative, never with
+  usernames/hostnames beyond what the estate already names.
+- redaction failure mode is fail-closed: if scrubbing
+  errors, the line emits with command omitted and
+  fields.redaction_failed=true (warning), never raw.
+- acceptance includes a canary: a command containing a
+  fake token must not be findable in central by that token
+  string (grep proof over the stored line).
+
+### recursion guard
+
+logging must not log itself. `casu logs emit`, `log.write`
+action execution, and the producer helper's own ingest call
+are excluded from shell.exec auto-logging by command class
+marking (the emit path marks its exec context
+fields.suppress_auto_log, checked at exec.post binding
+conditions), not by string-matching the command — string
+matching is spoofable and brittle. a binding whose action
+is log.write does not re-trigger exec hooks. volume guard
+below is the backstop if the guard fails: a recursion bug
+hits the rate bound and surfaces as dropped-lines count,
+not an unbounded flood.
+
+### failure behavior
+
+logging failure never blocks, delays beyond hook budget,
+or fails the command. producer helper never-throws rule
+applies; exec.pre refusal bindings are the only sync path
+and log.write is never a refusal reason. ingest
+unreachable: lines buffer bounded locally or drop with a
+counted `shell.log_dropped` summary on next success —
+never silent loss, never command failure. (buffer vs drop
+is inference; counted-drop proposed, buffer is more
+machinery for info-class lines.)
+
+### volume / rate bound
+
+per-session bound on shell.* lines (same shape as ingest
+per-property bound); state-changing classes are naturally
+low-volume, nonzero-exit read commands are the flood risk
+(a failing loop). bound behavior: coalesce repeats by
+fingerprint (same command+exit within window → count field
+on next line), then drop with counted summary. the bound
+is a safety net, not a filter — vocabulary discipline
+(read-class success not logged) is the primary control.
+
+### identity + retention
+
+identity attribution ties to fork 3 exactly: shell lines
+are stamped from the same credential as agent emit
+(per-agent token / unified-auth logs:emit principal /
+casu-shell session). until fork 3 decides, automatic
+logging does not ship with body- or env-supplied identity
+either — same rule as emit, same reason. retention:
+shell.exec info follows info retention (30d), warning/
+error 180d; tx-attached shell lines aging out while tx
+persists is the same known tension as agent lines, labeled
+unknown in the join envelope, not papered over.
+
+### opt-out tension
+
+oz lean: system actions "probably shouldn't be opted
+outable". tension: sensitive contexts (credential handling
+commands, recovery/health material in a command line,
+another person's business) where even a redacted command
+line is too much. proposed resolution (inference, fork 9):
+no opt-out of the facility — bindings cannot be removed
+per-instance, because an opt-outable audit trail audits
+only what was convenient — but redaction and scope rules
+are the protection instead: argv scrubbing above, output
+never captured, read-class success never logged, and a
+command-class rule that credential-handling classes log
+class+exit only with command string omitted entirely.
+what would change this: a concrete context where
+class+exit+tx alone leaks; then that class gets omitted-
+command treatment, still not an opt-out switch.
+
 ## producer sweep (audit run 2026-12-31, proposal only)
 
 oz: "everything on the site and all the properties should
@@ -427,6 +620,10 @@ healthy (N is inference, propose 14).
 3. casu logs emit + agent vocabulary + attribution (fork 3
    decided first); tx/progress viewer mounts with preset
    join filter; line→tx/progress links.
+3b. casu-shell automatic logging: log.write action +
+   system bindings (shell.exec/refused/tx), argv scrubbing,
+   recursion guard, rate bound. after fork 3 (shared
+   attribution) and fork 9 (opt-out resolution).
 4. producer wiring per sweep, vocabulary per producer,
    silent-producer doctor flag; la.logia forwarder remains
    deck lane in parallel.
@@ -453,6 +650,14 @@ healthy (N is inference, propose 14).
 - emit attribution proof: body-supplied fields.agent is
   ignored/overwritten by stamped identity; spoof attempt
   visible as such or rejected.
+- shell auto-log proof: state-changing command produces
+  exactly one shell.exec line with exit+duration+tx;
+  read-class success produces none; refused command
+  produces shell.refused; casu logs emit produces no
+  shell.exec line for itself (recursion guard); canary
+  token in argv is not findable in the stored line;
+  ingest down does not fail or materially delay a command,
+  and dropped lines are counted, not silent.
 - phone eyeball of logs property + infra embed by oz;
   eyeball owed is named, not blocking other slices.
 - output everywhere exposes source, scope applied,
@@ -505,3 +710,9 @@ healthy (N is inference, propose 14).
 7. secrets module: emits kinds-only vs stays silent by
    design; auth module enrollment naming (auth).
 8. stream sort: received_at (proposed) vs producer ts.
+9. casu-shell auto-log opt-out: no opt-out of the facility,
+   redaction/scope/class-omission rules as protection
+   (proposed) vs per-instance or per-command opt-out;
+   bounded stderr tail on failure vs no output ever
+   (proposed no output); buffer vs counted-drop when
+   ingest unreachable (proposed counted-drop).

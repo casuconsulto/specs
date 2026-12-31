@@ -48,6 +48,21 @@
   progress, distinct from progress freeform updates;
   tx/progress viewers collate via foreign-key join on log
   entries to substantiate those viewers.
+- 2026-12-31 ~04:16 cst, oz: automatic logging with
+  actions in casu-shell via hooks/conditions/actions —
+  pre-exec/post-exec log thing, an action that writes to
+  the log whatever you want, system-level actions inherited
+  by default in any casu-shell instance, probably not
+  opt-outable, but not every input line; some degree of
+  automated logging plus facility for subagent to log as it
+  goes. amended into spec same night: shell.* vs agent.*
+  boundary, argv scrubbing, recursion guard, never-block
+  failure behavior, opt-out tension as fork 9 with proposed
+  resolution (no opt-out of facility, redaction/scope rules
+  instead). verified mechanism: tx-lifecycle HOOKS
+  exec.pre (sync)/exec.post, ACTIONS registry, command
+  classes, exec.post already firing with tx/command/exit/
+  class, log-producer redaction + never-throws.
 - verified live at draft: 5 kinds, estate.load ×2127/22
   properties, tenant.log ×98/3, 57 enrolled, problems 2
   fingerprints, registry logs/auth 404, infra behind unified
