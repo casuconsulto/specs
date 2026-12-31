@@ -121,5 +121,11 @@ enrichers targeting points that do not exist.
   admin as stored (2026-12-30). mounts: property-local (paste host) and
   aggregated api face /host-router/admin?property= (infra host
   is panel-direct via caddy, not router — iframe target is
-  the api face). infra sidebar admin + datastore sections
+  the api face). one canonical host owns the auth flow: the
+  api face mount holds callback, pending cookie, and session
+  cookie; property-local /admin entry redirects to the mount
+  preserving property, and chrome links preserve mount +
+  property (2026-12-31; an infra-host callback 404ed on the
+  panel and its host-only cookie never reached the mount).
+  infra sidebar admin + datastore sections
   enumerate properties from declarations.
