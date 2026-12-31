@@ -62,3 +62,12 @@ registry property `egress-proxy`, canonical surface api.casuconsulto.click/casu/
 - application-level fetch proxy, not a raw CONNECT forward proxy: clients call the fetch api; transparent proxying for arbitrary binaries is a later slice if wanted.
 - dns rebinding beyond literal-address checks is not fully closed in slice 1: hostnames are checked literally, resolution happens in fetch. grant patterns are host-shaped, so a granted public name resolving private is the residual; named, not hidden.
 - body cap and timeout are constants in code, labeled inference.
+
+## tailnet checks (2026-12-31)
+
+tailnet peers are a grantable class, not hard-denied: cgnat 100.64/10, `*.ts.net` magicdns names, and fd7a:115c:a1e0::/48. every other private/reserved range stays hard-denied. rationale: checks against tailnet services (delegate capability probes, local-agent) made directly from the vm cost a platform approval card per new host; routed through this proxy — whose host is a tailnet member — the same check is one pending entry and oz's single tap, forever by default. there is no direct fallback on denial, because direct is the card path being replaced; denial returns pending_id + queue url.
+
+- tailnet grants are exact-host only: `*.ts.net` / `*.tailnet.ts.net` wildcards are refused at grant time (whole-tailnet whitelist in one tap).
+- pending entries carry `suggested_pattern`; for tailnet urls it scopes scheme+host+port (`http://100.x:47835/`), prefilled in the approve form and used by batch approve. other ports, other peers, other scheme stay denied.
+- client route: `egressRoutedFetch` seam — tailnet urls through `POST /casu/egress/fetch`, loopback/public direct, unconfigured egress named in results (`tailnet_route: direct-unconfigured`). delegate list probes use it; `casu egress tailnet-check <url>` is the one-off verb form.
+- first grants are oz's tap like all grants: the known delegate peers queue as pending with context; nothing is pre-granted.
