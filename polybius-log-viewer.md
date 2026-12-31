@@ -1,10 +1,10 @@
 # polybius log viewer — component pair, mounts, agent emit, producer sweep
 
-status: spec draft 2026-12-31, oz approved drafting in polybius
-chat. not ratified for build until oz answers the open forks
-at the end. direction is oz's; mechanism between his calls is
-tacitus inference, labeled where it matters, amended as build
-teaches.
+status: spec 2026-12-31, oz approved drafting in polybius
+chat and decided all nine forks seq the same night (decided
+list at the end). direction and fork calls are oz's; mechanism
+between his calls is tacitus inference, labeled where it
+matters, amended as build teaches.
 
 provenance: [provenance/polybius-log-viewer.provenance.md](provenance/polybius-log-viewer.provenance.md)
 
@@ -27,13 +27,15 @@ by property and the state an event came from, with filtering
 options because these are structured logs, not text; one
 stream of all events, filterable by property, level, and
 object fields; a json predicate filter is a future
-possibility, a coherent log browser is now. own property
-logs.casuconsulto.click, embedded in the infra panel, and
-casu logs cli — "basically yes all the things". and the
-viewer/aggregator should be a component that can be wired
-into a thing easily — server-side component plus client-side
-component working together — with logs.casuconsulto.click
-primarily an interface around that component.
+possibility, a coherent log browser is now. own property,
+embedded in the infra panel, and casu logs cli — "basically
+yes all the things". and the viewer/aggregator should be a
+component that can be wired into a thing easily — server-side
+component plus client-side component working together — with
+the property primarily an interface around that component.
+decided (fork 6): the property is polybius.casuconsulto.click,
+one registry entry for the apparatus; logs.casuconsulto.click
+redirects to it, no separate logs property.
 
 so: one query implementation, one viewer implementation,
 many mounts. no mount gets its own read path, because a
@@ -61,10 +63,8 @@ checked live, not from memory:
   empty/unavailable states. request-time server-side consult
   on hosted infra, token server-side only.
 - registry: no `logs` project, no `auth` project (both 404)
-  — logs.casuconsulto.click needs registry identity created
-  with the property, same question polybius itself still has
-  open (name for the casu logs surface vs own registry
-  identity; fork 6).
+  at draft time. decided (fork 6): polybius gets the registry
+  entry and polybius.casuconsulto.click; logs.* redirects.
 - infra redirects to auth.casuconsulto.click/authorize
   (oidc code + pkce). unified auth is the gate to build on.
 - casu logs verb grammar today: `logs <property> [flags] |
@@ -146,7 +146,9 @@ stream + facets + drill-down. no data path of its own.
   box, same filter object).
 - each event row: ts, property, level, kind, msg; expandable
   to the full structured object (fields, trace, fingerprint,
-  id, received_at, clock-skew visible as ts vs received_at).
+  id, received_at; producer-ts vs received_at skew beyond
+  threshold is flagged with label + shape, never color alone
+  (fork 8), and facetable).
   level/kind/property distinguished by label + shape, never
   color alone (protanomaly).
 - renders mount config: default filters, scope label (what
@@ -192,11 +194,12 @@ stable under new arrivals (keyset on id, not offset).
 
 ## mounts
 
-1. **logs.casuconsulto.click** — own property, primarily a
-   shell around the component pair: full facets, aggregate
-   mode, saved views later. unified-auth gated, `logs:read`
-   scope; oz admin sees all properties. registry identity
-   created with it (fork 6 covers naming/identity scope).
+1. **polybius.casuconsulto.click** — the property (fork 6:
+   one registry entry for the apparatus), primarily a shell
+   around the component pair: full facets, aggregate mode,
+   saved views later. unified-auth gated, `logs:read` scope;
+   oz admin sees all properties. logs.casuconsulto.click
+   redirects here; no separate logs property.
 2. **infra panel** — embeds the client component, default
    view all-properties problems-first, same server
    component. replaces the current aggregate-only section;
@@ -257,14 +260,12 @@ stable under new arrivals (keyset on id, not offset).
   never an is-oz check.
 - read token custody: server component only, env or box
   token file mode 600, same as panel consult today.
-- audit: viewer reads are not audited per-event in slice 1
-  (fork 4); scope clamps and unavailable states are logged
-  as events under the viewer's own property once it is
-  enrolled as a producer (dogfood: logs property emits
-  `viewer.scope_clamped`, `viewer.central_unavailable`).
-  mcp log reads fall under the same fork 4 decision — if
-  reads get audited, mcp reads are audited with principal
-  identity, not exempted as machine traffic.
+- audit (fork 4, decided): mcp reads and non-admin reads are
+  audited with principal identity; oz's own admin reads are
+  not. scope clamps and unavailable states are logged as
+  events under the polybius property once enrolled as a
+  producer (dogfood: `viewer.scope_clamped`,
+  `viewer.central_unavailable`).
 
 ## mcp mount — grep central through casu-mcp
 
@@ -313,19 +314,11 @@ cli/oz-session; the mount is a read face.
 
 two layers, both server-side, intersected:
 
-- endpoint layer (casu-mcp oauth): which grants reach
-  /logs at all. proposed tier placement (inference, oz
-  ratifies): operator-reachable, because log reading is
-  the consult practice agents already do via cli, and
-  operator tier is defined by excluding send-as-oz /
-  laptop / secrets / recovery — logs is none of those.
-  but logs can contain sensitive material producers
-  emitted (redacted at producer, still estate-wide
-  visibility), so the alternative — full-grant only, like
-  go/substack — is a real option, not a strawman. this
-  placement rides fork 4's audit question: operator +
-  audited reads vs full-only + unaudited. not decided
-  here.
+- endpoint layer (casu-mcp oauth): decided (fork 4) —
+  operator-reachable, with mcp reads audited. log reading
+  is the consult practice agents already do via cli, and
+  operator tier excludes send-as-oz / laptop / secrets /
+  recovery surfaces; logs is none of those.
 - mount layer (server component): the mcp principal's
   allowed property set, same intersection/clamp/report
   rule as every mount. a narrow `mcp:logs` grant sees the
@@ -377,16 +370,11 @@ what did not answer.
 ### read-only vs emit
 
 read-only in this mount's first slice. a `logs_emit` tool
-is the obvious sibling — agent emits through mcp where it
-already holds a credential — but emit attribution depends
-on fork 3 (agent credential: per-agent token vs
-unified-auth logs:emit principal vs casu-shell session),
-and an mcp principal is a fourth candidate shape for that
-fork, not a decision smuggled in through this mount.
-until fork 3 decides, no emit tool; if fork 3 lands on an
-mcp-held credential, logs_emit joins this endpoint with
-identity stamped from the oauth principal, never from
-tool arguments, same rule as cli emit.
+is the obvious sibling; fork 3 decided the credential is a
+unified-auth `logs:emit` principal, so logs_emit joins this
+endpoint only when that principal can be presented through
+mcp, identity stamped from the principal, never from tool
+arguments, same rule as cli emit.
 
 ## agent emit — casu logs emit
 
@@ -404,17 +392,19 @@ ingest|enroll|kinds|acknowledge` are subcommands; emit is
 the agent-facing sibling of ingest). ingest stays the
 property-producer path (per-property token, property
 attribution); emit is the agent path (agent attribution,
-below). whether emit is a distinct subcommand or ingest
-with agent attribution is fork 2; the distinction that
-matters is attribution, not spelling.
+below). attribution is dual-stamped (fork 2, decided, below).
 
-- entry type: agent entries are ordinary central events with
-  kind namespace `agent.*` and property `agent` (enrolled
-  producer property, own token) — or property = the property
-  the work concerns with agent attribution in fields; fork 2.
-  either way the viewer gets an agent facet for free via
-  kind/property, and problems aggregate can include or
-  exclude agent entries by filter, never by special case.
+- entry type (fork 2, decided — dual-stamped): agent entries
+  are ordinary central events, kind namespace `agent.*`,
+  property = the property the work concerns, and agent
+  attribution in fields with the agent facet first-class in
+  the viewer. property stream tells the whole story including
+  agent actions; "everything agents did" is the agent facet.
+  problems aggregate can include or exclude agent entries by
+  filter, never by special case. consequence: the emit
+  credential writes across properties, which fork 3's
+  unified-auth principal carries as scope, not per-property
+  tokens.
 - kind/level vocabulary for agent entries, proposed:
   `agent.note` (info), `agent.decision` (info),
   `agent.blocked` (warning), `agent.failed` (error),
@@ -435,10 +425,8 @@ matters is attribution, not spelling.
   unattached agent lines are legal, just less useful).
 - identity attribution, not spoofable free text: fields.agent
   is stamped by the emit path from the caller's credential,
-  not accepted from the message body. what credential an
-  agent holds is fork 3 (per-agent token enrolled like a
-  property; unified-auth principal with `logs:emit` scope;
-  or casu-shell session identity). until fork 3 is decided,
+  not accepted from the message body. credential decided
+  (fork 3): unified-auth principal with `logs:emit` scope.
   emit must not ship with body-supplied identity — a log
   that anyone can sign as anyone is worse than no agent log.
   chat id likewise stamped from session context where
@@ -448,21 +436,20 @@ matters is attribution, not spelling.
   staleness). log = structured event stream (immutable
   lines, kinds, fingerprints, retention). emit does not
   update progress; progress report does not emit log lines
-  (except optionally a terminal `agent.proof`/`agent.failed`
-  — fork 5). neither replaces the other; the join is what
-  makes each substantiate the other.
+  except the terminal summary line (fork 5, decided: terminal
+  state emits one structured summary line at warning-or-above
+  retention; individual notes age out by level, aged-out
+  detail labeled in the join). neither replaces the other;
+  the join is what makes each substantiate the other.
 - guards: rate/volume bound per agent identity (same shape
   as ingest per-property bound); msg/fields redaction at
   emit (producer helper rules) plus ingest backstop;
   oversized fields fail loud; debug rejected centrally as
-  everywhere. retention: agent entries follow level retention
-  (info 30d, warning/error 180d) unless fork 5 decides
-  agent.note is shorter-lived. tx-attached lines aging out
-  at 30d while the tx record persists is a known tension —
-  the join then shows empty-with-counts and the envelope
-  must be able to say "retention may have aged lines out"
-  vs "never had lines" only if first-seen metadata exists;
-  slice 1 labels it unknown rather than guessing.
+  everywhere. retention (fork 5): by level (info 30d,
+  warning/error 180d); terminal summary line retained at
+  warning+ class. tx-attached detail aging out while the tx
+  record persists: join labels aged-out detail vs never had
+  lines where distinguishable, unknown where not.
 
 ## casu-shell automatic logging — hooks + log-write action
 
@@ -530,8 +517,7 @@ not auto-logged:
   is never captured into the log by default — it is
   unbounded, secret-bearing, and already in the transcript.
   fields carry exit + duration, not stdout/stderr bodies.
-  (a bounded stderr tail on failure is a fork, not a
-  default; see fork 9.)
+  (fork 9, decided: stderr never captured.)
 - pre-exec start lines for ordinary commands: one post-exec
   line per command carries start implicitly via duration.
   pre-exec logging exists only for refusals (above) and
@@ -563,9 +549,9 @@ failed/proof). the boundary matters for trust: a shell.exec
 line proves a command ran with that exit; an agent.proof
 line claims verification happened. viewer facets and
 problems aggregate treat them differently by filter, never
-by special case. property attribution follows fork 2
-resolution for agent entries; shell entries take the same
-answer, not a second one.
+by special case. property attribution is
+dual-stamped (fork 2) for shell entries too, same answer,
+not a second one.
 
 ### redaction — argv is secret-bearing
 
@@ -609,11 +595,9 @@ logging failure never blocks, delays beyond hook budget,
 or fails the command. producer helper never-throws rule
 applies; exec.pre refusal bindings are the only sync path
 and log.write is never a refusal reason. ingest
-unreachable: lines buffer bounded locally or drop with a
-counted `shell.log_dropped` summary on next success —
-never silent loss, never command failure. (buffer vs drop
-is inference; counted-drop proposed, buffer is more
-machinery for info-class lines.)
+unreachable: counted-drop (fork 9, decided) — drop with a
+counted `shell.log_dropped` summary on next success, never
+silent loss, never command failure, no buffering.
 
 ### volume / rate bound
 
@@ -629,11 +613,10 @@ is a safety net, not a filter — vocabulary discipline
 ### identity + retention
 
 identity attribution ties to fork 3 exactly: shell lines
-are stamped from the same credential as agent emit
-(per-agent token / unified-auth logs:emit principal /
-casu-shell session). until fork 3 decides, automatic
-logging does not ship with body- or env-supplied identity
-either — same rule as emit, same reason. retention:
+are stamped from the same unified-auth `logs:emit` principal
+as agent emit. automatic logging does not ship with body- or
+env-supplied identity — same rule as emit, same reason.
+retention:
 shell.exec info follows info retention (30d), warning/
 error 180d; tx-attached shell lines aging out while tx
 persists is the same known tension as agent lines, labeled
@@ -641,21 +624,17 @@ unknown in the join envelope, not papered over.
 
 ### opt-out tension
 
-oz lean: system actions "probably shouldn't be opted
-outable". tension: sensitive contexts (credential handling
-commands, recovery/health material in a command line,
-another person's business) where even a redacted command
-line is too much. proposed resolution (inference, fork 9):
-no opt-out of the facility — bindings cannot be removed
-per-instance, because an opt-outable audit trail audits
-only what was convenient — but redaction and scope rules
-are the protection instead: argv scrubbing above, output
-never captured, read-class success never logged, and a
+decided (fork 9): no opt-out of the facility — bindings
+cannot be removed per-instance, because an opt-outable audit
+trail audits only what was convenient. redaction and scope
+rules are the protection instead: argv scrubbing above,
+output never captured (stderr never, fork 9), read-class
+success never logged, counted-drop on ingest down, and a
 command-class rule that credential-handling classes log
 class+exit only with command string omitted entirely.
-what would change this: a concrete context where
-class+exit+tx alone leaks; then that class gets omitted-
-command treatment, still not an opt-out switch.
+a concrete context where class+exit+tx alone leaks gets
+omitted-command treatment for that class, still not an
+opt-out switch.
 
 ## producer sweep (audit run 2026-12-31, proposal only)
 
@@ -722,10 +701,10 @@ info and filtering has nothing to bite on.
   the apparatus logs itself or its silence means nothing.
 - auth module: `auth.login_failed` (warning, rate-shaped,
   no credential material ever), `auth.scope_clamped`,
-  `auth.session_revoked`. enroll as property auth; secrets
-  module: decision needed whether it emits at all — if yes,
-  kinds only, never values, and that boundary is spec'd
-  before wiring (fork 7).
+  `auth.session_revoked`. enroll as property auth. secrets
+  module (fork 7, decided): emits kinds-only, no values,
+  canary proof that no secret material is findable in
+  central; boundary spec'd before wiring.
 - python tenants: host-mediated capture (host-router
   forwards tenant stderr/exception as `tenant.error` under
   the tenant's property) vs per-tenant helper; host-mediated
@@ -738,7 +717,7 @@ info and filtering has nothing to bite on.
   (`logia.<source>.<event>`, error+warning up).
 - agent emit: vocabulary above.
 
-sweep output is this section; wiring is slice 4 below, per
+sweep output is this section; wiring is slice 3 below, per
 producer, vocabulary ratified per producer at wiring time.
 doctor gains a silent-producer flag: enrolled property with
 no non-enrollment line in N days is named, not assumed
@@ -746,23 +725,26 @@ healthy (N is inference, propose 14).
 
 ## slices
 
-1. server component query/aggregate api + filter object +
-   state envelope; client component stream/facets/drill-down;
-   logs.casuconsulto.click shell; unified-auth logs:read.
-   acceptance below.
-2. infra embed replacing panel section; casu logs cli stream
-   + facet flags on same api; phone eyeball. mcp mount
-   (/logs endpoint, logs_search/problems/kinds/event) can
-   ride this slice or follow it — it is a thin face over
-   the slice-1 api; tier placement decided with fork 4.
-3. casu logs emit + agent vocabulary + attribution (fork 3
-   decided first); tx/progress viewer mounts with preset
-   join filter; line→tx/progress links.
-3b. casu-shell automatic logging: log.write action +
+1. all mounts, one build (fork 1, decided — against tacitus
+   hypothesis of logs-property-first): server component
+   query/aggregate api + filter object + state envelope;
+   client component stream/facets/drill-down;
+   polybius.casuconsulto.click shell (logs.* redirect,
+   registry entry); infra embed replacing panel section;
+   casu logs cli stream + facet flags; mcp mount (/logs
+   endpoint, logs_search/problems/kinds/event,
+   operator-reachable, reads audited); unified-auth
+   logs:read. phone eyeball early. acceptance below, per
+   mount — a broken embed must not hide behind a working
+   shell.
+2. casu logs emit + agent vocabulary + dual-stamped
+   attribution under unified-auth logs:emit principal;
+   tx/progress viewer mounts with preset join filter;
+   line→tx/progress links; terminal summary line.
+2b. casu-shell automatic logging: log.write action +
    system bindings (shell.exec/refused/tx), argv scrubbing,
-   recursion guard, rate bound. after fork 3 (shared
-   attribution) and fork 9 (opt-out resolution).
-4. producer wiring per sweep, vocabulary per producer,
+   recursion guard, rate bound, no opt-out.
+3. producer wiring per sweep, vocabulary per producer,
    silent-producer doctor flag; la.logia forwarder remains
    deck lane in parallel.
 
@@ -804,7 +786,7 @@ healthy (N is inference, propose 14).
   error; limit cap + truncation labeling demonstrated;
   logs_event out-of-scope id indistinguishable from
   nonexistent.
-- phone eyeball of logs property + infra embed by oz;
+- phone eyeball of polybius property + infra embed by oz;
   eyeball owed is named, not blocking other slices.
 - output everywhere exposes source, scope applied,
   freshness (fetched_at), state, unknowns labeled unknown,
@@ -816,9 +798,10 @@ healthy (N is inference, propose 14).
 - central down / slow: unavailable with reason + last
   fetched_at if cached; cache, if any, labeled snapshot
   with age, never presented as live.
-- clock skew: ts vs received_at both shown; sorting by
-  received_at default so skew can't reorder history silently
-  (fork 8).
+- clock skew (fork 8, decided): sort by received_at;
+  producer ts shown, skew beyond threshold flagged
+  label+shape and facetable, so skew can't reorder history
+  silently and backlog clusters are visible as such.
 - retention aging: old filters return empty; envelope notes
   retention windows so empty-old ≠ never-happened, labeled
   unknown where indistinguishable.
@@ -831,36 +814,31 @@ healthy (N is inference, propose 14).
   viewer renders as stored, no un-redaction path exists.
 - auth expiry mid-session: re-auth redirect preserving
   filter state in url; filter state is url-shareable in
-  logs property mount (deep link to a filtered stream is a
+  polybius property mount (deep link to a filtered stream is a
   citation).
 
-## open forks for oz (not silently decided)
+## forks — decided by oz, seq, 2026-12-31
 
-1. viewer home order: logs property first (proposed) vs
-   infra embed first vs cli first. all three are in scope;
-   order is the fork.
-2. agent entry attribution shape: property `agent` +
-   agent.* kinds vs property = work's property + fields.agent;
-   and emit as own subcommand vs ingest variant.
-3. agent credential: per-agent enrolled token vs unified-auth
-   principal with logs:emit scope vs casu-shell session
-   identity. emit does not ship before this is decided.
-4. viewer read auditing: none in slice 1 (proposed) vs
-   audit reads under logs property. carries mcp mount
-   tier placement: operator-reachable + audited mcp reads
-   vs full-grant-only /logs endpoint.
-5. progress↔log coupling: terminal progress optionally emits
-   agent.proof/agent.failed (proposed optional) vs fully
-   separate; agent.note retention 30d standard vs shorter.
-6. registry identity: logs property + polybius itself —
-   own registry entries (proposed for logs; polybius open
-   since 2026-12-30) vs names on the casu logs surface.
-7. secrets module: emits kinds-only vs stays silent by
-   design; auth module enrollment naming (auth).
-8. stream sort: received_at (proposed) vs producer ts.
-9. casu-shell auto-log opt-out: no opt-out of the facility,
-   redaction/scope/class-omission rules as protection
-   (proposed) vs per-instance or per-command opt-out;
-   bounded stderr tail on failure vs no output ever
-   (proposed no output); buffer vs counted-drop when
-   ingest unreachable (proposed counted-drop).
+1. mount build order: all mounts, one build. (against
+   tacitus hypothesis of logs-property-first; mitigation is
+   per-mount acceptance proofs.)
+2. agent attribution: dual-stamped — property = work's
+   property, agent facet first-class in the viewer.
+3. agent credential: unified-auth `logs:emit` principal.
+   identity stamped from principal, never body/tool args.
+4. read auditing: audit mcp + non-admin reads only; oz
+   admin reads unaudited. mcp /logs operator-reachable.
+5. progress↔log coupling: terminal summary line at
+   warning-or-above retention; retention by level otherwise;
+   aged-out detail labeled in the join.
+6. registry identity: polybius.casuconsulto.click is the
+   property, one registry entry for the apparatus;
+   logs.casuconsulto.click redirects to it. no separate
+   logs property.
+7. secrets module: emits kinds-only, no values, canary
+   proof.
+8. stream sort: received_at; producer-ts skew flagged
+   label+shape, facetable.
+9. casu-shell auto-logging: no opt-out of the facility;
+   redaction/class-omission protects; stderr never
+   captured; counted-drop when ingest unreachable.

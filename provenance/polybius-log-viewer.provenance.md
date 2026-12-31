@@ -79,3 +79,21 @@
   casu-mcp live: 23 endpoints, no logs endpoint, oauth
   scope tiers full/operator/narrow via scope_endpoints,
   <property>_<verb> tool naming.
+- 2026-12-31 ~04:18–04:26 cst, oz decided all nine forks
+  seq in polybius chat: (1) all mounts one build, against
+  tacitus hypothesis logs-property-first; (2) agent
+  attribution dual-stamped, property = work's, agent facet
+  first-class; (3) unified-auth logs:emit principal;
+  (4) audit mcp + non-admin reads only, mcp
+  operator-reachable; (5) terminal summary line at warning+
+  retention, retention by level, aged-out detail labeled;
+  (6) polybius.casuconsulto.click is the property, one
+  registry entry, logs.casuconsulto.click redirects, no
+  separate logs property (oz: "Just have it be
+  palibius.casuconsulto.click", confirmed polybius spelling,
+  then "logs as a redirect"); (7) secrets kinds-only, no
+  values, canary proof; (8) received_at sort, producer-ts
+  skew flagged; (9) shell auto-logging no opt-out,
+  redaction/class-omission protects, stderr never,
+  counted-drop on ingest down. fork 5 oz: "your take is
+  probably fine" (tacitus terminal-line hypothesis adopted).
