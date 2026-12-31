@@ -129,3 +129,19 @@ enrichers targeting points that do not exist.
   panel and its host-only cookie never reached the mount).
   infra sidebar admin + datastore sections
   enumerate properties from declarations.
+
+## generic enrollment (oz 2026-12-31)
+
+every host-router module is wired into admin + datastore with
+no per-property declaration: admin renders generic sections
+(overview, operations, env-need names, datastore summary, data
+files) from manifest + prod data_dir, vendored extension
+sections append when declared. datastore discovers stores at
+request time — declared store.db, env-var data paths, bounded
+prod data_dir scan (sqlite by header, json/jsonl by ext);
+discovered stores read-only, writable stays the declared
+overlay on the declared db; json/jsonl content view capped,
+secret-shaped filenames listed but withheld. infra selectors
+list every module, declared labeled. properties outside the
+host-router module set have no manifest/data_dir to enroll
+from — named exception, not silently absent.
