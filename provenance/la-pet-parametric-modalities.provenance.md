@@ -117,3 +117,26 @@
   some sort. the web version can be the more game
   oriented one... web seems an easier place to
   prototype" — web terrarium section.
+- oz 2026-12-31 ~03:00 cst, la.pet chat (dictation
+  partially cut out, reconstruction confirmed by oz
+  in-thread): registry of emoji as parametric
+  behavior — pet takes the shape of a random emoji;
+  invoke the existing emoji-mosaic toy logic (emoji
+  made of smaller versions of itself) inside la.pet,
+  one mosaic layer, not all the way down.
+- tacitus additions oz accepted in-thread: build mode
+  (pet stays cat, glyphs assemble into emoji beside
+  him) — oz had not thought of it, called it a cool
+  idea; runtime alpha sampling instead of authored
+  shapes; category-matched fill sets.
+- oz on mosaic fill: "an emoji made of a bunch of
+  smaller versions of that emoji. or it could be an
+  emoji made of other emoji. or it could be an emoji
+  made of glyphs... any of the above" — fill is a
+  sampled parameter (self/other/glyphs), modes and
+  fills compose. color per-fill (emoji full color,
+  glyphs palette) was tacitus's dissolution of his
+  own color question, unobjected.
+- oz 2026-12-31 03:03 cst: "yeah, write that into
+  slice six and then start on it" — emoji-form into
+  slice 6, build authorized.

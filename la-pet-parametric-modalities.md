@@ -255,6 +255,58 @@ authored once run in both; web-only game systems
 (score, progression, visitors) stay web-side and never
 leak into the desktop pet's autonomy.
 
+## emoji-form
+
+an emoji registry backs a parametric act,
+`emoji-form(emoji, mode, fill, hold)`. the registry
+is data, not code: codepoint, category, weight, and
+exclusions per entry. silhouettes and density targets
+are sampled at runtime from the rendered emoji's
+alpha — no hand-authored shape per emoji, so the
+registry can be large and cheap. an emoji the host
+font cannot render is excluded at load, never faked.
+the emoji parameter is sampled weighted from the
+registry, or pinned through the editor/dispatch
+surface like any other parameter.
+
+modes:
+
+- become: the pet morphs into the emoji — the density
+  field re-targets from cat to emoji silhouette, holds,
+  morphs back. generalizes the existing morph family
+  from hardcoded shapes to the whole registry.
+- build: the pet stays cat and sheds glyphs that
+  assemble into the emoji beside him, hold as a small
+  monument, then dissolve. the emoji is his work
+  product, not his body.
+- mosaic: the emoji silhouette filled one layer deep
+  with smaller elements, clipped to the silhouette.
+  one layer only, never fractal recursion.
+
+fills, composing with every mode:
+
+- self: smaller copies of the same emoji, full color.
+- other: smaller copies of other emoji, full color,
+  drawn from a category-matched set (food from food,
+  faces from symbols) so the fill reads as related
+  rather than noise.
+- glyphs: the pet's own glyph palette and density
+  language inside the silhouette.
+
+mode and fill are sampled parameters with declared
+weights (mosaic heaviest — it is the signature read),
+each pinnable. color treatment is per-fill, not a
+global choice: emoji fills render full color, glyph
+fill renders in palette. hold duration and scale are
+numeric parameters. visibility budget rules apply
+unchanged: rarity by relative weight, cooldown gates
+sampling entry only, expected sightings/hour reported
+on tuning changes. reduced motion holds a static
+form or skips, per the existing reduced-motion rule.
+z, wrap, and gravity modalities compose as with any
+act; a built emoji anchors to its surface like a
+resting toy.
+
 ## slices
 
 1. parametric act schema + bat-toy(strength, angle) +
@@ -267,7 +319,13 @@ leak into the desktop pet's autonomy.
 5. z modality (couplings, limits), room first.
 6. pounce + hide-peek + mirror + chase-tail + bonk +
    fall + parameterized zoomies/orbit/explode/echo/
-   barrel-roll/morphs/follow.
+   barrel-roll/morphs/follow + emoji-form (registry,
+   become/build/mosaic modes, self/other/glyph fills)
+   + ambush/perch-knock/morph-spell chains. desktop
+   +z/-z gaits with direction-vector interpolation
+   (web-prototyped) land here if capacity allows,
+   else named deferred. if the slice must split,
+   emoji-form + morph parameterization ship first.
 7. user insert; possess mode; open world stays named,
    unsliced.
 
