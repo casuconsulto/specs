@@ -166,3 +166,6 @@
   events requiring acknowledgement. lease/redelivery policy,
   capability declaration, payload trust, ec2-local vs vm-agent
   split remain open sub-questions.
+- pending item 1 settled, oz 2027-01-01: watermark default,
+  per-edge override to per-settlement. downstream own-schedule
+  floor/fallback/removed sub-question remains open.

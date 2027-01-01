@@ -119,15 +119,20 @@ decision and its provenance are recorded here and in casu, and
 the spec is finished only after all eight settle. implementation
 of anything an item governs waits for that item.
 
-1. **dependency semantics — freshness and watermark.** what makes
-   a downstream unit ready: any upstream settlement since its
-   last run, a settlement newer than the watermark it last
-   consumed, or a settlement covering a named slot/window? what
-   if upstream settles twice before downstream runs — one run on
-   the newest, or one per settlement? does a downstream unit
-   with its own schedule treat the schedule as a floor (never
-   before), a fallback (run anyway if upstream is late), or
-   lose the schedule entirely?
+1. **dependency semantics — freshness and watermark. settled
+   (oz, 2027-01-01): watermark default, per-edge override to
+   per-settlement.** a downstream unit is ready when an upstream
+   settlement is newer than the watermark it last consumed; if
+   upstream settles twice before downstream runs, one run on the
+   newest, older subsumed, receipt naming the settlement
+   consumed so subsumption is visible. rationale: dependency
+   output is usually state (newest supersedes older), not
+   events; an edge whose settlements are distinct work declares
+   per-settlement and gets one run per settlement, in order.
+   settlement ordering is a per-unit sequence, not wall clock.
+   still open: downstream own schedule as floor, fallback, or
+   removed (lean: removed for the proving edge, deadline alert
+   belongs to item 2).
 2. **failure: block loudly vs run stale.** upstream rejects,
    times out, or never settles: downstream blocks and reports,
    runs on last-good input labeled stale, or is per-edge declared
@@ -279,7 +284,7 @@ text is amended then to name the settled semantics.
    or runs labeled stale — and its receipt/status says which.
    evidence: forced-failure run records plus the report job id
    if reporting is part of the rule.
-5. **freshness rule holds.** (gated on pending item 1.) upstream
+5. **freshness rule holds.** upstream
    settles twice before downstream can run; downstream run count
    and consumed watermark match the settled rule. evidence: run
    records showing consumed manifest/watermark per run.
