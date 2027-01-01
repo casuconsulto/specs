@@ -182,3 +182,5 @@
   alter a's scheduler offset/entry. diamond one trigger when
   all fresh. bounds/permission/receipt requirements on
   scheduler mutation are tacitus's guardrails recorded in spec.
+- pending item 5 settled, oz 2027-01-01: agent nodes via
+  bidipoqo, receipt settles, budget-visible.

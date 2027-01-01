@@ -175,19 +175,19 @@ of anything an item governs waits for that item.
    keeps its cap 5; dependency is readiness propagation, each
    link settles independently). depending on a composite is
    allowed; cycle detection sees through composition.
-5. **agent units vs script units.** the runner's lane rule: judgment
-   inside muse requires an agent, everything else automates on
-   the system, and a task whose command spawns an agent is an
-   agent cron with extra steps, priced against the run budget.
-   the proving edge is agent → agent. candidate shapes, none
-   picked: (a) agent units as graph nodes whose settlement is a
-   receipt file the agent run writes, triggered via bidipoqo;
-   (b) the graph lives above both lanes and agent crons become
-   roots/downstreams by declaration only; (c) script-side shim
-   units that wake the agent and settle when the agent reports
-   back. whichever shape: agent runs triggered by the graph
+5. **agent units vs script units. settled (oz, 2027-01-01):
+   agent units are graph nodes, triggered via bidipoqo, receipt
+   settles, budget-visible.** script units run via the local
+   subscriber; agent units wake an agent through bidipoqo. the
+   agent run writes a receipt (settlement consumed, outputs,
+   summary); the receipt landing on ec2 settles the node and
+   makes downstreams ready. agent runs triggered by the graph
    count against the daily budget visibly, same as scheduled
-   ones.
+   ones, retries included (item 3). lane rule stands: judgment
+   inside muse requires an agent unit; a script unit whose
+   command spawns an agent is an agent unit with extra steps
+   and is priced as one. no declaration-only edges, no shim
+   nodes standing in for agent units.
 6. **receipt shape.** what a settled receipt must carry for a
    downstream unit to consume: at minimum run id, status,
    summary (already required), plus output references a
