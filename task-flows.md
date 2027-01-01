@@ -133,12 +133,18 @@ of anything an item governs waits for that item.
    still open: downstream own schedule as floor, fallback, or
    removed (lean: removed for the proving edge, deadline alert
    belongs to item 2).
-2. **failure: block loudly vs run stale.** upstream rejects,
-   times out, or never settles: downstream blocks and reports,
-   runs on last-good input labeled stale, or is per-edge declared
-   (`on_upstream_failure: block | stale | skip`)? who hears about
-   a blocked downstream, and after how long does blocked become
-   its own failure?
+2. **failure: block loudly vs run stale. settled (oz,
+   2027-01-01): block loudly default, per-edge override to
+   stale or skip** (`on_upstream_failure: block | stale |
+   skip`, default block). upstream rejects, times out, or never
+   settles: downstream blocks, blocked is a visible status
+   immediately, and escalation to a ping happens when blocked
+   past a deadline — the failure surfaced is the upstream one,
+   once, not downstream nagging. stale runs only where the edge
+   declares it and output labels input age; unlabeled stale is
+   provenance lying by omission. deadline values per edge/unit
+   remain to declare; proving-edge candidate: scan blocked 24h
+   past expected backup escalates.
 3. **retries.** the runner today does no auto-retry; retry logic
    belongs in the task. does a dependency edge change that —
    e.g. downstream blocked on a transient upstream failure

@@ -169,3 +169,6 @@
 - pending item 1 settled, oz 2027-01-01: watermark default,
   per-edge override to per-settlement. downstream own-schedule
   floor/fallback/removed sub-question remains open.
+- pending item 2 settled, oz 2027-01-01: block loudly
+  default, per-edge override stale/skip. escalation deadline
+  values remain to declare per edge.
