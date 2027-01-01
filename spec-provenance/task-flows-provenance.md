@@ -209,3 +209,7 @@
   daily units, otherwise 2x upstream period, custom declarable.
 - management surface, oz 2027-01-01: wired into infra so all
   units can be explored and managed, new ones added/defined.
+- spec finished 2027-01-01: all eight items settled, shape
+  section reconciled with ec2 scheduler/subscriber model,
+  acceptance criteria ungated and extended (scheduler/queue,
+  management surface). implementation build call still oz's.

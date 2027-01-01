@@ -1,8 +1,8 @@
 # task flows — dependency graph over the task runner
 
-status: skeleton, 2027-01-01. flow-model sections marked pending are
-undecided and block implementation of the parts that depend on them;
-the rest is buildable shape. no implementation build call yet.
+status: flow model settled 2027-01-01, all eight items decided
+with oz in seq discussion. no implementation build call yet —
+implementation waits for oz's explicit call.
 provenance: `spec-provenance/task-flows-provenance.md`.
 language: javascript (bun), same as the runner it extends.
 
@@ -41,12 +41,12 @@ the sequence in their head.
 ## shape
 
 a unit file gains an optional `depends_on` list. each entry names
-an upstream unit and, optionally, what downstream needs from its
-receipt (see pending: receipt shape). a unit with `depends_on`
-and no `schedule` is a pure downstream: it never fires on a
-clock, only on settlement of its dependencies. a unit with both
-keeps its schedule as a floor or a fallback — which one is
-pending (freshness semantics).
+an upstream unit and the output capabilities downstream requires
+from its receipt (item 6). a unit with `depends_on` and no
+`schedule` is a pure downstream: it never fires on a clock, only
+on settlement of its dependencies. a unit with both declares
+whether its schedule is a floor or fallback; default removed
+(item 1).
 
 ```
 chat-backup (root, scheduled daily)
@@ -56,21 +56,19 @@ wiki-candidates-scan (downstream, unscheduled)
     receipt names the manifest it consumed
 ```
 
-the runner tick gains one step, after reaping settled receipts:
-compute the ready set — downstream units whose dependencies have
-settled satisfactorily since their last run — and fire them the
-same way due units fire today. no new daemon, no new scheduler;
-the 60s tick is already the heartbeat, so worst-case trigger
-latency is one tick plus upstream duration. the supervisor stays
-dumb: it reads declarations and receipts, fires what is ready,
-records what happened. judgment about what a failure means stays
-in the units and their report handlers.
+the scheduler and graph state live on ec2 (items 7-8): a resident
+scheduler blocks to the earliest deadline, publishes due/ready
+events into a durable ack-required queue, subscribers on delegate
+machines run script units, bidipoqo wakes agent units, receipts
+settle the graph. the existing vm task runner is the script-lane
+executor the subscriber drives, not the scheduler of record.
 
-graph validation at load, same posture as composition: unknown
-dependency name, self-dependency, and cycles are load errors
-recorded against the offending unit, never fatal to other units.
-a unit whose dependency is disabled, missing, or invalid is
-blocked, and blocked is a visible state in status, not silence.
+graph validation at load: unknown dependency name,
+self-dependency, cycles, and unnegotiated capability
+requirements are load errors recorded against the offending unit,
+never fatal to other units. a unit whose dependency is disabled,
+missing, invalid, or unadvertised is blocked, and blocked is a
+visible state in status, not silence.
 
 ## first proving edge: chat backup → wiki candidates scan
 
@@ -95,10 +93,10 @@ blocked, and blocked is a visible state in status, not silence.
   backup it came from, and a scan that ran on yesterday's bundle
   says so instead of looking current.
 - neither unit is a tasks.d script today; both are agent crons.
-  how agent units enter the graph is pending below and is the
-  load-bearing question for this edge. the edge is still the
-  proving case: if the model cannot express backup → scan, the
-  model is wrong, whatever it does for script units.
+  agent units enter the graph as nodes triggered via bidipoqo,
+  receipt settles (item 5) — this edge is the proving case: if
+  the model cannot express backup → scan, the model is wrong,
+  whatever it does for script units.
 
 ## casu registration
 
@@ -107,17 +105,14 @@ edges, and each unit's last settlement must be queryable through
 casu (registry/kb) without reading unit files by hand, so "what
 feeds the wiki scan and when did it last actually run on fresh
 input" is a casu query with a receipt-backed answer. spec and
-rulings from the pending discussion land in casu the same day
+rulings land in casu the same day
 they settle, per standing rule; a ruling that lives only in chat
 does not exist yet.
 
-## pending: flow-model discussion
+## flow model: settled items
 
-each item below is undecided. the skeleton above deliberately
-does not pick. items are discussed one at a time (seq), the
-decision and its provenance are recorded here and in casu, and
-the spec is finished only after all eight settle. implementation
-of anything an item governs waits for that item.
+all eight items settled with oz 2027-01-01, one at a time (seq).
+decisions recorded here, provenance in the twin file.
 
 1. **dependency semantics — freshness and watermark. settled
    (oz, 2027-01-01): watermark default, per-edge override to
@@ -320,9 +315,7 @@ nothing to report.
 ## acceptance criteria
 
 objective, checkable, each with its evidence. done means these
-pass, not approval. criteria gated on a pending item say so;
-they become checkable when that item settles, and the criterion
-text is amended then to name the settled semantics.
+pass, not approval.
 
 1. **graph loads and validates.** a unit file with `depends_on`
    naming a real unit loads; unknown name, self-dependency, and
@@ -341,17 +334,18 @@ text is amended then to name the settled semantics.
    it blocked with the reason named. evidence: status output
    across at least three ticks with the dependency held pending,
    zero downstream run records in the window.
-4. **failure behavior matches the settled rule.** (gated on
-   pending item 2.) upstream forced to reject; downstream does
-   exactly what the settled semantics say — blocks with a report,
-   or runs labeled stale — and its receipt/status says which.
-   evidence: forced-failure run records plus the report job id
-   if reporting is part of the rule.
-5. **freshness rule holds.** upstream
-   settles twice before downstream can run; downstream run count
-   and consumed watermark match the settled rule. evidence: run
-   records showing consumed manifest/watermark per run.
-6. **proving edge end to end.** (gated on pending item 5.) a real
+4. **failure behavior matches the settled rule.** upstream
+   forced to reject; downstream blocks loudly by default (per-edge
+   stale/skip only where declared), blocked status visible
+   immediately, escalation ping at the item 2 deadline naming the
+   upstream failure. evidence: forced-failure run records, status
+   showing blocked reason, escalation record at deadline.
+5. **freshness rule holds.** upstream settles twice before
+   downstream can run; watermark edge runs once on newest with
+   subsumption visible in receipt, per-settlement edge runs once
+   per settlement in order. evidence: run records showing
+   consumed sequence/manifest per run.
+6. **proving edge end to end.** a real
    chat-backup settlement triggers the wiki candidates scan
    without its 13:52 clock; the scan decrypts that bundle,
    includes the last day of chats in candidate scanning,
@@ -374,7 +368,18 @@ text is amended then to name the settled semantics.
    through the change. evidence: `casu tasks status` before and
    after, same next-due cadence, no new failure streaks
    attributable to the graph layer.
-10. **rollback is one move.** disabling the graph layer (or
+10. **scheduler and queue honesty.** due events publish from the
+    ec2 scheduler without tick quantization; an event taken by a
+    subscriber that dies mid-run redelivers after lease expiry
+    and is not lost; ack settles it exactly once in status.
+    evidence: event/lease/ack records across a killed-subscriber
+    test.
+11. **management surface.** units, edges, settlements, blocked
+    reasons, and declarations are explorable through casu, and a
+    new unit defined through that surface is validated (cycle,
+    capability, payload trust) before scheduling. evidence: casu
+    query output plus a rejected invalid definition naming why.
+12. **rollback is one move.** disabling the graph layer (or
     removing `depends_on` from the proving edge and re-enabling
     the scan's clock schedule) restores today's behavior with no
     unit left unable to fire. evidence: rollback performed in
