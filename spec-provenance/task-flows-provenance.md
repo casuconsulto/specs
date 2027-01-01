@@ -60,3 +60,10 @@
   nov 15 2026 — single time-based scheduler, config decides
   when each element runs, workers own no timing logic, offsets
   modulated with more granularity.
+- realtime shape, oz 2027-01-01: "honestly i wish there were a
+  real time design where it didnt have a granularity, there was
+  just something always polling in the background and our
+  scheduler would publish something to it when it was time to
+  run an event, so it could be true realtime, and the scheduler
+  only concerns itself with checking the timing" (apostrophe
+  normalized). appended to pending item 7.

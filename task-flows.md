@@ -186,7 +186,13 @@ of anything an item governs waits for that item.
    jumps, vm replacement, and missed-run behavior when the
    scheduler, not systemd, owns due math; whether offsets are
    declared per unit, derived deterministically from unit name,
-   or both.
+   or both. realtime shape (oz, 2027-01-01): no granularity —
+   something always resident in the background, the scheduler
+   publishes to it when an event is due, and the scheduler
+   concerns itself only with checking timing. whether that
+   resident thing polls or blocks until the next deadline is
+   part of the decision; polling at any interval is granularity
+   by another name, blocking on the earliest deadline is not.
 
 ## acceptance criteria
 
