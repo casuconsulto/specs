@@ -216,7 +216,19 @@ of anything an item governs waits for that item.
    rce service with a cron face; which units stay local to ec2
    entirely vs which require the vm agent (chat backup needs
    muse data access, so ec2 can schedule and trigger it but
-   cannot perform it).
+   cannot perform it). advertisement model (already settled
+   dec 24, applied here not reopened): the delegate core is
+   thin — relay, enumeration, capability query, ferrying bytes
+   ignorant of consumer logic. what a local delegate-agent
+   advertises is determined by extensions/adapters installed
+   with it, vendored by the service that wants to delegate:
+   kinesys on the lenovo vendors its extension, the local
+   agent presents kinesys with the capabilities that install
+   actually has (timing providers, license, cost), and
+   consumers query for capability, not machine. a task-flow
+   unit is then just another consumer: it declares the
+   capability it needs and the graph dispatches to whichever
+   delegate currently advertises it.
 
 ## acceptance criteria
 

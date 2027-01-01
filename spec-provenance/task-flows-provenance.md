@@ -90,3 +90,30 @@
   reachable, vm fetch unreachable, ec2 fetch planned/no url,
   host-reports ~27m old — the listener leg is currently the
   weak point, named in the spec item.
+- extension/advertisement model, oz 2027-01-01: local delegate
+  needs extensions/adapters determining what it advertises,
+  extensions come from the service wanting to delegate;
+  kinesys on the lenovo should already have a vendored delegate
+  extension and the local delegate-agent should present
+  kinesys with the capabilities that install advertises.
+  verified prior art: dec 24 invariant (thin core relay +
+  enumerate/query capabilities, properties vendor extensions,
+  ferry bytes ignorant); dec 31 kinesys timing-provider adapter
+  + advertisement built vm-side, lenovo agent enrolled with ec2
+  master heartbeating echo + render-stub, kinesys-render not
+  yet wired into go agent dispatch; delegate-extensions
+  installed on lenovo dec 24, dry-run only. reachability note:
+  casu delegate list: 6 delegates, 0 fetch instance(s) reachable
+  vm [fetch] presence=unreachable url=http://127.0.0.1:47835 sources=planned+registry
+    ▲ fetch instance unreachable at http://127.0.0.1:47835/capabilities: connect ECONNREFUSED 127.0.0.1:47835
+  ec2 [fetch] presence=planned sources=planned
+    ▲ no url known; not installed or not recorded
+  cloud [fetch] presence=unreachable url=http://100.67.106.48:47835 sources=planned
+    ▲ fetch instance unreachable at http://100.67.106.48:47835/capabilities: The operation was aborted due to timeout
+  flyusa-32 [fetch] presence=unreachable url=http://100.83.193.83:47835 sources=planned
+    ▲ fetch instance unreachable at http://100.83.193.83:47835/capabilities: The operation was aborted due to timeout
+  cloudzy [host-report] presence=reporting report_age=2046s
+  ec2 [host-report] presence=reporting report_age=2044s
+  tailnet: tailscale status readable but carries no peer table here probes delegate-fetch port from the vm,
+  which has no tailnet interface — timeout there is not proof
+  the lenovo is down.
