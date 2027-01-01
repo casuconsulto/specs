@@ -264,16 +264,16 @@ of anything an item governs waits for that item.
    may still complete and its receipt settles; duplicate
    receipts recorded and ignored (item 6). at-least-once
    delivery: units tolerate re-fire, exactly-once not claimed.
-   open sub-questions: capability
-   declaration — a unit names what it needs (agent judgment,
-   muse data access, a specific host) and dispatch routes by
-   capability, not by hardcoded machine; payload trust — the
-   payload references a registered unit with validated args,
-   never arbitrary shell from the wire, or the scheduler is an
-   rce service with a cron face; which units stay local to ec2
-   entirely vs which require the vm agent (chat backup needs
-   muse data access, so ec2 can schedule and trigger it but
-   cannot perform it). advertisement model (already settled
+   payload trust and capability routing settled (oz,
+   2027-01-01): dispatch payload references a registered unit
+   with validated args, never arbitrary shell from the wire.
+   a unit declares capability needs (agent judgment, muse data
+   access, a specific host) and dispatch routes to whichever
+   delegate currently advertises them; no advertiser is a
+   blocked visible status under item 2. ec2-local vs vm-agent
+   is not a hardcoded split, it falls out of capability: chat
+   backup needs muse data access, only the vm advertises it,
+   so ec2 schedules and triggers, vm performs. advertisement model (already settled
    dec 24, applied here not reopened): the delegate core is
    thin — relay, enumeration, capability query, ferrying bytes
    ignorant of consumer logic. what a local delegate-agent

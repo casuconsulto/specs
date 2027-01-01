@@ -198,3 +198,5 @@
   scheduler concerns itself only with timing.
 - item 8 lease settled, oz 2027-01-01: declared expected
   duration x2, heartbeat extends, expiry redelivers.
+- item 8 payload trust/capability settled, oz 2027-01-01:
+  registered unit + validated args only, capability-routed.
