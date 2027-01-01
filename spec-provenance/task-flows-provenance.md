@@ -146,3 +146,13 @@
   egress upstream-refused (real answer); flyusa-32 tailnet-check
   via egress timed out upstream after 30s (502) — route works,
   lenovo delegate-fetch service itself not answering.
+- polling precedent, oz 2027-01-01 recalling a vm poller for
+  mu: that was bacalima, not ransom serving. mu enqueues voice
+  jobs in gigglebitch-api on the box, vm poller claims outbound,
+  phoneme engine runs on vm (box ram cannot hold model), reply
+  posts as mu through channel-locked relay, mu token never left
+  box. failure mode on record dec 16/17: vm replacement wiped
+  poller unit in /etc, job sat queued 2.7h, watchdog cron
+  reinstalls poller after replacement. task-flow listener must
+  assume vm replacement and self-heal the same way; queue on
+  ec2 is what made the job survive.
