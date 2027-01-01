@@ -1,0 +1,239 @@
+# task flows — dependency graph over the task runner
+
+status: skeleton, 2027-01-01. flow-model sections marked pending are
+undecided and block implementation of the parts that depend on them;
+the rest is buildable shape. no implementation build call yet.
+provenance: `spec-provenance/task-flows-provenance.md`.
+language: javascript (bun), same as the runner it extends.
+
+## problem
+
+units fire on their own schedules and nothing waits on anything.
+when unit b consumes what unit a produces, the ordering lives in
+two clock times a human picked far enough apart to usually work,
+plus hope. a late, failed, or skipped a leaves b running on stale
+input, silently, and b's receipt looks identical to a good run.
+
+the fix is declared dependencies: make the units, say what each
+unit depends on, schedule only the roots, and let settlement of an
+upstream receipt trigger downstream automatically. orchestration
+becomes data in the unit files, not a person (or agent) holding
+the sequence in their head.
+
+## base: what exists (verified 2027-01-01)
+
+- task runner: `~/tasks.d/*.json` units, 60s systemd tick, dumb
+  supervisor, promise receipts (pending at start, resolved /
+  rejected on settle, summary required), composition by reference
+  (parallel/sequence children, cycle detection at load, depth cap
+  5), `casu tasks status|list|run|history`. spec:
+  `~/workspace/wake-trigger/docs/task-runner.md`.
+- five live units, all script lane: casu-doctor,
+  casu-maintenance, lyric-video-timings-ci, tunes-add-rebuild,
+  wiki-corpus-publish. no dependency edges; every unit is
+  schedule-fired.
+- composition is not dependency: a composite owns its children and
+  its receipt rolls up theirs. a dependency edge is between
+  independent units with independent schedules and owners, where
+  downstream consumes upstream's output. flows add the second
+  relation; they do not replace the first.
+
+## shape
+
+a unit file gains an optional `depends_on` list. each entry names
+an upstream unit and, optionally, what downstream needs from its
+receipt (see pending: receipt shape). a unit with `depends_on`
+and no `schedule` is a pure downstream: it never fires on a
+clock, only on settlement of its dependencies. a unit with both
+keeps its schedule as a floor or a fallback — which one is
+pending (freshness semantics).
+
+```
+chat-backup (root, scheduled daily)
+    │  receipt settles: manifest id + watermark
+    ▼
+wiki-candidates-scan (downstream, unscheduled)
+    receipt names the manifest it consumed
+```
+
+the runner tick gains one step, after reaping settled receipts:
+compute the ready set — downstream units whose dependencies have
+settled satisfactorily since their last run — and fire them the
+same way due units fire today. no new daemon, no new scheduler;
+the 60s tick is already the heartbeat, so worst-case trigger
+latency is one tick plus upstream duration. the supervisor stays
+dumb: it reads declarations and receipts, fires what is ready,
+records what happened. judgment about what a failure means stays
+in the units and their report handlers.
+
+graph validation at load, same posture as composition: unknown
+dependency name, self-dependency, and cycles are load errors
+recorded against the offending unit, never fatal to other units.
+a unit whose dependency is disabled, missing, or invalid is
+blocked, and blocked is a visible state in status, not silence.
+
+## first proving edge: chat backup → wiki candidates scan
+
+- upstream: chat backup, currently agent cron `chat-backup-daily`
+  (daily ~05:27 America/Chicago), incremental export, encrypted
+  vault-archive bundle on ec2, plaintext deleted both sides,
+  `state.json` watermarks plus manifest id/sha per run
+  (`~/workspace/chat-backup/README.md`).
+- downstream: wiki candidates scan, currently agent cron
+  `wiki-candidates-daily` (daily ~13:52), scans memory by
+  watermark, delivers candidates to the wiki candidates chat, no
+  corpus writes without promotion.
+- the edge: the scan depends on the backup. on backup settlement
+  the scan runs against that backup: it decrypts the bundle for
+  the processing run, scans the last day of chats (in addition to
+  its existing memory scan) for wiki candidates, deletes the
+  plaintext when done. encrypted-only storage, decrypt-per-run,
+  no standing cleartext corpus — the settled rule from
+  2026-12-31, applied, not reopened.
+- the scan's receipt names the manifest id and watermark it
+  consumed, so a candidate list can always be traced to the exact
+  backup it came from, and a scan that ran on yesterday's bundle
+  says so instead of looking current.
+- neither unit is a tasks.d script today; both are agent crons.
+  how agent units enter the graph is pending below and is the
+  load-bearing question for this edge. the edge is still the
+  proving case: if the model cannot express backup → scan, the
+  model is wrong, whatever it does for script units.
+
+## casu registration
+
+a flow declaration is knowledge, not just config: the graph, its
+edges, and each unit's last settlement must be queryable through
+casu (registry/kb) without reading unit files by hand, so "what
+feeds the wiki scan and when did it last actually run on fresh
+input" is a casu query with a receipt-backed answer. spec and
+rulings from the pending discussion land in casu the same day
+they settle, per standing rule; a ruling that lives only in chat
+does not exist yet.
+
+## pending: flow-model discussion
+
+each item below is undecided. the skeleton above deliberately
+does not pick. items are discussed one at a time (seq), the
+decision and its provenance are recorded here and in casu, and
+the spec is finished only after all six settle. implementation
+of anything an item governs waits for that item.
+
+1. **dependency semantics — freshness and watermark.** what makes
+   a downstream unit ready: any upstream settlement since its
+   last run, a settlement newer than the watermark it last
+   consumed, or a settlement covering a named slot/window? what
+   if upstream settles twice before downstream runs — one run on
+   the newest, or one per settlement? does a downstream unit
+   with its own schedule treat the schedule as a floor (never
+   before), a fallback (run anyway if upstream is late), or
+   lose the schedule entirely?
+2. **failure: block loudly vs run stale.** upstream rejects,
+   times out, or never settles: downstream blocks and reports,
+   runs on last-good input labeled stale, or is per-edge declared
+   (`on_upstream_failure: block | stale | skip`)? who hears about
+   a blocked downstream, and after how long does blocked become
+   its own failure?
+3. **retries.** the runner today does no auto-retry; retry logic
+   belongs in the task. does a dependency edge change that —
+   e.g. downstream blocked on a transient upstream failure
+   re-checks next tick (already implied by ready-set computation)
+   vs upstream itself being re-fired by the graph? where does
+   retry stop being the graph's business?
+4. **cycles and graph limits.** composition already caps depth at
+   5 and detects cycles at load. do dependency edges share that
+   cap, get their own, or none? are diamond shapes (two paths
+   into one downstream) one trigger or two? is a unit allowed to
+   depend on a composite, and on a unit that depends on it
+   through a composite?
+5. **agent units vs script units.** the runner's lane rule: judgment
+   inside muse requires an agent, everything else automates on
+   the system, and a task whose command spawns an agent is an
+   agent cron with extra steps, priced against the run budget.
+   the proving edge is agent → agent. candidate shapes, none
+   picked: (a) agent units as graph nodes whose settlement is a
+   receipt file the agent run writes, triggered via bidipoqo;
+   (b) the graph lives above both lanes and agent crons become
+   roots/downstreams by declaration only; (c) script-side shim
+   units that wake the agent and settle when the agent reports
+   back. whichever shape: agent runs triggered by the graph
+   count against the daily budget visibly, same as scheduled
+   ones.
+6. **receipt shape.** what a settled receipt must carry for a
+   downstream unit to consume: at minimum run id, status,
+   summary (already required), plus output references a
+   downstream can name — for the backup, manifest id, sha, and
+   watermark. is that a declared `outputs` map in the receipt,
+   free-form detail downstream parses, or per-edge declared
+   fields validated at load? what does downstream receive at
+   fire time: the receipt, a path to it, or nothing (it reads
+   state itself)?
+
+## acceptance criteria
+
+objective, checkable, each with its evidence. done means these
+pass, not approval. criteria gated on a pending item say so;
+they become checkable when that item settles, and the criterion
+text is amended then to name the settled semantics.
+
+1. **graph loads and validates.** a unit file with `depends_on`
+   naming a real unit loads; unknown name, self-dependency, and
+   a two-unit cycle each produce a recorded load error naming
+   the unit and the offending edge, and other units still fire
+   on schedule. evidence: runner test suite output plus
+   `casu tasks status` showing the error state.
+2. **downstream fires on settlement, not on a clock.** with a
+   synthetic root and downstream (script lane), settling the
+   root's receipt fires the downstream within two ticks with no
+   schedule on the downstream unit. evidence: both run records,
+   downstream start time after root settle time, downstream
+   receipt naming the root run id it consumed.
+3. **no settlement, no fire.** downstream does not run while its
+   dependency is pending, disabled, or missing, and status shows
+   it blocked with the reason named. evidence: status output
+   across at least three ticks with the dependency held pending,
+   zero downstream run records in the window.
+4. **failure behavior matches the settled rule.** (gated on
+   pending item 2.) upstream forced to reject; downstream does
+   exactly what the settled semantics say — blocks with a report,
+   or runs labeled stale — and its receipt/status says which.
+   evidence: forced-failure run records plus the report job id
+   if reporting is part of the rule.
+5. **freshness rule holds.** (gated on pending item 1.) upstream
+   settles twice before downstream can run; downstream run count
+   and consumed watermark match the settled rule. evidence: run
+   records showing consumed manifest/watermark per run.
+6. **proving edge end to end.** (gated on pending item 5.) a real
+   chat-backup settlement triggers the wiki candidates scan
+   without its 13:52 clock; the scan decrypts that bundle,
+   includes the last day of chats in candidate scanning,
+   delivers to the wiki candidates chat, deletes plaintext, and
+   its receipt names the manifest id consumed. evidence: backup
+   manifest id, scan receipt naming the same id, candidate
+   delivery in the wiki candidates chat, and no plaintext bundle
+   left on vm or ec2 after the run (checked by path listing).
+7. **budget honesty.** any agent run the graph triggers is
+   counted the same way a scheduled agent run is, visible in
+   status. evidence: status output for the proving edge showing
+   the triggered run counted, not free.
+8. **casu can answer for the graph.** a casu query returns the
+   edges, each unit's last settlement, and what the scan last
+   consumed, sourced from receipts rather than unit files alone.
+   evidence: the query and its output, cross-checked against
+   the run records on disk.
+9. **existing units untouched.** the five current script units
+   keep firing on their schedules with unchanged receipts
+   through the change. evidence: `casu tasks status` before and
+   after, same next-due cadence, no new failure streaks
+   attributable to the graph layer.
+10. **rollback is one move.** disabling the graph layer (or
+    removing `depends_on` from the proving edge and re-enabling
+    the scan's clock schedule) restores today's behavior with no
+    unit left unable to fire. evidence: rollback performed in
+    test, downstream fires on its restored schedule.
+
+subjective residue, named as subjective: whether the candidate
+quality from chat scanning is worth having, and whether the
+graph feels legible when oz reads status. neither gates done;
+both get an eyeball once the edge runs, and a bad read there is
+a new spec question, not a failed criterion.
