@@ -117,3 +117,14 @@
   tailnet: tailscale status readable but carries no peer table here probes delegate-fetch port from the vm,
   which has no tailnet interface — timeout there is not proof
   the lenovo is down.
+- correction, oz 2027-01-01: vm should have a tailnet
+  interface, that is how ssh grants connect. verified: no
+  tailnet interface inside the vm (lo + host0 only); built-in
+  client runs outside the container, enrolled as muse
+  100.126.226.97, ec2/cloud/flyusa-32 peers listed; ordinary
+  networking does not reach the tailnet, tcp goes through the
+  runtime proxy port 3130 with per-address approval, outgoing
+  only, accepts none. so casu delegate list direct-probing
+  100.x addresses bypasses the proxy and will always time out
+  from the vm — a probe bug, not lenovo state. pending item 8
+  amended: pull/subscribe is the only direction into the vm.

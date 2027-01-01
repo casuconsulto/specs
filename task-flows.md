@@ -204,8 +204,12 @@ of anything an item governs waits for that item.
    receipt back, and that receipt settles the graph on ec2.
    this is the delegate process generalized from fetch kinds to
    arbitrary system tasks. open sub-questions: push notify vs
-   listener subscribing/pulling outbound (vm inbound reachability
-   and approval-gated tailscale have both bitten before);
+   listener subscribing/pulling outbound (the vm tailnet client
+   is outgoing-only through a proxy, accepts no inbound
+   connections and hosts nothing — verified 2027-01-01 — so
+   ec2 cannot push into the vm at all; pull/subscribe is the
+   only direction, and per-address approval gates first contact
+   with each exact name/ip);
    durable queueing on ec2 when a delegate is offline, with
    lease/ack so a job is neither lost nor run twice; capability
    declaration — a unit names what it needs (agent judgment,
