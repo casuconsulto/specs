@@ -130,9 +130,11 @@ of anything an item governs waits for that item.
    events; an edge whose settlements are distinct work declares
    per-settlement and gets one run per settlement, in order.
    settlement ordering is a per-unit sequence, not wall clock.
-   still open: downstream own schedule as floor, fallback, or
-   removed (lean: removed for the proving edge, deadline alert
-   belongs to item 2).
+   downstream own schedule settled (oz, 2027-01-01): per-unit
+   declared, default removed. a pure downstream unit has no
+   clock; settlement is its only trigger. a unit may declare a
+   floor (minimum interval between runs) or fallback; fallback
+   run-stale remains governed by item 2's per-edge declaration.
 2. **failure: block loudly vs run stale. settled (oz,
    2027-01-01): block loudly default, per-edge override to
    stale or skip** (`on_upstream_failure: block | stale |

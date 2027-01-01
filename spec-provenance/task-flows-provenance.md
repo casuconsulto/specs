@@ -203,3 +203,5 @@
 - arbitrary payloads, oz 2027-01-01: eventually a unit for
   arbitrary payloads with trusted-delegate requirements; for
   now well-defined units only.
+- downstream clock settled, oz 2027-01-01: per-unit
+  declared, default removed.
