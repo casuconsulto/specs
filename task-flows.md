@@ -232,7 +232,15 @@ of anything an item governs waits for that item.
    consumers query for capability, not machine. a task-flow
    unit is then just another consumer: it declares the
    capability it needs and the graph dispatches to whichever
-   delegate currently advertises it.
+   delegate currently advertises it. dispatch shape (oz,
+   2027-01-01): a local subscriber on the vm holds an outbound
+   subscription to ec2; ec2 publishes due/ready events to that
+   subscriber, which runs script-lane units locally; anything
+   needing an agent goes through bidipoqo to wake one. publish
+   rides the subscriber connection the vm opened — ec2 still
+   never connects inbound. subscriber must self-heal after vm
+   replacement (bacalima poller precedent: unit wiped, job
+   queued safely on the box, watchdog reinstalled the poller).
 
 ## acceptance criteria
 

@@ -156,3 +156,8 @@
   reinstalls poller after replacement. task-flow listener must
   assume vm replacement and self-heal the same way; queue on
   ec2 is what made the job survive.
+- dispatch shape, oz 2027-01-01: local subscriber on the vm,
+  things publish to that subscriber to run on the vm, anything
+  needing an agent uses bidipoqo to trigger. recorded in
+  pending item 8; lease/ack, capability, and payload-trust
+  sub-questions remain open.
