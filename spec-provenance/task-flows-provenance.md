@@ -188,3 +188,7 @@
   capabilities, outputs keyed by caps in receipts. oz asked
   whether the caps pattern fits; mapping and limits recorded
   in spec item 6.
+- item 6 edges, oz asked whether caps solves it: contract/
+  negotiation/version/substitution yes; payload shape, receipt
+  authenticity, duplicate settlement, partial outputs,
+  sensitive values, retention handled separately in spec.

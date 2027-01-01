@@ -207,6 +207,18 @@ of anything an item governs waits for that item.
    its payload — receipt is the contract, state files are
    implementation. same caps pattern as delegate advertisement
    (item 8): one pattern, multiple surfaces.
+   edges caps does not solve, handled separately: payload
+   shape per capability is declared with the capability (shallow
+   types, references not blobs — outputs name artifacts, they
+   do not inline them); receipt authenticity — only the
+   dispatched run may settle its node, receipt carries run id
+   issued at dispatch, duplicate/late receipts for a settled
+   sequence are recorded and ignored; partial outputs on a
+   rejected settlement are visible but never satisfy a
+   requirement; sensitive values never ride receipts (manifest
+   ids yes, secrets/decrypted content no — receipts are
+   queryable through casu); receipt retention follows run
+   history retention, watermark state survives receipt pruning.
 7. **scheduler layer over the system scheduler.** today the
    systemd timer cadence (60s) is also the decision granularity:
    due times, offsets, and dependency-trigger latency are all
