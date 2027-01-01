@@ -145,12 +145,19 @@ of anything an item governs waits for that item.
    provenance lying by omission. deadline values per edge/unit
    remain to declare; proving-edge candidate: scan blocked 24h
    past expected backup escalates.
-3. **retries.** the runner today does no auto-retry; retry logic
-   belongs in the task. does a dependency edge change that —
-   e.g. downstream blocked on a transient upstream failure
-   re-checks next tick (already implied by ready-set computation)
-   vs upstream itself being re-fired by the graph? where does
-   retry stop being the graph's business?
+3. **retries. settled (oz, 2027-01-01): per-unit declared
+   retry, graph executes, budget-visible.** a unit may declare
+   a retry policy (attempts, backoff, which failure classes);
+   the graph re-fires per that declaration and counts attempts
+   in status; agent-unit retries price against the daily budget
+   visibly, same as scheduled runs. no declaration, no retry —
+   the graph never invents one. failure classification is the
+   unit's contract in its receipt; idempotency remains the
+   unit's problem, and declaring retry on a non-idempotent unit
+   is the declarer's call, recorded in the unit file. readiness
+   re-check each tick is separate and always on. proving edge
+   declares no retry initially: agent runs are the expensive
+   kind and neither unit classifies failures yet.
 4. **cycles and graph limits.** composition already caps depth at
    5 and detects cycles at load. do dependency edges share that
    cap, get their own, or none? are diamond shapes (two paths

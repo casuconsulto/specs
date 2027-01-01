@@ -172,3 +172,6 @@
 - pending item 2 settled, oz 2027-01-01: block loudly
   default, per-edge override stale/skip. escalation deadline
   values remain to declare per edge.
+- pending item 3 settled, oz 2027-01-01: per-unit declared
+  retry, graph executes, budget-visible. no declaration, no
+  retry. proving edge declares none initially.
