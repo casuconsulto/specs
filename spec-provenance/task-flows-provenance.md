@@ -161,3 +161,8 @@
   needing an agent uses bidipoqo to trigger. recorded in
   pending item 8; lease/ack, capability, and payload-trust
   sub-questions remain open.
+- placement dispatch settled, oz 2027-01-01: publish down the
+  connection the vm opened, with a watchdog, durable queue,
+  events requiring acknowledgement. lease/redelivery policy,
+  capability declaration, payload trust, ec2-local vs vm-agent
+  split remain open sub-questions.

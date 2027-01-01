@@ -195,7 +195,8 @@ of anything an item governs waits for that item.
    by another name, blocking on the earliest deadline is not.
 
 8. **placement: ec2 as source of truth, delegates execute.**
-   candidate shape, not decided: the scheduler and graph state
+   settled shape (oz, 2027-01-01), sub-questions below remain
+   open: the scheduler and graph state
    live on ec2, not on the muse vm — ec2 survives vm replacement
    and muse outages, and already holds the encrypted backup
    bundles. when a unit comes due or a dependency settles, ec2
@@ -203,15 +204,21 @@ of anything an item governs waits for that item.
    listener on that machine works the payload and reports its
    receipt back, and that receipt settles the graph on ec2.
    this is the delegate process generalized from fetch kinds to
-   arbitrary system tasks. open sub-questions: push notify vs
-   listener subscribing/pulling outbound (the vm tailnet client
-   is outgoing-only through a proxy, accepts no inbound
-   connections and hosts nothing — verified 2027-01-01 — so
-   ec2 cannot push into the vm at all; pull/subscribe is the
-   only direction, and per-address approval gates first contact
-   with each exact name/ip);
-   durable queueing on ec2 when a delegate is offline, with
-   lease/ack so a job is neither lost nor run twice; capability
+   arbitrary system tasks. dispatch direction is settled: ec2
+   publishes down the connection the subscriber opened (the vm
+   tailnet client is outgoing-only through a proxy, accepts no
+   inbound connections and hosts nothing — verified 2027-01-01 —
+   so ec2 cannot push into the vm at all; per-address approval
+   gates first contact with each exact name/ip). the queue on
+   ec2 is durable and events require acknowledgement: publish is
+   the fast path, the queue is truth, an unacked event is
+   redelivered on reconnect, and ack settles it — neither lost
+   nor silently dropped. a watchdog keeps the subscriber alive
+   and reinstalls it after vm replacement. open sub-questions:
+   lease duration and redelivery policy when a subscriber acks
+   late or dies mid-run (at-least-once delivery means units
+   must tolerate re-fire; exactly-once is not claimed);
+   capability
    declaration — a unit names what it needs (agent judgment,
    muse data access, a specific host) and dispatch routes by
    capability, not by hardcoded machine; payload trust — the
