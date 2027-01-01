@@ -200,3 +200,6 @@
   duration x2, heartbeat extends, expiry redelivers.
 - item 8 payload trust/capability settled, oz 2027-01-01:
   registered unit + validated args only, capability-routed.
+- arbitrary payloads, oz 2027-01-01: eventually a unit for
+  arbitrary payloads with trusted-delegate requirements; for
+  now well-defined units only.

@@ -273,7 +273,12 @@ of anything an item governs waits for that item.
    blocked visible status under item 2. ec2-local vs vm-agent
    is not a hardcoded split, it falls out of capability: chat
    backup needs muse data access, only the vm advertises it,
-   so ec2 schedules and triggers, vm performs. advertisement model (already settled
+   so ec2 schedules and triggers, vm performs. arbitrary payloads are not
+   a dispatch mode; if ever needed, they become a registered
+   unit of their own whose capability requirement is a trusted
+   delegate — the trust requirement is declared and negotiated
+   like any other, never implicit. for now: well-defined units
+   only (oz, 2027-01-01). advertisement model (already settled
    dec 24, applied here not reopened): the delegate core is
    thin — relay, enumeration, capability query, ferrying bytes
    ignorant of consumer logic. what a local delegate-agent
