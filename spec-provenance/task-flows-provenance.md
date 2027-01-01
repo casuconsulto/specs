@@ -128,3 +128,13 @@
   100.x addresses bypasses the proxy and will always time out
   from the vm — a probe bug, not lenovo state. pending item 8
   amended: pull/subscribe is the only direction into the vm.
+- egress route, oz 2027-01-01: tailnet checks can go through
+  the egress proxy even without vm tailnet membership.
+  verified: dec 31 spec amendment makes tailnet peers a
+  grantable class via the proxy host (tailnet member), exact-
+  host grants, delegate list probes routed through it, one tap
+  forever by default instead of a platform card per host. but
+  live check same day: egress route unconfigured in the vm
+  (CASU_EGRESS_URL/TOKEN unset), pending empty — so probes
+  fall back to the direct path that times out. design exists,
+  wiring/config is the gap, same shape as kinesys-render.
