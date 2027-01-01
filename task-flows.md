@@ -116,7 +116,7 @@ does not exist yet.
 each item below is undecided. the skeleton above deliberately
 does not pick. items are discussed one at a time (seq), the
 decision and its provenance are recorded here and in casu, and
-the spec is finished only after all seven settle. implementation
+the spec is finished only after all eight settle. implementation
 of anything an item governs waits for that item.
 
 1. **dependency semantics — freshness and watermark.** what makes
@@ -193,6 +193,30 @@ of anything an item governs waits for that item.
    resident thing polls or blocks until the next deadline is
    part of the decision; polling at any interval is granularity
    by another name, blocking on the earliest deadline is not.
+
+8. **placement: ec2 as source of truth, delegates execute.**
+   candidate shape, not decided: the scheduler and graph state
+   live on ec2, not on the muse vm — ec2 survives vm replacement
+   and muse outages, and already holds the encrypted backup
+   bundles. when a unit comes due or a dependency settles, ec2
+   notifies the delegate that can run it over tailscale; a
+   listener on that machine works the payload and reports its
+   receipt back, and that receipt settles the graph on ec2.
+   this is the delegate process generalized from fetch kinds to
+   arbitrary system tasks. open sub-questions: push notify vs
+   listener subscribing/pulling outbound (vm inbound reachability
+   and approval-gated tailscale have both bitten before);
+   durable queueing on ec2 when a delegate is offline, with
+   lease/ack so a job is neither lost nor run twice; capability
+   declaration — a unit names what it needs (agent judgment,
+   muse data access, a specific host) and dispatch routes by
+   capability, not by hardcoded machine; payload trust — the
+   payload references a registered unit with validated args,
+   never arbitrary shell from the wire, or the scheduler is an
+   rce service with a cron face; which units stay local to ec2
+   entirely vs which require the vm agent (chat backup needs
+   muse data access, so ec2 can schedule and trigger it but
+   cannot perform it).
 
 ## acceptance criteria
 

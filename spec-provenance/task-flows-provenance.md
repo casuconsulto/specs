@@ -67,3 +67,26 @@
   run an event, so it could be true realtime, and the scheduler
   only concerns itself with checking the timing" (apostrophe
   normalized). appended to pending item 7.
+- placement, oz 2027-01-01: scheduler on ec2, not the local
+  instance; ec2 source of truth, reaches out over tailscale to
+  notify when a job requiring tacitus needs running, listener
+  on the vm works the payload; "its ust the delegate process
+  generalized out to arbitrary system tasks" (sic). recorded
+  as pending item 8. verified same day: ec2 is canonical og
+  master, tailnet-only (dec 31 ruling, casu registry); ec2 as
+  command-and-control delegator proven dec 29 (ec2 to laptop);
+  but casu delegate list: 6 delegates, 0 fetch instance(s) reachable
+  vm [fetch] presence=unreachable url=http://127.0.0.1:47835 sources=planned+registry
+    ▲ fetch instance unreachable at http://127.0.0.1:47835/capabilities: connect ECONNREFUSED 127.0.0.1:47835
+  ec2 [fetch] presence=planned sources=planned
+    ▲ no url known; not installed or not recorded
+  cloud [fetch] presence=unreachable url=http://100.67.106.48:47835 sources=planned
+    ▲ fetch instance unreachable at http://100.67.106.48:47835/capabilities: The operation was aborted due to timeout
+  flyusa-32 [fetch] presence=unreachable url=http://100.83.193.83:47835 sources=planned
+    ▲ fetch instance unreachable at http://100.83.193.83:47835/capabilities: The operation was aborted due to timeout
+  cloudzy [host-report] presence=reporting report_age=1628s
+  ec2 [host-report] presence=reporting report_age=1625s
+  tailnet: tailscale status readable but carries no peer table here 2027-01-01 shows 0 fetch instances
+  reachable, vm fetch unreachable, ec2 fetch planned/no url,
+  host-reports ~27m old — the listener leg is currently the
+  weak point, named in the spec item.
