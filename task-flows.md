@@ -1,8 +1,12 @@
 # task flows — dependency graph over the task runner
 
-status: flow model settled 2027-01-01, all eight items decided
-with oz in seq discussion. no implementation build call yet —
-implementation waits for oz's explicit call.
+status: implemented slices 1-5, 2027-01-01 (oz build call).
+scheduler live ec2 api.casuconsulto.click/task-flows/, proving
+edge registered disabled pending activation flip (disable
+backup/scan crons, enable graph units — runbook in wake-trigger
+task-flows README slice 5). criterion 6 real end-to-end awaits
+that flip; all other criteria evidenced in slice tests/live
+checks named in README criteria audit.
 provenance: `spec-provenance/task-flows-provenance.md`.
 language: javascript (bun), same as the runner it extends.
 

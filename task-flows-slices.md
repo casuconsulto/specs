@@ -47,3 +47,13 @@ existing units migrated or explicitly left schedule-fired;
 rollback performed in test (graph disabled / edge removed +
 clock restored). doctor checks for wedged scheduler, blocked
 past deadline, unacked events. criterion 12.
+
+## landed state (2027-01-01)
+
+slice 1 adc3b7a, slice 2 b03997d deployed live, slice 3 81375e6
+deployed slice 5, slice 4 casu flows verb live, slice 5:
+proving edge registered disabled (no double-fire), dispatcher
+installed detached, doctor checks wired casu + doctor.mjs,
+rollback test green. remaining: activation flip (parent/oz) —
+disable chat-backup-daily/wiki-candidates-daily, enable graph
+units, verify next morning receipts. criterion 6 closes then.
