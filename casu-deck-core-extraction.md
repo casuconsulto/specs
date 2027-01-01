@@ -2,8 +2,10 @@
 
 provenance: `spec-provenance/casu-deck-core-extraction-provenance.md`.
 
-status: spec, 2026-12-27. not built. audit at casu-deck
-main `5e40d38`.
+status: spec, 2026-12-27; steps 1-5 built. re-audit
+2027-01-01 at casu-deck main `d006afd` (snapshot 609):
+steps 6-9 + contracts split remain, scope below. law
+restated 2027-01-01: no domain code in core.
 
 provenance: [provenance/casu-deck-core-extraction.provenance.md](provenance/casu-deck-core-extraction.provenance.md)
 
@@ -243,3 +245,80 @@ shell↔module (contracts stay the shell seam).
 - la.logia absent from `LaplayaWpf.csproj` references —
   channel-only or unbundled bug? independent of this
   spec, answer before its move.
+
+## re-audit 2027-01-01 (main d006afd)
+
+core: 91 files / 32,589 lines (was 127 / 40,522).
+contracts: 4 files / 4,365 lines (was ~2,979 in one
+file; pet/upload DTOs already split out). churn since
+2026-12-27: 101 commits, 66 touched core paths, 18
+touched contracts paths — shared-dep drag is live, not
+theoretical (a contracts+core pull rebuilt shell + all
+19 modules on 2027-01-01).
+
+domain residue by owner, lines in core:
+
+| step | chunk | lines | consumers outside owner |
+|---|---|---|---|
+| 6 | screenshots | 1,204 | core Config only |
+| 6 | themes + material | 731 | shell 7 files, la.pet |
+| 6 | toasts cluster | 789 | shell, la.lay, la.pet, core 13 |
+| 6 | logia cluster | 489 | shell, core 6 |
+| 6 | approvals cluster | 539 | shell, core 8 |
+| 7 | vim + readline | 1,841 | irc, prompt, shell |
+| 7 | keybinds cluster | 1,880 | keys, palette, shell, core |
+| 7 | jsonview/loglines/fonts/anchor/topmost | 1,090 | many |
+| 8 | OptionsRegistry + Config + ModuleSettings | 2,942 | shell 27 files, 13 modules |
+| 9 | player domain in core | ~2,870 | shell, library, search |
+| 9 | player windows + queue in shell | ~2,680 | shell-internal |
+| 10 | contracts per-module DTOs | ~half of 4,365 | every module |
+
+legitimate core (mechanism, stays): module host,
+broker engine, surfaces, dependencies, update,
+manifest, dialogue/agent view rendering, command
+dispatch, shell state, bar/tray allocators, geometry,
+proposal signing, passkey/device-auth shell service.
+
+findings that change the order:
+
+- Config.cs holds a typed section per domain
+  (e.g. `ScreenshotConfig` resolved in core), and
+  OptionsRegistry hardcodes per-module rows. every
+  step-6 move hits that coupling. step 8's
+  registration mechanism is therefore a prerequisite
+  seam, not a follow-up: modules register config
+  sections + option rows through the broker/contracts,
+  core keeps parse/registry mechanism only. order
+  becomes 8-mechanism, then 6, then 7, then 9, then 10.
+- themes/toasts are consumed by shell rendering and
+  by pet/lay: those become brokered capabilities
+  (theme catalogue apply, toast sink) in the move
+  commit, per the seam rule. toast routing owner
+  decision is still open and blocks the toasts move.
+- contracts split (step 10) decision, with churn
+  data: split. 18 contracts touches in five days,
+  each rebuilding every module, is the cost the
+  split exists to remove. per-capability contract
+  assemblies + select_components finer deps, after
+  steps 6-9 so DTO ownership is settled by the moves.
+
+acceptance, per move (objective):
+
+- moved domain types exist only in the owner module;
+  grep of core + contracts for the type names is empty
+  outside mechanism seams named in the commit.
+- behavior frozen: full ci green, test counts move
+  with the code and are reported per move.
+- publish proof: a follow-up tweak in the moved
+  module selects module-channel publish in
+  select_components, verified in ci output. a move
+  that still snapshots is not done.
+- no new hardcoded open set: registration is
+  dispatch-table/declared, unknown fails loud.
+- rollback per move is the previous snapshot; moves
+  revert independently.
+
+total remaining scope: ~14k lines of domain/primitive
+code across five moves plus the contracts split.
+that is a program, not a slice; each move ships and
+publishes independently.
