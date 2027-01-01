@@ -138,3 +138,11 @@
   (CASU_EGRESS_URL/TOKEN unset), pending empty — so probes
   fall back to the direct path that times out. design exists,
   wiring/config is the gap, same shape as kinesys-render.
+- egress configured durable 2027-01-01 on oz call: casu
+  deaa6d0, egressClientConfig env > ~/.config/casu/egress.json
+  > token file + canonical default url, tests 14/14, pushed.
+  live: remote status/pending read ok (3 grants, flyusa/cloud/
+  ec2 approved dec 31); delegate list cloud probe now returns
+  egress upstream-refused (real answer); flyusa-32 tailnet-check
+  via egress timed out upstream after 30s (502) — route works,
+  lenovo delegate-fetch service itself not answering.
