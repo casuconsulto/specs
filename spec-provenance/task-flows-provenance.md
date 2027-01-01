@@ -49,3 +49,14 @@
 - objective acceptance criteria convention: AGENTS.md + casu
   kb/conventions-process.md, surfaced gate in
   `casu conventions spec` (verified same day).
+- scheduler layer, oz 2027-01-01 in the task-flows chat: "my
+  thought was we should have our own scheduler on top of the
+  system scheduler. the system scheduler should run at the
+  lowest interval it supports then our scheduler can have its
+  own offsets and everything decided, sort of like how the
+  scheduler with markus and the orchestration layer was
+  designed." recorded as pending item 7, candidate not scope.
+  markus-era reference verified in memory: kronos/chronos,
+  nov 15 2026 — single time-based scheduler, config decides
+  when each element runs, workers own no timing logic, offsets
+  modulated with more granularity.

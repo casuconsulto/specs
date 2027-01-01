@@ -116,7 +116,7 @@ does not exist yet.
 each item below is undecided. the skeleton above deliberately
 does not pick. items are discussed one at a time (seq), the
 decision and its provenance are recorded here and in casu, and
-the spec is finished only after all six settle. implementation
+the spec is finished only after all seven settle. implementation
 of anything an item governs waits for that item.
 
 1. **dependency semantics — freshness and watermark.** what makes
@@ -168,6 +168,25 @@ of anything an item governs waits for that item.
    fields validated at load? what does downstream receive at
    fire time: the receipt, a path to it, or nothing (it reads
    state itself)?
+
+7. **scheduler layer over the system scheduler.** today the
+   systemd timer cadence (60s) is also the decision granularity:
+   due times, offsets, and dependency-trigger latency are all
+   quantized to the tick. candidate shape, not decided: the
+   system scheduler runs at the lowest interval it supports and
+   does nothing but wake/ensure the estate scheduler; the estate
+   scheduler owns the timeline — per-unit offsets and phase,
+   stagger so hourly units do not pile onto the same minute,
+   dependency readiness, next-due computation — the same split
+   as the markus-era orchestration design (kronos decided when,
+   workers decided what/where and owned no timing logic).
+   open sub-questions: wake interval vs a scheduler process that
+   sleeps until its next event with systemd as watchdog/boot
+   only; cost of spawning the tick at high frequency; clock
+   jumps, vm replacement, and missed-run behavior when the
+   scheduler, not systemd, owns due math; whether offsets are
+   declared per unit, derived deterministically from unit name,
+   or both.
 
 ## acceptance criteria
 
