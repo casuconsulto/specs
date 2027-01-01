@@ -257,11 +257,14 @@ of anything an item governs waits for that item.
    the fast path, the queue is truth, an unacked event is
    redelivered on reconnect, and ack settles it — neither lost
    nor silently dropped. a watchdog keeps the subscriber alive
-   and reinstalls it after vm replacement. open sub-questions:
-   lease duration and redelivery policy when a subscriber acks
-   late or dies mid-run (at-least-once delivery means units
-   must tolerate re-fire; exactly-once is not claimed);
-   capability
+   and reinstalls it after vm replacement. lease settled (oz,
+   2027-01-01): twice the unit's declared expected duration,
+   subscriber heartbeat extends it while the run is alive,
+   expiry redelivers. expiry is not failure — the original run
+   may still complete and its receipt settles; duplicate
+   receipts recorded and ignored (item 6). at-least-once
+   delivery: units tolerate re-fire, exactly-once not claimed.
+   open sub-questions: capability
    declaration — a unit names what it needs (agent judgment,
    muse data access, a specific host) and dispatch routes by
    capability, not by hardcoded machine; payload trust — the
