@@ -54,6 +54,8 @@ slice 1 adc3b7a, slice 2 b03997d deployed live, slice 3 81375e6
 deployed slice 5, slice 4 casu flows verb live, slice 5:
 proving edge registered disabled (no double-fire), dispatcher
 installed detached, doctor checks wired casu + doctor.mjs,
-rollback test green. remaining: activation flip (parent/oz) —
-disable chat-backup-daily/wiki-candidates-daily, enable graph
-units, verify next morning receipts. criterion 6 closes then.
+rollback test green. activation flip done 2027-01-01 same-day
+run: crons disabled, graph enabled, backup seq 1 manifest
+chat-backup-2027-01-01t18-32-29-tgz-faa248e1f7b6, scan seq 1
+consumed equal, 19 candidates delivered, budget 2. criterion 6
+closed. inverted fetch-backup-content migration owed.

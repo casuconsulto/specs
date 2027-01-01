@@ -2,11 +2,12 @@
 
 status: implemented slices 1-5, 2027-01-01 (oz build call).
 scheduler live ec2 api.casuconsulto.click/task-flows/, proving
-edge registered disabled pending activation flip (disable
-backup/scan crons, enable graph units — runbook in wake-trigger
-task-flows README slice 5). criterion 6 real end-to-end awaits
-that flip; all other criteria evidenced in slice tests/live
-checks named in README criteria audit.
+edge activated 2027-01-01: backup/scan crons disabled, graph
+units enabled, first real run backup seq 1 -> scan seq 1
+manifest consumed equal, candidates delivered, budget 2.
+criterion 6 closed. shape used was pre-inversion agent-unit;
+inverted fetch-backup-content graph migration owed, never both
+shapes firing.
 provenance: `spec-provenance/task-flows-provenance.md`.
 language: javascript (bun), same as the runner it extends.
 
