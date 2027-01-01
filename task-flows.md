@@ -219,31 +219,24 @@ of anything an item governs waits for that item.
    ids yes, secrets/decrypted content no — receipts are
    queryable through casu); receipt retention follows run
    history retention, watermark state survives receipt pruning.
-7. **scheduler layer over the system scheduler.** today the
-   systemd timer cadence (60s) is also the decision granularity:
-   due times, offsets, and dependency-trigger latency are all
-   quantized to the tick. candidate shape, not decided: the
-   system scheduler runs at the lowest interval it supports and
-   does nothing but wake/ensure the estate scheduler; the estate
-   scheduler owns the timeline — per-unit offsets and phase,
-   stagger so hourly units do not pile onto the same minute,
-   dependency readiness, next-due computation — the same split
-   as the markus-era orchestration design (kronos decided when,
-   workers decided what/where and owned no timing logic).
-   open sub-questions: wake interval vs a scheduler process that
-   sleeps until its next event with systemd as watchdog/boot
-   only; cost of spawning the tick at high frequency; clock
-   jumps, vm replacement, and missed-run behavior when the
-   scheduler, not systemd, owns due math; whether offsets are
-   declared per unit, derived deterministically from unit name,
-   or both. realtime shape (oz, 2027-01-01): no granularity —
-   something always resident in the background, the scheduler
-   publishes to it when an event is due, and the scheduler
-   concerns itself only with checking timing. whether that
-   resident thing polls or blocks until the next deadline is
-   part of the decision; polling at any interval is granularity
-   by another name, blocking on the earliest deadline is not.
-
+7. **scheduler layer over the system scheduler. settled (oz,
+   2027-01-01): hybrid — block to deadline plus watchdog poll.**
+   the estate scheduler is resident on ec2 and owns the
+   timeline: per-unit offsets/phase, dependency readiness,
+   next-due computation (markus-era split: scheduler decides
+   when, workers decide what/where, workers own no timing
+   logic). it blocks until the earliest deadline on a monotonic
+   clock — no artificial granularity — wakes early on new unit,
+   settlement, or scheduler-entry change (item 4), and
+   publishes due events into the durable queue (item 8). a
+   watchdog poll at a coarse interval checks scheduler liveness
+   and recomputes from persisted state, catching wedges and
+   clock jumps; systemd's role shrinks to boot and watchdog
+   restart. offsets declared per unit, default derived
+   deterministically from unit name so periodic units do not
+   pile onto the same minute. missed-run: overdue units fire
+   once on recovery, not once per missed slot. scheduler state
+   persists on ec2; vm replacement does not touch it.
 8. **placement: ec2 as source of truth, delegates execute.**
    settled shape (oz, 2027-01-01), sub-questions below remain
    open: the scheduler and graph state

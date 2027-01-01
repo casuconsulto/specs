@@ -192,3 +192,7 @@
   negotiation/version/substitution yes; payload shape, receipt
   authenticity, duplicate settlement, partial outputs,
   sensitive values, retention handled separately in spec.
+- pending item 7 settled, oz 2027-01-01: hybrid, block to
+  deadline plus watchdog poll. oz's realtime shape: scheduler
+  over system scheduler, no granularity, resident publisher,
+  scheduler concerns itself only with timing.
