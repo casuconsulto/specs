@@ -188,16 +188,25 @@ of anything an item governs waits for that item.
    command spawns an agent is an agent unit with extra steps
    and is priced as one. no declaration-only edges, no shim
    nodes standing in for agent units.
-6. **receipt shape.** what a settled receipt must carry for a
-   downstream unit to consume: at minimum run id, status,
-   summary (already required), plus output references a
-   downstream can name — for the backup, manifest id, sha, and
-   watermark. is that a declared `outputs` map in the receipt,
-   free-form detail downstream parses, or per-edge declared
-   fields validated at load? what does downstream receive at
-   fire time: the receipt, a path to it, or nothing (it reads
-   state itself)?
-
+6. **receipt shape. settled (oz, 2027-01-01): outputs as
+   declared capabilities, outputs keyed by capability in
+   receipts.** a unit advertises output capabilities with
+   versions (`backup.manifest@1`); a downstream edge requires
+   capabilities; load time negotiates — requirement with no
+   provider or version mismatch is a load error on that edge,
+   same class as a cycle. the receipt's outputs are keyed by
+   capability name, and a receipt missing a required advertised
+   output does not settle resolved: negotiation catches contract
+   mismatch at load, receipt validation catches a broken
+   promise at settle, both run. mandatory receipt core stays
+   small and universal: run id, per-unit sequence, status,
+   summary. optional capabilities may be advertised and absent
+   in a given receipt; an edge requiring one follows item 2
+   when absent. free-form detail rides alongside for humans,
+   unvalidated. at fire time downstream receives the receipt in
+   its payload — receipt is the contract, state files are
+   implementation. same caps pattern as delegate advertisement
+   (item 8): one pattern, multiple surfaces.
 7. **scheduler layer over the system scheduler.** today the
    systemd timer cadence (60s) is also the decision granularity:
    due times, offsets, and dependency-trigger latency are all

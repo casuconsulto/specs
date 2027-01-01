@@ -184,3 +184,7 @@
   scheduler mutation are tacitus's guardrails recorded in spec.
 - pending item 5 settled, oz 2027-01-01: agent nodes via
   bidipoqo, receipt settles, budget-visible.
+- pending item 6 settled, oz 2027-01-01: outputs as declared
+  capabilities, outputs keyed by caps in receipts. oz asked
+  whether the caps pattern fits; mapping and limits recorded
+  in spec item 6.
