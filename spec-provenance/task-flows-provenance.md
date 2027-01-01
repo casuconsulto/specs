@@ -175,3 +175,10 @@
 - pending item 3 settled, oz 2027-01-01: per-unit declared
   retry, graph executes, budget-visible. no declaration, no
   retry. proving edge declares none initially.
+- pending item 4 settled, oz 2027-01-01: cycles rejected at
+  load; a cycle should be time-bound and segregated — c
+  schedules a again if needed like the corner wakeup; ideally a
+  on a regular interval, b depends on a, c depends on b, c may
+  alter a's scheduler offset/entry. diamond one trigger when
+  all fresh. bounds/permission/receipt requirements on
+  scheduler mutation are tacitus's guardrails recorded in spec.

@@ -158,12 +158,23 @@ of anything an item governs waits for that item.
    re-check each tick is separate and always on. proving edge
    declares no retry initially: agent runs are the expensive
    kind and neither unit classifies failures yet.
-4. **cycles and graph limits.** composition already caps depth at
-   5 and detects cycles at load. do dependency edges share that
-   cap, get their own, or none? are diamond shapes (two paths
-   into one downstream) one trigger or two? is a unit allowed to
-   depend on a composite, and on a unit that depends on it
-   through a composite?
+4. **cycles and graph limits. settled (oz, 2027-01-01):
+   cycles rejected at load; recurrence is time-bound and
+   segregated, never a graph cycle.** instead of a->b->c->a,
+   the chain is a->b->c and c schedules a again if needed (the
+   corner-wakeup pattern: a run schedules its own successor).
+   preferred shape: a is scheduled at a regular interval, b
+   depends on a, c depends on b, and c may alter a's scheduler
+   offset/entry as a declared effect — bounded (offset within a
+   declared window, not arbitrary rescheduling), recorded in
+   c's receipt, visible in status. scheduler-entry mutation is
+   a declared permission on the unit, not a side effect any
+   unit may perform. diamond shapes: one trigger, downstream
+   ready when every upstream has a settlement newer than its
+   watermark. no depth cap on dependency chains (composition
+   keeps its cap 5; dependency is readiness propagation, each
+   link settles independently). depending on a composite is
+   allowed; cycle detection sees through composition.
 5. **agent units vs script units.** the runner's lane rule: judgment
    inside muse requires an agent, everything else automates on
    the system, and a task whose command spawns an agent is an
