@@ -205,3 +205,7 @@
   now well-defined units only.
 - downstream clock settled, oz 2027-01-01: per-unit
   declared, default removed.
+- escalation deadline settled, oz 2027-01-01: fixed 24h for
+  daily units, otherwise 2x upstream period, custom declarable.
+- management surface, oz 2027-01-01: wired into infra so all
+  units can be explored and managed, new ones added/defined.

@@ -144,9 +144,9 @@ of anything an item governs waits for that item.
    past a deadline — the failure surfaced is the upstream one,
    once, not downstream nagging. stale runs only where the edge
    declares it and output labels input age; unlabeled stale is
-   provenance lying by omission. deadline values per edge/unit
-   remain to declare; proving-edge candidate: scan blocked 24h
-   past expected backup escalates.
+   provenance lying by omission.    escalation deadline settled (oz, 2027-01-01): fixed 24h
+   for daily units, otherwise twice the upstream period, custom
+   deadline declarable per edge/unit.
 3. **retries. settled (oz, 2027-01-01): per-unit declared
    retry, graph executes, budget-visible.** a unit may declare
    a retry policy (attempts, backoff, which failure classes);
@@ -301,6 +301,21 @@ of anything an item governs waits for that item.
    never connects inbound. subscriber must self-heal after vm
    replacement (bacalima poller precedent: unit wiped, job
    queued safely on the box, watchdog reinstalled the poller).
+
+## management surface
+
+wired into infra, not a config directory nobody looks at (oz,
+2027-01-01): units are explorable and manageable through casu —
+list units with graph edges, last settlement, watermark,
+blocked state and reason, lease/ack state, declared
+capabilities required/advertised, retry and deadline
+declarations; drill into a unit for run history and receipts;
+add or define a new unit through the same surface, validated
+at definition time (cycle, capability negotiation, payload
+trust) before it can be scheduled. status output names source,
+scope, and freshness, and distinguishes empty, unavailable,
+and partial — a unit that cannot be reached is not a unit with
+nothing to report.
 
 ## acceptance criteria
 
