@@ -285,3 +285,8 @@ request to rebuild it.
   atlas-encoded claims; timing failures on profile not claim ledger.
 - field guide done 2027-01-02: corebump `874132c`, 568/568, relevance fixture, sync-back process lesson not atlas fact. thinking-watching + hypothesis-promotion unblocked (machine core/callbacks/field guide done).
 - hypothesis promotion done 2027-01-02 corebump `351694b`, tx tx-76c448a0e8ba, reviewer recording evidence in done spec.
+- thinking-watching done 2027-01-02: degree allowance/spent
+  recording, caveman-ultra compressed ledger, derived narration,
+  watchable recorded run with honest horizon; corebump `7973980`,
+  574/574, dev pill `corebump-mehiyi`. eyeball: watching machine
+  learn compelling or not.
