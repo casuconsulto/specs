@@ -238,3 +238,5 @@ request to rebuild it.
   yet done; this is input for that pass. devtools attach defect
   createIndexedDbTraceArchive is immediate concern, defect lane
   tx-74a515fb9ac5.
+- clarification (oz, 2027-01-01 23:47 cst): dsl environment pattern
+  means autocomplete, suggestions, highlighting, etc. in the repl.
