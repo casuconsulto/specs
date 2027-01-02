@@ -21,7 +21,15 @@ http-cache + versioning-update built loop pass 2 (9901a03
 tests 40/40), stay pending on device residues only (airplane
 get / pythonista launch sync eyeballs); those eyeballs do not
 block downstream specs judged on test/server evidence.
-typed-reads unblocked 2027-01-02.
+typed-reads built loop pass 4 (1d9896d tests 118/118; server
+casu b9b010f, deploy-budget 37fe316, tx/specs live prod +
+preview unauth 401 / paired 200 / revoke 401), judged
+pending strict 2027-01-02: stores seeded snapshot freshness
+labeled, publisher next slice, so live records not proven
+matching casu cli same-minute; blocked reasons + spec
+dependency state test-proven, live match unevidenced;
+airplane stale test-proven, device + auth'd facts residues.
+queue-explorer mockups b53c2ba at oz gate.
 
 a vendored casu module for pythonista: one client library every
 pythonista script imports to interface with casu properties, instead
@@ -53,17 +61,19 @@ ratified by oz 2027-01-01 seq. index: `pending/index.md`.
    40/40); blocked on auth-pairing (formal), stays pending on
    device airplane-get residue only.
 3. `pending/casu-module/typed-reads.md` — queue/tx/progress/spec/
-   status class-object reads. unblocked 2027-01-02:
-   error-taxonomy + property-addressing done. inherited gaps:
-   queue/status endpoint paths unproven live, doctor payload
-   carries no preview/api mount.
+   status class-object reads. built loop pass 4 (1d9896d
+   tests 118/118, tx/specs routes live prod + preview);
+   stays pending strict: seeded snapshot, publisher next
+   slice, same-minute cli match unevidenced, device
+   auth'd facts + airplane residues.
 4. `pending/casu-module/versioning-update.md` — github head sync
    changed pieces, all-or-none, rollback. built loop pass 2
    (9901a03, raw loader live 200); stays pending on pythonista
    launch sync eyeball residue only.
 5. `pending/casu-module/queue-explorer-consumer.md` — first
-   consumer acceptance, rich ui. blocked on typed-reads,
-   versioning-update.
+   consumer acceptance, rich ui. blocked on typed-reads
+   (pending pass 4), versioning-update device launch-sync
+   residue, mockup oz gate (mockups b53c2ba sketches).
 
 ## done
 

@@ -8,7 +8,8 @@ formal queue block (http-cache formally blocked on auth-pairing
 residue below); formal blocked/unblocked state stays recorded
 as-is, loop call does not rewrite it. error-taxonomy +
 property-addressing done 2027-01-02 (loop pass 3); typed-reads
-unblocked.
+built loop pass 4, judged pending strict (seeded snapshot,
+publisher next slice); queue-explorer mockups b53c2ba oz gate.
 
 1. `casu-module/auth-pairing.md` — ratified by oz 2027-01-01 seq,
    device-token pairing gate, keychain storage. device
@@ -22,15 +23,20 @@ unblocked.
    auth-pairing (formal); stays pending on device airplane-get
    residue only.
 3. `casu-module/typed-reads.md` — ratified by oz 2027-01-01 seq,
-   queue/tx/progress/spec/status class-object reads. unblocked
-   2027-01-02: error-taxonomy + property-addressing done.
-   inherited gaps: queue/status endpoint paths unproven live,
-   doctor payload carries no preview/api mount.
+   queue/tx/progress/spec/status class-object reads. built
+   loop pass 4 (1d9896d tests 118/118; server casu b9b010f,
+   deploy-budget 37fe316, tx/specs live prod + preview
+   unauth 401 / paired 200 / revoke 401); stays pending
+   strict: seeded snapshot freshness labeled, publisher
+   next slice, same-minute cli match + live blocked
+   reasons/dependency state unevidenced, device auth'd
+   facts + airplane stale residues.
 4. `casu-module/versioning-update.md` — ratified by oz 2027-01-01
    seq with auto-update amendment: github repo head sync, changed
    pieces per-file hash diff, all-or-none activation, rollback.
    built loop pass 2 (9901a03, raw loader live 200); stays
    pending on pythonista launch sync eyeball residue only.
 5. `casu-module/queue-explorer-consumer.md` — ratified by oz
-   2027-01-01 seq, first consumer rich ui acceptance. blocked on
-   typed-reads, versioning-update.
+   2027-01-01 seq, first consumer rich ui acceptance. blocked
+   on typed-reads (pending pass 4), versioning-update device
+   launch-sync residue, mockup oz gate (mockups b53c2ba).
