@@ -10,8 +10,6 @@ proves acceptance with evidence, then moves it to `../done/`.
    ratified 2027-01-01, inventory-first, unblocked.
 5. `devtools-input-and-reactive-atlas/analyzer/changed-regions.md` —
    ratified 2027-01-01 starter taxonomy, unblocked.
-8. `devtools-input-and-reactive-atlas/reactive/machine-core.md` —
-   ratified 2027-01-01 sandbox refusal tests, unblocked (devtools + speed/keyboard done).
 9. `devtools-input-and-reactive-atlas/reactive/callbacks.md` —
    ratified 2027-01-01 payload bounds, blocked.
 10. `devtools-input-and-reactive-atlas/reactive/input-procedures-events.md`

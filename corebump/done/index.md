@@ -18,3 +18,4 @@ none under this discipline yet.
 - `devtools-input-and-reactive-atlas/plain-language-accuracy.md` — done 2027-01-01 parallel lane, corebump `372594e`, tests 491/491, dev pill `corebump-unpbsp 372594e`.
 - `devtools-input-and-reactive-atlas/analyzer/scene-classification.md` — done 2027-01-02, corebump `a83f184`, tests 530/530, dev commit-serving verified.
 - `devtools-input-and-reactive-atlas/analyzer/strings.md` — done 2027-01-02, corebump `65c54dc`, tests 526/526, dev pill `corebump-fzkud5 a83f184`.
+- `devtools-input-and-reactive-atlas/reactive/machine-core.md` — done 2027-01-02, corebump `0bf4e3a`, tests 528/528, dev commit-serving verified, deploy driver orient-receipt refusal named in evidence.

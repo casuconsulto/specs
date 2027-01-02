@@ -10,7 +10,7 @@ an llm exploration prosthesis for rapidly prototyping and exploring a video game
 
 ## discrete specs
 
-1. `../../../pending/devtools-input-and-reactive-atlas/reactive/machine-core.md`
+1. `../../../done/devtools-input-and-reactive-atlas/reactive/machine-core.md`
    — pending, ratified 2027-01-01 sandbox refusal tests, blocked. growing script, hooks, priority, dual clock, budgets, sentinel.
 2. `../../../pending/devtools-input-and-reactive-atlas/reactive/callbacks.md` — reverse callbacks, tiered payload, harness tools.
 3. `../../../pending/devtools-input-and-reactive-atlas/reactive/input-procedures-events.md` — raw sequences, hybrid timing, events, procedures.

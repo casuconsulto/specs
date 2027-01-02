@@ -59,12 +59,11 @@ workspace and llm exploration prosthesis, dependency graph included.
 6. `done/devtools-input-and-reactive-atlas/analyzer/strings.md`
    — done 2027-01-02, corebump `65c54dc`, 526/526.
 
-7. `pending/devtools-input-and-reactive-atlas/reactive/machine-core.md`
-   — ratified 2027-01-01 sandbox refusal tests; unblocked (devtools + speed/keyboard done).
+7. `done/devtools-input-and-reactive-atlas/reactive/machine-core.md`
+   — done 2027-01-02, corebump `0bf4e3a`, 528/528, sandbox refusals.
 
 8. `pending/devtools-input-and-reactive-atlas/reactive/callbacks.md`
-   — ratified 2027-01-01 payload bounds; blocked on machine core
-   and analyzer.
+   — ratified 2027-01-01 payload bounds; blocked on analyzer reports only (machine core done).
 
 9. `pending/devtools-input-and-reactive-atlas/reactive/input-procedures-events.md`
     — ratified 2027-01-01 failure-kind distinction, events
