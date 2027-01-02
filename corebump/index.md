@@ -34,10 +34,9 @@ feature index:
 workspace and llm exploration prosthesis, dependency graph included.
 
 1. `proposed/devtools-input-and-reactive-atlas/analyzer/index.md`
-   — analyzer feature-set: text decode, entities, changed regions,
-   scene classification, strings as discrete specs.
+   — analyzer feature-set index; all five discrete specs pending.
 2. `proposed/devtools-input-and-reactive-atlas/reactive/index.md`
-   — reactive feature-set: machine core, callbacks, procedures, field guide, thinking, hypothesis
+   — reactive feature-set index; all six discrete specs pending.
    verification, post-run atlas promotion, watchable thinking.
 3. `proposed/devtools-input-and-reactive-atlas/plain-language-accuracy.md`
    — parked except a human-readable accuracy variant.
