@@ -155,6 +155,8 @@ tacitus during seq; ratification of each discrete spec is what settles it:
 
 ## status
 
+- reactive field guide ratified by oz 2027-01-01 22:58 cst with relevance-fixture amendment.
+
 - reactive input/procedures/events ratified by oz 2027-01-01 22:57
   cst with failure-kind distinction; oz noted events are also
   atlas-encoded and exploration starts with no notion of any.

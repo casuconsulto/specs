@@ -84,6 +84,9 @@ workspace and llm exploration prosthesis, dependency graph included.
     — ratified 2027-01-01 failure-kind distinction, events
     atlas-encoded; blocked.
 
+11. `pending/devtools-input-and-reactive-atlas/reactive/field-guide.md`
+    — with relevance fixture. awaiting work; blocked on machine core and callbacks.
+
 see `pending/index.md`.
 
 ## done
