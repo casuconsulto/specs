@@ -49,9 +49,10 @@ acceptance evidence passes.
   — pending, ratified 2027-01-01 session-only rate. inventory of existing controls,
   scheduler speed rates and audio behavior, rewind/step surfacing,
   settings-panel keyboard remapping. gamepad waits.
-- `live-analyzer.md` — live-state perception: text decode, entities,
-  changed regions, scene, strings; analysis as source of truth,
-  screen as verification.
+- `analyzer/index.md` — live-state perception feature-set: text
+  decode, entities, changed regions, scene classification, and
+  strings as discrete specs; analysis as source of truth, screen as
+  verification.
 - `reactive-atlas-machine.md` — lisp-session-shaped reactive machine,
   work/thinking/sentinel hooks, reverse llm callbacks, field guides,
   hypothesis verification, post-run atlas promotion, watchable
@@ -66,10 +67,10 @@ acceptance evidence passes.
 parent platform spec
   -> devtools-workspace
        -> speed-and-keyboard-input
-  -> live-analyzer
+  -> analyzer (text/entities/changed -> scene; text -> strings)
   -> plain-language-accuracy (parked, independent)
 
-devtools-workspace + speed-and-keyboard-input + live-analyzer
+devtools-workspace + speed-and-keyboard-input + analyzer
   -> reactive-atlas-machine
 ```
 

@@ -155,6 +155,11 @@ tacitus during seq; ratification of each discrete spec is what settles it:
 
 ## status
 
+- live analyzer split by oz ruling 2027-01-01 22:43 cst into five
+  discrete specs under `analyzer/`, a feature-set inside the
+  feature-set: text decode, entities, changed regions, scene
+  classification, strings.
+
 - speed and keyboard input ratified by oz 2027-01-01 22:41 cst,
   moved proposed → pending with session-only speed rate amendment;
   audio mode and keyboard maps persist, rate resets to 1 on load.

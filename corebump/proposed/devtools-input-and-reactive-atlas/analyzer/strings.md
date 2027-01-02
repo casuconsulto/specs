@@ -1,0 +1,33 @@
+# corebump — analyzer: strings
+
+parent project spec: `../../../../corebump.md`.
+feature index: `../index.md`. analyzer index: `index.md`.
+provenance: `../../../../spec-provenance/corebump-devtools-input-and-reactive-atlas-provenance.md`.
+
+status: proposed, draft for oz review, 2027-01-01. not build authorization; ratification of this discrete spec moves it to pending.
+
+shared invariants: every claim carries source, scope, freshness, and confidence; unknown is a valid labeled result. exported artifacts carry locations, encodings, labels, and evidence, never rom or save bytes. raw-byte drill-down is capped, logged, holder-local, and absent from default reports. screen images verify analysis; they are not the source of truth. inventory existing analyzer behavior against acceptance before implementation; build only the delta.
+
+dependencies: `text-decode.md` for encoding labels and displayed-text verification. scene classification does not block this spec.
+
+## goal
+
+record string locations and encodings from holder-local analysis, teaching future text decode without exporting raw bytes.
+
+## behavior
+
+- strings analysis records locations, encodings, and decoded text only where rights and custody allow holder-local use.
+- field-guide and atlas artifacts store locations and encodings, never raw rom bytes.
+- string-derived encoding claims are verified against displayed text decode where possible; mismatch is a labeled signal.
+
+## expectations
+
+- inventory first; existing static strings analysis is reused.
+- locations/encodings are the exportable artifact, not bytes.
+
+## acceptance
+
+- inventory lists existing strings capability as passing, partial, or missing with evidence.
+- synthetic fixtures report string locations/encodings and verify encoding claims against displayed decode.
+- mismatch fixtures produce labeled compression/custom-encoding/dynamic-text signals.
+- custody test: exported strings artifacts contain no rom/save bytes or long base64.
