@@ -8,6 +8,14 @@ status: all five discrete specs pending as of 2027-01-01. feature-set inside the
 
 the analyzer is corebump's perception layer for llm exploration: structured live-state analysis instead of raw memory or screen pixels by default. screen images verify analysis; they are not the source of truth. audio cues come later and are not in this feature-set.
 
+## analyzer ↔ atlas loop
+
+oz ruling 2027-01-01: analyzer output is atlas candidate content
+(unverified, then provisional as attempts accrue), and filled atlas
+content is analyzer prior. base notion first, fill atlas, use filled
+atlas to fill atlas more effectively. attempt ledger and entry
+states are defined in the parent spec inspection atlas section.
+
 ## discrete specs
 
 1. `../../../pending/devtools-input-and-reactive-atlas/analyzer/text-decode.md`

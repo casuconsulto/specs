@@ -23,6 +23,8 @@ record string locations and encodings from holder-local analysis, teaching futur
 
 ## expectations
 
+- atlas loop: contributes string locations/encodings as atlas candidates; consumes displayed-text verification attempts. entry state and attempt ledger per parent spec.
+
 - inventory first; existing static strings analysis is reused.
 - locations/encodings are the exportable artifact, not bytes.
 

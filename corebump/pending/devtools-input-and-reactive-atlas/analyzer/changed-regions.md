@@ -37,6 +37,8 @@ new labels are added with evidence and recorded in the feature index; consumers 
 
 ## expectations
 
+- atlas loop: contributes changed-region classifications as atlas candidates; consumes known regions as watch priors. entry state and attempt ledger per parent spec.
+
 - inventory first; existing differential watching is reused and extended, not rebuilt.
 - diff output is bounded and drill-down is explicit.
 

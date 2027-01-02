@@ -26,6 +26,8 @@ scene labels are extensible; unknown is always available and preferred over a fo
 
 ## expectations
 
+- atlas loop: contributes scene tells as atlas candidates; consumes atlas scene evidence as priors. entry state and attempt ledger per parent spec.
+
 - inventory first; any existing scene/state classification is reused.
 - no scene label without cited evidence.
 

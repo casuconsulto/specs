@@ -22,6 +22,8 @@ read displayed text from live tilemaps through a font or encoding mapping, inclu
 
 ## expectations
 
+- atlas loop: contributes mapping/mismatch claims as atlas candidates; consumes encoding candidates as priors. entry state and attempt ledger per parent spec.
+
 - mapping discovery is out of scope: this spec applies and verifies mappings; the strings spec owns inducing candidate encodings.
 
 - inventory first; existing static string/font capability is reused, not duplicated.

@@ -22,6 +22,8 @@ report who or what is on screen from sprite/oam-like live state.
 
 ## expectations
 
+- atlas loop: contributes entity identity claims as atlas candidates; consumes atlas names as priors, labeled by entry state. entry state and attempt ledger per parent spec.
+
 - snapshot-only claim: entities are reported per observation; identity persistence across time is not claimed. aspiration, not acceptance: stable-within-scene handles if they fall out naturally, recorded as such and never silently upgraded to a claim.
 
 - inventory first; existing oam/state surfaces are reused.

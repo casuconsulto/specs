@@ -1,0 +1,30 @@
+# corebump — reactive atlas machine feature index
+
+parent project spec: `../../../../corebump.md`.
+parent feature index: `../index.md`.
+provenance: `../../../../spec-provenance/corebump-devtools-input-and-reactive-atlas-provenance.md`.
+
+status: proposed, draft for oz review, 2027-01-01. feature-set inside the devtools/input/reactive-atlas feature-set. discrete specs ratify and move to pending individually.
+
+an llm exploration prosthesis for rapidly prototyping and exploring a video game world, building atlas knowledge from verified observation. analyzer is perception, reactive machine is hands and habits, field guide is working memory, atlas is verified map. screen verifies, never source of truth.
+
+## discrete specs
+
+1. `machine-core.md` — growing script, hooks, priority, dual clock, budgets, sentinel.
+2. `callbacks.md` — reverse callbacks, tiered payload, harness tools.
+3. `input-procedures-events.md` — raw sequences, hybrid timing, events, procedures.
+4. `field-guide.md` — per-game/overarching guides, embeddings, sync-back.
+5. `thinking-watching.md` — thinking degree, compressed thinking, watchable run.
+6. `hypothesis-promotion.md` — attempt ledger, provisional claims, post-run promotion.
+
+## dependency graph
+
+```text
+devtools + speed/keyboard + analyzer
+  -> machine-core
+       -> callbacks
+       -> input-procedures-events
+       -> field-guide (also callbacks)
+            -> thinking-watching (also machine-core, callbacks)
+            -> hypothesis-promotion (also machine-core, callbacks)
+```

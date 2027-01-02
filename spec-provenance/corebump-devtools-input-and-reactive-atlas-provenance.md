@@ -155,6 +155,16 @@ tacitus during seq; ratification of each discrete spec is what settles it:
 
 ## status
 
+- reactive atlas machine split 2027-01-01 into six discrete specs
+  under `reactive/`, feature-set inside the feature-set, following
+  the analyzer split pattern; oz ruled split then seq.
+
+- analyzer ↔ atlas loop and entry-state/attempt-ledger model ruled
+  by oz 2027-01-01 22:53 cst as amendment for now: unverified /
+  provisional / verified / refuted-stale, attempts success and
+  failure as provenance, per-consumer trust weighting. written into
+  parent spec, analyzer index, and pending analyzer specs.
+
 - analyzer strings ratified by oz 2027-01-01 22:50 cst, decoded
   text holder-local only; all five analyzer specs now pending.
   oz noted analyzer outputs can also be atlas content: build base

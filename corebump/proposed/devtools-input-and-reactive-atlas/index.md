@@ -53,7 +53,7 @@ acceptance evidence passes.
   decode, entities, changed regions, scene classification, and
   strings as discrete specs; analysis as source of truth, screen as
   verification.
-- `reactive-atlas-machine.md` — lisp-session-shaped reactive machine,
+- `reactive/index.md` — reactive feature-set: lisp-session-shaped reactive machine,
   work/thinking/sentinel hooks, reverse llm callbacks, field guides,
   hypothesis verification, post-run atlas promotion, watchable
   thinking.

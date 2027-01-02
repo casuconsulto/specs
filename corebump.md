@@ -298,6 +298,27 @@ stopped; same rom + same inputs = same state hash.
   disassembly labels imported as claims (addresses as facts, labels
   rewritten in our words, source recorded), user supersets shared
   back upstream, llm labeling as proposal only, never promotion.
+- entry state and attempt ledger (oz ruling 2027-01-01): everything
+  is unverified until it isn't. entries are unverified (proposed, no
+  attempt yet), provisional (at least one confirming attempt, not
+  through the promotion gate), verified (gate passed), or refuted/
+  stale (attempts failed or revision moved; kept as evidence, never
+  silently deleted). every verification attempt is provenance:
+  method, outcome success/failure/inconclusive, conditions, and what
+  would have falsified the claim. confidence derives from the
+  ledger: different-method successes outweigh repetition, poke
+  consequence outweighs correlation, decisive impossible-unless-true
+  outweighs both, failures weigh against, inconclusive is recorded
+  without weight. use/trust thresholds are per consumer: analyzer
+  priors and hook conditions may use provisional or labeled
+  unverified entries, procedures want provisional-plus, bundled and
+  public claims require verified.
+- analyzer ↔ atlas loop (oz ruling 2027-01-01): build a base notion,
+  fill the atlas with analyzer output as unverified/provisional
+  candidate entries, then use the filled atlas as analyzer priors to
+  fill the atlas more effectively. analyzer claims are atlas
+  candidates; atlas content is analyzer prior; promotion still goes
+  through the verification gate.
 - bundled entries require observe + poke both. observe: replay
   inputs, value transitions as claimed. poke: write the value, the
   game behaves as claimed. observe-only entries are labeled
