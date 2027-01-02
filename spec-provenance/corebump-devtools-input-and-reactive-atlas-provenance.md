@@ -283,3 +283,4 @@ request to rebuild it.
 - input/procedures/events done 2027-01-02: corebump `0047883`,
   557/557, dev pill `corebump-uuykxl 0047883`. events start none,
   atlas-encoded claims; timing failures on profile not claim ledger.
+- field guide done 2027-01-02: corebump `874132c`, 568/568, relevance fixture, sync-back process lesson not atlas fact. thinking-watching + hypothesis-promotion unblocked (machine core/callbacks/field guide done).

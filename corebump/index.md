@@ -68,8 +68,8 @@ workspace and llm exploration prosthesis, dependency graph included.
 9. `done/devtools-input-and-reactive-atlas/reactive/input-procedures-events.md`
     — done 2027-01-02, corebump `0047883`, 557/557.
 
-10. `pending/devtools-input-and-reactive-atlas/reactive/field-guide.md`
-    — with relevance fixture. unblocked 2027-01-02 (machine core + callbacks done).
+10. `done/devtools-input-and-reactive-atlas/reactive/field-guide.md`
+    — done 2027-01-02, corebump `874132c`, 568/568, relevance fixture.
 
 11. `pending/devtools-input-and-reactive-atlas/reactive/thinking-watching.md`
     — ratified 2027-01-01 degree recording; blocked.
