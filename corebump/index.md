@@ -65,9 +65,8 @@ workspace and llm exploration prosthesis, dependency graph included.
 8. `done/devtools-input-and-reactive-atlas/reactive/callbacks.md`
    — done 2027-01-02, corebump `f8b2697`, 552/552.
 
-9. `pending/devtools-input-and-reactive-atlas/reactive/input-procedures-events.md`
-    — ratified 2027-01-01 failure-kind distinction, events
-    atlas-encoded; blocked.
+9. `done/devtools-input-and-reactive-atlas/reactive/input-procedures-events.md`
+    — done 2027-01-02, corebump `0047883`, 557/557.
 
 10. `pending/devtools-input-and-reactive-atlas/reactive/field-guide.md`
     — with relevance fixture. unblocked 2027-01-02 (machine core + callbacks done).

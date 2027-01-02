@@ -19,3 +19,4 @@ none under this discipline yet.
 - `devtools-input-and-reactive-atlas/analyzer/scene-classification.md` — done 2027-01-02, corebump `a83f184`, tests 530/530, dev commit-serving verified.
 - `devtools-input-and-reactive-atlas/analyzer/strings.md` — done 2027-01-02, corebump `65c54dc`, tests 526/526, dev pill `corebump-fzkud5 a83f184`.
 - `devtools-input-and-reactive-atlas/reactive/machine-core.md` — done 2027-01-02, corebump `0bf4e3a`, tests 528/528, dev commit-serving verified, deploy driver orient-receipt refusal named in evidence.
+- `devtools-input-and-reactive-atlas/reactive/input-procedures-events.md` — done 2027-01-02, corebump `0047883`, tests 557/557, dev pill `corebump-uuykxl 0047883`.

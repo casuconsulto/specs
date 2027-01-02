@@ -280,3 +280,6 @@ request to rebuild it.
   sessions identified as oz. tabled: miniature atlas model, this
   mechanism as realtime RLHF. proposed spec written after seq.
 - callbacks lane done 2027-01-02 corebump f8b2697 552/552, tx tx-ecc1eb311692; field-guide unblocked.
+- input/procedures/events done 2027-01-02: corebump `0047883`,
+  557/557, dev pill `corebump-uuykxl 0047883`. events start none,
+  atlas-encoded claims; timing failures on profile not claim ledger.
