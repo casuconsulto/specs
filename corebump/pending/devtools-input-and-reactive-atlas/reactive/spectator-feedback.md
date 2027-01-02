@@ -1,7 +1,8 @@
 # corebump — reactive spectator + human feedback
 
-status: proposed, seq ratified piece by piece 2027-01-02. not build
-authorization until moved to pending.
+status: pending, seq ratified piece by piece 2027-01-02, ratified
+to pending 2027-01-02. blocked on machine-core, callbacks,
+thinking-watching, spectator substrate, casuconsulto auth.
 
 watching a reactive machine run is first-class, built on the
 spectator substrate. a spectator is a fork point, not only an
