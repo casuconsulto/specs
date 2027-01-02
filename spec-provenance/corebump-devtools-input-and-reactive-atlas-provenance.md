@@ -227,3 +227,14 @@ devtools no-rom session defect was separately exempted by oz and
 fixed/deployed on dev at `a823acd` before this draft was written;
 the devtools spec carries the invariant and regression acceptance, not a
 request to rebuild it.
+
+- console repl design input (oz, 2027-01-01 23:42 cst, for later
+  design pass, not build authorization): follow previous dsl
+  environment pattern in repl; input not plain text field, no run
+  button, enter submits, repl line takes entire width, output and
+  input same container like devtools/any repl, bounded height;
+  export/log-file/clear outside repl element; borders/buttons themed
+  or styled, buttons ruin immersion. design pass with mockups not
+  yet done; this is input for that pass. devtools attach defect
+  createIndexedDbTraceArchive is immediate concern, defect lane
+  tx-74a515fb9ac5.
