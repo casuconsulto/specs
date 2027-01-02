@@ -155,6 +155,10 @@ tacitus during seq; ratification of each discrete spec is what settles it:
 
 ## status
 
+- analyzer scene classification ratified by oz 2027-01-01 22:49 cst
+  with extensible taxonomy; blocked on its three analyzer
+  dependencies.
+
 - analyzer changed regions ratified by oz 2027-01-01 22:48 cst with
   starter taxonomy amendment; labels extensible, unknown preferred
   over forced classification.

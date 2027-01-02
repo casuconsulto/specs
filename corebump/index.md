@@ -64,6 +64,10 @@ workspace and llm exploration prosthesis, dependency graph included.
 5. `pending/devtools-input-and-reactive-atlas/analyzer/changed-regions.md`
    — ratified 2027-01-01 with starter taxonomy; unblocked.
 
+6. `pending/devtools-input-and-reactive-atlas/analyzer/scene-classification.md`
+   — ratified 2027-01-01 extensible taxonomy; blocked on text
+   decode, entities, changed regions.
+
 see `pending/index.md`.
 
 ## done

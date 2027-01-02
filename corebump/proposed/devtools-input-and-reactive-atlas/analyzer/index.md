@@ -16,7 +16,8 @@ the analyzer is corebump's perception layer for llm exploration: structured live
    — pending, ratified 2027-01-01 snapshot-only. sprite/oam entities at earned confidence.
 3. `../../../pending/devtools-input-and-reactive-atlas/analyzer/changed-regions.md`
    — pending, ratified 2027-01-01 starter taxonomy. action-window diffs, cheat-engine shape.
-4. `scene-classification.md` — battle/overworld/menu/dialogue/unknown with evidence.
+4. `../../../pending/devtools-input-and-reactive-atlas/analyzer/scene-classification.md`
+   — pending, ratified 2027-01-01 extensible taxonomy, blocked. battle/overworld/menu/dialogue/unknown with evidence.
 5. `strings.md` — string locations/encodings, never raw bytes.
 
 ## dependency graph

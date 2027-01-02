@@ -1,14 +1,14 @@
 # corebump — analyzer: scene classification
 
 parent project spec: `../../../../corebump.md`.
-feature index: `../index.md`. analyzer index: `index.md`.
+feature index: `../../proposed/devtools-input-and-reactive-atlas/index.md`. analyzer index: `../../proposed/devtools-input-and-reactive-atlas/analyzer/index.md`.
 provenance: `../../../../spec-provenance/corebump-devtools-input-and-reactive-atlas-provenance.md`.
 
-status: proposed, draft for oz review, 2027-01-01. not build authorization; ratification of this discrete spec moves it to pending.
+status: pending, ratified by oz 2027-01-01 with extensible scene taxonomy. awaiting work; blocked on text decode, entities, changed regions.
 
 shared invariants: every claim carries source, scope, freshness, and confidence; unknown is a valid labeled result. exported artifacts carry locations, encodings, labels, and evidence, never rom or save bytes. raw-byte drill-down is capped, logged, holder-local, and absent from default reports. screen images verify analysis; they are not the source of truth. inventory existing analyzer behavior against acceptance before implementation; build only the delta.
 
-dependencies: `text-decode.md`, `entities.md`, and `changed-regions.md`.
+dependencies: `text-decode.md`, `entities.md`, and `changed-regions.md` in this pending directory.
 
 ## goal
 
@@ -19,6 +19,10 @@ name the current scene — battle, overworld, menu, dialogue, or unknown — wit
 - scene labels cite the text, entity, and changed-region evidence behind them.
 - unknown is a valid labeled result; conflicting evidence is reported, not averaged into a confident label.
 - scene transitions are events with before/after labels and the evidence that changed.
+
+## starter taxonomy
+
+scene labels are extensible; unknown is always available and preferred over a forced label. starter labels: battle, overworld, menu, dialogue, title, cutscene, shop, inventory, map, loading, game-over, unknown. genre/game packs may add labels with evidence recorded in the feature index; consumers must tolerate unknown and new labels.
 
 ## expectations
 

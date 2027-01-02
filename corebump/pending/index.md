@@ -18,3 +18,6 @@ proves acceptance with evidence, then moves it to `../done/`.
    ratified 2027-01-01 snapshot-only, unblocked.
 5. `devtools-input-and-reactive-atlas/analyzer/changed-regions.md` —
    ratified 2027-01-01 starter taxonomy, unblocked.
+6. `devtools-input-and-reactive-atlas/analyzer/scene-classification.md`
+   — ratified 2027-01-01 extensible taxonomy, blocked on text
+   decode/entities/changed regions.
