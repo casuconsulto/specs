@@ -12,12 +12,13 @@ dependencies: `text-decode.md` for encoding labels and displayed-text verificati
 
 ## goal
 
-record string locations and encodings from holder-local analysis, teaching future text decode without exporting raw bytes.
+record string locations and encodings from holder-local analysis, teaching future text decode without exporting raw bytes. this spec owns mapping discovery: inducing candidate encodings from the string corpus, with confidence, for text decode to apply and verify.
 
 ## behavior
 
 - strings analysis records locations, encodings, and decoded text only where rights and custody allow holder-local use.
 - field-guide and atlas artifacts store locations and encodings, never raw rom bytes.
+- candidate encodings carry confidence and evidence; discovery success is claimed as candidates produced, not guaranteed cold-start decode.
 - string-derived encoding claims are verified against displayed text decode where possible; mismatch is a labeled signal.
 
 ## expectations

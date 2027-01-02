@@ -155,6 +155,10 @@ tacitus during seq; ratification of each discrete spec is what settles it:
 
 ## status
 
+- analyzer text decode ratified by oz 2027-01-01 22:46 cst after
+  c&c, moved proposed → pending; mapping discovery explicitly owned
+  by strings spec, text decode applies/verifies.
+
 - live analyzer split by oz ruling 2027-01-01 22:43 cst into five
   discrete specs under `analyzer/`, a feature-set inside the
   feature-set: text decode, entities, changed regions, scene

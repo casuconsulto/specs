@@ -1,10 +1,10 @@
 # corebump — analyzer: text decode
 
 parent project spec: `../../../../corebump.md`.
-feature index: `../index.md`. analyzer index: `index.md`.
+feature index: `../../proposed/devtools-input-and-reactive-atlas/index.md`. analyzer index: `../../proposed/devtools-input-and-reactive-atlas/analyzer/index.md`.
 provenance: `../../../../spec-provenance/corebump-devtools-input-and-reactive-atlas-provenance.md`.
 
-status: proposed, draft for oz review, 2027-01-01. not build authorization; ratification of this discrete spec moves it to pending.
+status: pending, ratified by oz 2027-01-01. mapping discovery is out of scope here and owned by the strings spec. awaiting work; unblocked.
 
 shared invariants: every claim carries source, scope, freshness, and confidence; unknown is a valid labeled result. exported artifacts carry locations, encodings, labels, and evidence, never rom or save bytes. raw-byte drill-down is capped, logged, holder-local, and absent from default reports. screen images verify analysis; they are not the source of truth. inventory existing analyzer behavior against acceptance before implementation; build only the delta.
 
@@ -21,6 +21,8 @@ read displayed text from live tilemaps through a font or encoding mapping, inclu
 - undecodable tiles are reported as unknown with location, never guessed into text.
 
 ## expectations
+
+- mapping discovery is out of scope: this spec applies and verifies mappings; the strings spec owns inducing candidate encodings.
 
 - inventory first; existing static string/font capability is reused, not duplicated.
 - a fresh implementer can build this without the other analyzer specs.

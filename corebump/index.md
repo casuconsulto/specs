@@ -53,6 +53,10 @@ workspace and llm exploration prosthesis, dependency graph included.
    — ratified 2027-01-01, session-only speed rate; blocked on
    devtools workspace.
 
+3. `pending/devtools-input-and-reactive-atlas/analyzer/text-decode.md`
+   — ratified 2027-01-01, mapping discovery owned by strings;
+   unblocked.
+
 see `pending/index.md`.
 
 ## done

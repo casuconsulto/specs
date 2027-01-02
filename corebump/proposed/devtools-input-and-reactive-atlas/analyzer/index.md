@@ -10,7 +10,8 @@ the analyzer is corebump's perception layer for llm exploration: structured live
 
 ## discrete specs
 
-1. `text-decode.md` — displayed tilemap/font text, dynamic menus, mismatch signals.
+1. `../../../pending/devtools-input-and-reactive-atlas/analyzer/text-decode.md`
+   — pending, ratified 2027-01-01, discovery in strings. displayed tilemap/font text, dynamic menus, mismatch signals.
 2. `entities.md` — sprite/oam entities at earned confidence.
 3. `changed-regions.md` — action-window diffs, cheat-engine shape.
 4. `scene-classification.md` — battle/overworld/menu/dialogue/unknown with evidence.

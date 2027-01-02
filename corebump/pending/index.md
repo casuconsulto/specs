@@ -12,3 +12,5 @@ proves acceptance with evidence, then moves it to `../done/`.
 2. `devtools-input-and-reactive-atlas/speed-and-keyboard-input.md` —
    ratified 2027-01-01, session-only speed rate, blocked on devtools
    workspace.
+3. `devtools-input-and-reactive-atlas/analyzer/text-decode.md` —
+   ratified 2027-01-01, discovery in strings, unblocked.
