@@ -2,8 +2,10 @@
 
 provenance: `../provenance/casu-pythonista.provenance.md`.
 
-status: spec set 2027-01-01. module-layout + auth-pairing ratified
-to pending by oz seq; remaining `proposed/` is not build
+status: spec set 2027-01-01. module-layout, auth-pairing,
+http-cache (orm amendment), error-taxonomy, property-addressing,
+typed-reads ratified to pending by
+oz seq; remaining `proposed/` is not build
 authorization. ratified specs move to
 `pending/`, implemented specs move to `done/` only with acceptance
 evidence. casu spec-system extension parked until corebump completes
@@ -25,18 +27,9 @@ no compiled dependencies.
 feature index: `proposed/casu-module/index.md` — dependency graph,
 blocked/unblocked queue.
 
-1. `proposed/casu-module/http-cache.md` — get/post, last-known-good
-   cache, as-of/stale. blocked on auth-pairing.
-2. `proposed/casu-module/error-taxonomy.md` — offline/unauthorized/
-   server/parse, never silent empty. blocked on http-cache.
-3. `proposed/casu-module/property-addressing.md` —
-   project/component@environment, generic call escape hatch.
-   blocked on http-cache.
-4. `proposed/casu-module/typed-reads.md` — queue/tx/progress/spec/
-   status reads. blocked on property-addressing, error-taxonomy.
-5. `proposed/casu-module/versioning-update.md` — module version,
+1. `proposed/casu-module/versioning-update.md` — module version,
    server-served update check. blocked on module-layout.
-6. `proposed/casu-module/queue-explorer-consumer.md` — first
+2. `proposed/casu-module/queue-explorer-consumer.md` — first
    consumer acceptance. blocked on typed-reads, versioning-update.
 
 ## pending
@@ -47,6 +40,17 @@ ratified by oz 2027-01-01 seq. index: `pending/index.md`.
    surface. unblocked.
 2. `pending/casu-module/auth-pairing.md` — device-token pairing
    gate, keychain storage. unblocked.
+3. `pending/casu-module/http-cache.md` — json transport,
+   `casu/classes/` orm layer per api property, dataclass objects,
+   last-known-good cache. blocked on auth-pairing.
+4. `pending/casu-module/error-taxonomy.md` — offline/unauthorized/
+   server/parse, never silent empty. blocked on http-cache.
+5. `pending/casu-module/property-addressing.md` —
+   project/component@environment, generic call escape hatch.
+   blocked on http-cache.
+6. `pending/casu-module/typed-reads.md` — queue/tx/progress/spec/
+   status class-object reads. blocked on property-addressing,
+   error-taxonomy.
 
 ## done
 

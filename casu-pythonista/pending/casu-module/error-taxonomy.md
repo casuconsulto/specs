@@ -1,6 +1,7 @@
 # error taxonomy — never silent empty
 
-status: proposed. dependencies: http-cache. blocked.
+status: pending, ratified by oz 2027-01-01 seq. dependencies:
+http-cache. blocked until http-cache done.
 
 expectations: closed error kinds: offline, unauthorized, server,
 parse, not_found, rate_limited. every failure raises/returns named

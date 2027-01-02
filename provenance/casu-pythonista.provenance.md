@@ -10,6 +10,17 @@ specs, proposed/pending/done, dependency graph, blocked/unblocked
 queue, acceptance evidence for done; casu spec system parked until
 corebump full cycle, follow methodology in specs repo conventions.
 
+oz seq ratifications 2027-01-01: module-layout + auth-pairing
+23:25 cst. oz 23:24 cst: specs never written blind without oz
+knowing what goes in them; no spec exists = seq discuss pieces
+first (exception tacitus-only internal). oz http-cache amendment
+23:28 cst: json in/out acceptable, closer to orm with objects,
+`casu/classes/*` per api property sensible to surface, surfaces
+for every sensible api property, tie directly into casu later
+where it makes sense, structures over mangling raw json. oz
+ratified http-cache as amended + error-taxonomy +
+property-addressing + typed-reads 23:28–23:30 cst.
+
 tacitus framing unratified: module layout, cache/error/addressing
 shapes, timeout default labeled inference in spec. pythonista
 constraints verified from omz docs/app store listing: python

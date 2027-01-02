@@ -1,9 +1,10 @@
 # typed reads — queue/tx/progress/spec/status
 
-status: proposed. dependencies: error-taxonomy,
-property-addressing. blocked.
+status: pending, ratified by oz 2027-01-01 seq. dependencies:
+error-taxonomy, property-addressing. blocked until both done.
 
-expectations: typed read functions returning structured records,
+expectations: typed read functions returning `casu/classes/`
+objects (http-cache orm layer), never raw dicts,
 status from queried records not agent liveness:
 `casu.queue()` buckets fresh/stale/recent-done/blocked with blocked
 reasons; `casu.tx(id)`, `casu.tx_list(state=None)` phase/note/last

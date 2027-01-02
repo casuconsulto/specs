@@ -1,7 +1,8 @@
 # casu module for pythonista — feature index
 
 status: proposed 2027-01-01, not build authorization.
-module-layout + auth-pairing ratified by oz 2027-01-01 seq, moved to
+module-layout, auth-pairing, http-cache (orm amendment),
+error-taxonomy, property-addressing, typed-reads ratified by oz 2027-01-01 seq, moved to
 `../../pending/casu-module/`.
 
 ## dependency graph
@@ -17,10 +18,12 @@ auth-pairing ──> http-cache ──┬─> error-taxonomy ──┐
 ## queue
 
 pending unblocked: module-layout, auth-pairing.
-proposed blocked: http-cache (auth-pairing), error-taxonomy (http-cache),
-property-addressing (http-cache), typed-reads (error-taxonomy,
-property-addressing), versioning-update (module-layout),
-queue-explorer-consumer (typed-reads, versioning-update).
+pending blocked: http-cache (auth-pairing), error-taxonomy
+(http-cache), property-addressing (http-cache), typed-reads
+(error-taxonomy, property-addressing).
+proposed blocked: versioning-update
+(module-layout), queue-explorer-consumer (typed-reads,
+versioning-update).
 
 work order is dependency order. each discrete spec carries
 expectations, dependencies, acceptance criteria objective where
