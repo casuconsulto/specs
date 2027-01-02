@@ -2,7 +2,8 @@
 
 status: proposed 2027-01-01, not build authorization.
 module-layout, auth-pairing, http-cache (orm amendment),
-error-taxonomy, property-addressing, typed-reads ratified by oz 2027-01-01 seq, moved to
+error-taxonomy, property-addressing, typed-reads, versioning-update (auto-update
+amendment) ratified by oz 2027-01-01 seq, moved to
 `../../pending/casu-module/`.
 
 ## dependency graph
@@ -20,9 +21,9 @@ auth-pairing ──> http-cache ──┬─> error-taxonomy ──┐
 pending unblocked: module-layout, auth-pairing.
 pending blocked: http-cache (auth-pairing), error-taxonomy
 (http-cache), property-addressing (http-cache), typed-reads
-(error-taxonomy, property-addressing).
-proposed blocked: versioning-update
-(module-layout), queue-explorer-consumer (typed-reads,
+(error-taxonomy, property-addressing), versioning-update
+(module-layout).
+proposed blocked: queue-explorer-consumer (typed-reads,
 versioning-update).
 
 work order is dependency order. each discrete spec carries

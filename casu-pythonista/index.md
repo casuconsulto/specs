@@ -4,7 +4,8 @@ provenance: `../provenance/casu-pythonista.provenance.md`.
 
 status: spec set 2027-01-01. module-layout, auth-pairing,
 http-cache (orm amendment), error-taxonomy, property-addressing,
-typed-reads ratified to pending by
+typed-reads, versioning-update (auto-update amendment) ratified
+to pending by
 oz seq; remaining `proposed/` is not build
 authorization. ratified specs move to
 `pending/`, implemented specs move to `done/` only with acceptance
@@ -27,9 +28,7 @@ no compiled dependencies.
 feature index: `proposed/casu-module/index.md` — dependency graph,
 blocked/unblocked queue.
 
-1. `proposed/casu-module/versioning-update.md` — module version,
-   server-served update check. blocked on module-layout.
-2. `proposed/casu-module/queue-explorer-consumer.md` — first
+1. `proposed/casu-module/queue-explorer-consumer.md` — first
    consumer acceptance. blocked on typed-reads, versioning-update.
 
 ## pending
@@ -51,6 +50,9 @@ ratified by oz 2027-01-01 seq. index: `pending/index.md`.
 6. `pending/casu-module/typed-reads.md` — queue/tx/progress/spec/
    status class-object reads. blocked on property-addressing,
    error-taxonomy.
+7. `pending/casu-module/versioning-update.md` — github head sync
+   changed pieces, all-or-none, rollback. blocked on
+   module-layout.
 
 ## done
 

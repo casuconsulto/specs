@@ -20,3 +20,7 @@ dependency graph + queue: `../proposed/casu-module/index.md`.
 6. `casu-module/typed-reads.md` — ratified by oz 2027-01-01 seq,
    queue/tx/progress/spec/status class-object reads. blocked on
    property-addressing, error-taxonomy.
+7. `casu-module/versioning-update.md` — ratified by oz 2027-01-01
+   seq with auto-update amendment: github repo head sync, changed
+   pieces per-file hash diff, all-or-none activation, rollback.
+   blocked on module-layout.
