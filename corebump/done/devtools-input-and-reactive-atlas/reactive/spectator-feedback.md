@@ -1,8 +1,7 @@
 # corebump — reactive spectator + human feedback
 
-status: pending, seq ratified piece by piece 2027-01-02, ratified
-to pending 2027-01-02. blocked on machine-core, callbacks,
-thinking-watching, spectator substrate, casuconsulto auth.
+status: done 2027-01-02. seq ratified piece by piece, ratified to
+pending, implemented with acceptance evidence below.
 
 watching a reactive machine run is first-class, built on the
 spectator substrate. a spectator is a fork point, not only an
@@ -137,3 +136,20 @@ verified-claims principals, not a live login, so done criteria
 with scopes `corebump:spectate:watch|feedback|branch|spawn`,
 wire callback + host session, prove oz session identified as oz,
 then shell spectator view.
+
+## done evidence 2027-01-02
+
+- live identity proof: oz signed in through corebump dev client,
+  `/auth/session` returned authenticated true, display oz, kind
+  human, scopes `*:*`, issuer auth.casuconsulto.click. clients
+  code-seeded corebump-dev/preview/corebump public pkce.
+- shell spectator view: spectate devtools tab, pure view model
+  `src/spectator-view.js`, auth session identity/scopes rendered
+  shape+text (protanomaly), hub state/log bounded, feedback only
+  human+scope, branch/spawn scope-gated disabled named reason.
+- tests targeted spectator-view/feedback/console/auth 29/29, full
+  suite 597/597, bundle+manifest check pass, secret scan clean.
+- corebump `8754cfb` pushed, dev deploy verified_live, commit
+  serving marker live, canonical 200 untouched.
+- eyeball residue: watch/feedback feel in real run, spawn operator
+  unconfigured named refusal until nim operator wired.
