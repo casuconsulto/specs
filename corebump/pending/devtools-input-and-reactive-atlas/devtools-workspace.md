@@ -1,11 +1,10 @@
 # corebump — devtools workspace
 
 parent project spec: `../../../corebump.md`.
-feature index: `index.md`.
+feature index: `../../proposed/devtools-input-and-reactive-atlas/index.md`.
 provenance: `../../../spec-provenance/corebump-devtools-input-and-reactive-atlas-provenance.md`.
 
-status: draft for oz review, 2027-01-01. not build authorization;
-ratification of this discrete spec is.
+status: pending, ratified by oz 2027-01-01 with inventory-first amendment. awaiting work; unblocked.
 
 dependencies: parent platform spec; existing tools/console and atlas surfaces. no dependency on speed, analyzer, or reactive machine specs.
 
@@ -86,11 +85,15 @@ derived from the runtime and is never persisted as a stale claim.
 
 ## expectations
 
+- inventory first: existing devtools behavior is inventoried against every criterion below before implementation; only the delta is built, working chrome is not rebuilt.
+
 - a fresh implementer can build this spec without loading the speed, analyzer, or reactive-machine specs.
 - panel state never claims no rom while a runtime is loaded.
 - subjective livability is oz eyeball residue, named separately from objective criteria.
 
 ## acceptance
+
+- inventory document lists each criterion as already-passing, partial, or missing, with evidence pointers; implementation scope is the partial/missing delta only.
 
 - regression test: loaded runtime with missing session and with stale
   previous-rom session renders running status and panels; missing

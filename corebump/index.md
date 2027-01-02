@@ -33,24 +33,26 @@ feature index:
 `proposed/devtools-input-and-reactive-atlas/index.md` — operator
 workspace and llm exploration prosthesis, dependency graph included.
 
-1. `proposed/devtools-input-and-reactive-atlas/devtools-workspace.md`
-   — session truth, chrome-behavior tabs, panels, minimum sizes,
-   density, phone sheet, undock, shortcuts.
-2. `proposed/devtools-input-and-reactive-atlas/speed-and-keyboard-input.md`
+1. `proposed/devtools-input-and-reactive-atlas/speed-and-keyboard-input.md`
    — existing-control inventory, speed rates/audio, rewind/step,
    settings-panel keyboard remapping.
-3. `proposed/devtools-input-and-reactive-atlas/live-analyzer.md`
+2. `proposed/devtools-input-and-reactive-atlas/live-analyzer.md`
    — text decode, entities, changed regions, scene, strings;
    analysis as source of truth, screen as verification.
-4. `proposed/devtools-input-and-reactive-atlas/reactive-atlas-machine.md`
+3. `proposed/devtools-input-and-reactive-atlas/reactive-atlas-machine.md`
    — reactive hooks, reverse llm callbacks, field guides, hypothesis
    verification, post-run atlas promotion, watchable thinking.
-5. `proposed/devtools-input-and-reactive-atlas/plain-language-accuracy.md`
+4. `proposed/devtools-input-and-reactive-atlas/plain-language-accuracy.md`
    — parked except a human-readable accuracy variant.
 
 ## pending
 
-none yet. see `pending/index.md`.
+1. `pending/devtools-input-and-reactive-atlas/devtools-workspace.md`
+   — ratified 2027-01-01 with inventory-first amendment; unblocked.
+   session truth, chrome-behavior tabs, panels, minimum sizes,
+   density, phone sheet, undock, shortcuts.
+
+see `pending/index.md`.
 
 ## done
 

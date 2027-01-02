@@ -41,7 +41,8 @@ acceptance evidence passes.
 
 ## discrete specs
 
-- `devtools-workspace.md` — session truth, chrome-behavior tabs,
+- `../../pending/devtools-input-and-reactive-atlas/devtools-workspace.md`
+  — pending, ratified 2027-01-01 inventory-first. session truth, chrome-behavior tabs,
   panel inventory/order, minimum sizes, density, phone sheet, undock,
   shortcuts and focus routing.
 - `speed-and-keyboard-input.md` — inventory of existing controls,

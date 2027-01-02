@@ -155,6 +155,10 @@ tacitus during seq; ratification of each discrete spec is what settles it:
 
 ## status
 
+- devtools workspace ratified by oz 2027-01-01 22:40 cst, moved
+  proposed → pending with tacitus inventory-first amendment accepted
+  in the same ruling.
+
 draft for oz review. not ratified, not build authorization. the
 devtools no-rom session defect was separately exempted by oz and
 fixed/deployed on dev at `a823acd` before this draft was written;
