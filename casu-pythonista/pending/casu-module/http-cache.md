@@ -1,7 +1,10 @@
 # http client + last-known-good cache + orm class layer
 
 status: pending, ratified by oz 2027-01-01 seq with orm amendment.
-dependencies: auth-pairing. blocked until auth-pairing done.
+dependencies: auth-pairing. blocked until auth-pairing done
+(formal; auth residue icloud listing grep remains named).
+loop pass 2 proceeds on oz explicit loop call regardless of
+formal queue block.
 
 expectations: transport is json, acceptable as wire format only.
 `casu.get(path, params=None)`, `casu.post(path, json)` over

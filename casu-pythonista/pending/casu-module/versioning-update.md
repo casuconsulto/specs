@@ -1,7 +1,8 @@
 # versioning + auto-update sync
 
 status: pending. ratified by oz 2027-01-01 seq, auto-update
-amendment. dependencies: module-layout. blocked.
+amendment. dependencies: module-layout (done 2027-01-01
+23:47 cst airplane import). unblocked.
 
 expectations: module lives in a github repo, no artifact build.
 dumb loader in pythonista checks repo head at launch, syncs down

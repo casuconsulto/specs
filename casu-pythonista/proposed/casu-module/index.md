@@ -1,17 +1,21 @@
 # casu module for pythonista — feature index
 
-status: all eight discrete specs ratified by oz 2027-01-01 seq,
-pending. proposed empty.
-module-layout, auth-pairing, http-cache (orm amendment),
-error-taxonomy, property-addressing, typed-reads, versioning-update (auto-update
-amendment), queue-explorer-consumer ratified by oz 2027-01-01 seq, moved to
-`../../pending/casu-module/`.
+status: all eight discrete specs ratified by oz 2027-01-01 seq.
+proposed empty. module-layout done 2027-01-01 (airplane-mode
+import works 23:47 cst, oz device); seven pending in
+`../../pending/casu-module/`, done in `../../done/casu-module/`.
+auth-pairing stays pending: residue icloud listing grep named,
+device pairing True 23:45 cst.
+
+loop pass 2 proceeds on oz explicit loop call regardless of
+formal queue block; formal blocked/unblocked below unchanged
+by the loop call.
 
 ## dependency graph
 
 ```
-module-layout ──┬─> versioning-update ──┐
-                │                       │
+module-layout (done) ──> versioning-update ──┐
+                                             │
 auth-pairing ──> http-cache ──┬─> error-taxonomy ──┐
                               │                    ├─> typed-reads ──> queue-explorer-consumer
                               └─> property-addressing ┘
@@ -19,13 +23,15 @@ auth-pairing ──> http-cache ──┬─> error-taxonomy ──┐
 
 ## queue
 
-pending unblocked: module-layout, auth-pairing.
-pending blocked: http-cache (auth-pairing), error-taxonomy
+done: module-layout.
+pending unblocked: auth-pairing (residue icloud listing grep),
+versioning-update (module-layout done).
+pending blocked: http-cache (auth-pairing; loop pass 2 proceeds
+on oz explicit loop call regardless), error-taxonomy
 (http-cache), property-addressing (http-cache), typed-reads
-(error-taxonomy, property-addressing), versioning-update
-(module-layout), queue-explorer-consumer (typed-reads,
-versioning-update).
-proposed: none. seq complete, all eight pending.
+(error-taxonomy, property-addressing), queue-explorer-consumer
+(typed-reads, versioning-update).
+proposed: none.
 
 work order is dependency order. each discrete spec carries
 expectations, dependencies, acceptance criteria objective where

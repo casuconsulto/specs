@@ -1,7 +1,7 @@
 # module layout + import surface
 
-status: pending, ratified by oz 2027-01-01 seq. dependencies: none.
-awaiting work; unblocked.
+status: done 2027-01-01, ratified by oz 2027-01-01 seq.
+dependencies: none. all acceptance met, evidence below.
 
 expectations: single package `casu/` in pythonista icloud folder,
 synced, imported as `import casu` by any script. layout:
@@ -28,3 +28,11 @@ pythonista, `casu/` package placed in pythonista folder and
 imported on device (pairing flow ran from it). icloud placement
 + import satisfied. residue: airplane-mode import proof still
 owed. stays pending on that named residue only.
+
+device evidence 2027-01-01 23:47 cst: oz airplane-mode import
+works on device — `import casu` / version with network off
+satisfied, airplane residue cleared. all acceptance met:
+import + version network off on device (23:47), icloud
+placement (23:45), second consumer imports same module
+unmodified + tests 9/9 (loop pass 1, fb1a2ae). moved
+pending -> done. versioning-update unblocked by this.
