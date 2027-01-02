@@ -108,9 +108,11 @@ surface, tx is the record, output mostly not stored.
   `casu tx bypasses`); destructive/deploy/git-publication
   refuse without tx with remedy; explicit override recorded
   with reason, never invisible.
-- display warnings via injecting a warning into STDOUT
-flanked with a sentinel value so it can be 
-mechanicaly extracted for logging purposes.
+- OPEN, excluded from partial build: bypass warning
+  presentation. recording/counting above is built; how the
+  warning is presented is not designed or implemented in
+  this slice and stays an open question for oz. acceptance
+  below that depends on presentation does not pass yet.
 
 current-state delta (audit tx `tx-7e7097683078`): cash
 recorded every command to local `history.jsonl` raw and
