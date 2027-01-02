@@ -40,19 +40,44 @@ prefix tree. contract v26.
   sequence that is both a command and a prefix, a
   duplicate sequence, an unknown step, a prefix
   with no children, or a root prefix colliding with
-  a registered chord all surface in the registration
-  report and the resolve errors.
+  a registered default chord all surface in the
+  registration report and the resolve errors. the
+  one exception is a local custom bind, below: it
+  shadows, it does not error.
+- local custom binds shadow modal defaults. a
+  custom ini override wins per slug: that slug
+  fires on the custom chord or sequence exactly as
+  written, kept literal — never rebased onto a
+  rebound ancestor, never rewritten into the tree —
+  and its modal default sequence does not also
+  fire. shadowing is per slug, not whole-tree:
+  slugs without a custom override keep their modal
+  defaults.
+- a custom chord equal to the resolved root
+  prefix (`win+/` by default) stands: it fires as
+  the ordinary chord it was written as, and the
+  modal tree stands down — it does not arm on that
+  chord, never steals it, and the stand-down is
+  named in the registration report and the resolve
+  output (the custom slug, the chord, and the tree
+  stood down), never silent. the tree stays down
+  until `modal-prefix` is rebound to a free chord;
+  custom literal binds outside the tree keep
+  firing while it is down.
 
 ## the prefix: win+/
 
 `win+/` is free in the deck: no default bind uses
 it (`ctrl+alt+win+/` is the palette, `ctrl+alt+/`
 is the cheat sheet; both are different chords and
-stay). windows itself claims `win+/` for IME
-reconversion. that is a real conflict, named here
-and in the known-combo note: while la.keys holds
-the hook, `win+/` arms the tree and IME
-reconversion does not fire. the prefix is an
+stay). a local custom bind may already claim it;
+then the custom chord stands and the modal tree
+stands down named, per the law above. windows
+itself claims `win+/` for IME reconversion. that
+is a real conflict, named here and in the
+known-combo note: absent a custom claim, while
+la.keys holds the hook, `win+/` arms the tree and
+IME reconversion does not fire. the prefix is an
 ordinary rebindable slug (`modal-prefix`), so
 moving it is one ini line; a registration/hook
 failure names the chord instead of dying silent.
@@ -122,7 +147,10 @@ in the defaults, not only in tests.
   la.keys low-level hook (same lane as hold binds,
   suppressing). its terminal key is swallowed;
   modifiers are never swallowed. auto-repeat of the
-  prefix does not re-arm or extend.
+  prefix does not re-arm or extend. when a custom
+  chord claims the root prefix, the tree is stood
+  down: the hook does not arm or swallow for the
+  tree, and the custom chord fires untouched.
 - descent: each next key-down is one step. modifier
   keys alone are not steps; the step carries the
   held modifier set (shift+f is a different step
@@ -169,8 +197,13 @@ in the defaults, not only in tests.
   to the old semantic default is removed on load
   with a logged note (the sequence default takes
   over; ini stays minimal). a custom override —
-  chord or sequence — is kept exactly as written
-  and keeps firing. `modal-prefix`,
+  chord or sequence — is kept literal, exactly as
+  written, keeps firing, and shadows that slug's
+  modal default, which does not also fire. a
+  custom chord equal to the root prefix (`win+/`
+  by default) likewise stands, with the modal tree
+  stood down named and never stealing it, per the
+  law above. `modal-prefix`,
   `mode-player`, `mode-approvals`, and
   `modal-volume` are ordinary slugs in `[keys]`;
   rebinding a prefix moves its whole subtree
@@ -197,11 +230,15 @@ objective, checkable:
    first step, bare/modified later steps, bogus
    steps refused); tree build (duplicate sequence,
    command-and-prefix, orphan prefix, root
-   collision named); state machine (arm, descend
-   nested, modal fire disarms, mode fire stays,
-   modal-in-mode returns to mode, esc pops one
-   level, esc at root closes, timeout closes and
-   the late key passes, unknown step closes +
+   collision with a default chord named; root
+   collision with a custom chord stands the tree
+   down named, the custom chord fires, and the
+   tree never arms on or steals it); state machine
+   (arm, descend nested, modal fire disarms, mode
+   fire stays, modal-in-mode returns to mode, esc
+   pops one level, esc at root closes, timeout
+   closes and the late key passes, unknown step
+   closes +
    swallows + names, repeat fires once, indicator
    text carries path + children).
 2. defaults test: no default display starts with
@@ -213,8 +250,16 @@ objective, checkable:
    errors.
 3. migration test: ini `sem-search=ctrl+alt+win+f`
    is stripped with a note; `sem-search=ctrl+alt+s`
-   survives; rebinding `modal-prefix` rebases
-   children without their own override.
+   survives literal, fires, and shadows the modal
+   default (`win+/ f` no longer fires search),
+   while uncustomized slugs keep their defaults; a
+   custom sequence override is kept literal, not
+   rebased; a custom chord equal to `win+/` stands
+   and fires with the modal tree stood down named,
+   never arming on or stealing it, and custom
+   literal binds outside the tree still fire;
+   rebinding `modal-prefix` rebases children
+   without their own override.
 4. hook/engine tests: prefix arms via hook feed,
    steps dispatch through the engine, unregister
    disarms + clears indicator, registration report
