@@ -18,7 +18,13 @@ deploy-budget 37fe316, tx/specs live prod + preview unauth
 2027-01-02: seeded snapshot freshness labeled, publisher
 next slice, same-minute cli match unevidenced, device
 auth'd facts + airplane residues. queue-explorer mockups
-b53c2ba at oz gate.
+b53c2ba approved oz 2027-01-02 01:06 cst; explorer built
+casu-pythonista a15e115 tests 142/142 grep clean;
+dispatcher sober-counts 1.5.0 casu 46693a8 live prod +
+preview pinned sha match, pythonista url, install shim;
+tx/specs tabs named not_found (inference routes); stays
+pending device residue widget tap / ui eyeball / airplane
+stale.
 
 loop pass 2 proceeded on oz explicit loop call regardless of
 formal queue block; formal blocked/unblocked below unchanged
@@ -31,9 +37,8 @@ module-layout (done) ──> versioning-update (pending, device residue) ──�
                                                                       │
 auth-pairing ──> http-cache ──┬─> error-taxonomy (done) ──┐           │
  (pending,       (pending,    │                           ├─> typed-reads ──> queue-explorer-consumer
-  icloud grep)    device      └─> property-addressing ───┘    (pending pass4)  (blocked: typed,
-                  residue)         (done)                                       versioning device,
-                                                                                 mockup oz gate)
+  icloud grep)    device      └─> property-addressing ───┘    (pending pass4)  (built a15e115,
+                  residue)         (done)                                       device residue)
 ```
 
 ## queue
@@ -45,9 +50,12 @@ live; pending strict on publisher slice + same-minute cli
 match + device auth'd facts/airplane), versioning-update
 (built, residue pythonista launch sync eyeball).
 pending blocked: http-cache (auth-pairing formal; built loop
-pass 2, residue device airplane get), queue-explorer-consumer
-(typed-reads pending pass 4, versioning-update device
-launch-sync residue, mockup oz gate b53c2ba).
+pass 2, residue device airplane get).
+pending built, device residue: queue-explorer-consumer
+(mockups b53c2ba approved oz 2027-01-02 01:06 cst, built
+a15e115 tests 142/142 grep clean, dispatcher sober-counts
+1.5.0 casu 46693a8 live prod + preview; residue widget
+tap / ui eyeball / airplane stale).
 proposed: none.
 
 work order is dependency order. each discrete spec carries

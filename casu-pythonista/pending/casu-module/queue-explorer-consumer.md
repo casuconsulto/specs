@@ -1,11 +1,11 @@
 # queue explorer — first consumer
 
-status: pending. ratified by oz 2027-01-01 seq.
-dependencies: typed-reads, versioning-update. blocked:
-typed-reads pending pass 4 strict judgment (seeded snapshot,
-publisher next slice, device residues — see typed-reads.md);
-versioning-update device residue (pythonista launch sync
-eyeball); mockup oz gate (mockups b53c2ba, below).
+status: pending. ratified by oz 2027-01-01 seq. built
+2027-01-02 (below); stays pending on device residue only:
+widget tap opens explorer, ui eyeball, airplane-mode stale
+label. dependencies: typed-reads, versioning-update (both
+still pending on their own residues — see their specs);
+mockup oz gate cleared 2027-01-02 01:06 cst.
 
 expectations: pythonista rich ui opened from ios queue widget tap
 (url scheme), mobile-first tabs/panes, no card-stack default,
@@ -26,10 +26,13 @@ build (process evidence).
 evidence / gate state 2027-01-02: ui discussion mockups
 casuconsulto/casu-pythonista b53c2ba (mockups html, 7
 phone frames, synthetic data labeled, shape+label+border
-never color alone) — sketches for oz approval/steer, not
-the build, not shipped presentation. presentation build
-does not start until oz approves a direction at that gate
-(acceptance process evidence owed). queue state: blocked
-on typed-reads (pending, above), versioning-update device
-launch-sync residue, and the mockup oz gate; no one of the
-three clearing alone unblocks the build.
+never color alone) approved by oz 01:06 cst — acceptance
+process evidence (mockup approved before presentation
+build) met. explorer built casu-pythonista a15e115, tests
+142/142, consumer source grep clean (no requests/keychain/
+urllib imports). dispatcher sober-counts 1.5.0, casu
+46693a8, live prod + preview, pinned sha matches,
+pythonista url, install shim in place. tx/specs tabs named
+not_found — inference routes, rendered named not silent.
+stays pending: device residue widget tap / ui eyeball /
+airplane-mode stale label, none yet evidenced on device.

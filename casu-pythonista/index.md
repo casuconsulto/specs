@@ -29,7 +29,13 @@ labeled, publisher next slice, so live records not proven
 matching casu cli same-minute; blocked reasons + spec
 dependency state test-proven, live match unevidenced;
 airplane stale test-proven, device + auth'd facts residues.
-queue-explorer mockups b53c2ba at oz gate.
+queue-explorer mockups b53c2ba approved oz 2027-01-02
+01:06 cst; explorer built casu-pythonista a15e115 tests
+142/142 grep clean; dispatcher sober-counts 1.5.0 casu
+46693a8 live prod + preview pinned sha match, pythonista
+url, install shim; tx/specs tabs named not_found
+(inference routes); stays pending device residue widget
+tap / ui eyeball / airplane stale.
 
 a vendored casu module for pythonista: one client library every
 pythonista script imports to interface with casu properties, instead
@@ -71,9 +77,11 @@ ratified by oz 2027-01-01 seq. index: `pending/index.md`.
    (9901a03, raw loader live 200); stays pending on pythonista
    launch sync eyeball residue only.
 5. `pending/casu-module/queue-explorer-consumer.md` — first
-   consumer acceptance, rich ui. blocked on typed-reads
-   (pending pass 4), versioning-update device launch-sync
-   residue, mockup oz gate (mockups b53c2ba sketches).
+   consumer acceptance, rich ui. mockups b53c2ba approved
+   oz 2027-01-02 01:06 cst; built a15e115 tests 142/142
+   grep clean, dispatcher sober-counts 1.5.0 casu 46693a8
+   live prod + preview; stays pending device residue
+   widget tap / ui eyeball / airplane stale.
 
 ## done
 

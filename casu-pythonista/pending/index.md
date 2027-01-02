@@ -9,7 +9,9 @@ residue below); formal blocked/unblocked state stays recorded
 as-is, loop call does not rewrite it. error-taxonomy +
 property-addressing done 2027-01-02 (loop pass 3); typed-reads
 built loop pass 4, judged pending strict (seeded snapshot,
-publisher next slice); queue-explorer mockups b53c2ba oz gate.
+publisher next slice); queue-explorer mockups b53c2ba
+approved oz 2027-01-02 01:06 cst, built a15e115 tests
+142/142, stays pending device residue.
 
 1. `casu-module/auth-pairing.md` — ratified by oz 2027-01-01 seq,
    device-token pairing gate, keychain storage. device
@@ -37,6 +39,11 @@ publisher next slice); queue-explorer mockups b53c2ba oz gate.
    built loop pass 2 (9901a03, raw loader live 200); stays
    pending on pythonista launch sync eyeball residue only.
 5. `casu-module/queue-explorer-consumer.md` — ratified by oz
-   2027-01-01 seq, first consumer rich ui acceptance. blocked
-   on typed-reads (pending pass 4), versioning-update device
-   launch-sync residue, mockup oz gate (mockups b53c2ba).
+   2027-01-01 seq, first consumer rich ui acceptance.
+   mockups b53c2ba approved oz 2027-01-02 01:06 cst; built
+   casu-pythonista a15e115 tests 142/142 grep clean;
+   dispatcher sober-counts 1.5.0 casu 46693a8 live prod +
+   preview pinned sha match, pythonista url, install shim;
+   tx/specs tabs named not_found (inference routes); stays
+   pending device residue widget tap / ui eyeball /
+   airplane stale.
