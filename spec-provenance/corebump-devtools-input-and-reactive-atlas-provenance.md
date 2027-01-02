@@ -262,3 +262,11 @@ request to rebuild it.
   gamemaker gml (oz knows neither puredata nor unity well).
 - visual programming environment is a plugin, not built-in feature
   (oz, 2027-01-01 23:51 cst).
+- spectator-feedback seq (oz, 2027-01-02): watch reactive machine
+  first-class on spectator substrate; server baseline roms,
+  spectators branch hypotheses, branch-off-llm option, framebuffer
+  plus state access branches; NIM liberal limits shrink quota
+  concerns; human feedback elicited/provided in session, none of it
+  applies with no human in loop; integrate casuconsulto auth so oz
+  sessions identified as oz. tabled: miniature atlas model, this
+  mechanism as realtime RLHF. proposed spec written after seq.

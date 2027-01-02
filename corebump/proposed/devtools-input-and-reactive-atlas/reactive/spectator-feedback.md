@@ -1,0 +1,111 @@
+# corebump — reactive spectator + human feedback
+
+status: proposed, seq ratified piece by piece 2027-01-02. not build
+authorization until moved to pending.
+
+watching a reactive machine run is first-class, built on the
+spectator substrate. a spectator is a fork point, not only an
+audience. human feedback can be elicited and provided during a
+session when a human is in the loop.
+
+## live watch surface
+
+- spectator substrate framebuffer deltas, game screen plus machine
+  state side by side: hooks firing, hypotheses proposed/tested,
+  thinking notions, atlas candidate state changes, budget and dual
+  clock.
+- join mid-run: state sync plus bounded log tail, then stream.
+  late joiner shape follows netplay spectate.
+- consumers: oz and other llms, same surface.
+- retention bounded with honest horizon, same discipline as trace
+  retention.
+
+## branch from spectator
+
+- server baseline run: machine runs a rom from the server library,
+  authoritative branch. spectators watch framebuffer plus machine
+  state.
+- any permitted spectator, human or llm, branches from current
+  state: snapshot plus machine image plus hypothesis charter.
+  branch is a new session, own machine image seeded from parent,
+  own budget, parent pointer and branch point hash recorded.
+- branch-off-llm: spawn an llm operator on the branch with the
+  hypothesis as charter — test this claim, explore that route.
+  results return as attempt-ledger entries and field-guide notes to
+  the parent. state never merges; evidence merges.
+- framebuffer-only spectator branches when given state access:
+  snapshot is state, framebuffer is view. branch needs snapshot
+  plus rom identity hash; rom resolves from server library by hash,
+  never transferred to the spectator.
+- custody: server roms are the operator's deposited library, branch
+  sessions run server-side holder-local, exports are map/evidence
+  only.
+- branch tree is the exploration graph: parent run, hypothesis
+  branches, verdicts, dead ends recorded.
+- branch llm operators default to cheap liberal-limit inference
+  (NIM class, oz 2027-01-02: effectively unlimited inference shrinks
+  quota concerns heavily, does not eliminate them). parent run and
+  promotion review may use stronger models. remaining constraints
+  are state-side: branch snapshot storage/eviction, falsifiable
+  charter shape, evidence merge quality under repetition (attempt
+  weighting: different-method over repetition).
+
+## human feedback layer
+
+- elicited feedback: machine asks — hypothesis plausible, scene
+  label right, stuck/hint — human answers in place. answer enters
+  the machine as labeled human input, provenance distinct from llm
+  and analyzer claims.
+- unsolicited steer: queued as suggestion/thinking input. machine
+  decides; not direct control. human advises, machine acts, unless
+  human explicitly takes input.
+- approval gates: promote provisional claim, commit definition,
+  spend budget — human action recorded as reviewer in attempt
+  ledger / promotion record.
+- pause/inject: human pauses machine, injects raw input sequence,
+  resumes. branch-local evidence, labeled, log append-only.
+- async default. blocking only when machine declares it cannot
+  proceed usefully.
+- feedback weight by kind: human observation strong, human guess is
+  a prior only.
+- no human in the loop = no elicitation (oz, 2027-01-02). machine
+  does not queue asks into the void or block waiting; feedback layer
+  is absent, approval gates fall back to post-run reviewer.
+  presence is detected, not assumed.
+
+## permissions, auth, surface
+
+- watch permission, feedback permission, branch permission, and
+  spawn-llm permission are separate grants.
+- integrate with the casuconsulto auth scheme (oz, 2027-01-02) so
+  oz's sessions are identified as oz. feedback/approval provenance
+  carries authenticated identity, not a claimed name.
+- oz full access first; spectators read-only by default; branch and
+  spawn granted explicitly.
+- shell spectator view first; phone follows on the same stream.
+
+## dependencies
+
+machine-core, callbacks, thinking-watching, netplay spectator
+substrate, casuconsulto auth. analyzer reports enrich machine
+state view but are not a hard dependency of watching.
+
+## acceptance sketch
+
+- join mid-run spectator sees game plus machine state, stream
+  continues, horizon labeled.
+- branch from spectator state runs independently; parent
+  unaffected; evidence returns, state does not merge.
+- branch-off-llm with hypothesis charter returns verdict evidence.
+- elicited ask answered by authenticated human enters machine with
+  human provenance; no-human session elicits nothing and never
+  blocks on feedback.
+- permission matrix: watch-only spectator cannot feedback, branch,
+  or spawn; refusals named.
+- custody: no rom bytes to spectator, exports evidence only.
+
+## tabled
+
+miniature model for atlas-building in general, this mechanism as
+realtime RLHF: human feedback plus branch verdicts as training
+signal. future date, not scope here (oz, 2027-01-02).
