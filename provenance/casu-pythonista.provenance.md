@@ -25,7 +25,8 @@ oz versioning amendment 23:31–23:32 cst: auto-updating apparatus
 like everything else, casu-deck shape sync down changes as needed
 for pieces that change, no artifact needed, github repo head
 moved sync new head without much worry. ratified as amended
-23:32 cst.
+23:32 cst. oz ratified queue-explorer-consumer 23:32 cst; seq
+complete, all eight pending.
 
 tacitus framing unratified: module layout, cache/error/addressing
 shapes, timeout default labeled inference in spec. pythonista

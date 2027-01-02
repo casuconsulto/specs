@@ -1,7 +1,7 @@
 # queue explorer — first consumer
 
-status: proposed. dependencies: typed-reads, versioning-update.
-blocked.
+status: pending. ratified by oz 2027-01-01 seq.
+dependencies: typed-reads, versioning-update. blocked.
 
 expectations: pythonista rich ui opened from ios queue widget tap
 (url scheme), mobile-first tabs/panes, no card-stack default,

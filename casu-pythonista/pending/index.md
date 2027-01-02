@@ -24,3 +24,6 @@ dependency graph + queue: `../proposed/casu-module/index.md`.
    seq with auto-update amendment: github repo head sync, changed
    pieces per-file hash diff, all-or-none activation, rollback.
    blocked on module-layout.
+8. `casu-module/queue-explorer-consumer.md` — ratified by oz
+   2027-01-01 seq, first consumer rich ui acceptance. blocked on
+   typed-reads, versioning-update.
