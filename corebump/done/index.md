@@ -14,3 +14,4 @@ none under this discipline yet.
 - `devtools-input-and-reactive-atlas/analyzer/changed-regions.md` — done 2027-01-01, corebump `c086a6d`, dev pill `corebump-t6fzqp c086a6d`.
 - `devtools-input-and-reactive-atlas/analyzer/entities.md` — done 2027-01-01, snapshot oam entities, corebump `9756f05`.
 - `devtools-input-and-reactive-atlas/analyzer/text-decode.md` — done 2027-01-01, corebump `40ad909`, tests 497/497, dev commit-serving verified.
+- `devtools-input-and-reactive-atlas/speed-and-keyboard-input.md` — done 2027-01-01 parallel lane, corebump `2acf34f`, tests 500/500, dev pill `corebump-dvuj57 2acf34f`.

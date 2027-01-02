@@ -40,8 +40,8 @@ workspace and llm exploration prosthesis, dependency graph included.
 
 ## pending
 
-1. `pending/devtools-input-and-reactive-atlas/speed-and-keyboard-input.md`
-   — ratified 2027-01-01, session-only speed rate; unblocked (devtools done loop pass 1).
+1. `done/devtools-input-and-reactive-atlas/speed-and-keyboard-input.md`
+   — done 2027-01-01 parallel lane, corebump `2acf34f`, 500/500.
 
 2. `done/devtools-input-and-reactive-atlas/analyzer/text-decode.md`
    — done 2027-01-01 parallel lane, corebump `40ad909`, 497/497.
@@ -60,7 +60,7 @@ workspace and llm exploration prosthesis, dependency graph included.
    — ratified 2027-01-01, decoded text holder-local only; unblocked (text decode done).
 
 7. `pending/devtools-input-and-reactive-atlas/reactive/machine-core.md`
-   — ratified 2027-01-01 sandbox refusal tests; blocked on speed/keyboard (devtools done).
+   — ratified 2027-01-01 sandbox refusal tests; unblocked (devtools + speed/keyboard done).
 
 8. `pending/devtools-input-and-reactive-atlas/reactive/callbacks.md`
    — ratified 2027-01-01 payload bounds; blocked on machine core

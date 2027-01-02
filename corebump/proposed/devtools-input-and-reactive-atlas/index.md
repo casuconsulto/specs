@@ -45,7 +45,7 @@ acceptance evidence passes.
   — pending, ratified 2027-01-01 inventory-first. session truth, chrome-behavior tabs,
   panel inventory/order, minimum sizes, density, phone sheet, undock,
   shortcuts and focus routing.
-- `../../pending/devtools-input-and-reactive-atlas/speed-and-keyboard-input.md`
+- `../../done/devtools-input-and-reactive-atlas/speed-and-keyboard-input.md`
   — pending, ratified 2027-01-01 session-only rate. inventory of existing controls,
   scheduler speed rates and audio behavior, rewind/step surfacing,
   settings-panel keyboard remapping. gamepad waits.

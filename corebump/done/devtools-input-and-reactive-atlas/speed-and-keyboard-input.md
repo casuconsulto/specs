@@ -4,7 +4,7 @@ parent project spec: `../../../corebump.md`.
 feature index: `../../proposed/devtools-input-and-reactive-atlas/index.md`.
 provenance: `../../../spec-provenance/corebump-devtools-input-and-reactive-atlas-provenance.md`.
 
-status: pending, ratified by oz 2027-01-01 with session-only speed rate. awaiting work; unblocked.
+status: done, parallel lane 2027-01-01. ratified by oz 2027-01-01 with session-only speed rate.
 
 dependencies: `../../done/devtools-input-and-reactive-atlas/devtools-workspace.md` (done loop pass 1) for focus routing and shortcut reservation; existing cockpit/devtools/repl controls for the inventory. no dependency on analyzer or reactive machine specs.
 
@@ -86,3 +86,32 @@ are not written into core snapshots or replay input frames.
 - rewind/step tests cover pause invariant and retention refusal.
 - oz eyeball residue: zsnes-like feel, audio mode preference, and
   whether defaults suit his keyboard.
+
+## acceptance evidence
+
+- inventory: `docs/speed-keyboard-inventory.md` in corebump against
+  `e749aa3` — pause/step/rewind/checkpoint/retention/reserved keys
+  passing, rewind surface + keyboard maps partial, speed/audio/
+  remapping/settings/netplay guard missing. delta only built.
+- built: `src/speed-input.js` pure model + shell wiring — rates
+  0.25/0.5/1/2/4/8 scheduler-only, hold + toggle fast-forward 4x,
+  session-only rate, audio pitch/drop/mute persisted (default
+  pitch, reversible implementation choice, slow-motion stretch
+  named), rewind in controls row sharing cockpit handler,
+  settings panel global/per-system remap with inheritance, reset
+  per scope, conflict warn/swap/clear, reserved devtools keys,
+  netplay local-rate refusal named.
+- tests: targeted speed/keyboard/play 26/26; full suite 500/500;
+  bundle written, manifest check passed, secret scan clean.
+  scheduler quanta per rate, replay hash rate-independent,
+  session-only reset with audio persistence, remap
+  global/override/inherit/reset/conflict/reserved/persistence,
+  existing rewind pause invariant + retention refusal suites green.
+- corebump commit `2acf34f` pushed main (rebased over analyzer
+  lanes, bundle regenerated, targeted 25/25 after rebase).
+- dev deployed, pill verified live `◆ dev · corebump-dvuj57
+  2acf34f`; canonical placeholder untouched 200. deploy driver
+  token 404 is the known placeholder defect; pill is live evidence.
+- oz eyeball residue: zsnes-like feel, audio mode preference,
+  whether defaults suit his keyboard.
+- unblocks: reactive machine core (devtools + speed/keyboard done).

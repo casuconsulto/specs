@@ -8,9 +8,6 @@ autonomous loop picks the next unblocked pending spec, implements it,
 proves acceptance with evidence, then moves it to `../done/`.
 
    ratified 2027-01-01, inventory-first, unblocked.
-2. `devtools-input-and-reactive-atlas/speed-and-keyboard-input.md` —
-   ratified 2027-01-01, session-only speed rate, blocked on devtools
-   workspace.
 5. `devtools-input-and-reactive-atlas/analyzer/changed-regions.md` —
    ratified 2027-01-01 starter taxonomy, unblocked.
 6. `devtools-input-and-reactive-atlas/analyzer/scene-classification.md`
@@ -18,8 +15,7 @@ proves acceptance with evidence, then moves it to `../done/`.
 7. `devtools-input-and-reactive-atlas/analyzer/strings.md` —
    ratified 2027-01-01 decoded text holder-local, unblocked.
 8. `devtools-input-and-reactive-atlas/reactive/machine-core.md` —
-   ratified 2027-01-01 sandbox refusal tests, blocked on
-   devtools/speed-keyboard.
+   ratified 2027-01-01 sandbox refusal tests, unblocked (devtools + speed/keyboard done).
 9. `devtools-input-and-reactive-atlas/reactive/callbacks.md` —
    ratified 2027-01-01 payload bounds, blocked.
 10. `devtools-input-and-reactive-atlas/reactive/input-procedures-events.md`
