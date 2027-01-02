@@ -74,8 +74,8 @@ workspace and llm exploration prosthesis, dependency graph included.
 11. `pending/devtools-input-and-reactive-atlas/reactive/thinking-watching.md`
     — ratified 2027-01-01 degree recording; blocked.
 
-12. `pending/devtools-input-and-reactive-atlas/reactive/hypothesis-promotion.md`
-    — ratified 2027-01-01 reviewer recording; blocked.
+12. `done/devtools-input-and-reactive-atlas/reactive/hypothesis-promotion.md`
+    — done 2027-01-02, corebump `351694b`, reviewer recording.
 
 13. `done/devtools-input-and-reactive-atlas/plain-language-accuracy.md`
     — done 2027-01-01 parallel lane, corebump `372594e`, 491/491.
