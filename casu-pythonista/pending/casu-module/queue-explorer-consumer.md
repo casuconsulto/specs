@@ -56,3 +56,15 @@ pythonista url, install shim in place. tx/specs tabs named
 not_found — inference routes, rendered named not silent.
 stays pending: device residue widget tap / ui eyeball /
 airplane-mode stale label, none yet evidenced on device.
+
+evidence v2 2027-01-02: oz feedback minimal view 2, spec
+browse actual markdown, tx history browse, no not-served
+rows. server routes live prod+preview casu 7ab9f4c
+(/tx.json, /tx/<id>/history.json, /specs.json,
+/spec.json actual markdown, auth-gated, freshness
+labeled). module contract adapted + built
+casu-pythonista 4055b38 v0.6.0 tests 148/148 pushed;
+unauth spec/tx/specs endpoints 401 verified. stays
+pending device residue: oz re-run install_casu, tap
+explorer eyeball minimal/spec markdown/tx history,
+airplane stale label.
