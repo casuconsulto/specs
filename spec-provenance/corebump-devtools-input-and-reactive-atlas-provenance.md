@@ -294,3 +294,9 @@ request to rebuild it.
   scope matrix built corebump 8ab2522 586/586; spec stays pending,
   live casuconsulto oidc client registration + host session is oz
   web-tap blocker, synthetic claims not claimed as live login.
+- diagnostic plain language (oz, 2027-01-02 01:35 cst, design
+  pass): dense diagnostic line q/pc/ie/if/lcdc/ly/dot/mode/vbk/
+  svbk/hdma/bgpal/frame counts is meaningless gibberish as primary
+  display. information may exist/display, but debug output format
+  belongs in debug menu's debug menu, not debug menu itself.
+  plain-language first, raw registers drill-down.
