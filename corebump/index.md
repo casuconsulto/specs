@@ -51,7 +51,7 @@ workspace and llm exploration prosthesis, dependency graph included.
    — ratified 2027-01-01 snapshot-only, stable-within-scene
    aspiration; unblocked.
 
-4. `pending/devtools-input-and-reactive-atlas/analyzer/changed-regions.md`
+4. `done/devtools-input-and-reactive-atlas/analyzer/changed-regions.md`
    — ratified 2027-01-01 with starter taxonomy; unblocked.
 
 5. `pending/devtools-input-and-reactive-atlas/analyzer/scene-classification.md`

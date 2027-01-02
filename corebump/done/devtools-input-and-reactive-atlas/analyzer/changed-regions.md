@@ -4,7 +4,7 @@ parent project spec: `../../../../corebump.md`.
 feature index: `../../proposed/devtools-input-and-reactive-atlas/index.md`. analyzer index: `../../proposed/devtools-input-and-reactive-atlas/analyzer/index.md`.
 provenance: `../../../../spec-provenance/corebump-devtools-input-and-reactive-atlas-provenance.md`.
 
-status: pending, ratified by oz 2027-01-01 with starter taxonomy. awaiting work; unblocked.
+status: done, implemented 2027-01-01 parallel loop lane, tx tx-03d79d54fb2f.
 
 shared invariants: every claim carries source, scope, freshness, and confidence; unknown is a valid labeled result. exported artifacts carry locations, encodings, labels, and evidence, never rom or save bytes. raw-byte drill-down is capped, logged, holder-local, and absent from default reports. screen images verify analysis; they are not the source of truth. inventory existing analyzer behavior against acceptance before implementation; build only the delta.
 
@@ -49,3 +49,25 @@ new labels are added with evidence and recorded in the feature index; consumers 
 - repeated manipulation narrows candidate regions in a recorded diff sequence.
 - taxonomy fixtures cover each starter label plus unknown fallback; new-label tolerance is tested.
 - custody test: exported diffs contain no rom/save bytes or long base64.
+
+## acceptance evidence
+
+- inventory: `docs/changed-regions-inventory.md` in corebump against
+  `e749aa3`; differentialWatch extraction passing, classification/
+  aggregation/unchanged-vs-unobserved/bounds/narrowing missing.
+- built delta: `src/changed-regions.js` checkpoint-series aggregation,
+  starter taxonomy classifier registry extensible with unknown
+  preferred, unchanged vs unobserved, bounded output labeled
+  truncation, repeated-manipulation narrowing, atlas candidates
+  unverified with empty attempt ledger, known-region watch priors,
+  custody export without before/after values or long base64.
+- tests: targeted changed-regions 5/5; changed+analyzer+atlas-layers+
+  bundle 23/23; full suite run under parallel-lane contention hit only
+  stale-bundle comparison, fixed by bundle regeneration and targeted
+  rerun; bundle check pass, manifest check pass, secret scan clean.
+- corebump commit `c086a6d` pushed main after rebase over entities lane.
+- dev pill verified `◆ dev · corebump-t6fzqp c086a6d`; canonical 200
+  untouched. casu deploy driver refused orient receipt; commit-serving
+  live bundle verified changed-regions markers.
+- oz eyeball residue: classification usefulness on a real game diff,
+  taxonomy confidence feel, narrowing in cheat-engine practice.

@@ -10,3 +10,5 @@ none under this discipline yet.
 1. `devtools-input-and-reactive-atlas/devtools-workspace.md` — loop
    pass 1, 2027-01-01, corebump `e749aa3`, tests 490/490, dev pill
    `corebump-am76zr e749aa3`.
+
+- `devtools-input-and-reactive-atlas/analyzer/changed-regions.md` — done 2027-01-01, corebump `c086a6d`, dev pill `corebump-t6fzqp c086a6d`.
