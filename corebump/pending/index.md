@@ -27,3 +27,5 @@ proves acceptance with evidence, then moves it to `../done/`.
 8. `devtools-input-and-reactive-atlas/reactive/machine-core.md` —
    ratified 2027-01-01 sandbox refusal tests, blocked on
    devtools/speed-keyboard.
+9. `devtools-input-and-reactive-atlas/reactive/callbacks.md` —
+   ratified 2027-01-01 payload bounds, blocked.

@@ -76,6 +76,10 @@ workspace and llm exploration prosthesis, dependency graph included.
    — ratified 2027-01-01 sandbox refusal tests; blocked on
    devtools and speed/keyboard.
 
+9. `pending/devtools-input-and-reactive-atlas/reactive/callbacks.md`
+   — ratified 2027-01-01 payload bounds; blocked on machine core
+   and analyzer.
+
 see `pending/index.md`.
 
 ## done

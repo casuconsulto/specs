@@ -155,6 +155,8 @@ tacitus during seq; ratification of each discrete spec is what settles it:
 
 ## status
 
+- reactive callbacks ratified by oz 2027-01-01 22:56 cst with payload bounds/truncation-label amendment.
+
 - reactive machine core ratified by oz 2027-01-01 22:55 cst with
   sandbox refusal acceptance amendment.
 

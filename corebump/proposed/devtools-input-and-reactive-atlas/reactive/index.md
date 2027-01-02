@@ -12,7 +12,7 @@ an llm exploration prosthesis for rapidly prototyping and exploring a video game
 
 1. `../../../pending/devtools-input-and-reactive-atlas/reactive/machine-core.md`
    — pending, ratified 2027-01-01 sandbox refusal tests, blocked. growing script, hooks, priority, dual clock, budgets, sentinel.
-2. `callbacks.md` — reverse callbacks, tiered payload, harness tools.
+2. `../../../pending/devtools-input-and-reactive-atlas/reactive/callbacks.md` — reverse callbacks, tiered payload, harness tools.
 3. `input-procedures-events.md` — raw sequences, hybrid timing, events, procedures.
 4. `field-guide.md` — per-game/overarching guides, embeddings, sync-back.
 5. `thinking-watching.md` — thinking degree, compressed thinking, watchable run.
