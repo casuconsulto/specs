@@ -240,3 +240,7 @@ request to rebuild it.
   tx-74a515fb9ac5.
 - clarification (oz, 2027-01-01 23:47 cst): dsl environment pattern
   means autocomplete, suggestions, highlighting, etc. in the repl.
+- script editor tab input (oz, 2027-01-01 23:48 cst, design pass):
+  devtools tab with textarea like dsl editors (autocomplete,
+  suggestions, highlighting) for building multistep scripts and
+  saving them.
