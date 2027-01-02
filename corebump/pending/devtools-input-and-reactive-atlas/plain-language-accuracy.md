@@ -1,13 +1,12 @@
 # corebump — plain-language accuracy
 
 parent project spec: `../../../corebump.md`.
-feature index: `index.md`.
+feature index: `../../proposed/devtools-input-and-reactive-atlas/index.md`.
 provenance: `../../../spec-provenance/corebump-devtools-input-and-reactive-atlas-provenance.md`.
 
-status: draft for oz review, 2027-01-01. not build authorization;
-ratification of this discrete spec is.
+status: pending, ratified by oz 2027-01-01. small human-readable variant only; layered redesign remains parked notes. awaiting work; unblocked.
 
-dependencies: existing accuracy declarations. parked; no dependency blocks the other discrete specs in this feature set.
+dependencies: existing accuracy declarations. independent; blocks nothing.
 
 - existing accuracy statements gain a human-readable variant: area,
   tier, what the tier means in plain language, what a player might

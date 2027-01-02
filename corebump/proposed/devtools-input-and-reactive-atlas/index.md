@@ -57,7 +57,7 @@ acceptance evidence passes.
   work/thinking/sentinel hooks, reverse llm callbacks, field guides,
   hypothesis verification, post-run atlas promotion, watchable
   thinking.
-- `plain-language-accuracy.md` — parked except a human-readable
+- `../../pending/devtools-input-and-reactive-atlas/plain-language-accuracy.md` — parked except a human-readable
   variant of existing accuracy statements; layered-audience design
   preserved for later.
 

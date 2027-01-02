@@ -93,6 +93,9 @@ workspace and llm exploration prosthesis, dependency graph included.
 13. `pending/devtools-input-and-reactive-atlas/reactive/hypothesis-promotion.md`
     — ratified 2027-01-01 reviewer recording; blocked.
 
+14. `pending/devtools-input-and-reactive-atlas/plain-language-accuracy.md`
+    — ratified 2027-01-01 small variant only; unblocked.
+
 see `pending/index.md`.
 
 ## done
