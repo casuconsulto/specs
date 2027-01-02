@@ -427,6 +427,23 @@ stopped; same rom + same inputs = same state hash.
   from-scratch license is a someday goal. a lawyer read is owed
   before license text governs a real release.
 
+## subspec practice and index
+
+corebump work proceeds in major builds followed by oz testing. issues
+and next capabilities found in testing open a new subspec before the
+next major build starts. each subspec has a semantic slug naming what
+it is about. this parent spec carries the index below — a brief
+summary and pointer per subspec, appended as the project goes on —
+and remains canonical for platform-wide rules. a ratified subspec is
+canonical for its feature set. a draft subspec is not build
+authorization; ratification is.
+
+- `corebump/devtools-input-and-reactive-atlas.md` — draft for oz
+  review, 2027-01-01. devtools workspace behavior, speed and
+  keyboard remapping, live analyzer plus reactive llm exploration
+  machine with field guides and post-run atlas promotion, and
+  plain-language accuracy parked except a human-readable variant.
+
 ## gaps, labeled
 
 - llm scenario suites shareable as data packs vs local-only: open.

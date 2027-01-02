@@ -1,0 +1,141 @@
+# corebump subspec provenance — devtools, input, and reactive atlas
+
+spec: `../corebump/devtools-input-and-reactive-atlas.md`.
+parent spec: `../corebump.md`; parent provenance:
+`corebump-provenance.md`.
+
+discussion: corebump side chat
+(`2aa4a6b3-173f-4bbd-b2e8-67d3a330ba0e`), 2027-01-01 evening cst.
+this twin carries who ruled what; the subspec body carries the
+current draft rule only.
+
+## oz rulings
+
+- batch/discussion mode: suggestions are not immediate build orders.
+  oz, 2027-01-01 21:21–21:24 cst, corrected the build reflex and
+  said he would pay the tax of telling tacitus to build the thing.
+  building already-addressed things creates technical debt.
+- complex feature sets get a subspec, worked in seq one item at a
+  time, answering everything that comes up. discourse over orders;
+  token-goblin compression dialed back for discussion.
+- batch analysis before subspec: extract meaning, refine ideas,
+  identify the unstated and assumed, then build the spec from that.
+  a subspec written from vibes is underspecified; better
+  specification is what made earlier slices autonomous and fast.
+- plain accuracy: accuracy statements are meaningless without
+  context. layered audiences, all of the above. later parked by oz:
+  nobody else is looking yet, give it the human-readable variant,
+  keep notes for a later date, focus on functionality not text.
+- speed/keybinds: inventory then spec; keyboard only first because
+  that is what oz has to confirm and experiment with. remap surface
+  in the settings panel. zsnes fast-forward memory: everything gets
+  super speedy; music does not simply speed up cleanly.
+- devtools: chrome behavior, defect exempt. tab hypothesis accepted
+  with horizontal scroll on the mobile interface. panel inventory,
+  minimum widths, and density hypotheses accepted as reasonable.
+  atlas was the first panel oz reached for, partly because tacitus
+  pointed him there; he does not yet have enough devtools experience
+  to know his settled reach order.
+- atlas llm play: both runner and shell agent, runner first. hybrid
+  timing. the llm must actually play to discover memory locations
+  and patterns and verify entries. raw sequence shape and procedure
+  shape were oz vibes, explicitly not necessarily literal structure.
+- reverse tool call: oz proposed giving the llm a script that feeds
+  screen and data back so the llm can branch; the tool calls the
+  llm instead of the llm calling the tool. stall is acceptable
+  because the llm is the only waiter. determinism is not required
+  for exploration; this is a prosthesis for exploring and discovering
+  the atlas, not a tool-assisted-speedrun mechanism. scenario mode
+  may breakpoint into observation mode and return.
+- analyzer: put more work into building it out. present analysis of
+  memory at a point, not raw memory by default; raw bytes available
+  if needed. screen pictures occasionally verify; screen is the
+  verification engine, not the source of truth. changed regions are
+  especially important for building a notion of events. cheat-engine
+  shape: real-time diff, manipulate state, see diff change, reason.
+- reactive machine: script defines hook points that call back to the
+  llm; steadily scripting a machine that reacts to events rather
+  than only running a scenario. starts with no or very few
+  conditions/actions, possibly seeded from the atlas. observations,
+  hypotheses, added actions, sentinel/rote task when nothing else
+  applies, and a hook that feeds data back since last llm contact so
+  the llm updates the state machine.
+- watchable thinking: watch it play itself and build up over time;
+  llm thinking output readable; periodic observation thinking
+  informs later work callbacks; history helps design the atlas and
+  the system. work hook and thinking hook are distinct; the llm
+  defines when to think and the degree of thinking, conditioning the
+  prompt. thinking in caveman ultra; expansion into narration copy
+  happens after the fact for video.
+- scheduling in quanta and human time both, especially for slow
+  starts such as pokemon.
+- field guide: shared notebook across llm instances, context rotated
+  out, embeddings for related search, per game plus overarching.
+  borrowed from the decomp community skill that records process
+  learnings and syncs them back globally so each later decomp is
+  easier. guide may carry memory sections and offsets/locations,
+  never raw bytes.
+- harness contains tools for interacting with the field guide and
+  related surfaces. first llm operator is tacitus; oz has tokens to
+  experiment with.
+- machine as session: a machine is a script that grows in real
+  time, like an apl or lisp session with a runtime that can be
+  prodded, added to, and tested while running before committing
+  definitions to the runtime.
+- hypothesis discipline: the llm may propose anything in the
+  machine; nothing enters the atlas unless verified through actual
+  observation. one confirming test is provisionally verified; more
+  holds under different tests make it more verified. oz's pokemon
+  y-coordinate poke and crash under zero was his example of decisive
+  verification. atlas updates after the machine/game run finishes,
+  by reading through and verifying the run history.
+- open-question process: draft the subspec when the open questions
+  are answered; new questions queue as labeled additions after the
+  current item's sub-items are exhausted; the spec may grow; if
+  discussion gets lost in weeds, oz pulls it back.
+- subspec practice, 2027-01-01 22:29 cst: "<batch> should be a
+  semantic slug. yes. and this will be the practice going forward. i
+  think after every major build that you do, i will do some testing
+  to address what issues i see, but the next step for builds should
+  be to start up a new subspec for tackling what needs to be done
+  next and working through all the things in that"
+- parent index, 2027-01-01 22:30 cst: "main specs will be appended
+  with subspec index and brief sumaries as well as pointers to each
+  subspec as the project goes on" [sic].
+
+## tacitus proposals carried into the draft
+
+accepted as reasonable, unopposed, or explicitly hypothesized by
+tacitus during seq; ratification of the subspec is what settles them:
+
+- dependency order: devtools, speed/keybinds, atlas/analyzer,
+  accuracy last; accuracy then parked by oz except human-readable
+  variant.
+- devtools details: overflow menu, drag reorder persisted, active
+  tab visible, panel order atlas/console/watch/machine/registry/
+  trace/analyzer, machine panel sections, default tab by atlas-pack
+  presence, status headline values, 30rem/15rem/14rem floors,
+  overlay on narrow viewport, per-panel density, phone sheet states,
+  undock memory, shortcut set and focus rule.
+- speed details: rates 0.25/0.5/1/2/4/8, hold and toggle
+  fast-forward, audio pitch/drop/mute choice, global keyboard map
+  with per-system overrides, physical positions, conflict
+  warn/swap/clear, reserved devtools keys.
+- analyzer structure order beyond oz's scene/strings ruling:
+  text, entities, changed regions, scene, strings, audio later.
+  strings teach encoding, tilemap decode applies it live.
+- reactive machine details: hook priority, cooldowns, budgets,
+  no-progress detection, sentinel default, tiered callback payload,
+  thinking degree names glance/reflect/deep, bounded thinking
+  retention, append-only machine log across rewind/branch.
+- semantic slug for this subspec:
+  `devtools-input-and-reactive-atlas`, tacitus's naming choice under
+  oz's semantic-slug rule.
+
+## status
+
+draft for oz review. not ratified, not build authorization. the
+devtools no-rom session defect was separately exempted by oz and
+fixed/deployed on dev at `a823acd` before this draft was written;
+the subspec carries the invariant and regression acceptance, not a
+request to rebuild it.
