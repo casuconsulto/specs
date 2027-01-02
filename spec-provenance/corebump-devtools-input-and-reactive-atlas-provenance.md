@@ -251,3 +251,5 @@ request to rebuild it.
   to run. later maybe visual programming environment for logic
   flows, precedents puredata/unity visual programming, scratch,
   gamemaker gml (oz knows neither puredata nor unity well).
+- visual programming environment is a plugin, not built-in feature
+  (oz, 2027-01-01 23:51 cst).
