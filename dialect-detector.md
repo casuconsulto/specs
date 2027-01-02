@@ -68,3 +68,13 @@ showing the person, shareable result card. consent plain on page:
 recording processed for verdict, not stored/shared by default, explicit
 opt-in to save an attempt; page states where audio goes for
 transcription. acceptance: guest flow end-to-end.
+
+## data expansion (oz 2027-01-02 03:02 cst)
+
+accents in general, native or not. all sources: common voice
+(accent-labeled audio -> phoneme model -> synthetic ipa profiles for
+training), idea/british library dialect archives, speech accent
+archive non-native set, guest opt-in corpus lowest priority. verdict
+taxonomy expands to accent-of-origin where data supports; accuracy
+re-measured held-out per source mix and published as-is. licensing/
+consent per source honored, attribution kept.
