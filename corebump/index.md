@@ -90,6 +90,9 @@ workspace and llm exploration prosthesis, dependency graph included.
 12. `pending/devtools-input-and-reactive-atlas/reactive/thinking-watching.md`
     — ratified 2027-01-01 degree recording; blocked.
 
+13. `pending/devtools-input-and-reactive-atlas/reactive/hypothesis-promotion.md`
+    — ratified 2027-01-01 reviewer recording; blocked.
+
 see `pending/index.md`.
 
 ## done

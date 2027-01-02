@@ -4,7 +4,7 @@ parent project spec: `../../../../corebump.md`.
 parent feature index: `../index.md`.
 provenance: `../../../../spec-provenance/corebump-devtools-input-and-reactive-atlas-provenance.md`.
 
-status: proposed, draft for oz review, 2027-01-01. feature-set inside the devtools/input/reactive-atlas feature-set. discrete specs ratify and move to pending individually.
+status: all six discrete specs pending as of 2027-01-01. feature-set inside the devtools/input/reactive-atlas feature-set. discrete specs ratify and move to pending individually.
 
 an llm exploration prosthesis for rapidly prototyping and exploring a video game world, building atlas knowledge from verified observation. analyzer is perception, reactive machine is hands and habits, field guide is working memory, atlas is verified map. screen verifies, never source of truth.
 
@@ -16,7 +16,7 @@ an llm exploration prosthesis for rapidly prototyping and exploring a video game
 3. `../../../pending/devtools-input-and-reactive-atlas/reactive/input-procedures-events.md` — raw sequences, hybrid timing, events, procedures.
 4. `../../../pending/devtools-input-and-reactive-atlas/reactive/field-guide.md` — per-game/overarching guides, embeddings, sync-back.
 5. `../../../pending/devtools-input-and-reactive-atlas/reactive/thinking-watching.md` — thinking degree, compressed thinking, watchable run.
-6. `hypothesis-promotion.md` — attempt ledger, provisional claims, post-run promotion.
+6. `../../../pending/devtools-input-and-reactive-atlas/reactive/hypothesis-promotion.md` — attempt ledger, provisional claims, post-run promotion.
 
 ## dependency graph
 

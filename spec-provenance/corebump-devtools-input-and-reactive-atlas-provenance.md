@@ -155,6 +155,8 @@ tacitus during seq; ratification of each discrete spec is what settles it:
 
 ## status
 
+- reactive hypothesis/promotion ratified by oz 2027-01-01 22:58 cst with reviewer/gate recording; all six reactive specs now pending.
+
 - reactive thinking/watching ratified by oz 2027-01-01 22:58 cst with degree/allowance recording amendment.
 
 - reactive field guide ratified by oz 2027-01-01 22:58 cst with relevance-fixture amendment.
