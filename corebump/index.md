@@ -56,8 +56,8 @@ workspace and llm exploration prosthesis, dependency graph included.
 5. `done/devtools-input-and-reactive-atlas/analyzer/scene-classification.md`
    — done 2027-01-02, corebump `a83f184`, 530/530.
 
-6. `pending/devtools-input-and-reactive-atlas/analyzer/strings.md`
-   — ratified 2027-01-01, decoded text holder-local only; unblocked (text decode done).
+6. `done/devtools-input-and-reactive-atlas/analyzer/strings.md`
+   — done 2027-01-02, corebump `65c54dc`, 526/526.
 
 7. `pending/devtools-input-and-reactive-atlas/reactive/machine-core.md`
    — ratified 2027-01-01 sandbox refusal tests; unblocked (devtools + speed/keyboard done).

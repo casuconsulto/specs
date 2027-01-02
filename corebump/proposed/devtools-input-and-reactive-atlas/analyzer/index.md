@@ -4,7 +4,7 @@ parent project spec: `../../../../corebump.md`.
 parent feature index: `../index.md`.
 provenance: `../../../../spec-provenance/corebump-devtools-input-and-reactive-atlas-provenance.md`.
 
-status: all five discrete specs pending as of 2027-01-01. feature-set inside the devtools/input/reactive-atlas feature-set. discrete specs ratify and move to pending individually.
+status: all five discrete specs done as of 2027-01-02. feature-set inside the devtools/input/reactive-atlas feature-set. discrete specs ratify and move to pending individually.
 
 the analyzer is corebump's perception layer for llm exploration: structured live-state analysis instead of raw memory or screen pixels by default. screen images verify analysis; they are not the source of truth. audio cues come later and are not in this feature-set.
 
@@ -26,7 +26,7 @@ states are defined in the parent spec inspection atlas section.
    — pending, ratified 2027-01-01 starter taxonomy. action-window diffs, cheat-engine shape.
 4. `../../../done/devtools-input-and-reactive-atlas/analyzer/scene-classification.md`
    — pending, ratified 2027-01-01 extensible taxonomy, blocked. battle/overworld/menu/dialogue/unknown with evidence.
-5. `../../../pending/devtools-input-and-reactive-atlas/analyzer/strings.md`
+5. `../../../done/devtools-input-and-reactive-atlas/analyzer/strings.md`
    — pending, ratified 2027-01-01 decoded text holder-local, blocked on text decode. string locations/encodings, never raw bytes.
 
 ## dependency graph

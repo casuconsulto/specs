@@ -155,6 +155,10 @@ tacitus during seq; ratification of each discrete spec is what settles it:
 
 ## status
 
+- analyzer strings done 2027-01-02, loop lane tx-04ca522439e1,
+  corebump 65c54dc, 526/526, dev pill corebump-fzkud5 a83f184.
+  all five analyzer specs done.
+
 - analyzer scene classification done 2027-01-02, corebump `a83f184`,
   530/530, evidence in done spec. tx tx-8af4f7ae0e13.
 
