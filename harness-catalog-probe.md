@@ -85,3 +85,16 @@ sla-adjacent timing/features, a/b prompts, paced not parallel.
   (grep proof).
 - weekly schedule registered; first sweep report delivered with counts:
   catalog / answered / deep-profiled / dead-after-revisit.
+
+## visible status page (oz addition 2027-01-02 02:22 cst)
+
+harness.casuconsulto.click/probe — live report as sweep goes, behind
+existing harness unified-auth gate (harness:shell:use), no new public
+surface. shows as much as currently available: run status/checkpoint/
+quota remaining, counts catalog/answered/deep/dead-after-revisit,
+per-model profiles (reliability, p50/p95, capability scores, tags with
+provenance source labeled), drill-down to prompt attempts + full answer
+text. empty vs unavailable vs substituted distinct. mobile-first,
+collapsible+pagination, protanomaly-safe (no color-alone), no mockup
+wording. acceptance: unauth redirects to auth; page shows real sweep
+data once running; answer drill-down works.
