@@ -301,3 +301,5 @@ request to rebuild it.
   belongs in debug menu's debug menu, not debug menu itself.
   plain-language first, raw registers drill-down.
 - spectator-feedback done 2027-01-02: live identity display oz human scopes *:*; shell spectate tab gated controls; corebump 8754cfb 597/597.
+- reactive operator routing (oz, 2027-01-02 01:55 cst): use 343
+  harness for routing; whole point is all inference goes through it.
