@@ -23,6 +23,26 @@ shows stale cache labeled; consumer source grep: no requests/
 keychain/urllib imports; mockup approved before presentation
 build (process evidence).
 
+v2 amendment (oz feedback + build call 2027-01-02 03:14 cst,
+explorer v2): minimal view. small chips/rows only — giant
+chips are dead; density over decoration, one row per item,
+shape+label still never color alone. spec viewer browses the
+actual spec markdown text (tap a spec, read its body), not
+just lifecycle rows/counts. tx browse shows the tx history
+events (phase/note/timestamp/actor, in order), not just the
+current phase. no not-served rows: every row the explorer
+shows is backed by actual served data, or the row is dropped
+— a placeholder row naming its own absence is a defect, not
+a state. server side of this amendment: auth-gated
+(scriptable:read, same gate as facts) spec-content and
+tx-history reads, tx/spec lists serving actual data with
+freshness labeled (seeded snapshot caveat named, never posed
+as live). acceptance additions: spec tap renders the served
+markdown body matching the specs tree; tx tap renders its
+history events matching the tx record; no giant chips on
+device eyeball; zero not-served/placeholder rows in any tab
+with a paired device.
+
 evidence / gate state 2027-01-02: ui discussion mockups
 casuconsulto/casu-pythonista b53c2ba (mockups html, 7
 phone frames, synthetic data labeled, shape+label+border
