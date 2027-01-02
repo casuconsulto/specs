@@ -14,3 +14,5 @@ proves acceptance with evidence, then moves it to `../done/`.
    workspace.
 3. `devtools-input-and-reactive-atlas/analyzer/text-decode.md` —
    ratified 2027-01-01, discovery in strings, unblocked.
+4. `devtools-input-and-reactive-atlas/analyzer/entities.md` —
+   ratified 2027-01-01 snapshot-only, unblocked.

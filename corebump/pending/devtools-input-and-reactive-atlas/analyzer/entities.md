@@ -1,10 +1,10 @@
 # corebump — analyzer: entities
 
 parent project spec: `../../../../corebump.md`.
-feature index: `../index.md`. analyzer index: `index.md`.
+feature index: `../../proposed/devtools-input-and-reactive-atlas/index.md`. analyzer index: `../../proposed/devtools-input-and-reactive-atlas/analyzer/index.md`.
 provenance: `../../../../spec-provenance/corebump-devtools-input-and-reactive-atlas-provenance.md`.
 
-status: proposed, draft for oz review, 2027-01-01. not build authorization; ratification of this discrete spec moves it to pending.
+status: pending, ratified by oz 2027-01-01 as snapshot-only, with stable-within-scene handles as aspiration, not acceptance. awaiting work; unblocked.
 
 shared invariants: every claim carries source, scope, freshness, and confidence; unknown is a valid labeled result. exported artifacts carry locations, encodings, labels, and evidence, never rom or save bytes. raw-byte drill-down is capped, logged, holder-local, and absent from default reports. screen images verify analysis; they are not the source of truth. inventory existing analyzer behavior against acceptance before implementation; build only the delta.
 
@@ -21,6 +21,8 @@ report who or what is on screen from sprite/oam-like live state.
 - offscreen, hidden, and overflow entities are labeled by state, not silently dropped or invented.
 
 ## expectations
+
+- snapshot-only claim: entities are reported per observation; identity persistence across time is not claimed. aspiration, not acceptance: stable-within-scene handles if they fall out naturally, recorded as such and never silently upgraded to a claim.
 
 - inventory first; existing oam/state surfaces are reused.
 - entity identity never upgrades beyond evidence.

@@ -57,6 +57,10 @@ workspace and llm exploration prosthesis, dependency graph included.
    — ratified 2027-01-01, mapping discovery owned by strings;
    unblocked.
 
+4. `pending/devtools-input-and-reactive-atlas/analyzer/entities.md`
+   — ratified 2027-01-01 snapshot-only, stable-within-scene
+   aspiration; unblocked.
+
 see `pending/index.md`.
 
 ## done

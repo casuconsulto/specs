@@ -155,6 +155,10 @@ tacitus during seq; ratification of each discrete spec is what settles it:
 
 ## status
 
+- analyzer entities ratified by oz 2027-01-01 22:47 cst as
+  snapshot-only with aspirations for stable-within-scene handles;
+  aspiration recorded, not acceptance.
+
 - analyzer text decode ratified by oz 2027-01-01 22:46 cst after
   c&c, moved proposed → pending; mapping discovery explicitly owned
   by strings spec, text decode applies/verifies.
