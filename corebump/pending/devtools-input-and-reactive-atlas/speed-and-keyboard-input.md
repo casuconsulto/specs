@@ -4,9 +4,9 @@ parent project spec: `../../../corebump.md`.
 feature index: `../../proposed/devtools-input-and-reactive-atlas/index.md`.
 provenance: `../../../spec-provenance/corebump-devtools-input-and-reactive-atlas-provenance.md`.
 
-status: pending, ratified by oz 2027-01-01 with session-only speed rate. awaiting work; blocked on devtools workspace.
+status: pending, ratified by oz 2027-01-01 with session-only speed rate. awaiting work; unblocked.
 
-dependencies: `devtools-workspace.md` in this pending directory for focus routing and shortcut reservation; existing cockpit/devtools/repl controls for the inventory. no dependency on analyzer or reactive machine specs.
+dependencies: `../../done/devtools-input-and-reactive-atlas/devtools-workspace.md` (done loop pass 1) for focus routing and shortcut reservation; existing cockpit/devtools/repl controls for the inventory. no dependency on analyzer or reactive machine specs.
 
 ## goal
 

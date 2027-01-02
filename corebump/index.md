@@ -37,62 +37,52 @@ workspace and llm exploration prosthesis, dependency graph included.
    — analyzer feature-set index; all five discrete specs pending.
 2. `proposed/devtools-input-and-reactive-atlas/reactive/index.md`
    — reactive feature-set index; all six discrete specs pending.
-   verification, post-run atlas promotion, watchable thinking.
-3. `proposed/devtools-input-and-reactive-atlas/plain-language-accuracy.md`
-   — parked except a human-readable accuracy variant.
 
 ## pending
 
-1. `pending/devtools-input-and-reactive-atlas/devtools-workspace.md`
-   — ratified 2027-01-01 with inventory-first amendment; unblocked.
-   session truth, chrome-behavior tabs, panels, minimum sizes,
-   density, phone sheet, undock, shortcuts.
+1. `pending/devtools-input-and-reactive-atlas/speed-and-keyboard-input.md`
+   — ratified 2027-01-01, session-only speed rate; unblocked (devtools done loop pass 1).
 
-2. `pending/devtools-input-and-reactive-atlas/speed-and-keyboard-input.md`
-   — ratified 2027-01-01, session-only speed rate; blocked on
-   devtools workspace.
-
-3. `pending/devtools-input-and-reactive-atlas/analyzer/text-decode.md`
+2. `pending/devtools-input-and-reactive-atlas/analyzer/text-decode.md`
    — ratified 2027-01-01, mapping discovery owned by strings;
    unblocked.
 
-4. `pending/devtools-input-and-reactive-atlas/analyzer/entities.md`
+3. `pending/devtools-input-and-reactive-atlas/analyzer/entities.md`
    — ratified 2027-01-01 snapshot-only, stable-within-scene
    aspiration; unblocked.
 
-5. `pending/devtools-input-and-reactive-atlas/analyzer/changed-regions.md`
+4. `pending/devtools-input-and-reactive-atlas/analyzer/changed-regions.md`
    — ratified 2027-01-01 with starter taxonomy; unblocked.
 
-6. `pending/devtools-input-and-reactive-atlas/analyzer/scene-classification.md`
+5. `pending/devtools-input-and-reactive-atlas/analyzer/scene-classification.md`
    — ratified 2027-01-01 extensible taxonomy; blocked on text
    decode, entities, changed regions.
 
-7. `pending/devtools-input-and-reactive-atlas/analyzer/strings.md`
+6. `pending/devtools-input-and-reactive-atlas/analyzer/strings.md`
    — ratified 2027-01-01, decoded text holder-local only; blocked
    on text decode.
 
-8. `pending/devtools-input-and-reactive-atlas/reactive/machine-core.md`
-   — ratified 2027-01-01 sandbox refusal tests; blocked on
-   devtools and speed/keyboard.
+7. `pending/devtools-input-and-reactive-atlas/reactive/machine-core.md`
+   — ratified 2027-01-01 sandbox refusal tests; blocked on speed/keyboard (devtools done).
 
-9. `pending/devtools-input-and-reactive-atlas/reactive/callbacks.md`
+8. `pending/devtools-input-and-reactive-atlas/reactive/callbacks.md`
    — ratified 2027-01-01 payload bounds; blocked on machine core
    and analyzer.
 
-10. `pending/devtools-input-and-reactive-atlas/reactive/input-procedures-events.md`
+9. `pending/devtools-input-and-reactive-atlas/reactive/input-procedures-events.md`
     — ratified 2027-01-01 failure-kind distinction, events
     atlas-encoded; blocked.
 
-11. `pending/devtools-input-and-reactive-atlas/reactive/field-guide.md`
+10. `pending/devtools-input-and-reactive-atlas/reactive/field-guide.md`
     — with relevance fixture. awaiting work; blocked on machine core and callbacks.
 
-12. `pending/devtools-input-and-reactive-atlas/reactive/thinking-watching.md`
+11. `pending/devtools-input-and-reactive-atlas/reactive/thinking-watching.md`
     — ratified 2027-01-01 degree recording; blocked.
 
-13. `pending/devtools-input-and-reactive-atlas/reactive/hypothesis-promotion.md`
+12. `pending/devtools-input-and-reactive-atlas/reactive/hypothesis-promotion.md`
     — ratified 2027-01-01 reviewer recording; blocked.
 
-14. `pending/devtools-input-and-reactive-atlas/plain-language-accuracy.md`
+13. `pending/devtools-input-and-reactive-atlas/plain-language-accuracy.md`
     — ratified 2027-01-01 small variant only; unblocked.
 
 see `pending/index.md`.
