@@ -17,3 +17,14 @@ acceptance: unauth request 401 named unauthorized; paired device
 read succeeds; revoked device 401; keychain absence triggers pair
 flow not crash; secret/token absent from icloud folder listing and
 module source (grep proof).
+
+evidence loop pass 1 (2027-01-01): casuconsulto/casu-pythonista
+fb1a2ae. live throwaway proof against prod: enroll issued
+pairing code, pending status false, casu scriptable approve,
+complete_pairing minted token, paired manifest read ok
+(status 1.0.1), revoke, revoked read named unauthorized 401.
+unauth manifest 401, health configured true. unit tests:
+keychain absence pair-not-crash, secret/token absent from
+source grep. residue device-bound: real pythonista keychain
+pairing eyeball, secret/token absent from icloud listing.
+stays pending until device evidence.

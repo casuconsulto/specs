@@ -15,3 +15,10 @@ acceptance: fresh pythonista script `import casu; casu.__version__`
 prints version with network off; import time no network calls
 (airplane mode proof, device-bound); second consumer script imports
 same module unmodified.
+
+evidence loop pass 1 (2027-01-01): casuconsulto/casu-pythonista
+fb1a2ae, package layout as specced, import side-effect free
+(fresh interpreter, no keychain module present), version 0.1.0,
+second consumer import same module, tests 9/9. residue
+device-bound: airplane-mode import in pythonista, icloud folder
+placement eyeball. stays pending until device evidence.
