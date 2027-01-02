@@ -28,3 +28,13 @@ keychain absence pair-not-crash, secret/token absent from
 source grep. residue device-bound: real pythonista keychain
 pairing eyeball, secret/token absent from icloud listing.
 stays pending until device evidence.
+
+device evidence 2027-01-01 23:45 cst: oz ran install_casu in
+pythonista, pairing code relayed, `casu scriptable approve`
+approved pythonista device, `casu.complete_pairing()` printed
+True on device. real keychain pairing eyeball satisfied.
+acceptance now met except secret/token absent from icloud
+folder listing (grep proof) — keychain-only by design, source
+grep already clean, but icloud listing itself not inspected.
+stays pending on that named residue only; done on icloud
+listing evidence.

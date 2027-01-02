@@ -22,3 +22,9 @@ fb1a2ae, package layout as specced, import side-effect free
 second consumer import same module, tests 9/9. residue
 device-bound: airplane-mode import in pythonista, icloud folder
 placement eyeball. stays pending until device evidence.
+
+device evidence 2027-01-01 23:45 cst: oz ran install_casu in
+pythonista, `casu/` package placed in pythonista folder and
+imported on device (pairing flow ran from it). icloud placement
++ import satisfied. residue: airplane-mode import proof still
+owed. stays pending on that named residue only.

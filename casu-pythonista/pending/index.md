@@ -4,9 +4,12 @@ ratified discrete specs awaiting work, grouped by feature directory.
 dependency graph + queue: `../proposed/casu-module/index.md`.
 
 1. `casu-module/module-layout.md` — ratified by oz 2027-01-01 seq,
-   icloud layout, import surface. unblocked.
+   icloud layout, import surface. device import evidence
+   2027-01-01 23:45 cst; residue airplane-mode import. unblocked.
 2. `casu-module/auth-pairing.md` — ratified by oz 2027-01-01 seq,
-   device-token pairing gate, keychain storage. unblocked.
+   device-token pairing gate, keychain storage. device
+   pairing evidence 2027-01-01 23:45 cst complete_pairing
+   True; residue icloud listing grep. unblocked.
 3. `casu-module/http-cache.md` — ratified by oz 2027-01-01 seq with
    orm amendment: json transport, `casu/classes/` per api property,
    dataclass objects, last-known-good cache rehydrates class.

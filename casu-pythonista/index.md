@@ -32,9 +32,12 @@ graph, blocked/unblocked queue.
 ratified by oz 2027-01-01 seq. index: `pending/index.md`.
 
 1. `pending/casu-module/module-layout.md` — icloud layout, import
-   surface. unblocked.
+   surface. device import evidence 2027-01-01 23:45 cst;
+   residue airplane-mode import. unblocked.
 2. `pending/casu-module/auth-pairing.md` — device-token pairing
-   gate, keychain storage. unblocked.
+   gate, keychain storage. device pairing evidence 2027-01-01
+   23:45 cst complete_pairing True; residue icloud listing
+   grep. unblocked.
 3. `pending/casu-module/http-cache.md` — json transport,
    `casu/classes/` orm layer per api property, dataclass objects,
    last-known-good cache. blocked on auth-pairing.
