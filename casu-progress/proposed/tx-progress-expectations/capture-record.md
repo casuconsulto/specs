@@ -1,6 +1,9 @@
 # capture record — gloss tiers, scrubbing, streaming output
 
-status: proposed, 2027-01-02. not build authorization.
+status: proposed, partial build 2027-01-02 (tx
+`tx-6caa1b4a2ee9`). not done: bypass warning presentation
+remains explicitly open (below), so full acceptance cannot
+pass and this spec does not move to done.
 dependencies: none. unblocked.
 languages: go (cash capture), javascript (casu store/record).
 
@@ -10,38 +13,84 @@ surface, tx is the record, output mostly not stored.
 - capture every command run in a tx-bound cash session,
   including delegate exec; retain detail by gloss tier, tier
   retention not capture.
-  - casu commands: structured verb/args/outcome.
-  - known tools (git/tests/builds/deploys): classified gloss
-    plus dirty-tree delta (see dirty attribution spec).
-  - unknown commands: scrubbed cmd+argv, cwd, exit, duration,
-    generic gloss.
-  - read-only noise: captured/counted, repeats collapsed,
-    latest retained in detail.
+    - casu commands: structured verb/args/outcome.
+    - known tools: classified gloss + extract table below +
+    dirty-tree delta.
+    - unknown commands: scrubbed cmd+argv, cwd, exit, duration,
+    generic gloss, dirty-tree delta. unknown is never assumed
+    read-only for enforcement.
+    - read-only noise: captured/counted, repeats collapsed
+    within 10m per cmd+argv+cwd, latest retained in detail,
+    count on the retained record.
+- gloss taxonomy layered: core set now (table below), broad
+  entries added as data when history frequency shows a tool
+  is common, friction promotes the rest. taxonomy is
+  inspectable/correctable data in both implementations
+  (javascript `GLOSS_TAXONOMY`, go `glossTaxonomy`), not code
+  constants scattered at call sites, because classification
+  is load-bearing under refusal.
+- gloss extract table, per core class:
+    - git: subcommand class (read/write/publish), pathspec,
+    commit hash parsed from commit output, dirty delta.
+    git add/commit are git-write, never read class.
+    - tests/builds: runner, target, pass/fail counts parsed
+    from output, duration.
+    - deploys: property, channel, outcome, url if emitted.
+    - file-mutation/destructive: paths touched.
+    - network: host + method class only; never headers/body.
+    - casu: verb + args + outcome.
+    - read-only: counted/collapsed as above.
+    - unknown: generic gloss + scrubbed argv + dirty delta.
+    - dirty delta: git porcelain path set before/after for
+    non-free classes in a repo; contested attribution is
+    spec 3, not claimed here.
+- delegate exec capture channel, concrete: delegate job runs
+  cash with `CASU_TX_ID=<tx>` and `CASU_DELEGATE_JOB=<job>`
+  in env; cash binds actions to that tx (identity = tx owner
+  delegate:<job>, checked by bound lookup), forwards each
+  captured action synchronously via \`casu lifecycle exec-post
+  --tx <id> --job <job> --capture <json>\` into the tx record.
+  session-bound work binds by owner terminal:<session> via
+  `casu tx bound --session`. failure mode: if forwarding
+  fails, cash records a `capture-gap` history entry with the
+  error; if a delegate/terminal/machine tx reports progress
+  with zero captured actions, status raises a `capture-gap`
+  anomaly — capture unknown, never silently `actions: 0` as
+  if no work happened.
 - scrubbing layered by gloss tier, fail closed: structured
   fields scrubbed by schema, declared safe args retained,
   others typed placeholders (e.g. `--token <secret:len=40>`);
   unknown commands pattern-scrubbed for token formats,
-  credential-ish `key=value`, url userinfo/query secrets, auth
-  headers; per-arg length caps; env values never captured,
-  names only if at all; credential-shaped unmatched values
-  become placeholders, never retained.
+  credential-ish `key=value`, url userinfo/query secrets,
+  auth headers; per-arg cap 256 chars with truncation named;
+  env values never captured, names only; credential-shaped
+  unmatched values become placeholders, never retained.
+  history.jsonl stores scrubbed commands only.
 - output streaming always: byte count and hash incremental,
-  never whole-output buffering.
-- short output inline in action record, bounded bytes/lines,
-  scrubbed same as argv.
-- large output metadata only: hash, bytes, exit, duration,
-  bounded tail excerpt, worker summary if retention needed.
-  the summary is the retention, not the output.
-- blob store hash-addressed, capped, expiry by default,
-  referenced from action record; triggers layered: explicit
-  retain and failure evidence.
-- unbounded acceptance case: `cash -c "yes $(yes `yes 'yes'`)"`
-  — innermost never terminates, substitution buffers
-  unboundedly in a naive shell; capture must stream, cap
-  inline retention, keep the action running with heartbeat/
-  elapsed/bytes-so-far, and on kill record signal, totals,
-  honest summary. blob retention only on explicit request,
-  still capped.
+  never whole-output buffering. retention pinned layered by
+  trigger:
+    - inline short output: 4kb / 50 lines, whichever first,
+    scrubbed.
+    - large output: metadata only (hash, bytes, exit, signal,
+    duration), tail excerpt last 2kb scrubbed labeled with
+    total bytes, worker summary if retention needed. the
+    summary is the retention, not the output.
+    - explicit-retain blob: cap 10mb, expiry 30d, renewable
+    by re-retain/renew.
+    - failure-evidence blob: cap 1mb, expiry 7d.
+    - over cap: truncated blob, truncation labeled, full-stream
+    hash retained; never silent partial pretending whole.
+- blob store home/ownership: casu-owned, under the tx store
+  (`<tx-store>/blobs/<sha256>` + `<sha256>.json` meta with
+  trigger/caps/expiry), referenced from the action record.
+  expiry mechanism: prune-on-write (recordCapturedAction)
+  plus explicit `casu tx blobs prune`; expired blob + meta
+  removed, pruned hashes reported.
+- unbounded acceptance case: unbounded `yes` stream —
+  capture streams, inline/tail/blob buffers cap flat, action
+  shows running with heartbeat/elapsed/bytes-so-far, kill
+  records signal + totals + honest summary. blob retention
+  only on explicit request or failure trigger, still capped.
 - tx-session binding: tx opened in a cash session binds to
   it; script/delegate owners bind to process/job (owner
   binding spec); captured actions accrue without worker
@@ -50,51 +99,68 @@ surface, tx is the record, output mostly not stored.
   (phase, next, blocker) from worker progress notes; fact
   fields (last concrete thing done, files touched, freshness,
   exit outcomes) from captured actions; conflicts promote as
-  anomalies (report assembly spec); silence past threshold
-  reads stale/idle, never still-running.
+  anomalies; silence past threshold reads stale/idle, never
+  still-running. status exposes lastConcrete/filesTouched/
+  freshnessMs/lastExit directly.
 - enforcement layered by command class: read-only free;
-  ordinary writes with no tx warn, allow, record the bypass;
-  destructive/deploy/git-publication refuse without tx with
-  remedy; explicit override recorded with reason, never
-  invisible. gloss tiers inspectable and correctable, because
-  classification is load-bearing under refusal.
+  ordinary writes with no tx allowed and bypass entry
+  recorded + counted (`bypass.jsonl` in tx store,
+  `casu tx bypasses`); destructive/deploy/git-publication
+  refuse without tx with remedy; explicit override recorded
+  with reason, never invisible.
+- display warnings via injecting a warning into STDOUT
+flanked with a sentinel value so it can be 
+mechanicaly extracted for logging purposes.
 
-current-state delta (audit tx `tx-7e7097683078`): cash records
-every command to local `history.jsonl` raw and unscrubbed,
-with tx state not id; tx `actions` only from `casu do`;
-exec.post forwards only git-push/file-event commands; 121 of
-132 open tx `actions: 0`; delegate exec uncaptured. classify
-is 7 coarse classes, unknown = read, no gloss tiers. scrubbing
-exists on the shell-log path only; `doAction` stores raw
-command + full output, buffers whole output (64mb maxBuffer),
-always writes full output to content-addressed store. spec
-text still describes hash+summary+tail + full side store —
-pre-ratification shape. enforcement: write allowed unless
-doctor red, ordinary-write bypass not recorded, overrides are
-unrecorded env dismissals.
+current-state delta (audit tx `tx-7e7097683078`): cash
+recorded every command to local `history.jsonl` raw and
+unscrubbed, tx state not id; tx `actions` only from
+`casu do`; exec.post forwarded only git-push/file-event
+commands; 121 of 132 open tx `actions: 0`; delegate exec
+uncaptured; classify 7 coarse classes, unknown = read;
+`doAction` stored raw command + full output, buffered whole
+output, always wrote full output to side store; ordinary-
+write bypass not recorded; overrides unrecorded env
+dismissals.
+
+partial-build evidence (2027-01-02, tx `tx-6caa1b4a2ee9`):
+javascript `src/capture-record.js` + transactions wiring +
+cli (`tx do --retain`, `tx bound`, `tx bypasses`,
+`tx blobs prune`, exec-post capture/session/job/override);
+go `capture.go` + classify/record/exec integration in cash.
+tests and live scripted proof recorded in tx outcome and
+index. spec stays proposed until warning presentation is
+ratified and built, or oz splits it into its own spec.
 
 acceptance (objective):
+
 - scripted tx session running casu/known/unknown/read-only
-  commands yields action records per tier; `actions: 0` on a
-  session that ran commands is impossible.
-- delegate exec inside a tx-bound job appears as actions.
+  commands yields action records per tier with extract
+  fields; `actions: 0` on a session that ran commands is
+  impossible.
+- delegate exec inside a tx-bound job appears as actions via
+  the channel above; forwarding failure / progress-with-zero-
+  actions surfaces capture-gap, never silent zero.
 - secret-shaped argv fixtures (flags, url userinfo/query,
   auth headers, env-prefix assignments) appear in records
   only as typed placeholders; grep of store/history finds no
   fixture secret values.
-- the `yes` acceptance case runs bounded: memory/disk flat
-  past inline cap, action shows running + bytes-so-far, kill
-  records signal + totals; no whole-output buffer.
+- unbounded stream runs bounded: memory/disk flat past caps,
+  running bytes-so-far, kill records signal + totals.
 - large-output command stores metadata + tail + summary, no
   full output unless explicit retain or failure trigger;
-  blob entries carry cap/expiry and expire.
-- no-tx ordinary write records a bypass entry; destructive/
-  deploy/git-publication without tx refuses with remedy;
-  override path records reason.
+  blob entries carry cap/expiry and expire (prune proven).
+- no-tx ordinary write records a bypass entry;
+  destructive/deploy/git-publication without tx refuses with
+  remedy; override path records reason.
+- status/report answers last-concrete-thing-done, files
+  touched, freshness, exit outcomes from captured actions
+  alone in a scripted session; missing fields fail acceptance.
+- OPEN: bypass warning presentation — no acceptance claimed.
 
 open questions (oz ratification needed):
-- blob cap and expiry numbers; failure-evidence size class.
-- gloss taxonomy contents: which tools are known-tier, what
-  each gloss extracts, read-only collapse window.
-- inline short-output byte/line bounds.
-- bypass warning surface: stderr line, orient count, doctor.
+
+- bypass warning presentation (excluded piece above).
+- taxonomy promotion threshold: history frequency count that
+  earns a known-tier entry.
+- contested dirty attribution resolution (spec 3).
