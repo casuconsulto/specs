@@ -1,14 +1,14 @@
 # corebump — analyzer: strings
 
 parent project spec: `../../../../corebump.md`.
-feature index: `../index.md`. analyzer index: `index.md`.
+feature index: `../../proposed/devtools-input-and-reactive-atlas/index.md`. analyzer index: `../../proposed/devtools-input-and-reactive-atlas/analyzer/index.md`.
 provenance: `../../../../spec-provenance/corebump-devtools-input-and-reactive-atlas-provenance.md`.
 
-status: proposed, draft for oz review, 2027-01-01. not build authorization; ratification of this discrete spec moves it to pending.
+status: pending, ratified by oz 2027-01-01, decoded text holder-local only. awaiting work; blocked on text decode.
 
 shared invariants: every claim carries source, scope, freshness, and confidence; unknown is a valid labeled result. exported artifacts carry locations, encodings, labels, and evidence, never rom or save bytes. raw-byte drill-down is capped, logged, holder-local, and absent from default reports. screen images verify analysis; they are not the source of truth. inventory existing analyzer behavior against acceptance before implementation; build only the delta.
 
-dependencies: `text-decode.md` for encoding labels and displayed-text verification. scene classification does not block this spec.
+dependencies: `text-decode.md` in this pending directory for encoding labels and displayed-text verification. scene classification does not block this spec.
 
 ## goal
 
@@ -17,7 +17,7 @@ record string locations and encodings from holder-local analysis, teaching futur
 ## behavior
 
 - strings analysis records locations, encodings, and decoded text only where rights and custody allow holder-local use.
-- field-guide and atlas artifacts store locations and encodings, never raw rom bytes.
+- field-guide and atlas artifacts store locations and encodings, never raw rom bytes. decoded text is holder-local evidence only and is not exported in field-guide/atlas artifacts.
 - candidate encodings carry confidence and evidence; discovery success is claimed as candidates produced, not guaranteed cold-start decode.
 - string-derived encoding claims are verified against displayed text decode where possible; mismatch is a labeled signal.
 
@@ -31,4 +31,4 @@ record string locations and encodings from holder-local analysis, teaching futur
 - inventory lists existing strings capability as passing, partial, or missing with evidence.
 - synthetic fixtures report string locations/encodings and verify encoding claims against displayed decode.
 - mismatch fixtures produce labeled compression/custom-encoding/dynamic-text signals.
-- custody test: exported strings artifacts contain no rom/save bytes or long base64.
+- custody test: exported strings artifacts contain no rom/save bytes, no long base64, and no decoded dialogue text.

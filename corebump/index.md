@@ -68,6 +68,10 @@ workspace and llm exploration prosthesis, dependency graph included.
    — ratified 2027-01-01 extensible taxonomy; blocked on text
    decode, entities, changed regions.
 
+7. `pending/devtools-input-and-reactive-atlas/analyzer/strings.md`
+   — ratified 2027-01-01, decoded text holder-local only; blocked
+   on text decode.
+
 see `pending/index.md`.
 
 ## done

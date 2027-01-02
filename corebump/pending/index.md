@@ -21,3 +21,6 @@ proves acceptance with evidence, then moves it to `../done/`.
 6. `devtools-input-and-reactive-atlas/analyzer/scene-classification.md`
    — ratified 2027-01-01 extensible taxonomy, blocked on text
    decode/entities/changed regions.
+7. `devtools-input-and-reactive-atlas/analyzer/strings.md` —
+   ratified 2027-01-01 decoded text holder-local, blocked on text
+   decode.

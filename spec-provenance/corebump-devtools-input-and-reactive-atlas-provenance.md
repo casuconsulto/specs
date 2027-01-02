@@ -155,6 +155,12 @@ tacitus during seq; ratification of each discrete spec is what settles it:
 
 ## status
 
+- analyzer strings ratified by oz 2027-01-01 22:50 cst, decoded
+  text holder-local only; all five analyzer specs now pending.
+  oz noted analyzer outputs can also be atlas content: build base
+  notion, fill atlas, use filled atlas to fill atlas more
+  effectively. loop amendment proposed, not yet ruled.
+
 - analyzer scene classification ratified by oz 2027-01-01 22:49 cst
   with extensible taxonomy; blocked on its three analyzer
   dependencies.
