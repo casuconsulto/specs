@@ -4,7 +4,7 @@ parent project spec: `../../../corebump.md`.
 feature index: `../../proposed/devtools-input-and-reactive-atlas/index.md`.
 provenance: `../../../spec-provenance/corebump-devtools-input-and-reactive-atlas-provenance.md`.
 
-status: pending, ratified by oz 2027-01-01 with inventory-first amendment. awaiting work; unblocked.
+status: done, implemented 2027-01-01 loop pass 1. ratified by oz 2027-01-01 with inventory-first amendment.
 
 dependencies: parent platform spec; existing tools/console and atlas surfaces. no dependency on speed, analyzer, or reactive machine specs.
 
@@ -109,3 +109,24 @@ derived from the runtime and is never persisted as a stale claim.
   fallback.
 - oz eyeball residue: whether the workspace feels livable during
   real play on desktop and phone.
+
+## acceptance evidence (loop pass 1, 2027-01-01)
+
+- inventory: `docs/devtools-workspace-inventory.md` in corebump repo,
+  each criterion passing/partial/missing against `ba98a4d`; only the
+  partial/missing delta built. session-sync passing verified, not redone.
+- built: tab order atlas/console/watch/machine/registry/trace/analyzer,
+  machine panel sections, one-row tabs with desktop overflow menu and
+  mobile horizontal scroll, drag reorder persisted, default tab atlas
+  with pack / machine without (phone registry-first), sticky status with
+  media hash + atlas headline, side floor 30rem overlay, undock size
+  persisted, watch curated distinct from atlas.
+- tests: targeted console/keyboard/mobile 23/23; full suite 490/490;
+  bundle written, manifest check passed.
+- corebump commit `e749aa3` pushed main. dev deployed, pill verified
+  `◆ dev · corebump-am76zr e749aa3` at corebump.dev.casuconsulto.click;
+  canonical placeholder untouched. deploy driver token check 404 is the
+  known placeholder defect; pill commit is the live evidence.
+- oz eyeball residue: whether the workspace feels livable during real
+  play on desktop and phone; tab overflow/reorder feel, machine panel
+  usefulness, default-tab behavior on pack/no-pack games.

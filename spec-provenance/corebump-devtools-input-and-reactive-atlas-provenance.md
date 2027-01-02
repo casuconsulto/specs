@@ -155,6 +155,11 @@ tacitus during seq; ratification of each discrete spec is what settles it:
 
 ## status
 
+- devtools workspace done 2027-01-01 loop pass 1 (first full
+  proposed→pending→done cycle): corebump `e749aa3`, 490/490 tests,
+  dev pill `corebump-am76zr e749aa3`, spec moved pending → done with
+  acceptance evidence.
+
 - plain-language accuracy ratified by oz 2027-01-01 22:59 cst, small variant only; feature seq complete, all discrete specs pending.
 
 - reactive hypothesis/promotion ratified by oz 2027-01-01 22:58 cst with reviewer/gate recording; all six reactive specs now pending.

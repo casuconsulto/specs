@@ -41,7 +41,7 @@ acceptance evidence passes.
 
 ## discrete specs
 
-- `../../pending/devtools-input-and-reactive-atlas/devtools-workspace.md`
+- `../../done/devtools-input-and-reactive-atlas/devtools-workspace.md`
   — pending, ratified 2027-01-01 inventory-first. session truth, chrome-behavior tabs,
   panel inventory/order, minimum sizes, density, phone sheet, undock,
   shortcuts and focus routing.

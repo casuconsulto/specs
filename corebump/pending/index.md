@@ -7,7 +7,6 @@ feature directory with dependency graphs in each feature index. the
 autonomous loop picks the next unblocked pending spec, implements it,
 proves acceptance with evidence, then moves it to `../done/`.
 
-1. `devtools-input-and-reactive-atlas/devtools-workspace.md` —
    ratified 2027-01-01, inventory-first, unblocked.
 2. `devtools-input-and-reactive-atlas/speed-and-keyboard-input.md` —
    ratified 2027-01-01, session-only speed rate, blocked on devtools

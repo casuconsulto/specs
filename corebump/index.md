@@ -99,6 +99,11 @@ see `pending/index.md`.
 
 ## done
 
+1. `done/devtools-input-and-reactive-atlas/devtools-workspace.md`
+   — loop pass 1 done 2027-01-01, commit `e749aa3`, dev pill
+   `corebump-am76zr`.
+
+
 none under this discipline yet. earlier slices are recorded in the
 parent platform spec and roadmap; they move here only if backfilled
 deliberately. see `done/index.md`.

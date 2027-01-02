@@ -7,3 +7,6 @@ pass with evidence. done specs remain readable as the record of what
 was built; later amendments are labeled and provenance-linked.
 
 none under this discipline yet.
+1. `devtools-input-and-reactive-atlas/devtools-workspace.md` — loop
+   pass 1, 2027-01-01, corebump `e749aa3`, tests 490/490, dev pill
+   `corebump-am76zr e749aa3`.
