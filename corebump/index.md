@@ -87,6 +87,9 @@ workspace and llm exploration prosthesis, dependency graph included.
 11. `pending/devtools-input-and-reactive-atlas/reactive/field-guide.md`
     — with relevance fixture. awaiting work; blocked on machine core and callbacks.
 
+12. `pending/devtools-input-and-reactive-atlas/reactive/thinking-watching.md`
+    — ratified 2027-01-01 degree recording; blocked.
+
 see `pending/index.md`.
 
 ## done

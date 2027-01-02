@@ -32,3 +32,4 @@ proves acceptance with evidence, then moves it to `../done/`.
 10. `devtools-input-and-reactive-atlas/reactive/input-procedures-events.md`
     — ratified 2027-01-01 failure-kind distinction, blocked.
 11. `devtools-input-and-reactive-atlas/reactive/field-guide.md` — ratified 2027-01-01, blocked.
+12. `devtools-input-and-reactive-atlas/reactive/thinking-watching.md` — ratified 2027-01-01 degree recording, blocked.
