@@ -427,22 +427,33 @@ stopped; same rom + same inputs = same state hash.
   from-scratch license is a someday goal. a lawyer read is owed
   before license text governs a real release.
 
-## subspec practice and index
+## spec lifecycle and index
 
 corebump work proceeds in major builds followed by oz testing. issues
-and next capabilities found in testing open a new subspec before the
-next major build starts. each subspec has a semantic slug naming what
-it is about. this parent spec carries the index below — a brief
-summary and pointer per subspec, appended as the project goes on —
-and remains canonical for platform-wide rules. a ratified subspec is
-canonical for its feature set. a draft subspec is not build
-authorization; ratification is.
+and next capabilities found in testing open a new proposed feature
+spec before the next major build starts. each project in the specs
+repo gets its own directory with `proposed/`, `pending/`, and
+`done/` lifecycle directories. specs are discrete, not monolithic:
+each major section is its own specification with expectations,
+dependencies, and acceptance criteria; feature sets are semantic-slug
+directories whose index carries the dependency graph. proposed specs
+are being built up and are not build authorization; ratified specs
+move to pending awaiting work; implemented specs move to done after
+acceptance evidence passes. an autonomous loop picks the next
+unblocked pending spec, proves it, updates status and indexes, then
+picks the next.
 
-- `corebump/devtools-input-and-reactive-atlas.md` — draft for oz
-  review, 2027-01-01. devtools workspace behavior, speed and
-  keyboard remapping, live analyzer plus reactive llm exploration
-  machine with field guides and post-run atlas promotion, and
-  plain-language accuracy parked except a human-readable variant.
+one overarching spec summarizes the project and indexes all three
+states: `corebump/index.md`. this parent spec remains canonical for
+platform-wide rules until they are split into discrete specs, and
+carries the appended summary index below.
+
+- `corebump/proposed/devtools-input-and-reactive-atlas/index.md` —
+  proposed, draft for oz review, 2027-01-01. discrete specs for
+  devtools workspace, speed and keyboard input, live analyzer,
+  reactive atlas machine with field guides and post-run atlas
+  promotion, and plain-language accuracy parked except a
+  human-readable variant. dependency graph in the feature index.
 
 ## gaps, labeled
 

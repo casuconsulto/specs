@@ -1,12 +1,14 @@
-# corebump subspec provenance — devtools, input, and reactive atlas
+# corebump proposed-spec provenance — devtools, input, and reactive atlas
 
-spec: `../corebump/devtools-input-and-reactive-atlas.md`.
+spec: `../corebump/proposed/devtools-input-and-reactive-atlas/index.md`
+and its discrete section specs. overarching index:
+`../corebump/index.md`.
 parent spec: `../corebump.md`; parent provenance:
 `corebump-provenance.md`.
 
 discussion: corebump side chat
 (`2aa4a6b3-173f-4bbd-b2e8-67d3a330ba0e`), 2027-01-01 evening cst.
-this twin carries who ruled what; the subspec body carries the
+this twin carries who ruled what; the discrete spec bodies carry the
 current draft rule only.
 
 ## oz rulings
@@ -102,11 +104,30 @@ current draft rule only.
 - parent index, 2027-01-01 22:30 cst: "main specs will be appended
   with subspec index and brief sumaries as well as pointers to each
   subspec as the project goes on" [sic].
+- modular specs, 2027-01-01 22:32 cst: "instead of having one
+  monolithic spec for everything, we can divide specs up into smaller
+  specifications, and have each major section be its own
+  specification with its own acceptance criteria, expectations, etc,
+  as well as dependency graphs for if one spec depends on another.
+  so the idea is in the specs repo, each project going forward should
+  jsut get its own directory and let's follow this pattern because i
+  feel like this may also be a better approach for autonomy.
+  basically, the ralph wiggum loop with well defined discrete
+  subtasks that all approach one larger spec" [sic].
+- lifecycle directories, 2027-01-01 22:33 cst: "instead of having
+  subspecs we can just have a discipline where it will be
+  project/proposed project/pending and project/done proposed is for
+  specs while we are build ing up the overarching project, pending
+  for ones that are awaiting work, and done for ones that have been
+  implemented." [sic]
+- overarching index, 2027-01-01 22:33 cst: "and then there can be one
+  overarching spec that summarizes all of it then acts as an index
+  across these three states"
 
 ## tacitus proposals carried into the draft
 
 accepted as reasonable, unopposed, or explicitly hypothesized by
-tacitus during seq; ratification of the subspec is what settles them:
+tacitus during seq; ratification of each discrete spec is what settles it:
 
 - dependency order: devtools, speed/keybinds, atlas/analyzer,
   accuracy last; accuracy then parked by oz except human-readable
@@ -128,7 +149,7 @@ tacitus during seq; ratification of the subspec is what settles them:
   no-progress detection, sentinel default, tiered callback payload,
   thinking degree names glance/reflect/deep, bounded thinking
   retention, append-only machine log across rewind/branch.
-- semantic slug for this subspec:
+- semantic slug for this feature set:
   `devtools-input-and-reactive-atlas`, tacitus's naming choice under
   oz's semantic-slug rule.
 
@@ -137,5 +158,5 @@ tacitus during seq; ratification of the subspec is what settles them:
 draft for oz review. not ratified, not build authorization. the
 devtools no-rom session defect was separately exempted by oz and
 fixed/deployed on dev at `a823acd` before this draft was written;
-the subspec carries the invariant and regression acceptance, not a
+the devtools spec carries the invariant and regression acceptance, not a
 request to rebuild it.

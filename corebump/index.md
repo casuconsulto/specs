@@ -1,0 +1,59 @@
+# corebump — main spec
+
+parent platform spec: `../corebump.md`.
+provenance: `../spec-provenance/corebump-provenance.md`.
+
+status: living overarching spec/index, 2027-01-01.
+
+corebump is a libre, clean-room emulator platform: a web
+shell/manager in the RetroArch shape, with clean-room javascript
+cores as adapters. classic machines run deterministically in the
+browser; anyone can build cores, tools, and control surfaces on top;
+nothing is enclosed. cores are client-side and offline-capable, the
+backend is optional, inspection/atlas data is layered and
+provenance-tiered, and llm exploration is a first-class mechanism
+rather than an afterthought.
+
+this main spec summarizes the project and indexes its discrete specs
+across three states. platform-wide rules remain in the parent
+platform spec until split into discrete specs; feature detail lives
+in the discrete specs, not duplicated here.
+
+lifecycle: `proposed/` is being built up and is not build
+authorization. ratified specs move to `pending/` awaiting work.
+implemented specs move to `done/` after acceptance evidence passes.
+feature sets are semantic-slug directories; each feature index
+carries its dependency graph. after every major build, oz tests and
+surfaces issues; the next build opens a new proposed feature
+directory and works it in dependency order before implementation.
+
+## proposed
+
+feature index:
+`proposed/devtools-input-and-reactive-atlas/index.md` — operator
+workspace and llm exploration prosthesis, dependency graph included.
+
+1. `proposed/devtools-input-and-reactive-atlas/devtools-workspace.md`
+   — session truth, chrome-behavior tabs, panels, minimum sizes,
+   density, phone sheet, undock, shortcuts.
+2. `proposed/devtools-input-and-reactive-atlas/speed-and-keyboard-input.md`
+   — existing-control inventory, speed rates/audio, rewind/step,
+   settings-panel keyboard remapping.
+3. `proposed/devtools-input-and-reactive-atlas/live-analyzer.md`
+   — text decode, entities, changed regions, scene, strings;
+   analysis as source of truth, screen as verification.
+4. `proposed/devtools-input-and-reactive-atlas/reactive-atlas-machine.md`
+   — reactive hooks, reverse llm callbacks, field guides, hypothesis
+   verification, post-run atlas promotion, watchable thinking.
+5. `proposed/devtools-input-and-reactive-atlas/plain-language-accuracy.md`
+   — parked except a human-readable accuracy variant.
+
+## pending
+
+none yet. see `pending/index.md`.
+
+## done
+
+none under this discipline yet. earlier slices are recorded in the
+parent platform spec and roadmap; they move here only if backfilled
+deliberately. see `done/index.md`.
