@@ -20,7 +20,7 @@ states are defined in the parent spec inspection atlas section.
 
 1. `../../../pending/devtools-input-and-reactive-atlas/analyzer/text-decode.md`
    — pending, ratified 2027-01-01, discovery in strings. displayed tilemap/font text, dynamic menus, mismatch signals.
-2. `../../../pending/devtools-input-and-reactive-atlas/analyzer/entities.md`
+2. `../../../done/devtools-input-and-reactive-atlas/analyzer/entities.md`
    — pending, ratified 2027-01-01 snapshot-only. sprite/oam entities at earned confidence.
 3. `../../../done/devtools-input-and-reactive-atlas/analyzer/changed-regions.md`
    — pending, ratified 2027-01-01 starter taxonomy. action-window diffs, cheat-engine shape.

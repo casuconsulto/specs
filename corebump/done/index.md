@@ -12,3 +12,4 @@ none under this discipline yet.
    `corebump-am76zr e749aa3`.
 
 - `devtools-input-and-reactive-atlas/analyzer/changed-regions.md` — done 2027-01-01, corebump `c086a6d`, dev pill `corebump-t6fzqp c086a6d`.
+- `devtools-input-and-reactive-atlas/analyzer/entities.md` — done 2027-01-01, snapshot oam entities, corebump `9756f05`.

@@ -156,6 +156,7 @@ tacitus during seq; ratification of each discrete spec is what settles it:
 ## status
 
 - analyzer changed regions done 2027-01-01 parallel loop lane tx-03d79d54fb2f, corebump c086a6d, evidence in done spec.
+- analyzer entities done 2027-01-01 parallel lane tx tx-6215eeecdc51, corebump `9756f05`, evidence in done spec.
 
 - devtools workspace done 2027-01-01 loop pass 1 (first full
   proposed→pending→done cycle): corebump `e749aa3`, 490/490 tests,
