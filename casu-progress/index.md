@@ -1,8 +1,8 @@
 # casu progress — main spec
 
 status: living overarching spec/index, 2027-01-02. spec 1
-ratified into `pending/` and build-authorized 2027-01-02; the
-rest remain proposed, not build authorization.
+done with acceptance evidence 2027-01-02; the rest remain
+proposed, not build authorization.
 
 parent specs: `../casu-work-transactions.md`,
 `../infra-progress-viewer.md`, `../tx-lifecycle.md`,
@@ -74,13 +74,12 @@ graph, blocked/unblocked queue.
 
 ## pending
 
-1. `pending/tx-progress-expectations/owner-binding-stale-reconcile.md`
-   — owner-type binding, orphan/idle reconcile. ratified
-   2027-01-02 (thresholds, legacy evidence layers, idle
-   severity pinned); build authorized. see `pending/index.md`.
+none. see `pending/index.md`.
 
 ## done
 
-none under this discipline yet. earlier progress/tx slices are
-recorded in the parent specs; they move here only if backfilled
-deliberately. see `done/index.md`.
+1. `done/tx-progress-expectations/owner-binding-stale-reconcile.md`
+   — owner-type binding, orphan/idle reconcile, legacy
+   evidence layers. ratified, built, acceptance evidence
+   recorded 2027-01-02 (casu `89d2f85`, casu-shell `ed6f598`).
+   see `done/index.md`.

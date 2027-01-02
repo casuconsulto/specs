@@ -15,15 +15,15 @@ of their open questions, to `done/` on acceptance evidence.
                   └─> 6 script-entry
 ```
 
-unblocked now: 2 (1 ratified to pending 2027-01-02). blocked: 3 (on 2), 4 (on 1, 3),
+unblocked now: 2 (1 done 2027-01-02; 4, 5 still blocked on 2/3). blocked: 3 (on 2), 4 (on 1, 3),
 5 (on 1, 2), 6 (on 2), 7 (on 5). slice 0 defects run in a
 parallel lane, recorded in the main index, not a dependency
 except where a spec's acceptance reads status output.
 
 ## queue
 
-1. owner-binding-stale-reconcile — ratified, moved to
-   `../../pending/tx-progress-expectations/`.
+1. owner-binding-stale-reconcile — done 2027-01-02, moved to
+   `../../done/tx-progress-expectations/`.
 2. `capture-record.md` — capture all, retain by gloss tier;
    scrub fail-closed; streaming output, blob policy. open:
    blob cap/expiry numbers, gloss taxonomy contents.

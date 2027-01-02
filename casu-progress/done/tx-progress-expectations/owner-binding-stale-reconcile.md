@@ -1,7 +1,7 @@
 # owner/session binding + stale reconcile
 
-status: pending (ratified), 2027-01-02. build authorized by oz
-2027-01-02 (all-of-the-above: amend, move to pending, build).
+status: done, 2027-01-02. ratified + build authorized by oz
+2027-01-02; acceptance evidence at end of file.
 dependencies: none. unblocked.
 languages: javascript (casu record/reconcile), go (cash
 session-end hook).
@@ -82,3 +82,31 @@ acceptance (objective):
 open questions: none blocking. idle notification mechanics
 land with the notifications spec (7); this spec owns the
 severity classification, not the channel.
+
+acceptance evidence (2027-01-02, tx `tx-3de1015f0cd0`):
+- casu `89d2f85` (javascript): owner resolution on every new
+  tx, reconcile engine, legacy classification, idle status,
+  machine heartbeat 3x in tx + progress records. cli wiring
+  in `src/casu.js` rode concurrent lane commit `bb498ff`
+  (shared tree), verified present in HEAD.
+- casu-shell `ed6f598` (go): owned-session exit hook;
+  inherited sessions never fire. binary rebuilt to
+  `~/.local/bin/cash`, live echo verified.
+- tests: transactions 43/43, progress+tx-lifecycle 41/41
+  (separate runs; combined run has a pre-existing store
+  import-order interaction leaking fixtures, named not
+  hidden), go test ./... pass. scripted cash open/exit
+  proof: tx owner terminal shell-<pid>-…, session exit
+  fired session-end, orphan-unknown marked with evidence.
+- live legacy reconcile: before active legacy classes
+  landed 4 / resumable 33 / litter 46 / unknown 56;
+  applied 37 eligible (24h floor, 72h slice); after
+  landed 1 / resumable 16 / litter 29 / unknown 56 listed,
+  never auto-acted. active status rows 119, idle 95.
+- live owner census proof tx `tx-d18c2f14e050` closed with
+  owner terminal:<session> in status output.
+- residuals: opaque owner ids (chat/agent/delegate without
+  pid) liveness unknown until declared dead via
+  `casu lifecycle reconcile --dead type:id`; notification
+  channel lands with spec 7; progress server deploy not
+  claimed (cli/local surface verified).
