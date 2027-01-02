@@ -279,3 +279,4 @@ request to rebuild it.
   applies with no human in loop; integrate casuconsulto auth so oz
   sessions identified as oz. tabled: miniature atlas model, this
   mechanism as realtime RLHF. proposed spec written after seq.
+- callbacks lane done 2027-01-02 corebump f8b2697 552/552, tx tx-ecc1eb311692; field-guide unblocked.
