@@ -1,6 +1,7 @@
 # module layout + import surface
 
-status: proposed. dependencies: none. unblocked.
+status: pending, ratified by oz 2027-01-01 seq. dependencies: none.
+awaiting work; unblocked.
 
 expectations: single package `casu/` in pythonista icloud folder,
 synced, imported as `import casu` by any script. layout:

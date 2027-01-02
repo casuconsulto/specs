@@ -1,6 +1,7 @@
 # auth — device-token pairing gate
 
-status: proposed. dependencies: none. unblocked.
+status: pending, ratified by oz 2027-01-01 seq. dependencies: none.
+awaiting work; unblocked.
 
 expectations: same pairing model as scriptable adapter. module
 generates device secret, requests pairing code from casu api,
