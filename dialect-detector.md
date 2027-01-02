@@ -58,3 +58,13 @@ off of the phonemes that get transcribed."
   verdict for same input (parity test).
 - audio route: recorded phrase -> transcription shown -> verdict, or
   named blocker with evidence if model route infeasible in budget.
+
+## guest mode (oz addition 2027-01-02 02:44 cst)
+
+primary use: record other people saying the phrase set, place their
+accent, show them what computers can do — not only oz doing accents.
+guest flow: big readable phrase, one-tap record, verdict presented for
+showing the person, shareable result card. consent plain on page:
+recording processed for verdict, not stored/shared by default, explicit
+opt-in to save an attempt; page states where audio goes for
+transcription. acceptance: guest flow end-to-end.
