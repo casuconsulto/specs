@@ -2,7 +2,9 @@
 
 status: pending. ratified by oz 2027-01-01 seq, auto-update
 amendment. dependencies: module-layout (done 2027-01-01
-23:47 cst airplane import). unblocked.
+23:47 cst airplane import). unblocked. built loop pass 2;
+stays pending on device residue only (pythonista launch sync
+eyeball, below).
 
 expectations: module lives in a github repo, no artifact build.
 dumb loader in pythonista checks repo head at launch, syncs down
@@ -25,3 +27,20 @@ corrupted/truncated fetched file fails hash, old tree still runs;
 import-breaking head rolls back previous tree and names failure;
 airplane-mode launch runs local tree; mid-session head move does
 not swap until next launch; version refusal named.
+
+evidence loop pass 2 (recorded 2027-01-02):
+casuconsulto/casu-pythonista 9901a03, tests 40/40 at that
+commit (94/94 re-verified at pass 3 head 901ca28). github
+head sync in `casu/loader.py`: per-file hash diff, changed
+pieces fetched raw, all-or-none activation, rollback to
+previous tree; raw loader fetch live 200. acceptance covered
+in tests: unchanged head fetches zero module files, one-file
+change syncs exactly that file, corrupted fetch fails hash
+and old tree still runs, import-breaking head rolls back and
+names failure, offline launch runs local tree labeled stale,
+mid-session head move does not swap until next launch,
+version refusal named. residue device-bound: real pythonista
+launch sync eyeball not yet done — simulated launch in tests
+plus live raw fetch is not the device proof. stays pending
+on that named residue only; done on pythonista launch sync
+evidence.

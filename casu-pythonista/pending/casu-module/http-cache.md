@@ -3,8 +3,12 @@
 status: pending, ratified by oz 2027-01-01 seq with orm amendment.
 dependencies: auth-pairing. blocked until auth-pairing done
 (formal; auth residue icloud listing grep remains named).
-loop pass 2 proceeds on oz explicit loop call regardless of
-formal queue block.
+loop pass 2 proceeded on oz explicit loop call regardless of
+formal queue block. built loop pass 2; stays pending on
+device residue only (airplane-mode get on pythonista device,
+below). downstream error-taxonomy/property-addressing judged
+done on their own test/server evidence — this device eyeball
+does not block them.
 
 expectations: transport is json, acceptable as wire format only.
 `casu.get(path, params=None)`, `casu.post(path, json)` over
@@ -56,3 +60,19 @@ preserved on object and in raw payload; relation fixture resolves
 to object; cache-write failure simulated still returns live data;
 read-scoped action call raises named unauthorized with no request
 sent (request log proof); post never cached, never replayed.
+
+evidence loop pass 2 (recorded 2027-01-02):
+casuconsulto/casu-pythonista 9901a03, tests 40/40 at that
+commit (94/94 re-verified at pass 3 head 901ca28). orm class
+layer `casu/classes/{queue,tx,progress,spec,status}.py`
+dataclass objects, result data/as_of/stale/source. acceptance
+covered in tests: live get returns class object not dict,
+offline get serves cache stale=true with age rehydrated to
+same class, unknown-field round-trip preserved, relations
+resolve to objects, cache-write failure still returns live
+data, read-scoped action raises named unauthorized with no
+request sent, post never cached/never replayed. residue
+device-bound: airplane-mode get on the pythonista device
+itself not yet eyeballed — simulated offline in tests is not
+the device proof. stays pending on that named residue only;
+done on device airplane evidence.

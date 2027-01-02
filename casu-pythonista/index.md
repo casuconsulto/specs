@@ -6,15 +6,22 @@ status: spec set 2027-01-01. module-layout, auth-pairing,
 http-cache (orm amendment), error-taxonomy, property-addressing,
 typed-reads, versioning-update (auto-update amendment),
 queue-explorer-consumer ratified by oz seq; proposed empty.
-module-layout done 2027-01-01 (airplane import 23:47 cst),
-seven pending. ratified specs move to `pending/`, implemented
+module-layout done 2027-01-01 (airplane import 23:47 cst);
+error-taxonomy + property-addressing done 2027-01-02 (loop
+pass 3, 901ca28 tests 94/94, live channel evidence); five
+pending. ratified specs move to `pending/`, implemented
 specs move to `done/` only with acceptance evidence. casu
 spec-system extension parked until corebump completes one full
 proposed→pending→done cycle; files are source of truth.
 
-loop pass 2 proceeds on oz explicit loop call regardless of
+loop pass 2 proceeded on oz explicit loop call regardless of
 formal queue block (http-cache formally blocked on auth-pairing
 icloud-listing residue); formal state stays recorded as-is.
+http-cache + versioning-update built loop pass 2 (9901a03
+tests 40/40), stay pending on device residues only (airplane
+get / pythonista launch sync eyeballs); those eyeballs do not
+block downstream specs judged on test/server evidence.
+typed-reads unblocked 2027-01-02.
 
 a vendored casu module for pythonista: one client library every
 pythonista script imports to interface with casu properties, instead
@@ -42,20 +49,19 @@ ratified by oz 2027-01-01 seq. index: `pending/index.md`.
    grep remains named. unblocked, stays pending on residue.
 2. `pending/casu-module/http-cache.md` — json transport,
    `casu/classes/` orm layer per api property, dataclass objects,
-   last-known-good cache. blocked on auth-pairing (formal);
-   loop pass 2 proceeds on oz explicit loop call regardless.
-3. `pending/casu-module/error-taxonomy.md` — offline/unauthorized/
-   server/parse, never silent empty. blocked on http-cache.
-4. `pending/casu-module/property-addressing.md` —
-   project/component@environment, generic call escape hatch.
-   blocked on http-cache.
-5. `pending/casu-module/typed-reads.md` — queue/tx/progress/spec/
-   status class-object reads. blocked on property-addressing,
-   error-taxonomy.
-6. `pending/casu-module/versioning-update.md` — github head sync
-   changed pieces, all-or-none, rollback. unblocked:
-   module-layout done 2027-01-01 23:47 cst.
-7. `pending/casu-module/queue-explorer-consumer.md` — first
+   last-known-good cache. built loop pass 2 (9901a03 tests
+   40/40); blocked on auth-pairing (formal), stays pending on
+   device airplane-get residue only.
+3. `pending/casu-module/typed-reads.md` — queue/tx/progress/spec/
+   status class-object reads. unblocked 2027-01-02:
+   error-taxonomy + property-addressing done. inherited gaps:
+   queue/status endpoint paths unproven live, doctor payload
+   carries no preview/api mount.
+4. `pending/casu-module/versioning-update.md` — github head sync
+   changed pieces, all-or-none, rollback. built loop pass 2
+   (9901a03, raw loader live 200); stays pending on pythonista
+   launch sync eyeball residue only.
+5. `pending/casu-module/queue-explorer-consumer.md` — first
    consumer acceptance, rich ui. blocked on typed-reads,
    versioning-update.
 
@@ -67,3 +73,13 @@ index: `done/index.md`. done requires acceptance evidence per spec.
    surface. done 2027-01-01: icloud placement + device import
    23:45 cst, airplane-mode import works 23:47 cst, second
    consumer + tests 9/9 loop pass 1. all acceptance met.
+2. `done/casu-module/error-taxonomy.md` — closed error kinds,
+   never silent empty. done 2027-01-02: loop pass 3 901ca28
+   tests 94/94, each kind provoked in test, no
+   empty-on-failure (tests + code audit). all acceptance met.
+3. `done/casu-module/property-addressing.md` —
+   project/component@environment, generic call escape hatch.
+   done 2027-01-02: loop pass 3 901ca28 tests 94/94, live
+   corebump dev/prod + casu-api preview/prod health, unknown
+   not_found. named gaps (doctor preview mount, queue/status
+   endpoint paths) carried to typed-reads.

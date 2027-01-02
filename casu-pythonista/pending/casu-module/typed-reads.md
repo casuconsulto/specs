@@ -1,7 +1,13 @@
 # typed reads — queue/tx/progress/spec/status
 
 status: pending, ratified by oz 2027-01-01 seq. dependencies:
-error-taxonomy, property-addressing. blocked until both done.
+error-taxonomy, property-addressing — both done 2027-01-02
+(loop pass 3 evidence, 901ca28 tests 94/94). unblocked.
+inherited named gaps from property-addressing: queue/status
+endpoint paths unproven live (resolution proven, paths are
+this spec's first work); live registry-doctor payload carries
+no api mount prefix (preview mount included), so mount is
+part of the endpoint path until a live v2 registry serves it.
 
 expectations: typed read functions returning `casu/classes/`
 objects (http-cache orm layer), never raw dicts,
