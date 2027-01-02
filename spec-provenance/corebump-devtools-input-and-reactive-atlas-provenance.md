@@ -244,3 +244,10 @@ request to rebuild it.
   devtools tab with textarea like dsl editors (autocomplete,
   suggestions, highlighting) for building multistep scripts and
   saving them.
+- mobile repl run affordance (oz, 2027-01-01 23:50 cst, design
+  pass): small run icon embedded in same row/area as input, like
+  hardchats send — nonexistent/grayed when nothing can be sent,
+  appears once input present; tap registry item to insert, tap send
+  to run. later maybe visual programming environment for logic
+  flows, precedents puredata/unity visual programming, scratch,
+  gamemaker gml (oz knows neither puredata nor unity well).
