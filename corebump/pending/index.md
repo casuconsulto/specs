@@ -29,3 +29,5 @@ proves acceptance with evidence, then moves it to `../done/`.
    devtools/speed-keyboard.
 9. `devtools-input-and-reactive-atlas/reactive/callbacks.md` —
    ratified 2027-01-01 payload bounds, blocked.
+10. `devtools-input-and-reactive-atlas/reactive/input-procedures-events.md`
+    — ratified 2027-01-01 failure-kind distinction, blocked.

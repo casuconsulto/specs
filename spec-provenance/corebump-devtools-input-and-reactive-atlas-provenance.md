@@ -155,6 +155,10 @@ tacitus during seq; ratification of each discrete spec is what settles it:
 
 ## status
 
+- reactive input/procedures/events ratified by oz 2027-01-01 22:57
+  cst with failure-kind distinction; oz noted events are also
+  atlas-encoded and exploration starts with no notion of any.
+
 - reactive callbacks ratified by oz 2027-01-01 22:56 cst with payload bounds/truncation-label amendment.
 
 - reactive machine core ratified by oz 2027-01-01 22:55 cst with

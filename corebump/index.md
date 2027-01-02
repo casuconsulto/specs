@@ -80,6 +80,10 @@ workspace and llm exploration prosthesis, dependency graph included.
    — ratified 2027-01-01 payload bounds; blocked on machine core
    and analyzer.
 
+10. `pending/devtools-input-and-reactive-atlas/reactive/input-procedures-events.md`
+    — ratified 2027-01-01 failure-kind distinction, events
+    atlas-encoded; blocked.
+
 see `pending/index.md`.
 
 ## done
