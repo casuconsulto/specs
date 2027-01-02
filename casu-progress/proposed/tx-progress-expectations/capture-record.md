@@ -13,13 +13,13 @@ surface, tx is the record, output mostly not stored.
 - capture every command run in a tx-bound cash session,
   including delegate exec; retain detail by gloss tier, tier
   retention not capture.
-    - casu commands: structured verb/args/outcome.
-    - known tools: classified gloss + extract table below +
+  - casu commands: structured verb/args/outcome.
+  - known tools: classified gloss + extract table below +
     dirty-tree delta.
-    - unknown commands: scrubbed cmd+argv, cwd, exit, duration,
+  - unknown commands: scrubbed cmd+argv, cwd, exit, duration,
     generic gloss, dirty-tree delta. unknown is never assumed
     read-only for enforcement.
-    - read-only noise: captured/counted, repeats collapsed
+  - read-only noise: captured/counted, repeats collapsed
     within 10m per cmd+argv+cwd, latest retained in detail,
     count on the retained record.
 - gloss taxonomy layered: core set now (table below), broad
@@ -30,18 +30,18 @@ surface, tx is the record, output mostly not stored.
   constants scattered at call sites, because classification
   is load-bearing under refusal.
 - gloss extract table, per core class:
-    - git: subcommand class (read/write/publish), pathspec,
+  - git: subcommand class (read/write/publish), pathspec,
     commit hash parsed from commit output, dirty delta.
     git add/commit are git-write, never read class.
-    - tests/builds: runner, target, pass/fail counts parsed
+  - tests/builds: runner, target, pass/fail counts parsed
     from output, duration.
-    - deploys: property, channel, outcome, url if emitted.
-    - file-mutation/destructive: paths touched.
-    - network: host + method class only; never headers/body.
-    - casu: verb + args + outcome.
-    - read-only: counted/collapsed as above.
-    - unknown: generic gloss + scrubbed argv + dirty delta.
-    - dirty delta: git porcelain path set before/after for
+  - deploys: property, channel, outcome, url if emitted.
+  - file-mutation/destructive: paths touched.
+  - network: host + method class only; never headers/body.
+  - casu: verb + args + outcome.
+  - read-only: counted/collapsed as above.
+  - unknown: generic gloss + scrubbed argv + dirty delta.
+  - dirty delta: git porcelain path set before/after for
     non-free classes in a repo; contested attribution is
     spec 3, not claimed here.
 - delegate exec capture channel, concrete: delegate job runs
@@ -69,16 +69,16 @@ surface, tx is the record, output mostly not stored.
 - output streaming always: byte count and hash incremental,
   never whole-output buffering. retention pinned layered by
   trigger:
-    - inline short output: 4kb / 50 lines, whichever first,
+  - inline short output: 4kb / 50 lines, whichever first,
     scrubbed.
-    - large output: metadata only (hash, bytes, exit, signal,
+  - large output: metadata only (hash, bytes, exit, signal,
     duration), tail excerpt last 2kb scrubbed labeled with
     total bytes, worker summary if retention needed. the
     summary is the retention, not the output.
-    - explicit-retain blob: cap 10mb, expiry 30d, renewable
+  - explicit-retain blob: cap 10mb, expiry 30d, renewable
     by re-retain/renew.
-    - failure-evidence blob: cap 1mb, expiry 7d.
-    - over cap: truncated blob, truncation labeled, full-stream
+  - failure-evidence blob: cap 1mb, expiry 7d.
+  - over cap: truncated blob, truncation labeled, full-stream
     hash retained; never silent partial pretending whole.
 - blob store home/ownership: casu-owned, under the tx store
   (`<tx-store>/blobs/<sha256>` + `<sha256>.json` meta with
@@ -128,9 +128,24 @@ javascript `src/capture-record.js` + transactions wiring +
 cli (`tx do --retain`, `tx bound`, `tx bypasses`,
 `tx blobs prune`, exec-post capture/session/job/override);
 go `capture.go` + classify/record/exec integration in cash.
-tests and live scripted proof recorded in tx outcome and
-index. spec stays proposed until warning presentation is
-ratified and built, or oz splits it into its own spec.
+commits: casu `05fcb61`, casu-shell `ed6dec6`, specs
+`6dc9a3a`, all pushed pathspec-only; cash binary rebuilt to
+`~/.local/bin/cash` and live-verified.
+tests: javascript capture-record 14/14, transactions 43/43,
+progress 25/25, tx-lifecycle 16/16 (separate runs); go
+`go test ./...` pass (full suite, twice).
+live proof, scripted cash session in scratch tx store:
+session-bound tx recorded 8 actions across casu/read/write/
+git-write/unknown/file-mutation tiers with extract fields
+(git pathspec, cp paths, dirty delta `b.txt`), secret argv
+stored only as `<secret:len=40>`, grep of scratch store +
+history clean, status answered lastConcrete/filesTouched/
+freshnessMs/lastExit from captured actions, no-tx write
+recorded exactly 1 bypass entry. unbounded `yes` for 4s:
+running heartbeat records at ~203mb/435mb/642mb bytes-so-far,
+history file 617 bytes, output disk flat past caps.
+spec stays proposed until warning presentation is ratified
+and built, or oz splits it into its own spec.
 
 acceptance (objective):
 
