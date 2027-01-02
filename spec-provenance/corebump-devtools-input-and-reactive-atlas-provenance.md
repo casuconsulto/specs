@@ -155,6 +155,9 @@ tacitus during seq; ratification of each discrete spec is what settles it:
 
 ## status
 
+- reactive machine core ratified by oz 2027-01-01 22:55 cst with
+  sandbox refusal acceptance amendment.
+
 - reactive atlas machine split 2027-01-01 into six discrete specs
   under `reactive/`, feature-set inside the feature-set, following
   the analyzer split pattern; oz ruled split then seq.

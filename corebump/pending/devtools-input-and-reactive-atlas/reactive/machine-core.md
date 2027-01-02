@@ -1,10 +1,10 @@
 # corebump — reactive: machine core and hooks
 
 parent project spec: `../../../../corebump.md`.
-feature index: `../index.md`. reactive index: `index.md`.
+feature index: `../../proposed/devtools-input-and-reactive-atlas/index.md`. reactive index: `../../proposed/devtools-input-and-reactive-atlas/reactive/index.md`.
 provenance: `../../../../spec-provenance/corebump-devtools-input-and-reactive-atlas-provenance.md`.
 
-status: proposed, draft for oz review, 2027-01-01. not build authorization; ratification of this discrete spec moves it to pending.
+status: pending, ratified by oz 2027-01-01 with sandbox refusal acceptance. awaiting work; blocked on devtools workspace and speed/keyboard.
 
 shared invariants: runner holder-local first, shell agent second over same substrate; tacitus first operator. exploration may be non-deterministic at llm branch points; every branch, hypothesis, test, and verdict is recorded evidence. nothing enters atlas during a run; promotion is post-run review through existing gates and the entry-state/attempt-ledger model in the parent spec. exported artifacts contain no rom/save bytes and no long base64. inventory existing substrate against acceptance before implementation; build only the delta.
 
@@ -28,4 +28,5 @@ a script that grows in real time: lisp/apl-session shape, test definitions again
 
 - inventory lists existing machine/hook substrate passing/partial/missing.
 - tests prove empty/seeded starts, priority/cooldowns, dual-clock scheduling, budget pause named, no-progress thinking callback, sentinel fallback, test-before-commit rollback.
+- sandbox refusal tests: undeclared reads/effects, network/filesystem reach, and hook escape attempts are refused named and logged; declared access still works.
 - custody test on exported machine image/log.

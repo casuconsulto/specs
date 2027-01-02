@@ -24,3 +24,6 @@ proves acceptance with evidence, then moves it to `../done/`.
 7. `devtools-input-and-reactive-atlas/analyzer/strings.md` —
    ratified 2027-01-01 decoded text holder-local, blocked on text
    decode.
+8. `devtools-input-and-reactive-atlas/reactive/machine-core.md` —
+   ratified 2027-01-01 sandbox refusal tests, blocked on
+   devtools/speed-keyboard.

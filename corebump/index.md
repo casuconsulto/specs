@@ -72,6 +72,10 @@ workspace and llm exploration prosthesis, dependency graph included.
    — ratified 2027-01-01, decoded text holder-local only; blocked
    on text decode.
 
+8. `pending/devtools-input-and-reactive-atlas/reactive/machine-core.md`
+   — ratified 2027-01-01 sandbox refusal tests; blocked on
+   devtools and speed/keyboard.
+
 see `pending/index.md`.
 
 ## done
