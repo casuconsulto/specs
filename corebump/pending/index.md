@@ -16,3 +16,5 @@ proves acceptance with evidence, then moves it to `../done/`.
    ratified 2027-01-01, discovery in strings, unblocked.
 4. `devtools-input-and-reactive-atlas/analyzer/entities.md` —
    ratified 2027-01-01 snapshot-only, unblocked.
+5. `devtools-input-and-reactive-atlas/analyzer/changed-regions.md` —
+   ratified 2027-01-01 starter taxonomy, unblocked.
