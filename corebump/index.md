@@ -53,8 +53,8 @@ workspace and llm exploration prosthesis, dependency graph included.
 4. `done/devtools-input-and-reactive-atlas/analyzer/changed-regions.md`
    — ratified 2027-01-01 with starter taxonomy; unblocked.
 
-5. `pending/devtools-input-and-reactive-atlas/analyzer/scene-classification.md`
-   — ratified 2027-01-01 extensible taxonomy; unblocked (text decode, entities, changed regions done).
+5. `done/devtools-input-and-reactive-atlas/analyzer/scene-classification.md`
+   — done 2027-01-02, corebump `a83f184`, 530/530.
 
 6. `pending/devtools-input-and-reactive-atlas/analyzer/strings.md`
    — ratified 2027-01-01, decoded text holder-local only; unblocked (text decode done).

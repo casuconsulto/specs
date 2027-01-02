@@ -155,6 +155,9 @@ tacitus during seq; ratification of each discrete spec is what settles it:
 
 ## status
 
+- analyzer scene classification done 2027-01-02, corebump `a83f184`,
+  530/530, evidence in done spec. tx tx-8af4f7ae0e13.
+
 - plain-language accuracy done 2027-01-01 parallel lane, corebump `372594e`, 491/491, dev pill `corebump-unpbsp 372594e`.
 
 - speed/keyboard done 2027-01-01 parallel lane, corebump `2acf34f`, 500/500, dev pill `corebump-dvuj57 2acf34f`; reactive machine core unblocked.

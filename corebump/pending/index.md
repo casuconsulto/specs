@@ -10,8 +10,6 @@ proves acceptance with evidence, then moves it to `../done/`.
    ratified 2027-01-01, inventory-first, unblocked.
 5. `devtools-input-and-reactive-atlas/analyzer/changed-regions.md` —
    ratified 2027-01-01 starter taxonomy, unblocked.
-6. `devtools-input-and-reactive-atlas/analyzer/scene-classification.md`
-   — ratified 2027-01-01 extensible taxonomy, unblocked.
 7. `devtools-input-and-reactive-atlas/analyzer/strings.md` —
    ratified 2027-01-01 decoded text holder-local, unblocked.
 8. `devtools-input-and-reactive-atlas/reactive/machine-core.md` —
