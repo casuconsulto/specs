@@ -1,8 +1,8 @@
 # casu progress — main spec
 
-status: living overarching spec/index, 2027-01-02. proposed set
-only; nothing here is build authorization until ratified into
-`pending/`.
+status: living overarching spec/index, 2027-01-02. spec 1
+ratified into `pending/` and build-authorized 2027-01-02; the
+rest remain proposed, not build authorization.
 
 parent specs: `../casu-work-transactions.md`,
 `../infra-progress-viewer.md`, `../tx-lifecycle.md`,
@@ -55,8 +55,6 @@ feature index:
 `proposed/tx-progress-expectations/index.md` — dependency
 graph, blocked/unblocked queue.
 
-1. `proposed/tx-progress-expectations/owner-binding-stale-reconcile.md`
-   — owner-type binding, orphan/idle reconcile. unblocked.
 2. `proposed/tx-progress-expectations/capture-record.md`
    — gloss tiers, scrubbing, streaming output/blob. unblocked.
 3. `proposed/tx-progress-expectations/dirty-attribution-owned-set.md`
@@ -76,7 +74,10 @@ graph, blocked/unblocked queue.
 
 ## pending
 
-none. see `pending/index.md`.
+1. `pending/tx-progress-expectations/owner-binding-stale-reconcile.md`
+   — owner-type binding, orphan/idle reconcile. ratified
+   2027-01-02 (thresholds, legacy evidence layers, idle
+   severity pinned); build authorized. see `pending/index.md`.
 
 ## done
 
