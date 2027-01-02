@@ -4,7 +4,7 @@ parent project spec: `../../../corebump.md`.
 feature index: `../../proposed/devtools-input-and-reactive-atlas/index.md`.
 provenance: `../../../spec-provenance/corebump-devtools-input-and-reactive-atlas-provenance.md`.
 
-status: pending, ratified by oz 2027-01-01. small human-readable variant only; layered redesign remains parked notes. awaiting work; unblocked.
+status: done, parallel lane 2027-01-01. small human-readable variant only; layered redesign remains parked notes.
 
 dependencies: existing accuracy declarations. independent; blocks nothing.
 
@@ -28,3 +28,12 @@ dependencies: existing accuracy declarations. independent; blocks nothing.
   hand-maintained copy.
 - known failures cap the plain statement exactly as they cap the
   tier; plain language never upgrades a claim.
+
+## acceptance evidence
+
+- inventory: accuracy panel rendered technical id/effective label/evidence only; no plain variant, known failures unrendered. delta only.
+- built `plainAccuracyVariant` in src/accuracy.js derived from same declaration data: area, effective tier, tier meaning gloss, player might notice, known failure, evidence, statement. attached as `plain` to every area in all six core declarations; shell accuracy panel renders plain statement. known failures cap plain tier at effective label, statement names cap and failures; plain never upgrades.
+- tests: targeted accuracy 6/6 including all-declarations plain derivation/cap test; full suite 491/491; bundle and manifest checks pass after regeneration.
+- corebump commit `372594e` pushed main (rebased over parallel speed lane).
+- dev deployed, pill verified `◆ dev · corebump-unpbsp 372594e`, plain variant marker live; canonical placeholder untouched. deploy driver token-observed check still 404s (known placeholder defect); pill is live evidence.
+- oz eyeball residue: plain wording quality in accuracy panel during real use.

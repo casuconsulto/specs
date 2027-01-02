@@ -79,8 +79,8 @@ workspace and llm exploration prosthesis, dependency graph included.
 12. `pending/devtools-input-and-reactive-atlas/reactive/hypothesis-promotion.md`
     — ratified 2027-01-01 reviewer recording; blocked.
 
-13. `pending/devtools-input-and-reactive-atlas/plain-language-accuracy.md`
-    — ratified 2027-01-01 small variant only; unblocked.
+13. `done/devtools-input-and-reactive-atlas/plain-language-accuracy.md`
+    — done 2027-01-01 parallel lane, corebump `372594e`, 491/491.
 
 see `pending/index.md`.
 
