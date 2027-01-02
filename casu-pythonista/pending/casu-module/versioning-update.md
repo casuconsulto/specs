@@ -20,13 +20,26 @@ module semver `casu.__version__` plus synced head sha exposed.
 minimum compatible api version declared; server refusing old
 module names version error kind server with upgrade instruction.
 consumer ui surfaces update state shape+label, never color alone.
+bootstrap self-sync (oz 2027-01-02): `install_casu.py` lives in
+the repo and updates itself like every other piece -- loader
+syncs it from the synced github head after a successful import,
+online states only, hash- and compile-verified before swap,
+previous copy retained `.casu-loader/previous-install_casu.py`,
+atomic replace at the launch boundary, takes effect next launch,
+never clobbers the running script mid-execution; failure named
+on the status label, previous bootstrap keeps running. caveat:
+bootstrap open in the pythonista editor -- an editor save could
+overwrite the synced copy; re-run re-syncs.
 
 acceptance: head unchanged launch fetches zero module files;
 one-file change syncs exactly that file (fetch log evidence);
 corrupted/truncated fetched file fails hash, old tree still runs;
 import-breaking head rolls back previous tree and names failure;
 airplane-mode launch runs local tree; mid-session head move does
-not swap until next launch; version refusal named.
+not swap until next launch; version refusal named. bootstrap:
+changed `install_casu.py` at head self-syncs, previous retained;
+unchanged bootstrap not fetched; corrupt or syntax-broken
+bootstrap fetch keeps previous and names failure.
 
 evidence loop pass 2 (recorded 2027-01-02):
 casuconsulto/casu-pythonista 9901a03, tests 40/40 at that
@@ -44,3 +57,10 @@ launch sync eyeball not yet done — simulated launch in tests
 plus live raw fetch is not the device proof. stays pending
 on that named residue only; done on pythonista launch sync
 evidence.
+
+evidence bootstrap self-sync (2027-01-02): built in loader
+`_sync_install`, version 0.5.2, tests 148/148 incl. four new:
+self-sync + previous retained, unchanged not fetched, corrupt
+fetch keeps previous named, syntax-broken keeps previous named.
+residue device-bound: self-sync eyeball on phone, joins launch
+sync residue above. stays pending.

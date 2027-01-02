@@ -33,3 +33,12 @@ shapes, timeout default labeled inference in spec. pythonista
 constraints verified from omz docs/app store listing: python
 3.10, requests bundled, keychain module. scriptable pairing model
 from casu src/scriptable.js live system.
+
+oz 2027-01-02 02:04 cst: "install_casu should totally be
+something in the repo that updates itself as well, for future
+reference" -- recorded as versioning-update bootstrap self-sync
+amendment and built same turn (loader syncs root install_casu.py
+from synced head post-import, hash+compile verified, previous
+retained, atomic next-launch swap). tacitus judgment: trivial
+safe in loader sync scope; editor-buffer overwrite caveat named
+in spec/readme, tacitus framing.
