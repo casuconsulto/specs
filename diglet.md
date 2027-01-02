@@ -106,3 +106,19 @@ host diglet.casuconsulto.click serves the preview build
 (switch mode preview; no separate prod build exists);
 diglet.preview.casuconsulto.click is the same unit.
 deploys through the driver manifest; a prod flip is oz's.
+
+## rom formats (2027-01-02)
+
+gb/gbc, nes (ines + nes 2.0), snes, gba identification and
+header extraction; bank/region classification by entropy and
+fill. facts carry `fidelity`: observed (read straight out of
+the image) vs inferred (heuristic that can be wrong — region
+classes, snes header location, since snes has no magic and
+the header is found by scored search over lorom/hirom
+candidates with the checksum complement pair as the tell).
+code/xref/call-graph analysis stays corebump's; the rom
+extractors are pure functions over bytes in one module,
+shaped to become a shared module between diglet and
+corebump's analyzer rather than a second implementation.
+custody unchanged: stateless, bytes discarded, no rom
+retention beyond the holder's own file.
