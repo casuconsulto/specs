@@ -17,7 +17,7 @@ an llm exploration prosthesis for rapidly prototyping and exploring a video game
 4. `../../../done/devtools-input-and-reactive-atlas/reactive/field-guide.md` — done 2027-01-02 `874132c`; per-game/overarching guides, embeddings, sync-back.
 5. `../../../done/devtools-input-and-reactive-atlas/reactive/thinking-watching.md` — done 2027-01-02, thinking degree, compressed thinking, watchable run.
 6. `../../../done/devtools-input-and-reactive-atlas/reactive/hypothesis-promotion.md` — done 2027-01-02 `351694b`, attempt ledger, provisional claims, post-run promotion.
-7. `../../../pending/devtools-input-and-reactive-atlas/reactive/spectator-feedback.md` — pending, ratified 2027-01-02. live watch, branch-from-spectator, branch-off-llm (NIM class), human feedback layer, casuconsulto auth identity.
+7. `../../../pending/devtools-input-and-reactive-atlas/reactive/spectator-feedback.md` — pending, ratified 2027-01-02. attempt 2027-01-02 partial corebump `8ab2522` 586/586; stays pending, live auth client registration blocker (oz web tap).
 
 ## dependency graph
 

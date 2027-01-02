@@ -110,3 +110,30 @@ state view but are not a hard dependency of watching.
 miniature model for atlas-building in general, this mechanism as
 realtime RLHF: human feedback plus branch verdicts as training
 signal. future date, not scope here (oz, 2027-01-02).
+
+## attempt 2027-01-02 — partial, stays pending
+
+inventory `docs/spectator-feedback-inventory.md` in corebump.
+built `src/spectator-feedback.js`: live hub join sync (machine
+state + bounded log tail + horizon) over frame-delta substrate,
+branch with charter/evidence-only return/state-merge refusal,
+branch-off-llm via injected operator (nim-cheap default, named
+refusal unconfigured), human feedback elicited/steer/approval/
+pause-inject with presence detection (no human = no elicitation),
+separate watch/feedback/branch/spawn scope grants with named
+refusals, authenticated-principal validation against casuconsulto
+issuer/scope shape (claimed name, wrong issuer, expiry refused;
+admin `*:*` all), custody export. targeted 7/7, full 586/586,
+bundle/manifest pass, corebump `8ab2522`, dev commit-serving
+verified, canonical untouched.
+
+blocker for done: live casuconsulto auth integration. corebump has
+no registered oidc client (client_id, exact redirect uris,
+allowed scopes per environment), no redirect/callback, no host
+session minting; client registration and scope grants mutate only
+from oz web tap. identity acceptance above uses synthetic
+verified-claims principals, not a live login, so done criteria
+(auth identity) not met. next: register corebump dev/prod clients
+with scopes `corebump:spectate:watch|feedback|branch|spawn`,
+wire callback + host session, prove oz session identified as oz,
+then shell spectator view.

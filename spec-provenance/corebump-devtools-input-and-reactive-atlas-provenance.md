@@ -290,3 +290,7 @@ request to rebuild it.
   watchable recorded run with honest horizon; corebump `7973980`,
   574/574, dev pill `corebump-mehiyi`. eyeball: watching machine
   learn compelling or not.
+- spectator-feedback attempt 2027-01-02: hub/branch/spawn/feedback/
+  scope matrix built corebump 8ab2522 586/586; spec stays pending,
+  live casuconsulto oidc client registration + host session is oz
+  web-tap blocker, synthetic claims not claimed as live login.
