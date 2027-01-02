@@ -18,7 +18,7 @@ states are defined in the parent spec inspection atlas section.
 
 ## discrete specs
 
-1. `../../../pending/devtools-input-and-reactive-atlas/analyzer/text-decode.md`
+1. `../../../done/devtools-input-and-reactive-atlas/analyzer/text-decode.md`
    — pending, ratified 2027-01-01, discovery in strings. displayed tilemap/font text, dynamic menus, mismatch signals.
 2. `../../../done/devtools-input-and-reactive-atlas/analyzer/entities.md`
    — pending, ratified 2027-01-01 snapshot-only. sprite/oam entities at earned confidence.

@@ -43,9 +43,8 @@ workspace and llm exploration prosthesis, dependency graph included.
 1. `pending/devtools-input-and-reactive-atlas/speed-and-keyboard-input.md`
    — ratified 2027-01-01, session-only speed rate; unblocked (devtools done loop pass 1).
 
-2. `pending/devtools-input-and-reactive-atlas/analyzer/text-decode.md`
-   — ratified 2027-01-01, mapping discovery owned by strings;
-   unblocked.
+2. `done/devtools-input-and-reactive-atlas/analyzer/text-decode.md`
+   — done 2027-01-01 parallel lane, corebump `40ad909`, 497/497.
 
 3. `done/devtools-input-and-reactive-atlas/analyzer/entities.md`
    — ratified 2027-01-01 snapshot-only, stable-within-scene
@@ -55,12 +54,10 @@ workspace and llm exploration prosthesis, dependency graph included.
    — ratified 2027-01-01 with starter taxonomy; unblocked.
 
 5. `pending/devtools-input-and-reactive-atlas/analyzer/scene-classification.md`
-   — ratified 2027-01-01 extensible taxonomy; blocked on text
-   decode, entities, changed regions.
+   — ratified 2027-01-01 extensible taxonomy; unblocked (text decode, entities, changed regions done).
 
 6. `pending/devtools-input-and-reactive-atlas/analyzer/strings.md`
-   — ratified 2027-01-01, decoded text holder-local only; blocked
-   on text decode.
+   — ratified 2027-01-01, decoded text holder-local only; unblocked (text decode done).
 
 7. `pending/devtools-input-and-reactive-atlas/reactive/machine-core.md`
    — ratified 2027-01-01 sandbox refusal tests; blocked on speed/keyboard (devtools done).

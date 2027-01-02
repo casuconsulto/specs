@@ -11,16 +11,12 @@ proves acceptance with evidence, then moves it to `../done/`.
 2. `devtools-input-and-reactive-atlas/speed-and-keyboard-input.md` —
    ratified 2027-01-01, session-only speed rate, blocked on devtools
    workspace.
-3. `devtools-input-and-reactive-atlas/analyzer/text-decode.md` —
-   ratified 2027-01-01, discovery in strings, unblocked.
 5. `devtools-input-and-reactive-atlas/analyzer/changed-regions.md` —
    ratified 2027-01-01 starter taxonomy, unblocked.
 6. `devtools-input-and-reactive-atlas/analyzer/scene-classification.md`
-   — ratified 2027-01-01 extensible taxonomy, blocked on text
-   decode/entities/changed regions.
+   — ratified 2027-01-01 extensible taxonomy, unblocked.
 7. `devtools-input-and-reactive-atlas/analyzer/strings.md` —
-   ratified 2027-01-01 decoded text holder-local, blocked on text
-   decode.
+   ratified 2027-01-01 decoded text holder-local, unblocked.
 8. `devtools-input-and-reactive-atlas/reactive/machine-core.md` —
    ratified 2027-01-01 sandbox refusal tests, blocked on
    devtools/speed-keyboard.

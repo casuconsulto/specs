@@ -155,6 +155,8 @@ tacitus during seq; ratification of each discrete spec is what settles it:
 
 ## status
 
+- analyzer text decode done 2027-01-01 parallel lane, corebump `40ad909`, 497/497; scene and strings unblocked.
+
 - analyzer changed regions done 2027-01-01 parallel loop lane tx-03d79d54fb2f, corebump c086a6d, evidence in done spec.
 - analyzer entities done 2027-01-01 parallel lane tx tx-6215eeecdc51, corebump `9756f05`, evidence in done spec.
 
