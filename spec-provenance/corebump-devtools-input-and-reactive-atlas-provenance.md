@@ -155,6 +155,10 @@ tacitus during seq; ratification of each discrete spec is what settles it:
 
 ## status
 
+- speed and keyboard input ratified by oz 2027-01-01 22:41 cst,
+  moved proposed → pending with session-only speed rate amendment;
+  audio mode and keyboard maps persist, rate resets to 1 on load.
+
 - devtools workspace ratified by oz 2027-01-01 22:40 cst, moved
   proposed → pending with tacitus inventory-first amendment accepted
   in the same ruling.

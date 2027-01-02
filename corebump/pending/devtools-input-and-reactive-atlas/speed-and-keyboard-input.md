@@ -1,13 +1,12 @@
 # corebump — speed and keyboard input
 
 parent project spec: `../../../corebump.md`.
-feature index: `index.md`.
+feature index: `../../proposed/devtools-input-and-reactive-atlas/index.md`.
 provenance: `../../../spec-provenance/corebump-devtools-input-and-reactive-atlas-provenance.md`.
 
-status: draft for oz review, 2027-01-01. not build authorization;
-ratification of this discrete spec is.
+status: pending, ratified by oz 2027-01-01 with session-only speed rate. awaiting work; blocked on devtools workspace.
 
-dependencies: `devtools-workspace.md` for focus routing and shortcut reservation; existing cockpit/devtools/repl controls for the inventory. no dependency on analyzer or reactive machine specs.
+dependencies: `devtools-workspace.md` in this pending directory for focus routing and shortcut reservation; existing cockpit/devtools/repl controls for the inventory. no dependency on analyzer or reactive machine specs.
 
 ## goal
 
@@ -52,8 +51,9 @@ with directly.
 
 ## state
 
-persisted locally: global keyboard map, per-system overrides, speed
-rate, audio-at-speed mode. speed and mappings are shell state; they
+persisted locally: global keyboard map, per-system overrides, and
+audio-at-speed mode. speed rate is session-only and resets to 1 on
+load; reopening a game never inherits a prior fast-forward rate. speed and mappings are shell state; they
 are not written into core snapshots or replay input frames.
 
 ## edge and failure cases
@@ -80,6 +80,7 @@ are not written into core snapshots or replay input frames.
   it instead of duplicating controls.
 - scheduler tests prove each rate runs the expected quanta per wall
   interval and replay hashes are rate-independent.
+- speed-rate test proves rate resets to 1 on load while audio-at-speed mode persists.
 - remap tests cover global, per-system override, inheritance, reset,
   conflict warn/swap/clear, reserved keys, and persistence.
 - rewind/step tests cover pause invariant and retention refusal.
